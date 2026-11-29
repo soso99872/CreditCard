@@ -182,8 +182,7 @@ export function recommend({
       rateText: formatRate(rule.rate),
       rawReward: rule.rawReward,
       cap: rule.cap,
-      // 有不受上限的基本回饋時，上限只管加碼：寫「加碼上限」，試算大於上限字樣才不會像算錯
-      capText: rule.cap && rule.baseRate > 0 ? formatCap(rule.cap).replace("上限", "加碼上限") : formatCap(rule.cap),
+      capText: capOnlyBonus(rule) ? formatCap(rule.cap).replace("上限", "加碼上限") : formatCap(rule.cap),
       conditions: rule.conditions || [],
       sourceUrl: rule.sourceUrl,
       checkedAt: rule.checkedAt,
@@ -227,6 +226,17 @@ function defaultAmount(categoryId, parentIds, defaults) {
 /** 試算用的規則欄位；基本回饋與加碼並行算（見 format.mjs calcReward）。 */
 function rewardParams(rule, card) {
   return { rate: rule.rate, baseRate: rule.baseRate ?? null, subCaps: rule.subCaps ?? null, cap: rule.cap, twdPerPoint: card.pointValue?.twdPerPoint };
+}
+
+/**
+ * 上限只管加碼（有不受上限的基本回饋）時卡上寫「加碼上限」，試算大於上限字樣才不會像算錯。
+ * 主加碼剩 0（都拆進 subCaps）時，cap 只是原文的上限：等於各段加碼上限合計才算加碼上限，否則可能是整個回饋率的上限。
+ */
+export function capOnlyBonus(rule) {
+  if (!rule.cap || !(rule.baseRate > 0)) return false;
+  const subs = rule.subCaps || [];
+  if (rule.rate - rule.baseRate - subs.reduce((s, x) => s + x.rate, 0) > EPS) return true;
+  return subs.length > 0 && subs.every((x) => x.cap?.unit === rule.cap.unit) && Math.abs(subs.reduce((s, x) => s + x.cap.amount, 0) - rule.cap.amount) < 0.5;
 }
 
 /** effectiveRate = 實拿回饋（元）÷ A × 100；cap.period 本期不影響。 */

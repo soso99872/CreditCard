@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { recommend } from "../src/engine/recommend.mjs";
+import { recommend, capOnlyBonus } from "../src/engine/recommend.mjs";
 import { loadAllData } from "../src/engine/data-loader.mjs";
 import { buildResultList } from "../src/ui/result-list.mjs";
 
@@ -31,9 +31,19 @@ describe("填 30000 的第 1 名（真資料、全部卡別）", () => {
     assert.equal(recommendations.find((r) => r.cardId === "hsbc-liveplus").capText, "每月加碼上限 888 點");
     for (const r of recommendations) {
       if (!r.cap) assert.equal(r.capText, "無上限");
-      else if (r.baseRate > 0) assert.match(r.capText, /加碼上限/);
-      else assert.doesNotMatch(r.capText, /加碼/);
+      else if (!(r.baseRate > 0)) assert.doesNotMatch(r.capText, /加碼/);
     }
+  });
+
+  test("加碼都拆進 subCaps 時：上限等於各段加碼合計才寫「加碼上限」，原文是整個回饋率的上限就照寫「上限」", () => {
+    const capText = (query, cardId) =>
+      recommend({ ...data, query, today: TODAY, amount: 30000 }).recommendations.find((r) => r.cardId === cardId).capText;
+    assert.equal(capText("momo", "hsbc-cashback-titanium"), "每月上限 2,000 點");
+    assert.equal(capText("蝦皮", "hncb-ishopping"), "每期帳單上限 200 元");
+    const rules = new Map(data.cards.flatMap((c) => c.rules).map((r) => [r.id, r]));
+    assert.equal(capOnlyBonus(rules.get("kgi-eslite-store-gold-autodebit")), true); // 400＋1,400＝1,800
+    assert.equal(capOnlyBonus(rules.get("kgi-eslite-store-black-autodebit")), true); // 400＋4,200＝4,600
+    assert.equal(capOnlyBonus(rules.get("hsbc-liveplus-triple-channels-autopay")), true); // 主加碼 3% 上限 888
   });
 
   test("全聯：關＝DAWHO 1,300 元（有門檻）、開＝凱基誠品 490 元", () => {
