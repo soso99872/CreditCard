@@ -73,4 +73,28 @@ describe("isPlanDup（要注意不重複列方案）", () => {
     assert.equal(isPlanDup(cube, "需登錄"), false);
     assert.equal(isPlanDup({ plan: "固定回饋", conditionTags: [] }, "需切換至固定回饋方案"), false);
   });
+  test("方案名帶級距（Level／LEVEL N）時，原文只寫方案本名也算重複", () => {
+    assert.equal(isPlanDup({ plan: "玩數位 Level 3", conditionTags: ["plan"] }, "需切換至玩數位方案"), true);
+    assert.equal(isPlanDup({ plan: "Chill刷 LEVEL 1", conditionTags: ["plan"] }, "需於 Richart Life App 切換至Chill刷（正卡人歸戶，每日限轉換一次）"), true);
+  });
+  test("講切換但不是換到這個方案的限制（鎖定期、生日月）要留著", () => {
+    assert.equal(isPlanDup({ plan: "固定回饋", conditionTags: ["plan"] }, "切換後鎖定至2026/12/31"), false);
+    assert.equal(isPlanDup({ plan: "慶生月", conditionTags: ["plan"] }, "限正卡人生日當月切換"), false);
+  });
+  test("全部資料：要切方案的規則裡，提到換到該方案的句子都不再重複列", async () => {
+    const { readdirSync, readFileSync } = await import("node:fs");
+    const dir = new URL("../data/banks/", import.meta.url);
+    const left = [];
+    const walk = (o) => {
+      if (!o || typeof o !== "object") return;
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (o.plan && Array.isArray(o.conditions) && (o.conditionTags || []).includes("plan")) {
+        const base = o.plan.split(/\s/)[0]; // 跟被測函式不同的切法：取第一個詞
+        for (const t of o.conditions) if (/切換/.test(t) && t.includes(base) && !isPlanDup(o, t)) left.push(`${o.plan}｜${t}`);
+      }
+      Object.values(o).forEach(walk);
+    };
+    for (const f of readdirSync(dir)) walk(JSON.parse(readFileSync(new URL(f, dir), "utf8")));
+    assert.deepEqual(left, []);
+  });
 });

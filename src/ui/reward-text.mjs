@@ -34,15 +34,14 @@ export function rateUnitText(u) {
 /**
  * 試算的回饋那段（全站同一套寫法）：
  *   現金類、沒有單位：「回饋約 NT$Y」
- *   點數、知道 1 點值多少：「回饋約 Z 小樹點（約 NT$Y）」（到上限寫「（約 NT$Y，已達上限）」，不疊兩組括號）
+ *   點數、知道 1 點值多少：「回饋約 Z 小樹點（約 NT$Y）」
  *   點數、不知道 1 點值多少：「回饋約 NT$Y 等值小樹點」（不猜點數）
+ * 「已達上限」不寫進這句，畫面上另外接一個小字標（app.mjs gainNodes），這句才不會因為括號在窄欄斷成兩行。
  * @param {number} amountTwd 引擎算的等值新台幣
  * @param {{unit: string | null, cash: boolean, twdPerPoint: number | null}} u
- * @param {boolean} [capped] 已達上限
  */
-export function gainText(amountTwd, u, capped = false) {
-  const tail = capped ? "（已達上限）" : "";
-  if (!u.unit || u.cash) return `回饋約 ${money(amountTwd)}${tail}`;
-  if (u.twdPerPoint) return `回饋約 ${fmt.format(Math.round(amountTwd / u.twdPerPoint))} ${u.unit}（約 ${money(amountTwd)}${capped ? "，已達上限" : ""}）`;
-  return `回饋約 ${money(amountTwd)} ${worth(u.unit)}${tail}`;
+export function gainText(amountTwd, u) {
+  if (!u.unit || u.cash) return `回饋約 ${money(amountTwd)}`;
+  if (u.twdPerPoint) return `回饋約 ${fmt.format(Math.round(amountTwd / u.twdPerPoint))} ${u.unit}（約 ${money(amountTwd)}）`;
+  return `回饋約 ${money(amountTwd)} ${worth(u.unit)}`;
 }

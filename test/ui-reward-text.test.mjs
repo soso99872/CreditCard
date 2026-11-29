@@ -31,9 +31,9 @@ describe("src/ui/reward-text.mjs — 回饋單位（sprint 012 T11）", () => {
 
   test("試算：現金、沒單位寫新台幣；點數知道換算寫點數＋約新台幣；不知道換算寫等值", () => {
     assert.equal(gainText(1200, { unit: "現金回饋", cash: true, twdPerPoint: null }), "回饋約 NT$1,200");
-    assert.equal(gainText(300, { unit: null, cash: false, twdPerPoint: null }, true), "回饋約 NT$300（已達上限）");
+    assert.equal(gainText(300, { unit: null, cash: false, twdPerPoint: null }), "回饋約 NT$300");
     assert.equal(gainText(300, { unit: "活利積分", cash: false, twdPerPoint: 0.04 }), "回饋約 7,500 活利積分（約 NT$300）");
-    assert.equal(gainText(490, { unit: "現金點", cash: false, twdPerPoint: 1 }, true), "回饋約 490 現金點（約 NT$490，已達上限）");
+    assert.equal(gainText(490, { unit: "現金點", cash: false, twdPerPoint: 1 }), "回饋約 490 現金點（約 NT$490）");
     assert.equal(gainText(900, { unit: "小樹點", cash: false, twdPerPoint: null }), "回饋約 NT$900 等值小樹點");
     assert.equal(gainText(300, { unit: "LINE POINTS", cash: false, twdPerPoint: null }), "回饋約 NT$300 等值 LINE POINTS");
   });

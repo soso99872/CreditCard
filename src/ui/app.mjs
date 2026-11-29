@@ -290,7 +290,12 @@ function unitOf(rec) {
 /** 試算行兩段：「刷 NT$X」與「回饋約 …」。X 是畫面這次用的金額（使用者填的，沒填用類別預設），回饋是引擎並行公式算的等值新台幣，照單位寫（gainText）。 */
 function rewardParts(rec) {
   if (typeof rec.estimatedAmount !== "number") return null;
-  return [`刷 ${money(state.amountUsed)}`, gainText(rec.estimatedAmount, unitOf(rec), rec.capped)];
+  return [`刷 ${money(state.amountUsed)}`, gainText(rec.estimatedAmount, unitOf(rec))];
+}
+
+/** 回饋那句＋到上限時後面的小字標「已達上限」（不包進括號：窄欄不會只剩一個括號掉到第二行）。 */
+function gainNodes(rec, text) {
+  return rec.capped ? [text, " ", make("span", "gain-cap", "已達上限")] : [text];
 }
 
 function make(tag, className, text) {
@@ -360,7 +365,9 @@ function buildAnswer(rec, color) {
   const parts = rewardParts(rec);
   if (parts) {
     const gain = make("p", "answer-gain num");
-    parts.forEach((text, i) => gain.append(...(i ? [" "] : []), make("span", null, text)));
+    const reward = make("span", null);
+    reward.append(...gainNodes(rec, parts[1]));
+    gain.append(make("span", null, parts[0]), " ", reward);
     box.append(gain);
   }
 
@@ -398,7 +405,7 @@ function buildStackItem(rec, rank, color) {
   // 電腦版欄名寫「刷 NT$X」，手機版標題列寫，每列只露「回饋約 NT$Y」；螢幕閱讀器每列都讀完整一句
   const amount = make("span", "row-amt num");
   const parts = rewardParts(rec);
-  if (parts) amount.append(make("span", "sr-only", `${parts[0]} `), parts[1]);
+  if (parts) amount.append(make("span", "sr-only", `${parts[0]} `), ...gainNodes(rec, parts[1]));
 
   const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   chevron.setAttribute("viewBox", "0 0 24 24");

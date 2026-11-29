@@ -897,6 +897,20 @@ input:focus-visible {
   word-break: keep-all;
 }
 
+/* 到上限：回饋那句後面一個小字標，樣子同要注意的 .kind-tag（sunken 膠囊），比回饋金額退一階；第 1 名與比較表同一個（T11 補件） */
+.gain-cap {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--sunken);
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  vertical-align: 0.15em;
+}
+
 .answer-meta {
   margin: 8px 0 0;
   font-size: var(--fs-small);
@@ -1119,9 +1133,10 @@ input:focus-visible {
   color: var(--text-3);
 }
 
-/* 「需要：資產門檻」整段一起換行，不在詞中間斷開 */
+/* 「需要：資產門檻」整段一起換行，不在詞中間斷開；整段比欄寬還長時只在空白、分號處斷（keep-all） */
 .row-need {
   display: inline-block;
+  word-break: keep-all;
 }
 
 .row-rate {
@@ -1130,6 +1145,7 @@ input:focus-visible {
   justify-self: end;
   font-size: var(--fs-body);
   font-weight: 700;
+  text-align: right; /* 回饋率與下面的單位都靠右，各列的 % 對齊同一條線 */
 }
 
 /* 手機：試算放在卡名下面一整行（跟卡名對齊），卡名才不會被擠成兩三行 */
@@ -1149,7 +1165,6 @@ input:focus-visible {
   font-size: var(--fs-small);
   font-weight: 600;
   color: var(--gain);
-  text-align: right;
 }
 
 .row-cap {
@@ -1478,7 +1493,7 @@ input:focus-visible {
   }
 
   .rest {
-    --cols: 28px minmax(0, 1fr) 64px 210px 16px;
+    --cols: 28px minmax(0, 1fr) 64px 240px 16px; /* 試算欄 240：「回饋約 800 現金積點（約 NT$800）」不在括號裡斷行（T11 補件） */
   }
 
   .stack summary,
@@ -1524,6 +1539,7 @@ input:focus-visible {
   .row-amt {
     justify-self: end;
     margin-left: 0;
+    text-align: right;
   }
 
   .row-rate {
@@ -1633,7 +1649,7 @@ input:focus-visible {
   }
 
   .rest {
-    --cols: 40px minmax(0, 1fr) 96px 280px 170px 16px; /* 試算欄 280：點數要寫「回饋約 800 現金積點（約 NT$800，已達上限）」（T11） */
+    --cols: 40px minmax(0, 1fr) 96px 280px 170px 16px; /* 試算欄 280：點數要寫「回饋約 800 現金積點（約 NT$800）」＋「已達上限」小字標，一行放得下（T11） */
   }
 
   .stack summary,
@@ -1683,6 +1699,10 @@ input:focus-visible {
 
 /* ≥1200：品牌、搜尋、工具、我的卡片併成一列（方向 B 的頂端工具列）；頁首用 display: contents 讓兩端各佔一格 */
 @media (min-width: 1200px) {
+  .rest {
+    --cols: 40px minmax(0, 1fr) 96px 300px 170px 16px; /* 試算欄 300：「回饋約 800 現金積點（約 NT$800）」＋「已達上限」一行；960～1199 留 280，小字標放不下就換到下一行 */
+  }
+
   .app.is-searching {
     grid-template-columns: auto minmax(220px, 1fr) auto auto;
   }

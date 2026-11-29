@@ -47,9 +47,13 @@ export function planItem(rec) {
   return (rec.conditionTags || []).includes("plan") ? { kind: "required", text: `需切換：${rec.plan}` } : { kind: "info", text: `方案：${rec.plan}` };
 }
 
-/** 已經列了「需切換：方案名」時，原文裡講同一件事的那句（「需切換至固定回饋方案」）重複，不再列。 */
+/**
+ * 已經列了「需切換：方案名」時，原文裡講同一件事的那句（「需切換至固定回饋方案」）重複，不再列。
+ * 方案名帶級距（「玩數位 Level 3」「Chill刷 LEVEL 1」）時原文只寫「切換至玩數位方案」，所以比對去掉級距的名字。
+ */
 export function isPlanDup(rec, text) {
-  return planItem(rec)?.kind === "required" && /切換/.test(text) && text.includes(rec.plan);
+  const base = (rec.plan || "").replace(/\s*level\s*\d+$/i, "").trim();
+  return planItem(rec)?.kind === "required" && Boolean(base) && /切換/.test(text) && text.includes(base);
 }
 
 /**
