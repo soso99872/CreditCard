@@ -606,6 +606,7 @@
         },
         {
           "id": "esun-world-overseas",
+"rewardUnit": "現金回饋",
           "plan": "",
           "scope": { "type": "category", "categories": ["overseas"] },
           "rate": 1,

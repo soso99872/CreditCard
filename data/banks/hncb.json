@@ -301,6 +301,7 @@
         },
         {
           "id": "hncb-ishopping-online",
+"rewardUnit": "現金回饋",
           "plan": "",
           "scope": { "type": "category", "categories": ["online-shopping"], "basis": "mcc" },
           "rate": 2,
