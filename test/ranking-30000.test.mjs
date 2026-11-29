@@ -26,6 +26,16 @@ describe("填 30000 的第 1 名（真資料、全部卡別）", () => {
     assert.deepEqual(first("蝦皮", false), { cardId: "hsbc-liveplus", amount: 1352 });
   });
 
+  test("蝦皮：上限只管加碼的卡寫「加碼上限」，沒有基本回饋的卡字樣不變", () => {
+    const { recommendations } = recommend({ ...data, query: "蝦皮", today: TODAY, amount: 30000 });
+    assert.equal(recommendations.find((r) => r.cardId === "hsbc-liveplus").capText, "每月加碼上限 888 點");
+    for (const r of recommendations) {
+      if (!r.cap) assert.equal(r.capText, "無上限");
+      else if (r.baseRate > 0) assert.match(r.capText, /加碼上限/);
+      else assert.doesNotMatch(r.capText, /加碼/);
+    }
+  });
+
   test("全聯：關＝DAWHO 1,300 元（有門檻）、開＝凱基誠品 490 元", () => {
     assert.deepEqual(first("全聯", false), { cardId: "sinopac-dawho", amount: 1300 });
     assert.deepEqual(first("全聯", true), { cardId: "kgi-eslite", amount: 490 });

@@ -182,7 +182,8 @@ export function recommend({
       rateText: formatRate(rule.rate),
       rawReward: rule.rawReward,
       cap: rule.cap,
-      capText: formatCap(rule.cap),
+      // 有不受上限的基本回饋時，上限只管加碼：寫「加碼上限」，試算大於上限字樣才不會像算錯
+      capText: rule.cap && rule.baseRate > 0 ? formatCap(rule.cap).replace("上限", "加碼上限") : formatCap(rule.cap),
       conditions: rule.conditions || [],
       sourceUrl: rule.sourceUrl,
       checkedAt: rule.checkedAt,
