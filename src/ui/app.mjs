@@ -9,7 +9,7 @@
 import { normalize, loadAllData, recommend, CATEGORY_PICK_QUERY } from "../engine/index.mjs";
 import { localToday } from "./date.mjs";
 import { getSafeLocalStorage, loadMyCardIds, addMyCardId, removeMyCardId, loadOnlyDirect, saveOnlyDirect } from "./storage.mjs";
-import { resolveDataBaseUrl, isDraftMode, parseInitialQuery } from "./query-params.mjs";
+import { resolveDataBaseUrl, isDraftMode, parseInitialQuery, parseInitialAmount } from "./query-params.mjs";
 import {
   SCOPE,
   defaultScope,
@@ -998,6 +998,12 @@ async function loadData() {
   render();
   // ?q=<商家名>：帶進查詢框並走一般打字查詢的路徑
   const q = state.data && parseInitialQuery(window.location.search);
+  // ?amount=：攻略頁的試算金額一起帶過來，回首頁數字才對得上
+  const amount = q && parseInitialAmount(window.location.search);
+  if (amount) {
+    els.amountInput.value = fmtAmount.format(amount);
+    state.amount = amount;
+  }
   if (q) {
     els.queryInput.value = q;
     els.queryInput.dispatchEvent(new Event("input"));

@@ -99,7 +99,7 @@ ${renderResult(m, onlyDirect)}
 </div>
 <section class="guide-cta" aria-label="試算">
 <p>金額不是 NT$${fmt.format(m.amount)}？輸入你這筆要刷的金額，馬上重排。</p>
-<a class="btn" href="/?q=${encodeURIComponent(name)}">在刷哪張試算我的金額</a>
+<a class="btn" href="/?q=${encodeURIComponent(name)}&amp;amount=${m.amount}">在刷哪張試算我的金額</a>
 </section>
 </main>
 <footer class="guide-foot">實際回饋以銀行公告為準。</footer>

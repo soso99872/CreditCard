@@ -55,3 +55,9 @@ export function parseInitialQuery(search) {
   const q = new URLSearchParams(search || "").get("q")?.trim().slice(0, 40);
   return q || null;
 }
+
+/** 首頁 `?amount=<金額>`（攻略頁頁尾按鈕帶上頁面試算金額）：正整數且不超過 1,000 萬才收，其餘回 null。 */
+export function parseInitialAmount(search) {
+  const n = Number(new URLSearchParams(search || "").get("amount"));
+  return Number.isInteger(n) && n > 0 && n <= 10_000_000 ? n : null;
+}

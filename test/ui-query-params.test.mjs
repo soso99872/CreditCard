@@ -110,7 +110,7 @@ describe("src/ui/query-params.mjs — isDraftMode（?draft=1 開啟草稿資料�
   });
 });
 
-import { parseInitialQuery } from "../src/ui/query-params.mjs";
+import { parseInitialQuery, parseInitialAmount } from "../src/ui/query-params.mjs";
 
 describe("src/ui/query-params.mjs — parseInitialQuery（?q=）", () => {
   test("帶入商家名並 trim", () => {
@@ -125,5 +125,16 @@ describe("src/ui/query-params.mjs — parseInitialQuery（?q=）", () => {
   test("超過 40 字截斷，不影響 ?data= ?draft=", () => {
     assert.equal(parseInitialQuery("?q=" + "a".repeat(100)).length, 40);
     assert.equal(parseInitialQuery("?data=x&draft=1&q=abc"), "abc");
+  });
+});
+
+describe("src/ui/query-params.mjs — parseInitialAmount（?amount=）", () => {
+  test("正整數帶入", () => {
+    assert.equal(parseInitialAmount("?q=x&amount=3000"), 3000);
+  });
+  test("沒有、0、負數、小數、非數字、過大回 null", () => {
+    for (const s of ["", undefined, "?amount=", "?amount=0", "?amount=-5", "?amount=1.5", "?amount=abc", "?amount=99999999"]) {
+      assert.equal(parseInitialAmount(s), null, s);
+    }
   });
 });
