@@ -1,0 +1,59 @@
+{
+ "extractor": "B",
+ "page": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/infinite",
+ "cards": [
+  {
+   "cardId": "coop-infinite-diamond",
+   "rules": [
+    {
+     "plan": "",
+     "scope": {
+      "type": "general"
+     },
+     "rate": 1,
+     "rawReward": "國內一般消費享1%現金回饋，現金回饋無上限",
+     "cap": null,
+     "conditions": [
+      "國內消費"
+     ],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "國內一般消費享1%現金回饋",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "overseas"
+      ]
+     },
+     "rate": 2.5,
+     "rawReward": "國外一般消費享2.5%現金回饋，現金回饋無上限",
+     "cap": null,
+     "conditions": [],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "國外一般消費享2.5%現金回饋",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "一般消費回饋原文未寫期間，validFrom/validTo 填 null；『現金回饋無上限』所以 cap 為 null。",
+  "國內壽險保費單筆20萬元以上再享0.5%（2026/1/1~2026/12/31，每月上限1萬元）：保費不在類別庫中，未寫規則。",
+  "新卡迎賓禮（王品即享券）為新戶限定，不收。"
+ ]
+}

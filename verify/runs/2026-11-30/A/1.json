@@ -1,0 +1,1763 @@
+{
+  "extractor": "A",
+  "page": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/",
+  "cards": [
+    {
+      "cardId": "cathay-cube",
+      "rules": [
+        {
+          "plan": "",
+          "scope": {
+            "type": "general",
+            "excludeMerchants": [
+              "全聯福利中心",
+              "大全聯"
+            ]
+          },
+          "rate": 0.3,
+          "rawReward": "0.3% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "不含便利超商消費、透過聯合信用卡處理中心小額支付平台之特約商店之消費（如便利超商、連鎖速食店、停車費等）",
+            "不含稅款、學費、公用事業費用、路邊停車費、繳費平台繳納之費用、悠遊卡/一卡通/icash加值等經本行公告排除之項目",
+            "特約商店分期付款消費僅適用一般消費0.3%"
+          ],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "各權益方案之「指定消費」回饋皆已包含一般消費回饋0.3%。",
+            "validTo": null,
+            "validFrom": null,
+            "cap": null,
+            "excludeMerchants": "全聯福利中心消費、大全聯消費（含實體門市與線上通路）",
+            "pointValue": "小樹點(信用卡)點數價值為1點等值NT$1"
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "category",
+            "categories": [
+              "japan"
+            ],
+            "basis": "mcc"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "日本實體消費"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "日本必逛＋遊日必備之指定消費 3.5%日本實體消費",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "愛電王實體門市",
+              "大丸百貨福岡天神店",
+              "MITSUI OUTLET PARK實體商場台場",
+              "DiverCity Tokyo Plaza",
+              "BicCamera集團實體門市",
+              "Apple錢包指定交通卡",
+              "GO Taxi App"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "Apple錢包指定交通卡限Suica、PASMO、ICOCA",
+            "GO Taxi App為預約叫車平台"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "日本必逛＋遊日必備之指定消費 3.5%日本實體消費",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "Fa-So-La DUTY FREE",
+              "JAPAN DUTY FREE",
+              "JAL DUTYFREE",
+              "KIX DUTY FREE",
+              "TRK ARRIVAL Duty Free Shop",
+              "關西旅日記",
+              "New Chitose Airport Duty Free Shop",
+              "FUKUOKA AIRPORT DUTYFREE SHOP"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 4,
+          "rawReward": "4% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "日本四大機場指定免稅店（成田、關西、新千歲、福岡）"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "日本四大機場指定免稅店 4%",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "寶可夢中心 5家指定門市",
+              "SANRIO 三麗鷗 14家指定門市",
+              "KIDDY LAND 6家指定門市",
+              "UNIQLO實體門市",
+              "Alpen GROUP實體門市",
+              "ABC-MART實體門市",
+              "Loft實體門市",
+              "3COINS 15家指定門市",
+              "Tabelog",
+              "TableCheck",
+              "OMAKASE"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "限日本實體門市，不包含百貨及商場門市、店中櫃、期間限定快閃店、禮品卡、第三方支付平台及線上購物",
+            "餐廳預約平台僅適用訂位餐廳並於平台實際付款之交易"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "日本IP專賣店 / 人氣愛店 / 餐廳預約平台 5%",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "Klook 指定日本商品",
+              "Hotels.com 專屬網頁訂房",
+              "Expedia 專屬網頁訂房"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "訂房需於實際扣款當日切換方案"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "海外旅遊規劃 ( 機票、訂房、行程) 3~5%5%Klook 指定日本商品Hotels.com 專屬網頁訂房Expedia 專屬網頁訂房3.5%國泰航空台灣虎航AgodaKKday ezTravel易遊網可樂旅遊東南旅遊Club Med3%Trip.comKlook",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "國泰航空",
+              "台灣虎航",
+              "Agoda",
+              "KKday",
+              "ezTravel易遊網",
+              "可樂旅遊",
+              "東南旅遊",
+              "Club Med"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "國泰航空、台灣虎航限臨櫃、官網、App購票"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "海外旅遊規劃 ( 機票、訂房、行程) 3~5%5%Klook 指定日本商品Hotels.com 專屬網頁訂房Expedia 專屬網頁訂房3.5%國泰航空台灣虎航AgodaKKday ezTravel易遊網可樂旅遊東南旅遊Club Med3%Trip.comKlook",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "Trip.com",
+              "Klook"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3,
+          "rawReward": "3% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "海外旅遊規劃 ( 機票、訂房、行程) 3~5%5%Klook 指定日本商品Hotels.com 專屬網頁訂房Expedia 專屬網頁訂房3.5%國泰航空台灣虎航AgodaKKday ezTravel易遊網可樂旅遊東南旅遊Club Med3%Trip.comKlook",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "JR東日本大飯店 台北",
+              "礁溪寒沐酒店",
+              "索拉利亞西鐵飯店台北西門",
+              "台北大倉久和大飯店",
+              "日勝生加賀屋國際溫泉飯店"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "礁溪寒沐酒店限住宿",
+            "限交易地點為臺灣之指定飯店",
+            "透過訂房平台、旅行社等第三方通路付款且非以指定飯店名稱請款不適用"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "國內日系質感飯店 5%",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "HANDS 台隆手創館 南港Lalaport店"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 8,
+          "rawReward": "8% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "交易地點限台灣"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "國內日系購物名店 3~8%8%HANDS 台隆手創館 南港Lalaport店5%明曜百貨台灣DON DON DONKI 唐吉訶德Xpark水生公園UNITED ARROWS LTD.官方購物網站3.5%遠東SOGO (含Garden City大巨蛋)日藥本舖指定門市3%UNIQLO網路商店/直營店GU台灣網路商店MITSUI OUTLET PARK(林口、台中港、台南)Mitsui Shopping Park LaLaport(南港、台中)",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "明曜百貨",
+              "台灣DON DON DONKI 唐吉訶德",
+              "Xpark水生公園",
+              "UNITED ARROWS LTD.官方購物網站"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "交易地點限台灣",
+            "不包含店中櫃"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "國內日系購物名店 3~8%8%HANDS 台隆手創館 南港Lalaport店5%明曜百貨台灣DON DON DONKI 唐吉訶德Xpark水生公園UNITED ARROWS LTD.官方購物網站3.5%遠東SOGO (含Garden City大巨蛋)日藥本舖指定門市3%UNIQLO網路商店/直營店GU台灣網路商店MITSUI OUTLET PARK(林口、台中港、台南)Mitsui Shopping Park LaLaport(南港、台中)",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "遠東SOGO (含Garden City大巨蛋)",
+              "日藥本舖指定門市"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "交易地點限台灣",
+            "不包含店中櫃"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "國內日系購物名店 3~8%8%HANDS 台隆手創館 南港Lalaport店5%明曜百貨台灣DON DON DONKI 唐吉訶德Xpark水生公園UNITED ARROWS LTD.官方購物網站3.5%遠東SOGO (含Garden City大巨蛋)日藥本舖指定門市3%UNIQLO網路商店/直營店GU台灣網路商店MITSUI OUTLET PARK(林口、台中港、台南)Mitsui Shopping Park LaLaport(南港、台中)",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "UNIQLO網路商店/直營店",
+              "GU台灣網路商店",
+              "MITSUI OUTLET PARK",
+              "Mitsui Shopping Park LaLaport"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3,
+          "rawReward": "3% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "MITSUI OUTLET PARK限林口、台中港、台南",
+            "Mitsui Shopping Park LaLaport限南港、台中",
+            "交易地點限台灣"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "國內日系購物名店 3~8%8%HANDS 台隆手創館 南港Lalaport店5%明曜百貨台灣DON DON DONKI 唐吉訶德Xpark水生公園UNITED ARROWS LTD.官方購物網站3.5%遠東SOGO (含Garden City大巨蛋)日藥本舖指定門市3%UNIQLO網路商店/直營店GU台灣網路商店MITSUI OUTLET PARK(林口、台中港、台南)Mitsui Shopping Park LaLaport(南港、台中)",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "橘色涮涮屋",
+              "Extension 1 by橘色雞湯桑指定門市",
+              "朝炭 (含官網訂位)",
+              "初魚鮨",
+              "初魚 鉄板料亭",
+              "作 天麩羅．割烹",
+              "濟安鮨日本料理",
+              "侍燒肉",
+              "梵燒肉",
+              "元一天婦羅",
+              "鳥苑燒鳥",
+              "すみか",
+              "山崎成蔵"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 8,
+          "rawReward": "8% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "限地點為台灣之指定餐飲消費",
+            "不適用設置於百貨、商場（含車站商場、美食街、國道服務區美食街）等實體門市",
+            "透過inline訂位或外帶之刷卡消費不適用",
+            "橘色涮涮屋限一館、二館、台中館",
+            "初魚鮨、初魚 鉄板料亭限官網訂位與指定門市",
+            "作 天麩羅．割烹限官網訂位"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "國內日系美食饗宴 3.5~8%8%橘色涮涮屋 (一館|二館|台中館)Extension 1 by橘色雞湯桑指定門市朝炭 (含官網訂位)初魚鮨 (限官網訂位與指定門市)初魚 鉄板料亭 (限官網訂位與指定門市)作 天麩羅．割烹 (限官網訂位)濟安鮨日本料理侍燒肉梵燒肉元一天婦羅鳥苑燒鳥すみか山崎成蔵5%爭鮮迴轉壽司爭鮮PLUS錢都日式涮涮鍋客美多咖啡すき家 SUKIYA必勝客3.5%摩斯漢堡(APP+實體店)台灣壽司郎",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "爭鮮迴轉壽司",
+              "爭鮮PLUS",
+              "錢都日式涮涮鍋",
+              "客美多咖啡",
+              "すき家 SUKIYA",
+              "必勝客"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "限地點為台灣之指定餐飲消費",
+            "不適用設置於百貨、商場（含車站商場、美食街、國道服務區美食街）等實體門市",
+            "透過inline訂位或外帶之刷卡消費不適用"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "國內日系美食饗宴 3.5~8%8%橘色涮涮屋 (一館|二館|台中館)Extension 1 by橘色雞湯桑指定門市朝炭 (含官網訂位)初魚鮨 (限官網訂位與指定門市)初魚 鉄板料亭 (限官網訂位與指定門市)作 天麩羅．割烹 (限官網訂位)濟安鮨日本料理侍燒肉梵燒肉元一天婦羅鳥苑燒鳥すみか山崎成蔵5%爭鮮迴轉壽司爭鮮PLUS錢都日式涮涮鍋客美多咖啡すき家 SUKIYA必勝客3.5%摩斯漢堡(APP+實體店)台灣壽司郎",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "秋日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "摩斯漢堡",
+              "台灣壽司郎"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至秋日遊權益方案",
+            "限地點為台灣之指定餐飲消費",
+            "不適用設置於百貨、商場（含車站商場、美食街、國道服務區美食街）等實體門市",
+            "透過inline訂位或外帶之刷卡消費不適用",
+            "摩斯漢堡含APP+實體店"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-11-30",
+          "evidence": {
+            "rate": "國內日系美食饗宴 3.5~8%8%橘色涮涮屋 (一館|二館|台中館)Extension 1 by橘色雞湯桑指定門市朝炭 (含官網訂位)初魚鮨 (限官網訂位與指定門市)初魚 鉄板料亭 (限官網訂位與指定門市)作 天麩羅．割烹 (限官網訂位)濟安鮨日本料理侍燒肉梵燒肉元一天婦羅鳥苑燒鳥すみか山崎成蔵5%爭鮮迴轉壽司爭鮮PLUS錢都日式涮涮鍋客美多咖啡すき家 SUKIYA必勝客3.5%摩斯漢堡(APP+實體店)台灣壽司郎",
+            "validTo": "適用期間：2026/10/1~2026/11/30",
+            "validFrom": "適用期間：2026/10/1~2026/11/30",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "category",
+            "categories": [
+              "japan"
+            ],
+            "basis": "mcc"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "日本實體消費",
+            "限使用實體CUBE JCB信用卡過卡或感應式刷卡（含加入Apple Pay），須為面對面交易，商店國別需為日本或消費幣別為日圓"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "日本必逛＋遊日必備之指定消費 3.5%日本實體消費",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "愛電王實體門市",
+              "大丸百貨福岡天神店",
+              "MITSUI OUTLET PARK實體商場台場",
+              "DiverCity Tokyo Plaza",
+              "BicCamera集團實體門市",
+              "Apple錢包指定交通卡",
+              "GO Taxi App"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "Apple錢包指定交通卡限Suica、PASMO、ICOCA",
+            "GO Taxi App為預約叫車平台",
+            "限使用實體CUBE JCB信用卡過卡或感應式刷卡（含加入Apple Pay），須為面對面交易，商店國別需為日本或消費幣別為日圓"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "日本必逛＋遊日必備之指定消費 3.5%日本實體消費",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "Fa-So-La DUTY FREE",
+              "JAPAN DUTY FREE",
+              "JAL DUTYFREE",
+              "KIX DUTY FREE",
+              "TRK ARRIVAL Duty Free Shop",
+              "關西旅日記",
+              "New Chitose Airport Duty Free Shop",
+              "FUKUOKA AIRPORT DUTYFREE SHOP"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 4,
+          "rawReward": "4% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "日本四大機場指定免稅店（成田、關西、新千歲、福岡）",
+            "限使用實體CUBE JCB信用卡過卡或感應式刷卡（含加入Apple Pay），須為面對面交易，商店國別需為日本或消費幣別為日圓"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "日本四大機場指定免稅店 4%",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "寶可夢中心 5家指定門市",
+              "SANRIO 三麗鷗 14家指定門市",
+              "KIDDY LAND 6家指定門市",
+              "UNIQLO實體門市",
+              "Alpen GROUP實體門市",
+              "ABC-MART實體門市",
+              "Loft實體門市",
+              "3COINS指定門市",
+              "Tabelog",
+              "TableCheck",
+              "OMAKASE"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "限日本實體門市，不包含百貨及商場門市、店中櫃、期間限定快閃店、禮品卡、第三方支付平台及線上購物",
+            "餐廳預約平台僅適用訂位餐廳並於平台實際付款之交易",
+            "限使用實體CUBE JCB信用卡過卡或感應式刷卡（含加入Apple Pay），須為面對面交易，商店國別需為日本或消費幣別為日圓"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "日本IP專賣店 / 人氣愛店 / 餐廳預約平台 5%",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "Klook 指定日本商品",
+              "Hotels.com 專屬網頁訂房",
+              "Expedia 專屬網頁訂房"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "訂房需於實際扣款當日切換方案"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "海外旅遊規劃 ( 機票、訂房、行程) 3~5%5%Klook 指定日本商品Hotels.com 專屬網頁訂房Expedia 專屬網頁訂房3.5%國泰航空台灣虎航AgodaKKday ezTravel易遊網可樂旅遊東南旅遊Club Med 台灣官網3%Trip.comKlook",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "國泰航空",
+              "台灣虎航",
+              "Agoda",
+              "KKday",
+              "ezTravel易遊網",
+              "可樂旅遊",
+              "東南旅遊",
+              "Club Med 台灣官網"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "國泰航空、台灣虎航限臨櫃、官網、App購票"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "海外旅遊規劃 ( 機票、訂房、行程) 3~5%5%Klook 指定日本商品Hotels.com 專屬網頁訂房Expedia 專屬網頁訂房3.5%國泰航空台灣虎航AgodaKKday ezTravel易遊網可樂旅遊東南旅遊Club Med 台灣官網3%Trip.comKlook",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "Trip.com",
+              "Klook"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3,
+          "rawReward": "3% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "海外旅遊規劃 ( 機票、訂房、行程) 3~5%5%Klook 指定日本商品Hotels.com 專屬網頁訂房Expedia 專屬網頁訂房3.5%國泰航空台灣虎航AgodaKKday ezTravel易遊網可樂旅遊東南旅遊Club Med 台灣官網3%Trip.comKlook",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "JR東日本大飯店 台北",
+              "礁溪寒沐酒店",
+              "索拉利亞西鐵飯店台北西門",
+              "台北大倉久和大飯店",
+              "日勝生加賀屋國際溫泉飯店"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "礁溪寒沐酒店限住宿",
+            "限交易地點為臺灣之指定飯店",
+            "透過訂房平台、旅行社等第三方通路付款且非以指定飯店名稱請款不適用"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "國內日系質感飯店 5%",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "HANDS 台隆手創館 LaLaport南港店"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 8,
+          "rawReward": "8% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "交易地點限台灣"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "國內日系購物名店 3~8%8%HANDS 台隆手創館 LaLaport南港店5%明曜百貨台灣DON DON DONKI 唐吉訶德Xpark水生公園UNITED ARROWS LTD.官方購物網站3.5%遠東SOGO (含Garden City大巨蛋)日藥本舖指定門市3%UNIQLO網路商店/直營店GU台灣網路商店MITSUI OUTLET PARK(林口、台中港、台南)Mitsui Shopping Park LaLaport(南港、台中)",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "明曜百貨",
+              "台灣DON DON DONKI 唐吉訶德",
+              "Xpark水生公園",
+              "UNITED ARROWS LTD.官方購物網站"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "交易地點限台灣",
+            "不包含店中櫃"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "國內日系購物名店 3~8%8%HANDS 台隆手創館 LaLaport南港店5%明曜百貨台灣DON DON DONKI 唐吉訶德Xpark水生公園UNITED ARROWS LTD.官方購物網站3.5%遠東SOGO (含Garden City大巨蛋)日藥本舖指定門市3%UNIQLO網路商店/直營店GU台灣網路商店MITSUI OUTLET PARK(林口、台中港、台南)Mitsui Shopping Park LaLaport(南港、台中)",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "遠東SOGO (含Garden City大巨蛋)",
+              "日藥本舖指定門市"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "交易地點限台灣",
+            "不包含店中櫃"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "國內日系購物名店 3~8%8%HANDS 台隆手創館 LaLaport南港店5%明曜百貨台灣DON DON DONKI 唐吉訶德Xpark水生公園UNITED ARROWS LTD.官方購物網站3.5%遠東SOGO (含Garden City大巨蛋)日藥本舖指定門市3%UNIQLO網路商店/直營店GU台灣網路商店MITSUI OUTLET PARK(林口、台中港、台南)Mitsui Shopping Park LaLaport(南港、台中)",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "UNIQLO網路商店/直營店",
+              "GU台灣網路商店",
+              "MITSUI OUTLET PARK",
+              "Mitsui Shopping Park LaLaport"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3,
+          "rawReward": "3% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "MITSUI OUTLET PARK限林口、台中港、台南",
+            "Mitsui Shopping Park LaLaport限南港、台中",
+            "交易地點限台灣"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "國內日系購物名店 3~8%8%HANDS 台隆手創館 LaLaport南港店5%明曜百貨台灣DON DON DONKI 唐吉訶德Xpark水生公園UNITED ARROWS LTD.官方購物網站3.5%遠東SOGO (含Garden City大巨蛋)日藥本舖指定門市3%UNIQLO網路商店/直營店GU台灣網路商店MITSUI OUTLET PARK(林口、台中港、台南)Mitsui Shopping Park LaLaport(南港、台中)",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "橘色涮涮屋",
+              "Extension 1 by橘色雞湯桑指定門市",
+              "朝炭 (含官網訂位)",
+              "初魚鮨",
+              "初魚 鉄板料亭",
+              "作 天麩羅．割烹",
+              "濟安鮨日本料理",
+              "侍燒肉",
+              "梵燒肉",
+              "元一天婦羅",
+              "鳥苑燒鳥",
+              "すみか",
+              "山崎成蔵"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 8,
+          "rawReward": "8% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "限地點為台灣之指定餐飲消費",
+            "不適用設置於百貨、商場（含車站商場、美食街、國道服務區美食街）等實體門市",
+            "透過inline訂位或外帶之刷卡消費不適用",
+            "不適用2026/12/1起新開幕之門市",
+            "橘色涮涮屋限一館、二館、台中館",
+            "初魚鮨、初魚 鉄板料亭限官網訂位與指定門市",
+            "作 天麩羅．割烹限官網訂位"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "國內日系美食饗宴 3.5~8%8%橘色涮涮屋 (一館|二館|台中館)Extension 1 by橘色雞湯桑指定門市朝炭 (含官網訂位)初魚鮨 (限官網訂位與指定門市)初魚 鉄板料亭 (限官網訂位與指定門市)作 天麩羅．割烹 (限官網訂位)濟安鮨日本料理侍燒肉梵燒肉元一天婦羅鳥苑燒鳥すみか山崎成蔵5%爭鮮迴轉壽司爭鮮PLUS錢都日式涮涮鍋客美多咖啡すき家 SUKIYA必勝客3.5%摩斯漢堡(APP+實體店)台灣壽司郎",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "爭鮮迴轉壽司",
+              "爭鮮PLUS",
+              "錢都日式涮涮鍋",
+              "客美多咖啡",
+              "すき家 SUKIYA",
+              "必勝客"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "限地點為台灣之指定餐飲消費",
+            "不適用設置於百貨、商場（含車站商場、美食街、國道服務區美食街）等實體門市",
+            "透過inline訂位或外帶之刷卡消費不適用",
+            "不適用2026/12/1起新開幕之門市"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "國內日系美食饗宴 3.5~8%8%橘色涮涮屋 (一館|二館|台中館)Extension 1 by橘色雞湯桑指定門市朝炭 (含官網訂位)初魚鮨 (限官網訂位與指定門市)初魚 鉄板料亭 (限官網訂位與指定門市)作 天麩羅．割烹 (限官網訂位)濟安鮨日本料理侍燒肉梵燒肉元一天婦羅鳥苑燒鳥すみか山崎成蔵5%爭鮮迴轉壽司爭鮮PLUS錢都日式涮涮鍋客美多咖啡すき家 SUKIYA必勝客3.5%摩斯漢堡(APP+實體店)台灣壽司郎",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "JCB冬日遊",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "摩斯漢堡",
+              "台灣壽司郎"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至JCB冬日遊權益方案",
+            "限持CUBE JCB信用卡消費，持CUBE Visa或Mastercard信用卡消費僅適用一般消費0.3%",
+            "限地點為台灣之指定餐飲消費",
+            "不適用設置於百貨、商場（含車站商場、美食街、國道服務區美食街）等實體門市",
+            "透過inline訂位或外帶之刷卡消費不適用",
+            "不適用2026/12/1起新開幕之門市",
+            "摩斯漢堡含APP+實體店"
+          ],
+          "validFrom": "2026-12-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "國內日系美食饗宴 3.5~8%8%橘色涮涮屋 (一館|二館|台中館)Extension 1 by橘色雞湯桑指定門市朝炭 (含官網訂位)初魚鮨 (限官網訂位與指定門市)初魚 鉄板料亭 (限官網訂位與指定門市)作 天麩羅．割烹 (限官網訂位)濟安鮨日本料理侍燒肉梵燒肉元一天婦羅鳥苑燒鳥すみか山崎成蔵5%爭鮮迴轉壽司爭鮮PLUS錢都日式涮涮鍋客美多咖啡すき家 SUKIYA必勝客3.5%摩斯漢堡(APP+實體店)台灣壽司郎",
+            "validTo": "適用期間：2026/12/1~2026/12/31",
+            "validFrom": "適用期間：2026/12/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "台塑家",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "台塑石油加油站",
+              "台亞加油站",
+              "福懋加油站",
+              "統一速邁樂"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 2,
+          "rawReward": "2% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至台塑家權益方案",
+            "統一速邁樂限本島",
+            "須以實體CUBE信用卡或綁定Apple Pay/Samsung Pay/Google Pay/台塑石油Pay/Garmin Pay支付",
+            "排除網路交易、儲值卡、錢包儲值交易、電子支付及第三方支付綁卡掃碼付款交易"
+          ],
+          "validFrom": "2026-06-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "2%",
+            "validTo": "適用期間：2026/6/1~2026/12/31",
+            "validFrom": "適用期間：2026/6/1~2026/12/31",
+            "cap": null,
+            "merchants": "加油站台塑石油加油站台亞加油站福懋加油站統一速邁樂(限本島)"
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "台塑家",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "台塑生醫實體門市",
+              "長庚生技實體門市",
+              "台塑蔬菜實體門市",
+              "台塑購物網"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 2,
+          "rawReward": "2% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至台塑家權益方案"
+          ],
+          "validFrom": "2026-06-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "2%",
+            "validTo": "適用期間：2026/6/1~2026/12/31",
+            "validFrom": "適用期間：2026/6/1~2026/12/31",
+            "cap": null,
+            "merchants": "健康生活台塑生醫實體門市長庚生技實體門市台塑蔬菜實體門市台塑購物網"
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "台塑家",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "7-ELEVEN (7-11) 實體門市",
+              "全家便利商店 實體門市",
+              "萊爾富實體門市"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 2,
+          "rawReward": "2% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至台塑家權益方案"
+          ],
+          "validFrom": "2026-06-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "2%",
+            "validTo": "適用期間：2026/6/1~2026/12/31",
+            "validFrom": "適用期間：2026/6/1~2026/12/31",
+            "cap": null,
+            "merchants": "指定超商7-ELEVEN (7-11) 實體門市全家便利商店 實體門市萊爾富實體門市"
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "全支付",
+          "scope": {
+            "type": "category",
+            "categories": [
+              "mobile-payment"
+            ],
+            "basis": "mcc"
+          },
+          "rate": 2,
+          "rawReward": "2% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至全支付權益方案",
+            "以全支付綁定CUBE信用卡刷卡消費",
+            "限全聯福利中心、大全聯、全支付國內合作通路",
+            "不含全支付繳稅、繳費、跨境支付、儲值、菸酒、代收代售、禮券等"
+          ],
+          "validFrom": "2026-04-22",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "2%",
+            "validTo": "適用期間：2026/4/22~2026/12/31",
+            "validFrom": "適用期間：2026/4/22~2026/12/31",
+            "cap": null,
+            "condition": "（選定「全支付」方案並以全支付綁定CUBE信用卡刷卡消費，方可獲指定消費回饋）"
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "集精選",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "U-POWER",
+              "EVOASIS",
+              "EVALUE",
+              "TAIL",
+              "iCharging",
+              "車麻吉",
+              "uTagGo",
+              "萬家福(樂家康)",
+              "LOPIA台灣",
+              "全聯福利中心 實體門市",
+              "台灣中油-直營站",
+              "7-ELEVEN (7-11) 實體門市",
+              "全家便利商店 實體門市",
+              "IKEA宜家家居"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 2,
+          "rawReward": "2% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至集精選權益方案",
+            "充電站含指定商戶透過綠界、藍新支付平台之交易",
+            "車麻吉不含加油、充電",
+            "uTagGo不含月租停車",
+            "全聯福利中心實體門市不含大全聯"
+          ],
+          "validFrom": "2026-01-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "2%",
+            "validTo": "適用期間：2026/1/1~2026/12/31",
+            "validFrom": "適用期間：2026/1/1~2026/12/31",
+            "cap": null,
+            "merchants": "停車費車麻吉(不含加油、充電)uTagGo(不含月租停車)量販超市萬家福(樂家康)LOPIA台灣全聯福利中心 實體門市(不含大全聯)指定加油台灣中油-直營站指定超商7-ELEVEN (7-11) 實體門市全家便利商店 實體門市生活家居IKEA宜家家居"
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "固定回饋",
+          "scope": {
+            "type": "general"
+          },
+          "rate": 1.2,
+          "rawReward": "1.2% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至固定回饋權益方案",
+            "不含保費"
+          ],
+          "validFrom": "2026-08-03",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "一般消費(不含保費) 1.2%",
+            "validTo": "適用期間：2026/8/3~2026/12/31",
+            "validFrom": "適用期間：2026/8/3~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "固定回饋",
+          "scope": {
+            "type": "category",
+            "categories": [
+              "overseas"
+            ],
+            "basis": "mcc"
+          },
+          "rate": 2.5,
+          "rawReward": "2.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至固定回饋權益方案",
+            "限海外實體消費(含國外餐飲、飯店到店付款等)"
+          ],
+          "validFrom": "2026-08-03",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "指定海外消費 2.5%海外實體消費(含國外餐飲、飯店到店付款等)",
+            "validTo": "適用期間：2026/8/3~2026/12/31",
+            "validFrom": "適用期間：2026/8/3~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "慶生月",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "大腕燒肉",
+              "茶六燒肉堂",
+              "老井極上燒肉",
+              "屋馬燒肉",
+              "鼎王麻辣鍋",
+              "無老鍋",
+              "老四川巴蜀麻辣燙",
+              "詹記麻辣火鍋"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 10,
+          "rawReward": "10% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至慶生月權益方案",
+            "不適用設立於百貨、飯店及商場內等實體門市",
+            "不適用透過inline刷卡消費支付"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "口碑名店聚餐首選，熱鬧慶生 10%",
+            "validTo": "適用期間：2026/10/1~2026/12/31",
+            "validFrom": "適用期間：2026/10/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "慶生月",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "青沐所",
+              "SUO嵩",
+              "sungJAI 宅",
+              "新東南海鮮餐廳",
+              "龍都酒樓",
+              "吉品海鮮餐廳",
+              "老新台菜",
+              "輕井澤鍋物",
+              "湯棧"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 10,
+          "rawReward": "10% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至慶生月權益方案",
+            "不適用設立於百貨、飯店及商場內等實體門市",
+            "不適用透過inline刷卡消費支付"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "中西式佳餚、火鍋， 豐富美味 10%",
+            "validTo": "適用期間：2026/10/1~2026/12/31",
+            "validFrom": "適用期間：2026/10/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "慶生月",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "Hābu小餐館",
+              "空盤 KOMBOI",
+              "野驢小餐館",
+              "肉料理福"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 10,
+          "rawReward": "10% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至慶生月權益方案",
+            "不適用設立於百貨、飯店及商場內等實體門市",
+            "不適用透過inline刷卡消費支付"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "主廚演繹料理魅力， 沉浸感動 10%",
+            "validTo": "適用期間：2026/10/1~2026/12/31",
+            "validFrom": "適用期間：2026/10/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "慶生月",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "台灣壽司郎",
+              "UNCLE SHAWN 燒肉餐酒館",
+              "UNCLE RAY串燒·牛飲·咖喱 台中店",
+              "蜀叔麻辣鍋 台北店",
+              "Pastaio",
+              "Pastaio noodle cafe",
+              "小方舟串燒酒場",
+              "毛丼丼飯專門店",
+              "毛房蔥柚鍋．冷藏肉專門",
+              "毛蔬亞洲蔬食",
+              "法國的秘密甜點",
+              "法朋烘焙甜點坊",
+              "Miss V Bakery",
+              "興波咖啡 華山旗艦店/南港展覽館店"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 10,
+          "rawReward": "10% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至慶生月權益方案",
+            "不適用設立於百貨、飯店及商場內等實體門市",
+            "不適用透過inline刷卡消費支付",
+            "法國的秘密甜點限大安店/官網",
+            "法朋烘焙甜點坊、Miss V Bakery限門市/官網"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "精選人氣餐廳及甜點咖啡 10%",
+            "validTo": "適用期間：2026/10/1~2026/12/31",
+            "validFrom": "適用期間：2026/10/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "慶生月",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "東京迪士尼樂園",
+              "大阪環球影城(USJ)",
+              "PlayStation",
+              "Nintendo",
+              "巴哈姆特動畫瘋"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 10,
+          "rawReward": "10% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至慶生月權益方案",
+            "日本指定遊樂園限實體消費"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "日本指定樂園、遊戲及旅遊時光 3.5%/10%10%日本指定遊樂園實體消費：東京迪士尼樂園大阪環球影城(USJ)10%PlayStationNintendo巴哈姆特動畫瘋3.5%Klook",
+            "validTo": "適用期間：2026/10/1~2026/12/31",
+            "validFrom": "適用期間：2026/10/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "慶生月",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "Klook"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至慶生月權益方案"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "日本指定樂園、遊戲及旅遊時光 3.5%/10%10%日本指定遊樂園實體消費：東京迪士尼樂園大阪環球影城(USJ)10%PlayStationNintendo巴哈姆特動畫瘋3.5%Klook",
+            "validTo": "適用期間：2026/10/1~2026/12/31",
+            "validFrom": "適用期間：2026/10/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "慶生月",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "錢櫃KTV",
+              "好樂迪KTV",
+              "星聚點KTV",
+              "享溫馨KTV"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 10,
+          "rawReward": "10% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至慶生月權益方案"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "10%錢櫃KTV好樂迪KTV星聚點KTV享溫馨KTV5%FunNow",
+            "validTo": "適用期間：2026/10/1~2026/12/31",
+            "validFrom": "適用期間：2026/10/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "慶生月",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "FunNow"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至慶生月權益方案"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "10%錢櫃KTV好樂迪KTV星聚點KTV享溫馨KTV5%FunNow",
+            "validTo": "適用期間：2026/10/1~2026/12/31",
+            "validFrom": "適用期間：2026/10/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "慶生月",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "新光三越",
+              "Uber Eats"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.5,
+          "rawReward": "3.5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需切換至慶生月權益方案",
+            "新光三越不含SKM Park Outlets 高雄草衙"
+          ],
+          "validFrom": "2026-10-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "購物盡興外送便利，增添精彩 3.5%新光三越 (不含SKM Park Outlets 高雄草衙)Uber Eats",
+            "validTo": "適用期間：2026/10/1~2026/12/31",
+            "validFrom": "適用期間：2026/10/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "童樂匯",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "台北美國學校",
+              "台北歐洲學校",
+              "台北市私立道明外僑學校",
+              "馬禮遜學校",
+              "康乃薾美國學校",
+              "台北私立立人國際國小",
+              "康橋國際學校",
+              "華盛頓小學",
+              "復興實驗高中",
+              "維多利亞雙語中小學",
+              "高雄美國學校"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 1,
+          "rawReward": "1% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需解鎖並切換至童樂匯權益方案",
+            "客戶與其未成年子女須持有本行帳戶",
+            "須持有有效CUBE信用卡正卡",
+            "僅適用透過i繳費平台繳學費"
+          ],
+          "validFrom": "2026-07-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "指定私校學費 1%",
+            "validTo": "適用期間：2026/7/1~2026/12/31",
+            "validFrom": "適用期間：2026/7/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "童樂匯",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "台灣壽司郎",
+              "雞湯大叔",
+              "陶板屋",
+              "YAYOI彌生軒",
+              "大戶屋",
+              "大樹先生的家",
+              "Money Jump 媽妳講親子餐廳",
+              "小島3.5度親子餐廳"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需解鎖並切換至童樂匯權益方案",
+            "客戶與其未成年子女須持有本行帳戶",
+            "須持有有效CUBE信用卡正卡",
+            "陶板屋限使用王品瘋Pay結帳",
+            "YAYOI彌生軒限街邊店",
+            "不適用設立於百貨、飯店及商場內等實體門市"
+          ],
+          "validFrom": "2026-07-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "親子餐廳 5%",
+            "validTo": "適用期間：2026/7/1~2026/12/31",
+            "validFrom": "適用期間：2026/7/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "童樂匯",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "Klook",
+              "東京迪士尼樂園",
+              "大阪環球影城(USJ)",
+              "麗寶樂園",
+              "六福村主題樂園",
+              "九族文化村",
+              "劍湖山世界主題樂園",
+              "義大遊樂世界",
+              "小叮噹科學園區主題樂園",
+              "Xpark",
+              "巧虎夢想樂園"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需解鎖並切換至童樂匯權益方案",
+            "客戶與其未成年子女須持有本行帳戶",
+            "須持有有效CUBE信用卡正卡",
+            "遊樂園限現場或官網購票",
+            "Xpark限館內人工結帳櫃台之消費"
+          ],
+          "validFrom": "2026-07-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "親子育樂5%",
+            "validTo": "適用期間：2026/7/1~2026/12/31",
+            "validFrom": "適用期間：2026/7/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "童樂匯",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "台北喜來登大飯店",
+              "蘭城晶英酒店",
+              "台南晶英酒店",
+              "礁溪寒沐酒店",
+              "大溪笠復威斯汀度假酒店",
+              "煙波大飯店新竹湖濱館",
+              "麗寶福容大飯店",
+              "雲品溫泉酒店",
+              "和逸飯店",
+              "義大皇家酒店",
+              "高雄萬豪酒店",
+              "墾丁凱撒大飯店",
+              "花蓮遠雄悅來大飯店",
+              "瑞穗天合國際觀光酒店",
+              "六福莊",
+              "宜蘭礁溪鳳凰酒店",
+              "桃園名人堂花園大飯店"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需解鎖並切換至童樂匯權益方案",
+            "客戶與其未成年子女須持有本行帳戶",
+            "須持有有效CUBE信用卡正卡",
+            "和逸飯店限台南西門館、桃園館",
+            "限直接透過飯店官網訂購住宿",
+            "不包含婚宴方案、館內附設餐廳、館內商場"
+          ],
+          "validFrom": "2026-07-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "親子飯店 5%",
+            "validTo": "適用期間：2026/7/1~2026/12/31",
+            "validFrom": "適用期間：2026/7/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "童樂匯",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "卡多摩嬰童館",
+              "媽咪愛",
+              "樂兒屋",
+              "寶齡婦幼館/ 步步樂BuBuLuv",
+              "安琪兒婦嬰百貨",
+              "宜兒樂",
+              "麗兒采家",
+              "Taobaby濤寶日記",
+              "俏媽咪",
+              "媽媽好"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5,
+          "rawReward": "5% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需解鎖並切換至童樂匯權益方案",
+            "客戶與其未成年子女須持有本行帳戶",
+            "須持有有效CUBE信用卡正卡",
+            "不適用設立於百貨、飯店及商場內等實體門市",
+            "一歲以下嬰幼兒奶粉及藥品不適用"
+          ],
+          "validFrom": "2026-07-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "母嬰用品店 5%",
+            "validTo": "適用期間：2026/7/1~2026/12/31",
+            "validFrom": "適用期間：2026/7/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "童樂匯",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "雲門舞集舞蹈教室",
+              "Yamaha音樂教室",
+              "TutorABC Junior",
+              "Etalking Kids",
+              "iSKI滑雪俱樂部",
+              "汐游寶寶/風城游汐谷"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 10,
+          "rawReward": "10% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需解鎖並切換至童樂匯權益方案",
+            "客戶與其未成年子女須持有本行帳戶",
+            "須持有有效CUBE信用卡正卡",
+            "限教學課程購買",
+            "Yamaha音樂教室限台灣直營門市及揚昇石牌音樂教室"
+          ],
+          "validFrom": "2026-07-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "五感體驗課 10%",
+            "validTo": "適用期間：2026/7/1~2026/12/31",
+            "validFrom": "適用期間：2026/7/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "童樂匯",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "10mois台灣官網",
+              "Mamas&Papas台灣官網",
+              "古北町台灣官網",
+              "Little Wonders台灣官網",
+              "Seahorse Originals台灣官網"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 10,
+          "rawReward": "10% 小樹點(信用卡)",
+          "cap": null,
+          "conditions": [
+            "需解鎖並切換至童樂匯權益方案",
+            "客戶與其未成年子女須持有本行帳戶",
+            "須持有有效CUBE信用卡正卡",
+            "限台灣官網之消費",
+            "一歲以下嬰幼兒奶粉及藥品不適用"
+          ],
+          "validFrom": "2026-07-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "嬰幼童品牌官網 10%",
+            "validTo": "適用期間：2026/7/1~2026/12/31",
+            "validFrom": "適用期間：2026/7/1~2026/12/31",
+            "cap": null
+          },
+          "rateFormula": null
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "小樹點(信用卡)1點等值NT$1，各方案原文直接寫百分比，rate 照抄、rateFormula 為 null。",
+    "「各權益方案之「指定消費」回饋皆已包含一般消費回饋0.3%」：指定消費的 rate 為原文寫的合計數字，不再加 0.3。",
+    "玩數位、樂饗購、趣旅行三個方案：快照只列通路名單，沒有寫回饋率（頁面上的數字可能在圖片或分頁裡沒抓到），所以沒寫規則。注意事項的舉例提到「樂饗購 Level 2 新光三越 3%」「趣旅行 Level 2 Agoda 3%」，只是範例、不是完整費率表，沒有據此寫規則。",
+    "樂饗購的「每週四外出用餐加碼優惠券5%」「CUBE美食家指定餐廳優惠券10%」屬優惠券／門檻活動，未收。",
+    "慶生月：「揪團派隊」抽獎、「踩點吉章」任務送200點屬抽獎／任務，未收。原文未寫慶生月方案是否限生日當月才能切換，conditions 未加生日限制。",
+    "童樂匯：保費 1%（國內各大壽險／產險公司保費）沒有對應的類別、也不是商家名單，未寫規則。甲蟲秘境（2026/07/26 起終止）、朱宗慶打擊樂教學系統（2026/9/11 起終止）已結束，未寫。",
+    "秋日遊適用期間至 2026/11/30（今天），仍寫入；JCB冬日遊 2026/12/1 起，限 CUBE JCB 信用卡，conditions 已註明。",
+    "每月指定消費累計金額以「消費日當日信用額度」加計新臺幣50萬元為限，非固定金額，cap 未填。",
+    "一般消費 excludeMerchants 只填原文明列的全聯福利中心、大全聯；便利超商、小額支付平台等是類別或舉例，寫進 conditions。",
+    "商家名切分有判斷成分（快照把名單黏在一起）：例如「鳥苑燒鳥」「すみか」、「sungJAI 宅」、「空盤 KOMBOI」、「Money Jump 媽妳講親子餐廳」，請比對時留意。「Hābu小餐館」後的「「榮獲2026米其林一星」」是註記，未放進商家名。",
+    "全支付方案依規則 12 寫成 mobile-payment 類別，通路（全聯福利中心、大全聯、全支付國內合作通路）寫在 conditions。"
+  ]
+}

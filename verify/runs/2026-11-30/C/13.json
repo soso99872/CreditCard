@@ -1,0 +1,114 @@
+{
+  "extractor": "C",
+  "page": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro",
+  "cards": [
+    {
+      "cardId": "coop-ipass",
+      "rules": [
+        {
+          "plan": "",
+          "scope": {
+            "type": "general"
+          },
+          "rate": 1,
+          "rawReward": "國內一般消費享1%現金回饋",
+          "cap": null,
+          "conditions": [
+            "限國內一般消費"
+          ],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "國內一般消費享1%現金回饋",
+            "validTo": null,
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "",
+          "scope": {
+            "type": "category",
+            "categories": [
+              "overseas"
+            ],
+            "basis": "mcc"
+          },
+          "rate": 1,
+          "rawReward": "國外一般消費享1%現金回饋",
+          "cap": null,
+          "conditions": [],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "國外一般消費享1%現金回饋",
+            "validTo": null,
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "",
+          "scope": {
+            "type": "category",
+            "categories": [
+              "japan"
+            ],
+            "basis": "mcc"
+          },
+          "rate": 3,
+          "rawReward": "日本享3%回饋（國外一般消費1%＋日本一般消費加碼2%現金回饋）",
+          "cap": null,
+          "conditions": [],
+          "validFrom": "2026-07-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "日本一般消費享加碼2%現金回饋",
+            "base": "國外一般消費享1%現金回饋",
+            "validFrom": "2026/7/1~2026/12/31加碼回饋",
+            "validTo": "2026/7/1~2026/12/31加碼回饋",
+            "cap": null
+          },
+          "rateFormula": "1+2"
+        },
+        {
+          "plan": "",
+          "scope": {
+            "type": "category",
+            "categories": [
+              "overseas"
+            ],
+            "basis": "mcc",
+            "excludeRegions": [
+              "japan"
+            ]
+          },
+          "rate": 2,
+          "rawReward": "其他國家一般消費享加碼1%現金回饋（國外一般消費1%＋加碼1%）",
+          "cap": null,
+          "conditions": [
+            "日本以外其他國家"
+          ],
+          "validFrom": "2026-07-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "其他國家一般消費享加碼1%現金回饋",
+            "base": "國外一般消費享1%現金回饋",
+            "validFrom": "2026/7/1~2026/12/31加碼回饋",
+            "validTo": "2026/7/1~2026/12/31加碼回饋",
+            "cap": null
+          },
+          "rateFormula": "1+1"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "原文未寫國內1%、國外1%、日本／其他國家加碼的上限，cap 填 null。",
+    "「其他國家一般消費加碼1%」用 overseas 並加 excludeRegions [\"japan\"]（日本另有3%規則），這是我依 SCHEMA 的判斷。",
+    "全新卡戶享1%加碼（月上限100元）屬新戶限定，不收。",
+    "數位申辦享1%加碼（2026/7/1~2026/12/31 期間透過網銀或APP申請者，核卡後三個月內，月上限100元）只給期間內新核卡者，視同新戶限定，不收；這是我的判斷。"
+  ]
+}

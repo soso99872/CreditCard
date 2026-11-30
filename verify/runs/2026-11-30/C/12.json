@@ -1,0 +1,61 @@
+{
+  "extractor": "C",
+  "page": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/infinite",
+  "cards": [
+    {
+      "cardId": "coop-infinite-diamond",
+      "rules": [
+        {
+          "plan": "",
+          "scope": {
+            "type": "general"
+          },
+          "rate": 1,
+          "rawReward": "國內一般消費享1%現金回饋（現金回饋無上限）",
+          "cap": null,
+          "conditions": [
+            "限國內一般消費"
+          ],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "國內一般消費享1%現金回饋",
+            "validTo": null,
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "",
+          "scope": {
+            "type": "category",
+            "categories": [
+              "overseas"
+            ],
+            "basis": "mcc"
+          },
+          "rate": 2.5,
+          "rawReward": "國外一般消費享2.5%現金回饋（現金回饋無上限）",
+          "cap": null,
+          "conditions": [],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "國外一般消費享2.5%現金回饋",
+            "validTo": null,
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": null
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "原文「現金回饋無上限」，cap 填 null；原文未寫一般回饋起訖日。",
+    "國內壽險保費單筆達20萬元以上再享0.5%（2026/1/1~2026/12/31，每月上限1萬元）：保費是否屬1%的國內一般消費原文沒寫，無法確定基本回饋，照規則2不收。",
+    "新卡迎賓禮（王品3,000元即享券）屬新戶限定，不收。",
+    "「提撥一般消費之0.1%捐助」是公益捐款，不是持卡人回饋，不收。"
+  ]
+}

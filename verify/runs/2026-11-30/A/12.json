@@ -1,0 +1,57 @@
+{
+ "extractor": "A",
+ "page": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/infinite",
+ "cards": [
+  {
+   "cardId": "coop-infinite-diamond",
+   "rules": [
+    {
+     "plan": "",
+     "scope": {
+      "type": "general"
+     },
+     "rate": 1,
+     "rawReward": "國內一般消費享1%現金回饋(現金回饋無上限)",
+     "cap": null,
+     "conditions": [],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "國內一般消費享1%現金回饋",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "overseas"
+      ]
+     },
+     "rate": 2.5,
+     "rawReward": "國外一般消費享2.5%現金回饋(現金回饋無上限)",
+     "cap": null,
+     "conditions": [],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "國外一般消費享2.5%現金回饋",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "「國內保費滿額再享0.5%現金回饋」(2026/1/1~2026/12/31，代繳國內壽險保費單筆達20萬元以上，每月上限1萬元)：保費無對應類別，且原文未寫明保費的基本回饋，未寫成規則。",
+  "新卡迎賓禮(王品即享券)屬新戶限定，未寫。",
+  "「現金回饋無上限」為標題，國內1%、國外2.5% cap填null。"
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "extractor": "A",
+ "page": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/titanium-creditcard",
+ "cards": [
+  {
+   "cardId": "tbb-titanium",
+   "rules": [
+    {
+     "plan": "",
+     "scope": {
+      "type": "general"
+     },
+     "rate": 0.4,
+     "rawReward": "國內一般消費回饋0.4%，無回饋上限",
+     "cap": null,
+     "conditions": [],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "國外刷卡回饋2％、國內差旅消費回饋0.6%、國內一般消費回饋0.4%，無回饋上限。",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "overseas"
+      ]
+     },
+     "rate": 2,
+     "rawReward": "國外刷卡回饋2％，無回饋上限",
+     "cap": null,
+     "conditions": [
+      "交易幣別非新臺幣，或於國外以新臺幣交易"
+     ],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "國外刷卡回饋2％、國內差旅消費回饋0.6%、國內一般消費回饋0.4%，無回饋上限。",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "gas",
+       "travel",
+       "transport"
+      ],
+      "basis": "mcc"
+     },
+     "rate": 0.6,
+     "rawReward": "國內差旅消費回饋0.6%，無回饋上限",
+     "cap": null,
+     "conditions": [
+      "限國內差旅消費：加油站、旅行社、飯店住宿、交通運輸費用及高爾夫球場等五大通路"
+     ],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "國外刷卡回饋2％、國內差旅消費回饋0.6%、國內一般消費回饋0.4%，無回饋上限。",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "merchant",
+      "merchants": [
+       "新光三越",
+       "遠東SOGO",
+       "遠東百貨",
+       "微風廣場",
+       "MITSUI OUTLET PARK",
+       "Mitsui Shopping Park LaLaport",
+       "誠品生活",
+       "環球購物中心",
+       "101購物中心",
+       "美麗華百樂園",
+       "京站時尚廣場",
+       "統一時代百貨台北店",
+       "大葉高島屋",
+       "明曜百貨",
+       "ATT 4 FUN",
+       "台茂購物中心",
+       "大江購物中心",
+       "華泰名品城",
+       "遠東巨城購物中心",
+       "中友百貨",
+       "廣三SOGO",
+       "漢神巨蛋",
+       "漢神百貨",
+       "SKM Park Outlets",
+       "夢時代購物中心",
+       "南紡購物中心",
+       "義享時尚廣場",
+       "義大世界購物廣場",
+       "新月廣場"
+      ],
+      "basis": "merchant-list"
+     },
+     "rate": 4,
+     "rawReward": "指定百貨最高4%回饋(基本0.4%無上限＋加碼3.6%，加碼每戶每期上限500元)",
+     "cap": {
+      "amount": 500,
+      "unit": "TWD",
+      "period": "billing-cycle"
+     },
+     "conditions": [
+      "需登錄",
+      "當期帳單新增一般消費滿6,000元(含)以上",
+      "MITSUI OUTLET PARK限林口、台中港、台南",
+      "Mitsui Shopping Park LaLaport限南港、台中",
+      "限國內消費且交易幣別為新臺幣",
+      "百貨美食街及餐廳不列入",
+      "店中櫃交易(如無印良品、UNIQLO等)或第三方支付帳單未顯示商店名稱不回饋"
+     ],
+     "validFrom": "2026-01-01",
+     "validTo": "2026-12-31",
+     "evidence": {
+      "rate": "指定百貨3.6%",
+      "validTo": "活動期間：2026/1/1~2026/12/31",
+      "validFrom": "活動期間：2026/1/1~2026/12/31",
+      "cap": "每戶每期上限500元",
+      "base": "指定百貨0.4%"
+     },
+     "rateFormula": "0.4+3.6"
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "gas"
+      ],
+      "basis": "mcc"
+     },
+     "rate": 4,
+     "rawReward": "加油最高4%回饋(基本0.6%無上限＋加碼3.4%，加碼每戶每期上限500元)",
+     "cap": {
+      "amount": 500,
+      "unit": "TWD",
+      "period": "billing-cycle"
+     },
+     "conditions": [
+      "需登錄",
+      "當期帳單新增一般消費滿6,000元(含)以上",
+      "MCC 5541、5542",
+      "不適用加氣站及非加油站內之加油或購買油票"
+     ],
+     "validFrom": "2026-01-01",
+     "validTo": "2026-12-31",
+     "evidence": {
+      "rate": "加油3.4%",
+      "validTo": "活動期間：2026/1/1~2026/12/31",
+      "validFrom": "活動期間：2026/1/1~2026/12/31",
+      "cap": "每戶每期上限500元",
+      "base": "加油0.6%"
+     },
+     "rateFormula": "0.6+3.4"
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "japan",
+       "korea"
+      ]
+     },
+     "rate": 2,
+     "rawReward": "美/英/日/韓當期帳單刷卡金額1~8,000元(含)以下2%(無上限)；超過8,000元之金額加碼3%(每戶每期上限1,000元)",
+     "cap": null,
+     "conditions": [
+      "需登錄",
+      "級距：當期帳單超過8,000元之部分額外加碼3%(每戶每期上限1,000元)",
+      "交易國別US/GB/JP/KR且非新臺幣消費",
+      "美國、英國同樣適用"
+     ],
+     "validFrom": "2026-01-01",
+     "validTo": "2026-12-31",
+     "evidence": {
+      "rate": "1~8,000元(含)以下",
+      "validTo": "活動期間：2026/1/1~2026/12/31",
+      "validFrom": "活動期間：2026/1/1~2026/12/31",
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "生日禮遇",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "gas",
+       "travel",
+       "transport"
+      ],
+      "basis": "mcc"
+     },
+     "rate": 3,
+     "rawReward": "生日當月國內差旅消費最高3%回饋(含基本回饋0.6%無上限，及加碼2.4%回饋每戶上限300元)",
+     "cap": {
+      "amount": 300,
+      "unit": "TWD",
+      "period": "campaign"
+     },
+     "conditions": [
+      "限正卡人生日當月",
+      "限國內差旅消費：加油站、旅行社、飯店住宿、交通運輸費用及高爾夫球場"
+     ],
+     "validFrom": "2026-01-01",
+     "validTo": "2026-12-31",
+     "evidence": {
+      "rate": "(含基本回饋0.6%無上限，及加碼2.4%回饋每戶上限300元)",
+      "validTo": "活動期間：2026/1/1~2026/12/31",
+      "validFrom": "活動期間：2026/1/1~2026/12/31",
+      "cap": "(含基本回饋0.6%無上限，及加碼2.4%回饋每戶上限300元)",
+      "base": "(含基本回饋0.6%無上限，及加碼2.4%回饋每戶上限300元)"
+     },
+     "rateFormula": "0.6+2.4"
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "merchant",
+      "merchants": [
+       "台灣高鐵"
+      ],
+      "basis": "merchant-list"
+     },
+     "rate": 9.1,
+     "rawReward": "台灣高鐵購票加碼8.5%回饋(含基本回饋0.6%無上限，及加碼8.5%回饋每戶每月上限300元)",
+     "cap": {
+      "amount": 300,
+      "unit": "TWD",
+      "period": "month"
+     },
+     "conditions": [
+      "需登錄",
+      "當月帳單新增一般消費20,000元以上，次月享加碼"
+     ],
+     "validFrom": "2026-01-01",
+     "validTo": "2026-12-31",
+     "evidence": {
+      "rate": "活動內容：當月帳單新增一般消費20,000元以上，除原現金回饋外，完成登錄次月可享台灣高鐵購票加碼8.5%回饋。",
+      "validTo": "活動期間：2026/1/1~2026/12/31",
+      "validFrom": "活動期間：2026/1/1~2026/12/31",
+      "cap": "(含基本回饋0.6%無上限，及加碼8.5%回饋每戶每月上限300元)",
+      "base": "(含基本回饋0.6%無上限，及加碼8.5%回饋每戶每月上限300元)"
+     },
+     "rateFormula": "0.6+8.5"
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "mobile-payment"
+      ]
+     },
+     "rate": 1.9,
+     "rawReward": "台灣Pay信用卡掃碼交易額外1.5%刷卡金，每戶每期上限100元",
+     "cap": {
+      "amount": 100,
+      "unit": "TWD",
+      "period": "billing-cycle"
+     },
+     "conditions": [
+      "台灣Pay",
+      "限透過本行行動銀行APP或台灣行動支付APP進行信用卡掃碼交易"
+     ],
+     "validFrom": "2026-01-01",
+     "validTo": "2026-12-31",
+     "evidence": {
+      "rate": "活動辦法：使用台灣Pay透過本行行動銀行APP或台灣行動支付APP(限綁定本行信用卡)進行信用卡掃碼交易，依每筆一般消費金額回饋1.5%刷卡金(四捨五入至整數位)，每戶每期上限100元。",
+      "validTo": "活動期間：2026/1/1~2026/12/31",
+      "validFrom": "活動期間：2026/1/1~2026/12/31",
+      "cap": "活動辦法：使用台灣Pay透過本行行動銀行APP或台灣行動支付APP(限綁定本行信用卡)進行信用卡掃碼交易，依每筆一般消費金額回饋1.5%刷卡金(四捨五入至整數位)，每戶每期上限100元。",
+      "base": "國外刷卡回饋2％、國內差旅消費回饋0.6%、國內一般消費回饋0.4%，無回饋上限。"
+     },
+     "rateFormula": "0.4+1.5"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "一般消費(國內0.4%、國外2%、國內差旅0.6%)段落沒有寫活動期間，validFrom/validTo填null。",
+  "美/英/日/韓滿額加碼依第3條級距規則取最低級距2%(與國外一般回饋同)，完整級距寫在rawReward；美國、英國無對應地區分類(americas/europe範圍較大)，只列japan、korea，美英寫在conditions。不確定是否該改用第2條寫成2+3=5%。",
+  "生日禮遇加碼上限原文只寫「每戶上限300元」未寫期間，period填campaign。",
+  "台灣高鐵8.5%：原文「除原現金回饋外…加碼8.5%」並註明含基本回饋0.6%，故合計9.1%。",
+  "新戶首刷禮/加碼禮、滿額加碼禮(家樂福即享券，限量250份)、機場接送、貴賓室屬新戶或贈品，未寫。",
+  "指定百貨中「MITSUI OUTLET PARK(林口、台中港、台南)」「Mitsui Shopping Park LaLaport (南港、台中)」括號為分店地點，依第13條移入conditions。"
+ ]
+}

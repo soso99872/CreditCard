@@ -1,0 +1,303 @@
+{
+ "date": "2026-11-30",
+ "mode": "trial",
+ "pages": [
+  {
+   "page": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": false,
+    "原文": true,
+    "合理範圍": true,
+    "格式": false,
+    "推薦比對": true
+   },
+   "problems": [
+    "[一致] 只有 A 有：('cathay-cube', '', 'general', (), (), ('全聯福利中心', '大全聯'), 0.3, None, None, None, None, None)",
+    "[一致] 只有 A 有：('cathay-cube', 'JCB冬日遊', 'merchant', (), ('3COINS指定門市', 'ABC-MART實體門市', 'Alpen GROUP實體門市', 'Expedia 專屬網頁訂房', 'Hotels.com 專屬網頁訂房', 'JR東日本大飯店 台北', 'KIDDY LAND 6家指定門市', 'Klook 指定日本商品', 'Loft實體門市', 'OMAKASE', 'SANRIO 三麗鷗 14家指定門市', 'Tabelog', 'TableCheck', 'UNIQLO實體門市', 'UNITED ARROWS LTD.官方購物網站', 'Xpark水生公園', 'すき家 SUKIYA', '台北大倉久和大飯店', '台灣DON DON DONKI 唐吉訶德', '客美多咖啡', '寶可夢中心 5家指定門市', '必勝客', '日勝生加賀屋國際溫泉飯店', '明曜百貨', '爭鮮PLUS', '爭鮮迴轉壽司', '礁溪寒沐酒店', '索拉利亞西鐵飯店台北西門', '錢都日式涮涮鍋'), (), 5.0, None, None, None, '2026-12-01', '2026-12-31')",
+    "[一致] 只有 A 有：('cathay-cube', 'JCB冬日遊', 'merchant', (), ('Agoda', 'Apple錢包指定交通卡', 'BicCamera集團實體門市', 'Club Med 台灣官網', 'DiverCity Tokyo Plaza', 'GO Taxi App', 'KKday', 'MITSUI OUTLET PARK實體商場台場', 'ezTravel易遊網', '可樂旅遊', '台灣壽司郎', '台灣虎航', '國泰航空', '大丸百貨福岡天神店', '愛電王實體門市', '摩斯漢堡', '日藥本舖指定門市', '東南旅遊', '遠東SOGO (含Garden City大巨蛋)'), (), 3.5, None, None, None, '2026-12-01', '2026-12-31')",
+    "[一致] 只有 A 有：('cathay-cube', 'JCB冬日遊', 'merchant', (), ('Extension 1 by橘色雞湯桑指定門市', 'HANDS 台隆手創館 LaLaport南港店', 'すみか', '作 天麩羅．割烹', '侍燒肉', '元一天婦羅', '初魚 鉄板料亭', '初魚鮨', '山崎成蔵', '朝炭 (含官網訂位)', '梵燒肉', '橘色涮涮屋', '濟安鮨日本料理', '鳥苑燒鳥'), (), 8.0, None, None, None, '2026-12-01', '2026-12-31')",
+    "[一致] 只有 A 有：('cathay-cube', 'JCB冬日遊', 'merchant', (), ('FUKUOKA AIRPORT DUTYFREE SHOP', 'Fa-So-La DUTY FREE', 'JAL DUTYFREE', 'JAPAN DUTY FREE', 'KIX DUTY FREE', 'New Chitose Airport Duty Free Shop', 'TRK ARRIVAL Duty Free Shop', '關西旅日記'), (), 4.0, None, None, None, '2026-12-01', '2026-12-31')",
+    "[一致] 只有 A 有：('cathay-cube', '慶生月', 'merchant', (), ('Hābu小餐館', 'Miss V Bakery', 'Nintendo', 'Pastaio', 'Pastaio noodle cafe', 'PlayStation', 'SUO嵩', 'UNCLE RAY串燒·牛飲·咖喱 台中店', 'UNCLE SHAWN 燒肉餐酒館', 'sungJAI 宅', '享溫馨KTV', '台灣壽司郎', '吉品海鮮餐廳', '大腕燒肉', '大阪環球影城(USJ)', '好樂迪KTV', '小方舟串燒酒場', '屋馬燒肉', '巴哈姆特動畫瘋', '新東南海鮮餐廳', '星聚點KTV', '東京迪士尼樂園', '毛丼丼飯專門店', '毛房蔥柚鍋．冷藏肉專門', '毛蔬亞洲蔬食', '法國的秘密甜點', '法朋烘焙甜點坊', '湯棧', '無老鍋', '空盤 KOMBOI', '老井極上燒肉', '老四川巴蜀麻辣燙', '老新台菜', '肉料理福', '興波咖啡 華山旗艦店/南港展覽館店', '茶六燒肉堂', '蜀叔麻辣鍋 台北店', '詹記麻辣火鍋', '輕井澤鍋物', '野驢小餐館', '錢櫃KTV', '青沐所', '鼎王麻辣鍋', '龍都酒樓'), (), 10.0, None, None, None, '2026-10-01', '2026-12-31')",
+    "[一致] 只有 A 有：('cathay-cube', '秋日遊', 'merchant', (), ('3COINS 15家指定門市', 'ABC-MART實體門市', 'Alpen GROUP實體門市', 'Expedia 專屬網頁訂房', 'Hotels.com 專屬網頁訂房', 'JR東日本大飯店 台北', 'KIDDY LAND 6家指定門市', 'Klook 指定日本商品', 'Loft實體門市', 'OMAKASE', 'SANRIO 三麗鷗 14家指定門市', 'Tabelog', 'TableCheck', 'UNIQLO實體門市', 'UNITED ARROWS LTD.官方購物網站', 'Xpark水生公園', 'すき家 SUKIYA', '台北大倉久和大飯店', '台灣DON DON DONKI 唐吉訶德', '客美多咖啡', '寶可夢中心 5家指定門市', '必勝客', '日勝生加賀屋國際溫泉飯店', '明曜百貨', '爭鮮PLUS', '爭鮮迴轉壽司', '礁溪寒沐酒店', '索拉利亞西鐵飯店台北西門', '錢都日式涮涮鍋'), (), 5.0, None, None, None, '2026-10-01', '2026-11-30')",
+    "[一致] 只有 A 有：('cathay-cube', '秋日遊', 'merchant', (), ('Agoda', 'Apple錢包指定交通卡', 'BicCamera集團實體門市', 'Club Med', 'DiverCity Tokyo Plaza', 'GO Taxi App', 'KKday', 'MITSUI OUTLET PARK實體商場台場', 'ezTravel易遊網', '可樂旅遊', '台灣壽司郎', '台灣虎航', '國泰航空', '大丸百貨福岡天神店', '愛電王實體門市', '摩斯漢堡', '日藥本舖指定門市', '東南旅遊', '遠東SOGO (含Garden City大巨蛋)'), (), 3.5, None, None, None, '2026-10-01', '2026-11-30')",
+    "[一致] 只有 A 有：('cathay-cube', '秋日遊', 'merchant', (), ('Extension 1 by橘色雞湯桑指定門市', 'HANDS 台隆手創館 南港Lalaport店', 'すみか', '作 天麩羅．割烹', '侍燒肉', '元一天婦羅', '初魚 鉄板料亭', '初魚鮨', '山崎成蔵', '朝炭 (含官網訂位)', '梵燒肉', '橘色涮涮屋', '濟安鮨日本料理', '鳥苑燒鳥'), (), 8.0, None, None, None, '2026-10-01', '2026-11-30')",
+    "[一致] 只有 A 有：('cathay-cube', '秋日遊', 'merchant', (), ('FUKUOKA AIRPORT DUTYFREE SHOP', 'Fa-So-La DUTY FREE', 'JAL DUTYFREE', 'JAPAN DUTY FREE', 'KIX DUTY FREE', 'New Chitose Airport Duty Free Shop', 'TRK ARRIVAL Duty Free Shop', '關西旅日記'), (), 4.0, None, None, None, '2026-10-01', '2026-11-30')",
+    "[一致] 只有 A 有：('cathay-cube', '童樂匯', 'merchant', (), ('台北市私立道明外僑學校', '台北歐洲學校', '台北私立立人國際國小', '台北美國學校', '康乃薾美國學校', '康橋國際學校', '復興實驗高中', '維多利亞雙語中小學', '華盛頓小學', '馬禮遜學校', '高雄美國學校'), (), 1.0, None, None, None, '2026-07-01', '2026-12-31')",
+    "[一致] 只有 B 有：('cathay-cube', '', 'general', (), (), (), 0.3, None, None, None, None, None)",
+    "[一致] 只有 B 有：('cathay-cube', 'JCB冬日遊', 'merchant', (), ('3COINS指定門市', 'ABC-MART實體門市', 'Alpen GROUP實體門市', 'Expedia 專屬網頁訂房', 'Hotels.com 專屬網頁訂房', 'JR東日本大飯店 台北', 'KIDDY LAND', 'Klook 指定日本商品', 'Loft實體門市', 'OMAKASE', 'SANRIO 三麗鷗', 'Tabelog', 'TableCheck', 'UNIQLO實體門市', 'UNITED ARROWS LTD.官方購物網站', 'Xpark水生公園', 'すき家 SUKIYA', '台北大倉久和大飯店', '台灣DON DON DONKI 唐吉訶德', '客美多咖啡', '寶可夢中心', '必勝客', '日勝生加賀屋國際溫泉飯店', '明曜百貨', '爭鮮PLUS', '爭鮮迴轉壽司', '礁溪寒沐酒店', '索拉利亞西鐵飯店台北西門', '錢都日式涮涮鍋'), (), 5.0, None, None, None, '2026-12-01', '2026-12-31')",
+    "[一致] 只有 B 有：('cathay-cube', 'JCB冬日遊', 'merchant', (), ('Agoda', 'Apple錢包指定交通卡(Suica 、PASMO、ICOCA)', 'BicCamera集團實體門市', 'Club Med 台灣官網', 'GO Taxi App(預約叫車平台)', 'KKday', 'MITSUI OUTLET PARK實體商場', 'ezTravel易遊網', '可樂旅遊', '台場DiverCity Tokyo Plaza', '台灣壽司郎', '台灣虎航', '國泰航空', '大丸百貨福岡天神店', '愛電王實體門市', '摩斯漢堡', '日藥本舖指定門市', '東南旅遊', '遠東SOGO (含Garden City大巨蛋)'), (), 3.5, None, None, None, '2026-12-01', '2026-12-31')",
+    "[一致] 只有 B 有：('cathay-cube', 'JCB冬日遊', 'merchant', (), ('Extension 1 by橘色雞湯桑指定門市', 'HANDS 台隆手創館 LaLaport南港店', 'すみか', '作 天麩羅．割烹', '侍燒肉', '元一天婦羅', '初魚 鉄板料亭', '初魚鮨', '山崎成蔵', '朝炭', '梵燒肉', '橘色涮涮屋', '濟安鮨日本料理', '鳥苑燒鳥'), (), 8.0, None, None, None, '2026-12-01', '2026-12-31')",
+    "[一致] 只有 B 有：('cathay-cube', 'JCB冬日遊', 'merchant', (), ('成田機場指定免稅店 (Fa-So-La DUTY FREE、JAPAN DUTY FREE、JAL DUTYFREE)', '新千歲機場指定免稅店(New Chitose Airport Duty Free Shop)', '福岡機場免稅店 (FUKUOKA AIRPORT DUTYFREE SHOP)', '關西機場指定免稅店 (KIX DUTY FREE、TRK ARRIVAL Duty Free Shop、關西旅日記)'), (), 4.0, None, None, None, '2026-12-01', '2026-12-31')",
+    "[一致] 只有 B 有：('cathay-cube', '全支付', 'merchant', (), ('全聯福利中心', '大全聯'), (), 2.0, None, None, None, '2026-04-22', '2026-12-31')",
+    "[一致] 只有 B 有：('cathay-cube', '慶生月', 'merchant', (), ('Hābu小餐館', 'KOMBOI野驢小餐館', 'Miss V Bakery', 'Nintendo', 'Pastaio', 'Pastaio noodle cafe', 'PlayStation', 'SUO嵩', 'UNCLE RAY串燒·牛飲·咖喱 台中店', 'UNCLE SHAWN 燒肉餐酒館', 'sungJAI 宅', '享溫馨KTV', '台灣壽司郎', '吉品海鮮餐廳', '大腕燒肉', '大阪環球影城(USJ)', '好樂迪KTV', '小方舟串燒酒場', '屋馬燒肉', '巴哈姆特動畫瘋', '新東南海鮮餐廳', '星聚點KTV', '東京迪士尼樂園', '毛丼丼飯專門店', '毛房蔥柚鍋．冷藏肉專門', '毛蔬亞洲蔬食', '法國的秘密甜點', '法朋烘焙甜點坊', '湯棧', '無老鍋', '空盤', '老井極上燒肉', '老四川巴蜀麻辣燙', '老新台菜', '肉料理福', '興波咖啡 華山旗艦店/南港展覽館店', '茶六燒肉堂', '蜀叔麻辣鍋 台北店', '詹記麻辣火鍋', '輕井澤鍋物', '錢櫃KTV', '青沐所', '鼎王麻辣鍋', '龍都酒樓'), (), 10.0, None, None, None, '2026-10-01', '2026-12-31')",
+    "[一致] 只有 B 有：('cathay-cube', '秋日遊', 'merchant', (), ('3COINS', 'ABC-MART實體門市', 'Alpen GROUP實體門市', 'Expedia 專屬網頁訂房', 'Hotels.com 專屬網頁訂房', 'JR東日本大飯店 台北', 'KIDDY LAND', 'Klook 指定日本商品', 'Loft實體門市', 'OMAKASE', 'SANRIO 三麗鷗', 'Tabelog', 'TableCheck', 'UNIQLO實體門市', 'UNITED ARROWS LTD.官方購物網站', 'Xpark水生公園', 'すき家 SUKIYA', '台北大倉久和大飯店', '台灣DON DON DONKI 唐吉訶德', '客美多咖啡', '寶可夢中心', '必勝客', '日勝生加賀屋國際溫泉飯店', '明曜百貨', '爭鮮PLUS', '爭鮮迴轉壽司', '礁溪寒沐酒店', '索拉利亞西鐵飯店台北西門', '錢都日式涮涮鍋'), (), 5.0, None, None, None, '2026-10-01', '2026-11-30')",
+    "[一致] 只有 B 有：('cathay-cube', '秋日遊', 'merchant', (), ('Agoda', 'Apple錢包指定交通卡(Suica 、PASMO、ICOCA)', 'BicCamera集團實體門市', 'Club Med', 'GO Taxi App(預約叫車平台)', 'KKday', 'MITSUI OUTLET PARK實體商場', 'ezTravel易遊網', '可樂旅遊', '台場DiverCity Tokyo Plaza', '台灣壽司郎', '台灣虎航', '國泰航空', '大丸百貨福岡天神店', '愛電王實體門市', '摩斯漢堡', '日藥本舖指定門市', '東南旅遊', '遠東SOGO (含Garden City大巨蛋)'), (), 3.5, None, None, None, '2026-10-01', '2026-11-30')",
+    "[一致] 只有 B 有：('cathay-cube', '秋日遊', 'merchant', (), ('Extension 1 by橘色雞湯桑指定門市', 'HANDS 台隆手創館 南港Lalaport店', 'すみか', '作 天麩羅．割烹', '侍燒肉', '元一天婦羅', '初魚 鉄板料亭', '初魚鮨', '山崎成蔵', '朝炭', '梵燒肉', '橘色涮涮屋', '濟安鮨日本料理', '鳥苑燒鳥'), (), 8.0, None, None, None, '2026-10-01', '2026-11-30')",
+    "[一致] 只有 B 有：('cathay-cube', '秋日遊', 'merchant', (), ('成田機場指定免稅店 (Fa-So-La DUTY FREE、JAPAN DUTY FREE、JAL DUTYFREE)', '新千歲機場指定免稅店(New Chitose Airport Duty Free Shop)', '福岡機場免稅店 (FUKUOKA AIRPORT DUTYFREE SHOP)', '關西機場指定免稅店 (KIX DUTY FREE、TRK ARRIVAL Duty Free Shop、關西旅日記)'), (), 4.0, None, None, None, '2026-10-01', '2026-11-30')",
+    "[一致] 只有 B 有：('cathay-cube', '童樂匯', 'merchant', (), ('台北市私立道明外僑學校', '台北歐洲學校', '台北私立立人國際國小', '台北美國學校', '國內各大壽險公司保費', '國內各大產險公司保費', '康乃薾美國學校', '康橋國際學校', '復興實驗高中', '維多利亞雙語中小學', '華盛頓小學', '馬禮遜學校', '高雄美國學校'), (), 1.0, None, None, None, '2026-07-01', '2026-12-31')",
+    "[格式] validate 沒過： - [banks/cathay.json] 卡片 cathay-cube 規則 cathay-cube-auto-54：商家「Mamas&Papas台灣官網」對不上 merchants.json\n  - [banks/cathay.json] 卡片 cathay-cube 規則 cathay-cube-auto-54：商家「古北町台灣官網」對不上 merchants.json\n  - [banks/cathay.json] 卡片 cathay-cube 規則 cathay-cube-auto-54：商家「Little Wonders台灣官網」對不上 merchants.json\n  - [banks/cathay.json] 卡片 cathay-cube 規則 cathay-cube-auto-54：商家「Seahorse Originals台灣官網」對不上 merchants.json"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": false,
+    "原文": true,
+    "合理範圍": true,
+    "格式": false,
+    "推薦比對": true
+   },
+   "problems": [
+    "[一致] 只有 B 有：('esun-kumamon', '', 'general', (), (), (), 5.5, 250, 'TWD', 'campaign', '2026-10-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-kumamon', '', 'merchant', (), ('AMU PLAZA', 'JR博多City'), (), 5.0, None, None, None, '2026-08-20', '2027-08-31')",
+    "[格式] validate 沒過：驗證失敗，共 3 個問題（資料目錄：/tmp/tmpzao1ufuu/data）：\n  - [banks/esun.json] 卡片 esun-kumamon 規則 esun-kumamon-auto-3：商家「JR鐵路公司」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-kumamon 規則 esun-kumamon-auto-3：商家「日本MITSUI」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-kumamon 規則 esun-kumamon-auto-3：商家「LaLaport購物園區」對不上 merchants.json"
+   ],
+   "replacedThirdParty": [
+    "esun-kumamon-domestic-general",
+    "esun-kumamon-japan-general"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": false,
+    "原文": true,
+    "合理範圍": true,
+    "格式": false,
+    "推薦比對": true
+   },
+   "problems": [
+    "[一致] 只有 A 有：('esun-unicard', 'UP選', 'merchant', (), ('55688(台灣大車隊、機場接送)', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨(含SKM Park Outlets高雄草衙)', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活(含誠品書店與誠品線上)', '遠東Garden City(大巨蛋)', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 4.5, 5000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[一致] 只有 A 有：('esun-unicard', '任意選', 'merchant', (), ('55688(台灣大車隊、機場接送)', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨(含SKM Park Outlets高雄草衙)', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活(含誠品書店與誠品線上)', '遠東Garden City(大巨蛋)', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 3.5, 1000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[一致] 只有 A 有：('esun-unicard', '簡單選', 'merchant', (), ('55688(台灣大車隊、機場接送)', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨(含SKM Park Outlets高雄草衙)', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活(含誠品書店與誠品線上)', '遠東Garden City(大巨蛋)', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 3.0, 1000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-unicard', '', 'general', (), (), (), 6.0, 250, 'TWD', 'campaign', '2026-10-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-unicard', '', 'merchant', (), ('全聯福利中心', '大全聯'), (), 10.0, None, None, None, '2026-09-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-unicard', 'UP選', 'merchant', (), ('55688', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活', '遠東Garden City', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 4.5, 5000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-unicard', '任意選', 'merchant', (), ('55688', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活', '遠東Garden City', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 3.5, 1000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-unicard', '簡單選', 'merchant', (), ('55688', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活', '遠東Garden City', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 3.0, 1000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[格式] validate 沒過：merchants.json\n  - [banks/esun.json] 卡片 esun-unicard 規則 esun-unicard-auto-10：商家「Global Mall環球購物中心」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-unicard 規則 esun-unicard-auto-10：商家「55688(台灣大車隊、機場接送)」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-unicard 規則 esun-unicard-auto-14：商家「三商美邦人壽」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-unicard 規則 esun-unicard-auto-15：商家「三商美邦人壽」對不上 merchants.json"
+   ],
+   "replacedThirdParty": [
+    "esun-unicard-general-ebill",
+    "esun-unicard-general-full"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/pi-card",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": false,
+    "原文": true,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [
+    "[一致] 只有 B 有：('esun-pi-wallet', '', 'general', (), (), (), 6.0, 250, 'TWD', 'campaign', '2026-10-01', '2026-12-31')"
+   ],
+   "replacedThirdParty": [
+    "esun-pi-wallet-general-base",
+    "esun-pi-wallet-general-ebill",
+    "esun-pi-wallet-tier-10k",
+    "esun-pi-wallet-tier-30k"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/bonus_feedback_card/card_gourmet_bonus",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": false,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [
+    "[原文] hncb-gourmet/general 換算式的 1.5 在引用句裡找不到",
+    "[原文] hncb-gourmet/general 上限 10000 不在引用句裡"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.bankchb.com/frontend/mashup.jsp?funcId=62aed72f16",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": true,
+    "合理範圍": true,
+    "格式": false,
+    "推薦比對": true
+   },
+   "problems": [
+    "[格式] validate 沒過：驗證失敗，共 1 個問題（資料目錄：/tmp/tmpcg6oe8ti/data）：\n  - [banks/bankchb.json] 卡片 chb-mygo 規則 chb-mygo-auto-5：商家「YouTube Premium & YouTube Music」對不上 merchants.json"
+   ],
+   "replacedThirdParty": [
+    "chb-mygo-general",
+    "chb-mygo-online-shopping"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.bankchb.com/frontend/mashup.jsp?funcId=cdf27f7215",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": true,
+    "合理範圍": true,
+    "格式": false,
+    "推薦比對": true
+   },
+   "problems": [
+    "[格式] validate 沒過：nts 商家「viagogo」對不上 merchants.json\n  - [banks/bankchb.json] 卡片 chb-myle 規則 chb-myle-auto-3：excludeMerchants 商家「etoro」對不上 merchants.json\n  - [banks/bankchb.json] 卡片 chb-myle 規則 chb-myle-auto-3：excludeMerchants 商家「viagogo」對不上 merchants.json\n  - [banks/bankchb.json] 卡片 chb-myle 規則 chb-myle-auto-6：商家「遠東」對不上 merchants.json\n  - [banks/bankchb.json] 卡片 chb-myle 規則 chb-myle-auto-6：商家「太平洋」對不上 merchants.json"
+   ],
+   "replacedThirdParty": [
+    "chb-myle-general",
+    "chb-myle-overseas",
+    "chb-myle-supermarket"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.bok.com.tw/card-rights-and-benefits-1",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": true,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [],
+   "benchDiffs": [],
+   "pass": true
+  },
+  {
+   "page": "https://www.landbank.com.tw/Bulletin/Detail/3c01a21b-e857-481a-afa5-adf800984a6f?code=C100",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": true,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [],
+   "benchDiffs": [],
+   "pass": true
+  },
+  {
+   "page": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/greenlife-easy-creditcard",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": true,
+    "合理範圍": true,
+    "格式": false,
+    "推薦比對": true
+   },
+   "problems": [
+    "[格式] validate 沒過：tbb-greenlife-easy-auto-4：商家「LA ONE Café咖啡輕食」對不上 merchants.json\n  - [banks/tbb.json] 卡片 tbb-greenlife-easy 規則 tbb-greenlife-easy-auto-4：商家「LA ONE Kitchen 歐陸廚房」對不上 merchants.json\n  - [banks/tbb.json] 卡片 tbb-greenlife-easy 規則 tbb-greenlife-easy-auto-4：商家「LA ONE Bakery 烘焙坊」對不上 merchants.json\n  - [banks/tbb.json] 卡片 tbb-greenlife-easy 規則 tbb-greenlife-easy-auto-4：商家「LA ONE Pizza披薩餐廳」對不上 merchants.json"
+   ],
+   "replacedThirdParty": [
+    "tbb-greenlife-easy-general",
+    "tbb-greenlife-easy-overseas"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/titanium-creditcard",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": false,
+    "原文": false,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [
+    "[一致] 只有 A 有：('tbb-titanium', '', 'category', ('japan', 'korea'), (), (), 2.0, None, None, None, '2026-01-01', '2026-12-31')",
+    "[一致] 只有 A 有：('tbb-titanium', '生日禮遇', 'category', ('gas', 'transport', 'travel'), (), (), 3.0, 300, 'TWD', 'campaign', '2026-01-01', '2026-12-31')",
+    "[一致] 只有 B 有：('tbb-titanium', '', 'category', ('japan', 'korea'), (), (), 5.0, 1000, 'TWD', 'billing-cycle', '2026-01-01', '2026-12-31')",
+    "[一致] 只有 B 有：('tbb-titanium', '生日禮遇', 'category', ('gas', 'transport', 'travel'), (), (), 3.0, 300, 'TWD', 'month', '2026-01-01', '2026-12-31')",
+    "[原文] tbb-titanium/category 回饋率 2% 不在引用句裡"
+   ],
+   "replacedThirdParty": [
+    "tbb-titanium-general",
+    "tbb-titanium-travel-base",
+    "tbb-titanium-overseas",
+    "tbb-titanium-gas-promo",
+    "tbb-titanium-hsr"
+   ],
+   "benchDiffs": [
+    {
+     "query": "台灣高鐵",
+     "before": {
+      "card": "tbb-greenlife-easy",
+      "rate": 8.5
+     },
+     "after": {
+      "card": "tbb-titanium",
+      "rate": 9.1
+     }
+    }
+   ],
+   "pass": false
+  },
+  {
+   "page": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/infinite",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": true,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [],
+   "benchDiffs": [],
+   "pass": true
+  },
+  {
+   "page": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro",
+   "today": "2026-11-30",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": true,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [],
+   "benchDiffs": [],
+   "pass": true
+  }
+ ]
+}

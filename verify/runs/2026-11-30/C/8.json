@@ -1,0 +1,89 @@
+{
+  "extractor": "C",
+  "page": "https://www.bok.com.tw/card-rights-and-benefits-1",
+  "cards": [
+    {
+      "cardId": "bok-gold",
+      "rules": [
+        {
+          "plan": "",
+          "scope": {
+            "type": "general"
+          },
+          "rate": 0.1,
+          "rawReward": "每月刷卡金額：達八萬元以上千分之六；六萬元以上未滿八萬元千分之五；四萬元以上未滿六萬元千分之四；二萬元以上未滿四萬元千分之三；一萬元以上未滿二萬元千分之二；未滿一萬千分之一",
+          "cap": null,
+          "conditions": [
+            "依每月刷卡金額級距回饋，最低級距千分之一"
+          ],
+          "validFrom": null,
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "刷卡金額千分之一",
+            "validTo": "優惠至115年12月31日止",
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": "1/10"
+        },
+        {
+          "plan": "",
+          "scope": {
+            "type": "general"
+          },
+          "rate": 0.3,
+          "rawReward": "單筆消費五千元以上再加值回饋該筆刷卡金額千分之二",
+          "cap": null,
+          "conditions": [
+            "單筆消費五千元以上",
+            "基本回饋依每月刷卡金額級距，此處以最低級距千分之一計"
+          ],
+          "validFrom": null,
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "單筆消費五千元以上再加值回饋該筆刷卡金額千分之二",
+            "base": "刷卡金額千分之一",
+            "validTo": "優惠至115年12月31日止",
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": "1/10+2/10"
+        }
+      ]
+    },
+    {
+      "cardId": "bok-titanium",
+      "rules": [
+        {
+          "plan": "",
+          "scope": {
+            "type": "general"
+          },
+          "rate": 0.1,
+          "rawReward": "單筆刷卡金額：達十五萬元以上千分之十二；十萬元以上未滿十五萬元千分之十；五萬元以上未滿十萬元千分之七；三萬元以上未滿五萬元千分之五；一萬元以上未滿三萬元千分之四；三千元以上未滿一萬元千分之三；一千元以上未滿三千元千分之一",
+          "cap": null,
+          "conditions": [
+            "依單筆刷卡金額級距回饋，最低級距（一千元以上未滿三千元）千分之一",
+            "單筆未滿一千元原文未列回饋"
+          ],
+          "validFrom": null,
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "刷卡金額千分之一",
+            "validTo": "優惠至115年12月31日止",
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": "1/10"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "validTo 依「優惠至115年12月31日止」換算民國115年=2026年。",
+    "金卡級距依每月刷卡金額、鈦金卡級距依單筆刷卡金額，rate 取最低級距千分之一（照規則3）。鈦金卡單筆未滿一千元原文沒列回饋比例。",
+    "金卡「單筆消費五千元以上再加值回饋千分之二」照規則2寫成合計（最低級距0.1+0.2）；這條是否應收、基本級距如何搭配，是我的判斷，請比對時特別看。",
+    "原文排除預借現金、各項稅費款、規費、醫療費、學雜費、公共事業費用、分期付款交易等，非商家名單，未填 excludeMerchants。",
+    "原文未寫回饋上限，cap 填 null。"
+  ]
+}

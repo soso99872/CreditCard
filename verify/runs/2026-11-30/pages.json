@@ -1,0 +1,133 @@
+[
+ {
+  "n": 1,
+  "page": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/",
+  "snapshot": "verify/snapshots/1efff7680a32.txt",
+  "cardIds": [
+   "cathay-cube"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 2,
+  "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+  "snapshot": "verify/snapshots/92fbb70db0c8.txt",
+  "cardIds": [
+   "esun-kumamon"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 3,
+  "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+  "snapshot": "verify/snapshots/9d02de258ef7.txt",
+  "cardIds": [
+   "esun-unicard"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 4,
+  "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/pi-card",
+  "snapshot": "verify/snapshots/7f581040bb7e.txt",
+  "cardIds": [
+   "esun-pi-wallet"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 5,
+  "page": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/bonus_feedback_card/card_gourmet_bonus",
+  "snapshot": "verify/snapshots/fe8db90af883.txt",
+  "cardIds": [
+   "hncb-gourmet"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 6,
+  "page": "https://www.bankchb.com/frontend/mashup.jsp?funcId=62aed72f16",
+  "snapshot": "verify/snapshots/fbf3f5db262d.txt",
+  "cardIds": [
+   "chb-mygo"
+  ],
+  "why": "minor",
+  "extraPages": []
+ },
+ {
+  "n": 7,
+  "page": "https://www.bankchb.com/frontend/mashup.jsp?funcId=cdf27f7215",
+  "snapshot": "verify/snapshots/bd2299f9235b.txt",
+  "cardIds": [
+   "chb-myle"
+  ],
+  "why": "minor",
+  "extraPages": []
+ },
+ {
+  "n": 8,
+  "page": "https://www.bok.com.tw/card-rights-and-benefits-1",
+  "snapshot": "verify/snapshots/1b2eed6c8b2d.txt",
+  "cardIds": [
+   "bok-gold",
+   "bok-titanium"
+  ],
+  "why": "minor",
+  "extraPages": []
+ },
+ {
+  "n": 9,
+  "page": "https://www.landbank.com.tw/Bulletin/Detail/3c01a21b-e857-481a-afa5-adf800984a6f?code=C100",
+  "snapshot": "verify/snapshots/eb444509eda2.txt",
+  "cardIds": [
+   "landbank-icash"
+  ],
+  "why": "minor",
+  "extraPages": []
+ },
+ {
+  "n": 10,
+  "page": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/greenlife-easy-creditcard",
+  "snapshot": "verify/snapshots/88331648db8d.txt",
+  "cardIds": [
+   "tbb-greenlife-easy"
+  ],
+  "why": "minor",
+  "extraPages": []
+ },
+ {
+  "n": 11,
+  "page": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/titanium-creditcard",
+  "snapshot": "verify/snapshots/ce2eb59c8b1a.txt",
+  "cardIds": [
+   "tbb-titanium"
+  ],
+  "why": "minor",
+  "extraPages": []
+ },
+ {
+  "n": 12,
+  "page": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/infinite",
+  "snapshot": "verify/snapshots/740472bed959.txt",
+  "cardIds": [
+   "coop-infinite-diamond"
+  ],
+  "why": "minor",
+  "extraPages": []
+ },
+ {
+  "n": 13,
+  "page": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro",
+  "snapshot": "verify/snapshots/a712316569fb.txt",
+  "cardIds": [
+   "coop-ipass"
+  ],
+  "why": "minor",
+  "extraPages": []
+ }
+]

@@ -1,0 +1,134 @@
+{
+ "extractor": "A",
+ "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/pi-card",
+ "cards": [
+  {
+   "cardId": "esun-pi-wallet",
+   "rules": [
+    {
+     "plan": "",
+     "scope": {
+      "type": "general",
+      "excludeMerchants": [
+       "全聯"
+      ]
+     },
+     "rate": 0.3,
+     "rawReward": "0.3% P幣回饋無上限(未申辦帳單e化)",
+     "cap": null,
+     "conditions": [
+      "需註冊並綁定Pi拍錢包App",
+      "一般消費不含特店分期、歐盟實體交易、繳稅費、四大超商及綁定行動支付於本行公告之非一般消費通路"
+     ],
+     "validFrom": "2026-09-01",
+     "validTo": "2027-02-28",
+     "evidence": {
+      "rate": "(需申請帳單e化，未申辦帳單e化者享0.3% P幣回饋無上限，正附卡分開計算)",
+      "validTo": "活動期間：2026/9/1～2027/2/28",
+      "validFrom": "活動期間：2026/9/1～2027/2/28",
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "general",
+      "excludeMerchants": [
+       "全聯"
+      ]
+     },
+     "rate": 1,
+     "rawReward": "1%P幣無上限",
+     "cap": null,
+     "conditions": [
+      "需申請帳單e化",
+      "需註冊並綁定Pi拍錢包App",
+      "一般消費不含特店分期、歐盟實體交易、繳稅費、四大超商及綁定行動支付於本行公告之非一般消費通路"
+     ],
+     "validFrom": "2026-09-01",
+     "validTo": "2027-02-28",
+     "evidence": {
+      "rate": "1%P幣無上限",
+      "validTo": "活動期間：2026/9/1～2027/2/28",
+      "validFrom": "活動期間：2026/9/1～2027/2/28",
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "general",
+      "excludeMerchants": [
+       "全聯"
+      ]
+     },
+     "rate": 1.8,
+     "rawReward": "每月國內外一般消費累積滿10,000~29,999元加碼0.8%P幣，最高1.8% P幣；每月國內外一般消費累積滿30,000元(含)以上加碼2%P幣，最高3% P幣(每月每歸戶上限3,000 P幣)",
+     "cap": {
+      "amount": 3000,
+      "unit": "point",
+      "period": "month"
+     },
+     "conditions": [
+      "需登錄",
+      "每月國內外一般消費累積滿10,000元",
+      "需申請帳單e化",
+      "需註冊並綁定Pi拍錢包App",
+      "一般消費不含特店分期、歐盟實體交易、繳稅費、四大超商及綁定行動支付於本行公告之非一般消費通路"
+     ],
+     "validFrom": "2026-09-01",
+     "validTo": "2027-02-28",
+     "evidence": {
+      "rate": "加碼0.8%P幣，最高1.8% P幣",
+      "validTo": "活動期間：2026/9/1～2027/2/28",
+      "validFrom": "活動期間：2026/9/1～2027/2/28",
+      "cap": "(每月每歸戶上限3,000 P幣)",
+      "base": "1%P幣無上限"
+     },
+     "rateFormula": "1+0.8"
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "mobile-payment"
+      ]
+     },
+     "rate": 5,
+     "rawReward": "最高5% P幣回饋(含基本回饋1% P幣)",
+     "cap": {
+      "amount": 300,
+      "unit": "point",
+      "period": "month"
+     },
+     "conditions": [
+      "需綁定Pi拍錢包App並於Pi拍錢包通路消費",
+      "單筆滿499元",
+      "需登錄",
+      "需申辦玉山銀行台幣帳戶自動扣款"
+     ],
+     "validFrom": "2026-09-01",
+     "validTo": "2027-02-28",
+     "evidence": {
+      "rate": "活動期間持玉山Pi拍錢包信用卡綁定Pi 拍錢包APP於 Pi拍錢包通路一般消費單筆滿499元，登錄並申辦玉山銀行台幣帳戶自動扣款享最高5% P幣回饋(含基本回饋1% P幣)。",
+      "validTo": "活動期間：2026/9/1～2027/2/28",
+      "validFrom": "活動期間：2026/9/1～2027/2/28",
+      "cap": "※ 每月每歸戶上限300 P幣。"
+     },
+     "rateFormula": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "P幣 1 P幣=1元（原文），回饋率照原文百分比填。",
+  "一般消費加碼是級距（滿1萬加碼0.8%、滿3萬加碼2%），照規則 3 取最低級距 1+0.8，rawReward 寫完整級距。",
+  "Pi拍錢包加碼原文寫「最高享5% P幣回饋(含基本回饋1% P幣)」而非「加碼N%」，照抄 5、rateFormula null；Pi拍錢包是通用支付工具，用 mobile-payment。",
+  "一般消費排除：原文明列「全聯」填 excludeMerchants；其餘寫進 conditions。FAQ 另寫便利商店、連鎖速食店不計P幣，未逐一列商家。",
+  "未收：新戶最高10%（新戶限定，2026/12/1起）、申辦自扣加碼5%（新申辦者限定）、保費1.2%（國內任一壽險公司，無對應類別或商家）、Pi拍錢包指定通路與年菜預購（滿額固定P幣、預算額滿為止）、百萬刷手（限量）、秋楓冬雪（限量登錄）、Mastercard海外平台（外幣滿額固定回饋）、永續特店5%（無名單）、各項折扣。",
+  "快照內未發現要求抽取員做事的句子。"
+ ]
+}

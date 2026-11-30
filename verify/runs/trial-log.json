@@ -85,14 +85,43 @@
     "格式關卡另有商家對不上 merchants.json：中信 uniopen（21Plus/21風味館、康是美(含康是美網購eShop) 等）、富邦 momo（台灣Costco、TikTok、電視購物）、彰銀、企銀",
     "Actions 這次約 19 分鐘跑完，沒卡住"
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "pagesExtracted": 13,
+   "pagesPassed": 4,
+   "rulesPassed": 9,
+   "suspected": 0,
+   "countNote": "條數用保守算法：每頁取 A、B、C 裡寫得最少的那份（京城金卡＋鈦金 3、合庫無限金鑽 2、合庫 iPASS 4；A/B/C 三份條數都一樣）。土銀 icash 11/05 已計入，這次重驗通過、C 一致，不重複計算",
+   "reverified": {
+    "pages": 1,
+    "rulesConservative": 1,
+    "note": "土銀 icash（minor 重抽）"
+   },
+   "passedPages": [
+    "https://www.bok.com.tw/card-rights-and-benefits-1",
+    "https://www.landbank.com.tw/Bulletin/Detail/3c01a21b-e857-481a-afa5-adf800984a6f?code=C100",
+    "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/infinite",
+    "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro"
+   ],
+   "notes": [
+    "抽取頁：changed 的官方卡片頁 5 頁（國泰 CUBE、玉山熊本熊、Unicard、Pi 拍錢包、華南美饌紅利）＋週一 minor 官方卡片頁 8 頁（彰銀 My購、My樂、京城、土銀 icash、企銀永續生活、企銀鈦金商旅、合庫無限金鑽、合庫 iPASS）。changed 裡 40 頁是第三方（creditcards.com.tw、rich01、money101、icard.ai），清單頁／首頁（玉山 intro、華南、兆豐、合庫首頁、彰銀 subarea、京城、樂天、土銀專區、企銀、合庫 overview）沒有卡片規則，未抽取",
+    "只差商家庫的 4 頁（A、B 數字一致或只有格式關卡沒過）：彰銀 My購「YouTube Premium & YouTube Music」、彰銀 My樂 etoro/viagogo 等、企銀永續 LA ONE 系列、玉山熊本熊 JR鐵路公司/日本MITSUI",
+    "國泰 CUBE：A 54 條、B 57 條；秋日遊今天到期、JCB冬日遊 12/01 起，商家名黏在一起拆法不同；玩數位、樂饗購、趣旅行快照裡只有通路沒有回饋率（兩位都沒寫）",
+    "玉山三頁：B 收了「申辦自動扣繳＋登錄，新增一般消費加碼5%（上限250元）」，A 當新申辦限定沒收；EXTRACT.md 沒寫這類要不要收",
+    "華南美饌：A、B 一致，但原文關卡擋：1.5 倍出現在表格、上限原文寫「1萬點」，gates 認不得「萬」",
+    "企銀鈦金：美英日韓「超過8,000元之金額，額外加碼3%」A 照第 3 條取 2%、B 照第 2 條寫 5%；生日禮遇上限期間 A campaign、B month；推薦比對：台灣高鐵第一名會從企銀永續 8.5% 變企銀鈦金 9.1%",
+    "C 跟 A 在通過的 4 頁完全一致，疑似錯誤 0",
+    "Actions 約 19 分鐘跑完；台灣電腦快照今天 10:38 有更新"
+   ]
   }
  ],
  "total": {
-  "rulesPassed": 39,
+  "rulesPassed": 48,
   "suspected": 3,
   "confirmedErrors": 0,
   "targetForLive": 50,
-  "remaining": 11,
-  "lastRun": "2026-11-23"
+  "remaining": 2,
+  "lastRun": "2026-11-30"
  }
 }

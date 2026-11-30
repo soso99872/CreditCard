@@ -1,0 +1,111 @@
+{
+ "extractor": "B",
+ "page": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro",
+ "cards": [
+  {
+   "cardId": "coop-ipass",
+   "rules": [
+    {
+     "plan": "",
+     "scope": {
+      "type": "general"
+     },
+     "rate": 1,
+     "rawReward": "國內一般消費享1%現金回饋",
+     "cap": null,
+     "conditions": [
+      "國內消費"
+     ],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "國內一般消費享1%現金回饋",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "overseas"
+      ]
+     },
+     "rate": 1,
+     "rawReward": "國外一般消費享1%現金回饋",
+     "cap": null,
+     "conditions": [],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "國外一般消費享1%現金回饋",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "japan"
+      ]
+     },
+     "rate": 3,
+     "rawReward": "日本一般消費1%＋加碼2%現金回饋",
+     "cap": null,
+     "conditions": [],
+     "validFrom": "2026-07-01",
+     "validTo": "2026-12-31",
+     "evidence": {
+      "rate": "日本一般消費享加碼2%現金回饋",
+      "validTo": "2026/7/1~2026/12/31加碼回饋",
+      "validFrom": "2026/7/1~2026/12/31加碼回饋",
+      "cap": null,
+      "base": "國外一般消費享1%現金回饋"
+     },
+     "rateFormula": "1+2"
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "overseas"
+      ],
+      "excludeRegions": [
+       "japan"
+      ]
+     },
+     "rate": 2,
+     "rawReward": "其他國家一般消費1%＋加碼1%現金回饋",
+     "cap": null,
+     "conditions": [
+      "日本以外國家"
+     ],
+     "validFrom": "2026-07-01",
+     "validTo": "2026-12-31",
+     "evidence": {
+      "rate": "其他國家一般消費享加碼1%現金回饋",
+      "validTo": "2026/7/1~2026/12/31加碼回饋",
+      "validFrom": "2026/7/1~2026/12/31加碼回饋",
+      "cap": null,
+      "base": "國外一般消費享1%現金回饋"
+     },
+     "rateFormula": "1+1"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "國內、國外一般消費1%原文未寫期間與上限，validFrom/validTo、cap 填 null。",
+  "日本／其他國家加碼原文沒有寫上限。",
+  "全新卡戶加碼1%、數位申辦加碼1%（限2026/7/1~2026/12/31期間核卡／申請者，核卡後三個月，月上限各100元）屬新戶／新申辦限定，不收。",
+  "頁首『國內最高3%回饋』是新戶加碼疊加後的最高值，未另寫規則。"
+ ]
+}
