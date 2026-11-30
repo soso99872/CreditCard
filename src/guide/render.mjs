@@ -25,6 +25,8 @@ export const leadText = (onlyDirect) =>
 
 const dot = (r) => `<span class="card-dot" style="--c: ${esc(r.color)}" aria-hidden="true"></span>`;
 const flag = (r) => (r.group === "gated" ? ` <em class="row-flag">有條件</em> <span class="row-need">${esc(r.need)}</span>` : "");
+// 上限跟首頁同一句（capText）；「無上限」不寫，免得多一行沒用的字
+const cap = (r) => (r.capText && r.capText !== "無上限" ? r.capText : "");
 const gain = (r) => (r.gain ? esc(r.gain) + (r.capped ? ` <span class="gain-cap">已達上限</span>` : "") : "");
 
 function notes(list) {
@@ -41,7 +43,7 @@ function answer(top, m) {
 <p class="answer-name">${dot(top)}<span>${esc(top.cardName)}</span></p>
 <p class="guide-rate"><span class="guide-rate-num num">${esc(top.rateText)}</span>${top.unit ? `<span class="guide-unit">${esc(top.unit)}</span>` : ""}</p>
 ${top.gain ? `<p class="answer-gain num"><span>刷 NT$${fmt.format(m.amount)}</span> <span>${gain(top)}</span></p>` : ""}
-<p class="answer-meta">${esc(top.bank)}・${until ? `活動到 ${until}` : "官方未寫結束日"}${flag(top)}</p>
+<p class="answer-meta">${esc(top.bank)}・${until ? `活動到 ${until}` : "官方未寫結束日"}${cap(top) ? `・${esc(cap(top))}` : ""}${flag(top)}</p>
 </div>
 <aside class="answer-notice" aria-labelledby="notice-head"><h2 class="notice-head" id="notice-head">要注意</h2>${notes(top.notes)}</aside>
 </section>`;
@@ -56,7 +58,7 @@ function row(r, rank, m) {
 <span class="row-amt num">${r.gain ? `<span class="sr-only">刷 NT$${fmt.format(m.amount)} </span>${gain(r)}` : ""}</span>
 <span class="row-until num">${until ? `<span class="until-label">活動到 </span>${until}` : "官方未寫結束日"}</span>
 <svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-</summary><div class="row-body"><p class="notice-title">要注意</p>${notes(r.notes)}</div></details></li>`;
+</summary><div class="row-body"><p class="notice-title">要注意</p>${cap(r) ? `<p class="cap-line">${esc(cap(r))}</p>` : ""}${notes(r.notes)}</div></details></li>`;
 }
 
 /** 會隨開關變的部分：第 1 名答案＋其他選擇比較表；這組沒卡時改成一句說明，不留空白。 */
