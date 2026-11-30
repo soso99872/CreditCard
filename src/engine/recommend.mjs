@@ -22,6 +22,7 @@ export const CATEGORY_PICK_QUERY = "◎";
  *   conditions: string[],
  *   sourceUrl: string,
  *   checkedAt: string,
+ *   validTo: string | null, // 規則結束日，未載明為 null
  *   sourceType: "official" | "third-party",
  *   sourcePublishedAt: string | null, // 第三方來源的文章日期
  *   secondSourceUrl: string | null,
@@ -186,6 +187,7 @@ export function recommend({
       conditions: rule.conditions || [],
       sourceUrl: rule.sourceUrl,
       checkedAt: rule.checkedAt,
+      validTo: rule.validTo ?? null,
       sourceType: rule.sourceType ?? "official",
       sourcePublishedAt: rule.sourcePublishedAt ?? null,
       secondSourceUrl: rule.secondSourceUrl ?? null,
