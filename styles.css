@@ -553,6 +553,19 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
+/* 商家攻略：是連到另一頁的連結，不是查詢，尾巴加箭頭 */
+.quick-chip--guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.quick-chip--guide::after {
+  content: "→";
+  color: var(--text-3);
+}
+
 /* 最近查詢：凹下去的底＋時鐘小圖示，跟下面「常用」的浮起白底分得開（瞇眼看也分得出兩排不同） */
 .quick-chip--recent {
   display: inline-flex;
