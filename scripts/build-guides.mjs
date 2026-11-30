@@ -1,13 +1,13 @@
-// 產生商家攻略靜態頁：對 data/guides.json 每個商家，用 today 建 model、寫 <out>/guide/<merchantId>/index.html，並複製 guide.css。
+// 產生商家攻略靜態頁：對 data/guides.json 每個商家，用 today 建 model、寫 <out>/guide/<merchantId>/index.html與 sitemap.xml。
 // 瀏覽器打開後 src/guide/guide.mjs 會再用使用者當天日期重算一次；這裡的內容是給搜尋引擎與 JS 載入失敗時看的。
-// 用法：node scripts/build-guides.mjs [--today=YYYY-MM-DD] [--out=dist]（先跑 build-public.mjs，它會清空 dist/）
+// 用法：node scripts/build-guides.mjs [--today=YYYY-MM-DD] [--out=dist]（guide.css 由 build-public.mjs 複製；它跑完會自動呼叫本檔）
 import assert from "node:assert/strict";
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadAllData } from "../src/engine/index.mjs";
 import { buildGuideModel } from "../src/guide/model.mjs";
-import { esc, renderGuidePage, shortName } from "../src/guide/render.mjs";
+import { SITE, esc, renderGuidePage, shortName } from "../src/guide/render.mjs";
 import { localToday } from "../src/ui/date.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -31,4 +31,6 @@ for (const { merchantId } of guides) {
   await writeFile(join(dir, "index.html"), html);
   console.log(`guide/${merchantId}/：${model.direct.length} 張無腦刷、${model.all.length} 張全部（${today}）`);
 }
-await copyFile(join(root, "guide.css"), join(out, "guide.css"));
+const urls = [`${SITE}/`, ...guides.map((g) => `${SITE}/guide/${g.merchantId}/`)];
+const locs = urls.map((u) => `<url><loc>${u}</loc></url>`).join("\n");
+await writeFile(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locs}\n</urlset>\n`);

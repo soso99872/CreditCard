@@ -109,3 +109,21 @@ describe("src/ui/query-params.mjs — isDraftMode（?draft=1 開啟草稿資料�
     assert.equal(isDraftMode("?data=preview&draft=0"), false);
   });
 });
+
+import { parseInitialQuery } from "../src/ui/query-params.mjs";
+
+describe("src/ui/query-params.mjs — parseInitialQuery（?q=）", () => {
+  test("帶入商家名並 trim", () => {
+    assert.equal(parseInitialQuery("?q=%E8%9D%A6%E7%9A%AE"), "蝦皮");
+    assert.equal(parseInitialQuery("?q=%20%E8%9D%A6%E7%9A%AE%20"), "蝦皮");
+  });
+  test("沒有、空白、undefined 回 null", () => {
+    assert.equal(parseInitialQuery(""), null);
+    assert.equal(parseInitialQuery(undefined), null);
+    assert.equal(parseInitialQuery("?q=%20%20"), null);
+  });
+  test("超過 40 字截斷，不影響 ?data= ?draft=", () => {
+    assert.equal(parseInitialQuery("?q=" + "a".repeat(100)).length, 40);
+    assert.equal(parseInitialQuery("?data=x&draft=1&q=abc"), "abc");
+  });
+});

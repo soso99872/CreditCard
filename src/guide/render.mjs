@@ -2,7 +2,7 @@
 // 建置時（scripts/build-guides.mjs）與瀏覽器（guide.mjs 重算後重畫）共用同一份，所有資料都經 esc()。
 // 元件沿用首頁 styles.css 的 class（答案、要注意、比較表、開關），版面在 guide.css。
 
-const SITE = "https://creditcardpick.pages.dev";
+export const SITE = "https://creditcardpick.pages.dev";
 const KIND = { 可選: "optional", 會變少: "downgrade", 不含: "exclude" }; // 空心標籤；其餘＝必須（實心）
 const fmt = new Intl.NumberFormat("en-US");
 

@@ -9,7 +9,7 @@
 import { normalize, loadAllData, recommend, CATEGORY_PICK_QUERY } from "../engine/index.mjs";
 import { localToday } from "./date.mjs";
 import { getSafeLocalStorage, loadMyCardIds, addMyCardId, removeMyCardId, loadOnlyDirect, saveOnlyDirect } from "./storage.mjs";
-import { resolveDataBaseUrl, isDraftMode } from "./query-params.mjs";
+import { resolveDataBaseUrl, isDraftMode, parseInitialQuery } from "./query-params.mjs";
 import {
   SCOPE,
   defaultScope,
@@ -996,6 +996,12 @@ async function loadData() {
     state.loadError = "資料載入失敗，請重新整理。";
   }
   render();
+  // ?q=<商家名>：帶進查詢框並走一般打字查詢的路徑
+  const q = state.data && parseInitialQuery(window.location.search);
+  if (q) {
+    els.queryInput.value = q;
+    els.queryInput.dispatchEvent(new Event("input"));
+  }
 }
 
 function bootstrap() {

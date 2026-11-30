@@ -49,3 +49,9 @@ export function isDraftMode(search) {
   const params = new URLSearchParams(search || "");
   return params.get("draft") === "1";
 }
+
+/** 首頁 `?q=<商家名>`（攻略頁頁尾按鈕用）：trim 後最多 40 字，空值回 null。 */
+export function parseInitialQuery(search) {
+  const q = new URLSearchParams(search || "").get("q")?.trim().slice(0, 40);
+  return q || null;
+}
