@@ -148,6 +148,20 @@ T12-2b（2026-10-15）：老闆改選**風格提案 D「錢包」**（`design-pr
 - 對話框遮罩：`--scrim`（`rgba(27,27,26,.32)`），「我的卡片」與附近商家共用。
 - 動畫：只有按鈕、清單項目的 150ms 回饋；地圖縮放動畫在 `prefers-reduced-motion` 下關閉。
 
+### 商家攻略頁（sprint 011 T03，方向 A）
+
+`/guide/<merchantId>/`（建置時 `scripts/build-guides.mjs` 產靜態頁，瀏覽器 `src/guide/guide.mjs` 用當天日期重算重畫；畫面字串由 `src/guide/render.mjs` 產生，資料一律 `esc()`）。樣式：元件沿用 `styles.css`（`.answer-*`、`.notice-list`、`.kind-tag`、`.rest`／`.stack`、`.switch`、`.btn`、`.best-tag`），攻略頁自己的版面在 `guide.css`（分檔，不動首頁）。
+
+| 元件 | class | 長相與用法 |
+|---|---|---|
+| 容器 | `.guide` | 最大 1120px；內距 16（手機）／24（≥ 768）／32（≥ 960）；頁首 `.guide-head`「刷哪張」連回首頁＋右側 `.guide-updated`「資料更新：YYYY-MM-DD」（`--text-3` caption，不加過時提醒） |
+| 標題區 | `.guide-intro`、`.guide-title`、`.guide-lead` | h1「{商家}刷哪張？」`--fs-title`；下一行一句說明目前清單含哪些卡（跟開關連動，`aria-live`）；`.switch`「只看無腦刷」放這裡（≥ 768 靠右），因為它同時換第 1 名與比較表，切了結果就在正下方。資料載入前／失敗時開關停用，只淡化軌道 |
+| 第 1 名 | `.guide .answer-main`、`.guide-rate`、`.guide-rate-num`、`.guide-unit` | 白卡（`--surface`＋`--shadow-surface`、16px 圓角）：「最划算」→ 卡名（`--fs-h2`，≥ 960 `--fs-title`）→ 回饋率 `--fs-display`／`--brand`（全頁最大的數字）＋單位 `--fs-h3` → 試算「刷 NT$3,000 回饋約 …」（`.answer-gain`，`--fs-body`／`--gain`）→ 銀行・「活動到 M/D」或「官方未寫結束日」（跨年寫年份）。≥ 960 跟要注意白卡左右 1.1fr／1fr。要注意沒有條目時寫 `.guide-none`「沒有額外條件，直接刷就有。」 |
+| 比較表 | `.guide .rest`、`.row-until`、`.until-label` | 欄位：名次｜卡片｜回饋率｜刷 NT$3,000｜活動到｜箭頭（不放上限欄）。手機三行：卡名＋回饋率、試算、活動到（caption）；≥ 768 一列，表頭寫「活動到」，日期前的「活動到」只給螢幕閱讀器 |
+| 試算入口 | `.guide-cta` | 白卡一句「金額不是 NT$3,000？…」＋`.btn`「在刷哪張試算我的金額」連 `/?q={商家}`；≥ 768 文字左、按鈕右 |
+| 沒卡 | `.guide-empty` | 這組沒卡時取代答案與比較表的白卡說明，不留空白 |
+| 頁尾 | `.guide-foot` | 一行「實際回饋以銀行公告為準。」（`--text-3` caption） |
+
 ### 卡面圖（下一期，維持原規格）
 
 sprint 012 T08 起第 1 名不再畫卡面，只用卡名大字＋銀行色條；之後要放真的卡面圖時，放在答案區卡名旁（不要再回到大色塊卡面）。規格：

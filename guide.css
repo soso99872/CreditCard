@@ -1,0 +1,287 @@
+/* 商家攻略頁（sprint 011 T03，方向 A：結論卡＋要注意＋滿寬比較表）。
+   元件（答案、要注意、比較表、開關、按鈕）沿用 styles.css，這裡只放攻略頁自己的版面與欄位；
+   分檔是為了不動首頁樣式，攻略頁改壞也碰不到首頁。變數全用 styles.css :root（DESIGN.md 第 2、3 節）。 */
+
+.guide {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guide-head .brand-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.guide-updated {
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+.guide-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 標題、說明、開關：開關放在答案上面，因為它同時換掉第 1 名與比較表，切了結果就在正下方 */
+.guide-intro {
+  display: grid;
+  gap: 4px 32px;
+}
+
+.guide-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.guide-lead {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.guide-intro .switch {
+  margin-top: 4px;
+}
+
+/* 停用＝資料還在載入（或載入失敗、保留建置時的內容）：只淡化軌道，文字維持可讀 */
+.switch:has(input:disabled) {
+  cursor: progress;
+}
+
+.switch:has(input:disabled) .switch-track {
+  opacity: 0.45;
+}
+
+.guide-result {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* 第 1 名：白卡，回饋率是全頁最大的數字（品牌色），試算一行綠字 */
+.guide .answer {
+  gap: 12px;
+}
+
+.guide .answer-main {
+  display: grid;
+  align-content: start;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.guide .answer-kicker {
+  margin: 0;
+}
+
+.guide .answer-name {
+  margin-top: 10px;
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+
+.guide-rate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  margin: 12px 0 0;
+}
+
+.guide-rate-num {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--brand);
+}
+
+.guide-unit {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}
+
+.guide .answer-gain {
+  margin-top: 6px;
+  font-size: var(--fs-body);
+}
+
+.guide .answer-meta {
+  margin-top: 6px;
+}
+
+.guide .answer-notice {
+  padding: 20px;
+}
+
+.guide .notice-list li {
+  column-gap: 4px;
+}
+
+.guide-none,
+.guide-empty {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.guide-empty {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+  color: var(--text);
+}
+
+/* 比較表欄位：名次｜卡片｜回饋率｜試算｜活動到｜箭頭。手機收成三行：卡名＋回饋率、試算、活動到 */
+.guide .rest {
+  --cols: 20px minmax(0, 1fr) auto 16px;
+}
+
+.guide .stack summary {
+  grid-template-areas:
+    "rank card rate chev"
+    "rank amt amt chev"
+    "rank until until chev";
+}
+
+.row-until {
+  grid-area: until;
+  margin-left: 20px;
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+.guide-cta {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.guide-cta p {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.guide-cta .btn {
+  justify-self: start;
+  min-height: 48px;
+  padding: 0 24px;
+  text-decoration: none;
+}
+
+.guide-foot {
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+@media (min-width: 768px) {
+  .guide {
+    padding: 8px 24px 48px;
+  }
+
+  .guide-intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .guide-intro .switch {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+
+  .guide .rest {
+    --cols: 24px minmax(0, 1fr) 64px 208px 80px 16px; /* 平板：試算 208 放得下「回饋約 69 現金點（約 NT$69）」，卡名欄留到 260 以上不斷字 */
+  }
+
+  .guide .stack summary,
+  .guide .rest .rest-cols {
+    grid-template-areas: "rank card rate amt until chev";
+    column-gap: 12px;
+  }
+
+  .guide .rest-cols span:nth-child(5) {
+    display: block;
+    grid-area: until;
+    justify-self: start;
+  }
+
+  .row-until {
+    margin-left: 0;
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+
+  /* 欄名已寫「活動到」，畫面只露日期；螢幕閱讀器仍讀完整一句 */
+  .until-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .guide-cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 20px 28px;
+  }
+}
+
+@media (min-width: 960px) {
+  .guide {
+    padding: 8px 32px 64px;
+    gap: 20px;
+  }
+
+  .guide-main {
+    gap: 32px;
+  }
+
+  .guide .answer {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: stretch;
+  }
+
+  .guide .answer-main,
+  .guide .answer-notice {
+    padding: 28px 32px;
+  }
+
+  .guide .answer-name {
+    font-size: var(--fs-title);
+  }
+
+  .guide .rest {
+    --cols: 40px minmax(0, 1fr) 96px 300px 140px 16px;
+  }
+
+  .guide .stack summary,
+  .guide .rest .rest-cols {
+    column-gap: 16px;
+  }
+}
