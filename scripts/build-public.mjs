@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
 
-const rootFiles = ["index.html", "styles.css", "guide.css", "nav.css"];
+const rootFiles = ["index.html", "styles.css", "guide.css", "nav.css", "mycards.css", "my-cards/index.html"];
 // 整個資料夾複製，但只收這些副檔名
 const dirs = {
   src: [".mjs"],
@@ -22,6 +22,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 for (const f of rootFiles) {
   if (!existsSync(join(root, f))) throw new Error("找不到 " + f);
+  mkdirSync(dirname(join(out, f)), { recursive: true });
   cpSync(join(root, f), join(out, f));
 }
 for (const [d, exts] of Object.entries(dirs)) {

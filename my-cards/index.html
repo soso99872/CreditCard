@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant" style="color-scheme: light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>我的卡｜刷哪張</title>
+    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#f2f1ee" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/nav.css" />
+    <link rel="stylesheet" href="/mycards.css" />
+    <script type="module" src="/src/mycards/page.mjs"></script>
+  </head>
+  <body>
+    <main class="app mycards">
+      <header class="app-header site-nav"><a class="brand-name" href="/">刷哪張</a>
+        <nav class="site-nav-tabs" aria-label="主選單">
+          <a href="/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>找卡</a>
+          <a href="/guide/shopee/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>攻略</a>
+          <a href="/my-cards/" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>我的卡 <span id="toolbar-my-cards-count" class="badge num" hidden>0</span></a>
+        </nav>
+        <span id="checked-at" class="num" hidden></span>
+      </header>
+
+      <h1 class="page-title">我的卡</h1>
+      <p class="lede">選好你有哪幾張卡，就看得到每種點數怎麼用最划算，不用輸入任何數字。</p>
+      <p class="privacy">資料只存在你的瀏覽器，不用註冊、不上傳。</p>
+
+      <p id="loading-hint" class="hint" aria-live="polite">載入中…</p>
+      <p id="load-error" class="banner banner-error" role="alert" hidden></p>
+      <p id="storage-warn" class="banner banner-neutral" role="status" hidden>這個瀏覽器不能記住你加的卡，離開這頁就會清掉。</p>
+
+      <div id="page-body" class="page-body" hidden>
+        <section class="sec" aria-labelledby="h-cards">
+          <h2 id="h-cards">我有哪些卡</h2>
+          <div id="my-cards-empty" class="empty-box" hidden>
+            <p>還沒加卡。加了卡，這裡會列出每種點數的 1 點值、能怎麼用、能不能換哩程、什麼時候到期。找卡頁的「只看我的卡片」也會用這份清單。</p>
+            <button id="add-card-btn-empty" type="button" class="btn" aria-haspopup="dialog">加卡</button>
+          </div>
+          <div id="my-cards-has" hidden>
+            <ul id="my-cards-list" class="chip-list mycards-list"></ul>
+            <button id="add-card-btn" type="button" class="btn-small add-more" aria-haspopup="dialog">＋ 加卡</button>
+          </div>
+        </section>
+
+        <section id="point-rules-section" class="sec" aria-labelledby="h-pts" hidden>
+          <h2 id="h-pts">點數怎麼用</h2>
+          <p class="cap">依你加的卡自動列出。標「未經官方確認」的是還沒在官方頁找到原文的說法。</p>
+          <div id="point-rules" class="pr-grid"></div>
+        </section>
+      </div>
+
+      <p class="app-footer">回饋與點數規則以各銀行公告為準。</p>
+
+      <dialog id="add-card-dialog" class="my-cards-dialog" aria-labelledby="add-card-title">
+        <div class="dialog-header">
+          <h2 id="add-card-title">加卡</h2>
+          <button id="close-add-card-btn" type="button" class="icon-button" aria-label="關閉">×</button>
+        </div>
+        <div class="field">
+          <label for="card-search-input">搜尋銀行或卡名加入</label>
+          <input id="card-search-input" type="text" autocomplete="off" placeholder="例：國泰、CUBE" />
+        </div>
+        <ul id="card-search-results" class="search-results"></ul>
+      </dialog>
+    </main>
+  </body>
+</html>

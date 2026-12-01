@@ -1,0 +1,290 @@
+/* 「我的卡」頁（sprint 014 T03）。顏色、字級全用 styles.css 的 :root 變數（DESIGN.md 第 2、3 節）；
+   頁首用 nav.css，對話框、卡片清單、按鈕沿用 styles.css 原有元件。這份在 styles.css、nav.css 之後載入。 */
+.mycards .page-title {
+  margin: 0 0 -8px;
+  font-size: var(--fs-title);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.mycards .lede,
+.mycards .privacy {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.mycards .privacy {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mycards .page-body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.mycards .page-body[hidden],
+.mycards .page-body [hidden] {
+  display: none;
+}
+
+.mycards .sec {
+  display: grid;
+  gap: 12px;
+}
+
+.mycards .sec h2 {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}
+
+.mycards .cap {
+  margin: -6px 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* 空狀態：說明這頁能做什麼＋加卡按鈕 */
+.mycards .empty-box {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.mycards .empty-box p {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* 已加的卡：不要像對話框那樣限高捲動 */
+.mycards .mycards-list {
+  max-height: none;
+  overflow: visible;
+}
+
+.mycards #my-cards-has {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.mycards #my-cards-has .mycards-list {
+  justify-self: stretch;
+}
+
+/* 點數規則卡 */
+.pr-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.pr-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.pr-card h3 {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.pr-for,
+.pr-pending,
+.pr-help,
+.pr-src {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.pr-pending {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pr-help {
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+.pr-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.pr-row {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.pr-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.pr-label {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.pr-value {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pr-note {
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+.pr-tag {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--sunken);
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pr-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pr-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pr-src {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+/* 填機票價值自己算（只在畫面算，不存） */
+.pr-calc {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--sunken);
+}
+
+.pr-calc h4 {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.pr-calc .pr-help {
+  color: var(--text-2);
+}
+
+.pr-calc-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.pr-calc select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+  font: inherit;
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+
+.pr-calc input:focus-visible,
+.pr-calc select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pr-result {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text);
+}
+
+@media (min-width: 768px) {
+  .pr-row {
+    grid-template-columns: 9em 1fr;
+    column-gap: 12px;
+  }
+
+  .pr-row .pr-note {
+    grid-column: 2;
+  }
+
+  .pr-calc-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .pr-grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+
+  .mycards #my-cards-has .mycards-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pr-calc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 手機點按不等雙擊縮放判定（ui-guidelines §3） */
+.mycards button,
+.my-cards-dialog button,
+.pr-link {
+  touch-action: manipulation;
+}
