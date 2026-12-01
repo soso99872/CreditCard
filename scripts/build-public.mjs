@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
 
-const rootFiles = ["index.html", "styles.css", "guide.css"];
+const rootFiles = ["index.html", "styles.css", "guide.css", "nav.css"];
 // 整個資料夾複製，但只收這些副檔名
 const dirs = {
   src: [".mjs"],

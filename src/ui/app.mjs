@@ -106,7 +106,6 @@ function cacheEls() {
   els.merchantSuggestions = document.getElementById("merchant-suggestions");
   els.amountInput = document.getElementById("amount-input");
   els.scopeRadios = Array.from(document.querySelectorAll('input[name="scope"]'));
-  els.openMyCardsBtn = document.getElementById("open-my-cards-btn");
   els.toolbarMyCardsCount = document.getElementById("toolbar-my-cards-count");
   els.matchHint = document.getElementById("match-hint");
   els.categoryQuickPicker = document.getElementById("category-quick-picker");
@@ -588,6 +587,7 @@ function renderMyCards() {
   const visibleIds = currentVisibleMyCardIds();
   els.myCardsCount.textContent = String(visibleIds.length);
   els.toolbarMyCardsCount.textContent = String(visibleIds.length);
+  els.toolbarMyCardsCount.hidden = visibleIds.length === 0; // 導覽「我的卡」旁的張數徽章，沒卡就不顯示
   els.myCardsList.replaceChildren();
 
   for (const cardId of visibleIds) {
@@ -647,7 +647,6 @@ function showLoadError(message) {
   els.checkingBanner.hidden = true;
   els.queryForm.hidden = true;
   els.queryTools.hidden = true;
-  els.openMyCardsBtn.hidden = true;
   els.emptyMyCards.hidden = true;
   els.categoryQuickPicker.hidden = true;
   hideTopAndRest();
@@ -666,7 +665,6 @@ function render() {
   els.loadError.hidden = true;
   els.queryForm.hidden = false;
   els.queryTools.hidden = false;
-  els.openMyCardsBtn.hidden = false;
   els.draftBanner.hidden = !state.draftMode;
 
   // 零張 verified 卡時（例如 preview 資料還在逐批核對），不要顯示開發者用的錯誤文案，
@@ -963,10 +961,6 @@ function wireEvents() {
   els.addCardShortcutBtn.addEventListener("click", () => {
     els.myCardsDialog.showModal();
     els.cardSearchInput.focus();
-  });
-
-  els.openMyCardsBtn.addEventListener("click", () => {
-    els.myCardsDialog.showModal();
   });
 
   els.closeMyCardsBtn.addEventListener("click", () => {

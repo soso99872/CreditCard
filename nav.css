@@ -1,0 +1,163 @@
+/* 共用頁首導覽（sprint 014 T01，方向 N1）：三個入口「找卡／攻略／我的卡」。
+   手機：品牌＋核對日一列、下面一條三等分分頁；電腦（≥1024）：一條細長橫列，品牌靠左、純文字導覽置中、核對日小標籤靠右。
+   顏色、字級全用 styles.css 的 :root 變數（DESIGN.md 第 2、3 節）。這份在 styles.css 之後載入，覆蓋舊頁首的排法。 */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.site-nav .brand-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.site-nav .brand-name:focus-visible,
+.site-nav-tabs a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* 資料核對日：沿用 app.mjs 的 #checked-at，改成小膠囊 */
+.site-nav #checked-at {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface, 0 0 0 1px var(--hairline));
+}
+
+.site-nav-tabs {
+  order: 3;
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--sunken);
+}
+
+.site-nav-tabs a {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav-tabs a[aria-current="page"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-surface, 0 0 0 1px var(--hairline));
+}
+
+.site-nav .ico {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-nav .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-nav .badge[hidden] {
+  display: none;
+}
+
+/* 電腦版：細長橫列。左中右三格（中間導覽真的置中），純文字連結，目前頁用字重加底線 */
+@media (min-width: 1024px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0 24px;
+    min-height: 60px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .site-nav .brand-name {
+    justify-self: start;
+  }
+
+  .site-nav #checked-at {
+    justify-self: end;
+  }
+
+  .site-nav-tabs {
+    order: 0;
+    width: auto;
+    gap: 8px;
+    padding: 0;
+    background: none;
+  }
+
+  .site-nav-tabs a {
+    flex: none;
+    padding: 0 14px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  .site-nav-tabs a:hover {
+    color: var(--text);
+  }
+
+  .site-nav-tabs a[aria-current="page"] {
+    background: none;
+    box-shadow: inset 0 -2px 0 var(--text);
+    border-radius: 0;
+  }
+
+  .site-nav .ico {
+    display: none;
+  }
+}
+
+/* 查詢後 ≥1200：舊版把品牌、搜尋、工具、我的卡片併成一列（頁首用 display: contents）；
+   現在頁首自己佔一整列，搜尋與工具移到第二列 */
+@media (min-width: 1200px) {
+  .app.is-searching {
+    grid-template-columns: minmax(240px, 1fr) auto;
+  }
+
+  .app.is-searching > .app-header {
+    display: grid;
+  }
+
+  .app.is-searching > .query {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .app.is-searching > .query-tools {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
