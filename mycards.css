@@ -268,10 +268,9 @@
 }
 
 @media (min-width: 960px) {
-  /* 規則卡長短差很多，兩欄會留大洞：改單欄、限寬置中 */
+  /* 規則卡長短差很多，兩欄會留大洞：改單欄、限寬靠左（和段標題左緣對齊） */
   .pr-grid {
     max-width: 760px;
-    margin-inline: auto;
   }
 
   .mycards #my-cards-has .mycards-list {
