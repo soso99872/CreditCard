@@ -1,36 +1,83 @@
-// sprint 011 T04：商家攻略頁渲染
+// sprint 014 T04：蝦皮省錢攻略頁渲染
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SITE, esc, renderGuidePage, renderResult } from "../src/guide/render.mjs";
+import { SITE, esc, mdText, renderGuidePage } from "../src/guide/render.mjs";
+import { buildSavingsModel } from "../src/guide/model.mjs";
 
-const base = { merchantId: "shopee", today: "2026-12-30", direct: [], all: [], amount: 1000 };
+const day = (name, start, end) => ({ name, start, end, dataDate: "2026-12-01", sourceUrl: "https://shopee.tw/blog/1212-sale/" });
+const DAYS = [day("雙 12 領券", "2026-11-14", "2026-12-12"), day("雙 12 返場", "2026-12-13", "2026-12-14")];
+const card = (cardName, group = "direct") => ({
+  cardName, group, need: "月刷滿 3 萬", gain: "回饋約 NT$146 等值現金積點",
+  notes: [{ tag: "必須", text: "需設定自動扣繳" }, { tag: "不含", text: "不含外送" }],
+});
+const base = { merchantId: "shopee", today: "2026-12-01", amount: 3000, updated: "2026-10-14", direct: [card("甲卡")], all: [card("乙卡")] };
+const page = (m = base, days = DAYS) => renderGuidePage(m, buildSavingsModel(days, m.today), { name: "蝦皮" });
 
 test("esc 跳脫五個特殊字元", () => {
   assert.equal(esc(`<a href="x">&'`), "&lt;a href=&quot;x&quot;&gt;&amp;&#39;");
 });
 
-test("沒卡時頁面仍可產生，title 與 canonical 正確、無空值", () => {
-  const html = renderGuidePage(base, { name: "蝦皮" });
-  assert.match(html, /<title>蝦皮刷哪張信用卡？2026 回饋整理｜刷哪張<\/title>/);
+test("mdText：同年省略年份，跨年補年份", () => {
+  assert.equal(mdText("2026-12-12", "2026-12-01"), "12/12");
+  assert.equal(mdText("2027-01-05", "2026-12-01"), "2027/1/5");
+});
+
+test("AC-01：四步依序出現，標題含券、蝦幣、刷、點數；頁首導覽目前頁是攻略", () => {
+  const html = page();
+  const titles = [...html.matchAll(/<h2 class="step-title">(.*?)<\/h2>/g)].map((m) => m[1]);
+  assert.equal(titles.length, 4);
+  ["券", "蝦幣", "刷", "點數"].forEach((k, i) => assert.ok(titles[i].includes(k), titles[i]));
+  assert.ok(html.includes('href="/guide/shopee/" aria-current="page"'));
+  assert.match(html, /<title>蝦皮怎麼省最多？領券、蝦幣、刷卡、點數四步｜刷哪張<\/title>/);
   assert.ok(html.includes(`<link rel="canonical" href="${SITE}/guide/shopee/">`));
   assert.doesNotMatch(html, /undefined|NaN|\[object /);
 });
 
-test("商家名含特殊字元會被跳脫，不會變成標籤", () => {
-  const html = renderGuidePage(base, { name: "<b>x</b>" });
-  assert.ok(!html.includes("<b>x</b>"));
-  assert.ok(html.includes("&lt;b&gt;"));
+test("AC-02：第 3 步只有一張卡＝direct 第 1 名，按鈕帶 ?q=蝦皮&amount=3000", () => {
+  const html = page();
+  assert.ok(html.includes("<b>甲卡</b>") && !html.includes("乙卡"));
+  assert.ok(html.includes("NT$3,000") && html.includes("回饋約 NT$146 等值現金積點"));
+  assert.ok(html.includes('href="/?q=%E8%9D%A6%E7%9A%AE&amp;amount=3000"'));
+  assert.ok(html.includes("需設定自動扣繳") && !html.includes("不含外送"), "只列必須條件");
 });
 
-test("跨年日期：title 年份跟著 today", () => {
-  assert.match(renderGuidePage({ ...base, today: "2027-01-02" }, { name: "蝦皮" }), /蝦皮刷哪張信用卡？2027 回饋整理/);
+test("direct 空：用 all 第 1 名並標「有條件」；都沒有：一句說明＋同一個按鈕", () => {
+  const gated = page({ ...base, direct: [], all: [card("乙卡", "gated")] });
+  assert.ok(gated.includes("<b>乙卡</b>") && gated.includes("有條件") && gated.includes("月刷滿 3 萬"));
+  const none = page({ ...base, direct: [], all: [] });
+  assert.ok(none.includes("目前沒有整理到蝦皮的刷卡回饋") && none.includes("看全部卡"));
 });
 
-test("上限跟首頁同一句：答案卡與展開的要注意都看得到，「無上限」不寫", () => {
-  const card = (cardName, capText) => ({ cardName, capText, bank: "某銀行", color: "#123456", rateText: "3%", unit: "現金", gain: "NT$30", notes: [], group: "direct", validTo: null });
-  const list = [card("甲卡", "每月加碼上限 888 點"), card("乙卡", "每期帳單加碼上限 200 元"), card("丙卡", "無上限")];
-  const html = renderResult({ ...base, direct: list, all: list }, true);
-  assert.match(html, /answer-meta">[^]*?每月加碼上限 888 點/);
-  assert.match(html, /<p class="cap-line">每期帳單加碼上限 200 元<\/p>/);
-  assert.doesNotMatch(html, /無上限/);
+test("AC-05：第 2 步每個數字旁有來源連結；1 蝦幣折 1 元標未經官方確認；頁面沒有 50%", () => {
+  const html = page();
+  const step2 = html.match(/<li class="step"><span class="step-n num" aria-hidden="true">2<\/span>[\s\S]*?<\/li><\/ul>/)[0];
+  const items = step2.match(/<li>[\s\S]*?<\/li>/g);
+  assert.equal(items.length, 4);
+  for (const li of items.slice(0, 3)) assert.ok(li.includes('href="https://shopee.tw/blog/how-to-use-shopeey/"'), li);
+  assert.match(items[3], /1 蝦幣折 1 元[\s\S]*未經官方確認/);
+  assert.doesNotMatch(html, /50%/);
+  for (const t of ["25%", "2,000 蝦幣", "七日無上限", "3 個月到期"]) assert.ok(step2.includes(t), t);
+});
+
+test("下一個省錢日與第 1 步：進行中寫「進行中・到」，還沒開始寫「還有 N 天」，全過期整塊不顯示", () => {
+  const ongoing = page();
+  assert.ok(ongoing.includes("進行中・到 12/12"));
+  assert.match(ongoing, /雙 12 領券：進行中・到 12\/12/);
+  const soon = page({ ...base, today: "2026-12-13" }, [day("下檔", "2026-12-20", "2026-12-25")]);
+  assert.ok(soon.includes("還有 7 天") && !soon.includes("進行中"));
+  const none = page({ ...base, today: "2026-12-15" });
+  assert.ok(!none.includes("下一個省錢日") && none.includes("近期沒有整理到的活動"));
+  assert.ok(none.includes("活動資料：2026-12-01 查蝦皮官方部落格，過期自動拿掉"));
+});
+
+test("近期清單每筆有名稱、起訖日、來源；頁尾與步驟 4 按鈕", () => {
+  const html = page();
+  assert.match(html, /<li><span class="day-name">雙 12 返場<\/span><span class="day-range num">12\/13～12\/14<\/span><a class="src" href="https:\/\/shopee\.tw\/blog\/1212-sale\/"/);
+  assert.ok(html.includes('href="/my-cards/#point-rules-section"'));
+  assert.ok(html.includes("疊加順序依蝦皮結帳頁實際顯示為準；刷卡回饋以銀行公告為準"));
+});
+
+test("資料欄位會被跳脫", () => {
+  const html = page(base, [day("<b>x</b>", "2026-12-01", "2026-12-02")]);
+  assert.ok(!html.includes("<b>x</b>") && html.includes("&lt;b&gt;"));
 });

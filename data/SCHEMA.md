@@ -11,6 +11,7 @@ data/
   merchants.json           商家庫與別名（T08 產出）
   category-keywords.json   類別關鍵字（T08 產出）
   point-rules.json         點數規則表（sprint 014 T02，我的卡頁用）
+  savings-days.json        蝦皮省錢日（sprint 014 T04，攻略頁用）
   index.json               銀行資料檔清單，供瀏覽器載入（T02 的 build-index.mjs 產生）
   banks/
     <銀行 id>.json         每家銀行一檔（T05～T07 產出）
@@ -233,3 +234,15 @@ data/
 - `miles.programs[]`：`points` 點換 `miles` 哩，`from`／`to` 是方案期間；`costPerMile` ＝ `pointValue.twd × points ÷ miles`（驗證會對），不知道或不顯示填 `null`。
 - `expiry.rule`（給第二期到期提醒用，可程式判斷）：`kind` 為 `per-batch`（每筆各自算，帶 `years`／`months`／`days`，`monthBased: true` 表示以月計、算到該月月底）、`all-at-once`（`days` 天、`from: "last-earn"` 從最後一次獲得起算，全部一起到期）或 `none`（不會到期）。
 - 資料裡沒有的單位（例：現金積點、OPENPOINT）由 `pointRuleCards` 輸出 `status: "pending"`「這種點數的用法還沒整理」。
+
+## `savings-days.json`（sprint 014 T04）
+
+蝦皮省錢攻略頁（`/guide/shopee/`）的近期省錢日。邏輯在 `src/guide/model.mjs` 的 `buildSavingsModel`；格式檢查在 `scripts/validate.mjs` 的 `validateSavingsDays`。
+
+```json
+[{ "name": "雙 12 領券", "start": "2026-11-14", "end": "2026-12-12", "dataDate": "2026-12-01", "sourceUrl": "https://shopee.tw/blog/1212-sale/", "note": "（可選）" }]
+```
+
+- `start`、`end`：YYYY-MM-DD，`start` ≤ `end`；單日活動兩個一樣。
+- `dataDate`：查官方頁的日期；`sourceUrl`：https 網址（官方頁）。
+- 過濾：`end` < 今天的不顯示（訖日當天仍顯示），建置時與瀏覽器各算一次。「下一個省錢日」＝還沒結束的第一筆（依 `start` 排）；名稱含「領券」且進行中的，會帶進第 1 步。

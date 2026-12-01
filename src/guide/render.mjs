@@ -1,118 +1,99 @@
-// 商家攻略頁畫面：純函式（不碰 DOM、fs），model（buildGuideModel 的結果）→ HTML 字串。
-// 建置時（scripts/build-guides.mjs）與瀏覽器（guide.mjs 重算後重畫）共用同一份，所有資料都經 esc()。
-// 元件沿用首頁 styles.css 的 class（答案、要注意、比較表、開關），版面在 guide.css。
+// 蝦皮省錢攻略頁畫面（sprint 014 T04）：純函式（不碰 DOM、fs），model → HTML 字串。
+// 建置時（scripts/build-guides.mjs）與瀏覽器（guide.mjs 用當天日期重算後重畫）共用同一份，所有資料都經 esc()。
+// 頁首用共用導覽 renderSiteNav；元件沿用 styles.css（.btn），版面在 guide.css。
+import { renderSiteNav } from "../ui/site-nav.mjs";
 
 export const SITE = "https://creditcardpick.pages.dev";
-const KIND = { 可選: "optional", 會變少: "downgrade", 不含: "exclude" }; // 空心標籤；其餘＝必須（實心）
+const SHOPEE_COIN_SOURCE = "https://shopee.tw/blog/how-to-use-shopeey/";
 const fmt = new Intl.NumberFormat("en-US");
 
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-/** 頁面上用的短名稱：「蝦皮購物」→ 別名第一個「蝦皮」（標題、按鈕的 ?q= 都用它）。 */
+/** 頁面上用的短名稱：「蝦皮購物」→ 別名第一個「蝦皮」（按鈕的 ?q= 用它）。 */
 export const shortName = (merchant) => merchant.aliases?.[0] || merchant.name;
 
-/** 「12/31」；跟 today 不同年寫「2027/7/31」；沒有結束日回傳 null。 */
-function untilDate(validTo, today) {
-  if (!validTo) return null;
-  const [y, m, d] = validTo.split("-").map(Number);
+/** 「12/31」；跟 today 不同年寫「2027/12/31」。 */
+export function mdText(date, today) {
+  const [y, m, d] = date.split("-").map(Number);
   return `${y === Number(today.slice(0, 4)) ? "" : `${y}/`}${m}/${d}`;
 }
 
-/** 開關上方那一句：說明現在這份清單包含哪些卡。 */
-export const leadText = (onlyDirect) =>
-  onlyDirect ? "只列不用切換方案、不用達門檻，直接刷就有的回饋。" : "也列出要切換方案、達到消費或資產門檻的卡，依實拿排序。";
+const range = (d, today) => (d.start === d.end ? mdText(d.start, today) : `${mdText(d.start, today)}～${mdText(d.end, today)}`);
+const src = (url, label = "來源") => `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`;
+const btn = (href, text) => `<a class="btn" href="${esc(href)}">${text}</a>`;
 
-const dot = (r) => `<span class="card-dot" style="--c: ${esc(r.color)}" aria-hidden="true"></span>`;
-const flag = (r) => (r.group === "gated" ? ` <em class="row-flag">有條件</em> <span class="row-need">${esc(r.need)}</span>` : "");
-// 上限跟首頁同一句（capText）；「無上限」不寫，免得多一行沒用的字
-const cap = (r) => (r.capText && r.capText !== "無上限" ? r.capText : "");
-const gain = (r) => (r.gain ? esc(r.gain) + (r.capped ? ` <span class="gain-cap">已達上限</span>` : "") : "");
-
-function notes(list) {
-  if (!list.length) return `<p class="guide-none">沒有額外條件，直接刷就有。</p>`;
-  const li = list.map((n) => `<li><span class="kind-tag" data-kind="${KIND[n.tag] || "required"}">${esc(n.tag)}</span><span>${esc(n.text)}</span></li>`);
-  return `<ul class="notice-list">${li.join("")}</ul>`;
-}
-
-function answer(top, m) {
-  const until = untilDate(top.validTo, m.today);
-  return `<section class="answer" aria-label="最划算">
-<div class="answer-main">
-<p class="answer-kicker"><span class="best-tag">最划算</span></p>
-<p class="answer-name">${dot(top)}<span>${esc(top.cardName)}</span></p>
-<p class="guide-rate"><span class="guide-rate-num num">${esc(top.rateText)}</span>${top.unit ? `<span class="guide-unit">${esc(top.unit)}</span>` : ""}</p>
-${top.gain ? `<p class="answer-gain num"><span>刷 NT$${fmt.format(m.amount)}</span> <span>${gain(top)}</span></p>` : ""}
-<p class="answer-meta">${esc(top.bank)}・${until ? `活動到 ${until}` : "官方未寫結束日"}${cap(top) ? `・${esc(cap(top))}` : ""}${flag(top)}</p>
-</div>
-<aside class="answer-notice" aria-labelledby="notice-head"><h2 class="notice-head" id="notice-head">要注意</h2>${notes(top.notes)}</aside>
+function nextBlock(next, today) {
+  if (!next) return "";
+  const when = next.ongoing ? `進行中・到 ${mdText(next.end, today)}` : `還有 ${next.daysToStart} 天`;
+  return `<section class="guide-next" aria-labelledby="next-h">
+<p class="next-label" id="next-h">下一個省錢日</p>
+<p class="next-name">${esc(next.name)}</p>
+<p class="next-when"><b>${when}</b><span class="num">${range(next, today)}</span></p>
 </section>`;
 }
 
-function row(r, rank, m) {
-  const until = untilDate(r.validTo, m.today);
-  return `<li style="--i: ${rank - 2}"><details><summary>
-<span class="row-rank num">${rank}</span>
-<span class="row-card">${dot(r)}<b>${esc(r.cardName)}</b><small>${esc(r.bank)}${flag(r)}</small></span>
-<span class="row-rate num">${esc(r.rateText)}${r.unit ? ` <small class="row-unit">${esc(r.unit)}</small>` : ""}</span>
-<span class="row-amt num">${r.gain ? `<span class="sr-only">刷 NT$${fmt.format(m.amount)} </span>${gain(r)}` : ""}</span>
-<span class="row-until num">${until ? `<span class="until-label">活動到 </span>${until}` : "官方未寫結束日"}</span>
-<svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-</summary><div class="row-body"><p class="notice-title">要注意</p>${cap(r) ? `<p class="cap-line">${esc(cap(r))}</p>` : ""}${notes(r.notes)}</div></details></li>`;
+function step(n, title, body) {
+  return `<li class="step"><span class="step-n num" aria-hidden="true">${n}</span><h2 class="step-title">${title}</h2><div class="step-body">${body}</div></li>`;
 }
 
-/** 會隨開關變的部分：第 1 名答案＋其他選擇比較表；這組沒卡時改成一句說明，不留空白。 */
-export function renderResult(m, onlyDirect) {
-  const list = onlyDirect ? m.direct : m.all;
-  if (!list.length) {
-    const why = onlyDirect && !m.allEmpty
-      ? "目前沒有直接刷就有的回饋，關掉「只看無腦刷」看要先達成條件的卡。"
-      : "目前沒有進行中的加碼，到刷哪張用你的金額試算一般消費回饋最高的卡。";
-    return `<p class="guide-empty">${why}</p>`;
+function step1(coupon, today) {
+  const live = coupon ? `<li><span>${esc(coupon.name)}：進行中・到 ${mdText(coupon.end, today)}</span>${src(coupon.sourceUrl, "蝦皮官方部落格")}</li>` : "";
+  return step(1, "先領平台券、免運券", `<p class="step-rule">結帳前，先把能領的券領起來。</p>
+<ul class="step-list">${live}<li><span>券能不能一起用，以結帳頁顯示為準。</span></li></ul>`);
+}
+
+function step2() {
+  const li = (t) => `<li><span>${t}</span>${src(SHOPEE_COIN_SOURCE)}</li>`;
+  return step(2, "再用蝦幣折抵", `<p class="step-rule">蝦幣當折扣用，但有上限。</p>
+<ul class="step-list">${li("單筆最多折訂單金額 25%")}${li("每 24 小時最多 2,000 蝦幣，七日無上限")}${li("3 個月到期、以月計，先扣最早拿到的")}<li><span>1 蝦幣折 1 元</span><em class="tag-unverified">未經官方確認</em></li></ul>`);
+}
+
+function step3(m, name) {
+  const top = m.direct[0] || m.all[0];
+  const more = btn(`/?q=${encodeURIComponent(name)}&amount=${m.amount}`, "看全部卡");
+  if (!top) {
+    return step(3, "剩下的刷這張卡", `<div class="pick"><p class="pick-text">目前沒有整理到${esc(name)}的刷卡回饋，到找卡頁用你的金額試算。</p>${more}</div>`);
   }
-  const rest = list.slice(1);
-  if (!rest.length) return answer(list[0], m);
-  const amount = `NT$${fmt.format(m.amount)}`;
-  return `${answer(list[0], m)}
-<section class="rest" aria-labelledby="rest-title">
-<h2 class="rest-title" id="rest-title">其他選擇<span class="num">${rest.length} 張・依刷 ${amount} 實拿排序</span></h2>
-<div class="rest-cols" aria-hidden="true"><span></span><span>卡片</span><span>回饋率</span><span class="num">刷 ${amount}</span><span>活動到</span></div>
-<ul class="stack is-in dealt">${rest.map((r, i) => row(r, i + 2, m)).join("")}</ul>
-</section>`;
+  const gated = top.group === "gated";
+  const needs = gated ? [{ tag: "有條件", text: top.need }] : top.notes.filter((n) => n.tag === "必須");
+  const list = needs.filter((n) => n.text).map((n) => `<li><span class="kind-tag" data-kind="required">${esc(n.tag)}</span><span>${esc(n.text)}</span></li>`).join("");
+  return step(3, "剩下的刷這張卡", `<div class="pick">
+<p class="pick-text">刷 <span class="num">NT$${fmt.format(m.amount)}</span> 用 <b>${esc(top.cardName)}</b>${top.gain ? `，<span class="pick-gain num">${esc(top.gain)}</span>` : ""}</p>${more}</div>
+${list ? `<ul class="step-list">${list}</ul>` : ""}`);
 }
 
-/** 頁面主體（<body> 裡面的全部）。name：短名稱（shortName）。開關先停用，guide.mjs 用當天資料重算成功才打開。 */
-export function renderGuideBody(m, { name, onlyDirect = true }) {
-  return `<div class="guide" data-merchant="${esc(m.merchantId)}">
-<header class="guide-head">
-<a class="brand-name" href="/">刷哪張</a>
-<span class="guide-updated num" id="guide-updated">資料更新：${esc(m.updated ?? m.today)}</span>
-</header>
-<main class="guide-main">
+function step4() {
+  return step(4, "拿到的點數怎麼花", `<div class="pick"><p class="pick-text">每種點數怎麼折、能不能換哩程、何時到期都不一樣。</p>${btn("/my-cards/#point-rules-section", "看我的卡的點數用法")}</div>`);
+}
+
+function daysBlock(s, today) {
+  const items = s.list.map((d) => `<li><span class="day-name">${esc(d.name)}</span><span class="day-range num">${range(d, today)}</span>${src(d.sourceUrl)}</li>`);
+  const body = items.length ? `<ul class="day-list">${items.join("")}</ul>` : `<p class="day-none">近期沒有整理到的活動。</p>`;
+  const note = s.dataDate ? `<p class="day-note">活動資料：${esc(s.dataDate)} 查蝦皮官方部落格，過期自動拿掉</p>` : "";
+  return `<section class="guide-days" aria-labelledby="days-h"><h2 class="days-title" id="days-h">近期省錢日</h2>${body}${note}</section>`;
+}
+
+/** <main> 裡面的全部。m：buildGuideModel 的結果；s：buildSavingsModel 的結果；name：短名稱（shortName）。 */
+export function renderGuideMain(m, s, { name }) {
+  return `<div class="guide-top">
 <div class="guide-intro">
-<h1 class="guide-title">${esc(name)}刷哪張？</h1>
-<p class="guide-lead" id="guide-lead" aria-live="polite">${leadText(onlyDirect)}</p>
-<label class="switch"><input type="checkbox" role="switch" id="only-direct"${onlyDirect ? " checked" : ""} disabled><span class="switch-track"></span><span>只看無腦刷</span></label>
+<h1 class="guide-title">在${esc(name)}怎麼省最多</h1>
+<p class="guide-lead">照順序來：先領券、再用蝦幣、最後刷卡，拿到的點數再想怎麼花。</p>
+<p class="guide-updated num" id="guide-updated">刷卡回饋資料更新：${esc(m.updated ?? m.today)}</p>
 </div>
-<div class="guide-result" id="guide-result">
-${renderResult(m, onlyDirect)}
+${nextBlock(s.next, m.today)}
 </div>
-<section class="guide-cta" aria-label="試算">
-<p>金額不是 NT$${fmt.format(m.amount)}？輸入你這筆要刷的金額，馬上重排。</p>
-<a class="btn" href="/?q=${encodeURIComponent(name)}&amp;amount=${m.amount}">在刷哪張試算我的金額</a>
-</section>
-</main>
-<footer class="guide-foot">實際回饋以銀行公告為準。</footer>
-</div>`;
+<ol class="steps">${step1(s.coupon, m.today)}${step2()}${step3(m, name)}${step4()}</ol>
+${daysBlock(s, m.today)}
+<p class="guide-foot">疊加順序依蝦皮結帳頁實際顯示為準；刷卡回饋以銀行公告為準</p>`;
 }
 
 /** 整頁 HTML 文件（建置時寫成 /guide/<merchantId>/index.html）。 */
-export function renderGuidePage(m, { name }) {
+export function renderGuidePage(m, s, { name }) {
   const top = m.direct[0] || m.all[0];
-  const title = `${name}刷哪張信用卡？${m.today.slice(0, 4)} 回饋整理｜刷哪張`;
-  const desc = top
-    ? `${name}刷哪張信用卡最划算？${top.cardName} ${top.rateText}${top.unit ? ` ${top.unit}` : ""}，整理前 ${m.direct.length} 張卡的回饋率、試算金額、活動到期日與要注意的條件。`
-    : `${name}刷哪張信用卡？整理各卡回饋率、活動到期日與要注意的條件。`;
+  const title = `${name}怎麼省最多？領券、蝦幣、刷卡、點數四步｜刷哪張`;
+  const desc = `${name}怎麼省最多？照順序：先領平台券、免運券，再用蝦幣折抵，剩下的刷${top ? ` ${top.cardName}` : "回饋高的卡"}，最後看點數怎麼花。附近期省錢日。`;
   return `<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -124,11 +105,17 @@ export function renderGuidePage(m, { name }) {
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#f2f1ee">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/nav.css">
 <link rel="stylesheet" href="/guide.css">
 <script type="module" src="/src/guide/guide.mjs"></script>
 </head>
 <body>
-${renderGuideBody(m, { name })}
+<div class="guide" data-merchant="${esc(m.merchantId)}">
+${renderSiteNav({ current: "guide" })}
+<main class="guide-main" id="guide-main">
+${renderGuideMain(m, s, { name })}
+</main>
+</div>
 </body>
 </html>
 `;

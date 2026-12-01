@@ -324,32 +324,6 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
-/* 我的卡片入口：降級成文字鈕（sprint 009 T07），第一屏的主角留給搜尋框；44px 高保留觸控範圍 */
-.toolbar-mycards-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 44px;
-  margin-right: -12px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--text-2);
-  font-size: var(--fs-small);
-  font-weight: 600;
-}
-
-.toolbar-mycards-btn:hover {
-  background: var(--sunken);
-}
-
-.toolbar-mycards-btn:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
 /* 商家即時建議（AC-17）：改成佔用版面空間，在輸入框下方直接把後面的內容往下推，
    不用絕對定位覆蓋——否則會蓋住下面的查詢範圍、金額欄位（主管 T17 建議）。 */
 .suggestion-list {
@@ -551,19 +525,6 @@ input:focus-visible {
 .quick-chip:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-}
-
-/* 商家攻略：是連到另一頁的連結，不是查詢，尾巴加箭頭 */
-.quick-chip--guide {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  text-decoration: none;
-}
-
-.quick-chip--guide::after {
-  content: "→";
-  color: var(--text-3);
 }
 
 /* 最近查詢：凹下去的底＋時鐘小圖示，跟下面「常用」的浮起白底分得開（瞇眼看也分得出兩排不同） */
@@ -1730,12 +1691,6 @@ input:focus-visible {
     align-self: center;
     flex-direction: column;
     gap: 0;
-  }
-
-  .app.is-searching .toolbar-mycards-btn {
-    grid-column: 4;
-    grid-row: 1;
-    align-self: center;
   }
 
   .app.is-searching > .query {

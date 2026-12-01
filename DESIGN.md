@@ -79,7 +79,7 @@ T12-2b（2026-10-15）：老闆改選**風格提案 D「錢包」**（`design-pr
 
 | 元件 | class / id | 長相與用法 |
 |---|---|---|
-| 頁首（品牌列） | `.app-header`（`.app-title`：`.brand-name` + `#checked-at`；右側 `#open-my-cards-btn`） | 小品牌列（sprint 009 T07）：左「刷哪張」17px／700＋同一行小字核對日（取全部資料裡最新的 `checkedAt`，寫「M/D 核對」；超過 14 天橘色加「・可能已更新」、45 天以上紅色加「・可能過期」，見 `checkedAtBadge`）；右「我的卡片 N」降級成文字鈕（`.toolbar-mycards-btn`，無底、hover 才有凹底，44px 高）。資料載入失敗時日期與按鈕都隱藏 |
+| 頁首（品牌列） | `.app-header`（`.app-title`：`.brand-name` + `#checked-at`；右側 `#open-my-cards-btn`） | 小品牌列（sprint 009 T07）：左「刷哪張」17px／700＋同一行小字核對日（取全部資料裡最新的 `checkedAt`，寫「M/D 核對」；超過 14 天橘色加「・可能已更新」、45 天以上紅色加「・可能過期」，見 `checkedAtBadge`）；右側原本的「我的卡片 N」文字鈕已併進共用導覽（見「導覽」一節，sprint 014 T01）。資料載入失敗時日期隱藏 |
 | 第一屏大標 | `.hero-title`（`#hero-title`，`h1`） | 「這筆刷哪張最划算？」28px／700，只在空狀態露出；查詢後（`.app.is-searching`）改成視覺隱藏、螢幕閱讀器仍讀得到，讓出第一屏給結果 |
 | 情境入口 | `.scenario-row`（`#scenario-list`）、`.scenario-card` | 空狀態搜尋框下 4 張等寬小卡「超商／網購／加油／海外（入口與結果標題用同一詞，海外也含海外網購）」（類別 `convenience-store`、`online-shopping`、`gas`、`overseas`，資料裡沒有就不顯示；清單在 `quick-picks.mjs` `SCENARIOS`）：白底＋`--shadow-surface`、14px 圓角、80px 高、26px 線條圖示（stroke SVG，`aria-hidden`）＋14px／600 字。點了＝查該類別，跟點 chip 同一條路徑。中性色，不上品牌色 |
 | 載入中提示 | `#loading-hint` | 資料還沒載入完成前顯示「載入中…」，載入成功或失敗後都會隱藏 |
@@ -96,7 +96,6 @@ T12-2b（2026-10-15）：老闆改選**風格提案 D「錢包」**（`design-pr
 | 工具列 | `.controls`（`#query-controls`） | 金額、查詢範圍、「只看無腦刷」開關。手機：金額＋範圍並排、開關自己一列；≥ 768 三個排一列（150px／220px／auto，≥ 960 查詢後 140／200／auto）。空狀態不顯示，查詢出結果後才出現 |
 | 查詢範圍 | `.segmented`（fieldset + radio） | 「我的卡片／全部卡別」雙格切換，選中格白底＋陰影，照抄 d-wallet.html |
 | 金額欄 | `.amount` | `NT$` 字樣＋數字輸入，白底圓角陰影；焦點環畫在外層 `.amount`（`:focus-within`），不是 input 本身（d-wallet.html 原本的做法，見第 2 節例外） |
-| 我的卡片入口 | `.toolbar-mycards-btn`（`#open-my-cards-btn`） | 頁首右側的膠囊按鈕，顯示目前張數（如「我的卡片 3」），點了開啟「我的卡片管理」對話框 |
 | 我的卡片管理 | `<dialog id="my-cards-dialog" class="my-cards-dialog">` | 原生 `<dialog>`＋`showModal()`，20px 圓角、陰影、半透明深色 `::backdrop`；內容：已加入張數、清單（`.chip-item`）、搜尋加卡（`.field` + `.search-results`）。原生 `<dialog>` 自帶 Esc 關閉與焦點鎖定，另有右上角 `.icon-button` 關閉鈕（PRD 6.1「我的卡片管理改成抽屜或對話框」） |
 | 比對提示 | `.hint`（`#match-hint`） | 小字，說明輸入被比對成哪個商家或類別 |
 | 類別快選鈕 | `.category-quick-picker`、`.category-quick-list`、`.category-quick-btn`、`.category-more-btn` | 查無商家、也推測不出類別時顯示在一般消費排行上方的膠囊按鈕（目前共 21 顆）。< 768px 預設只顯示 6 顆常用類別（超商、量販超市、咖啡、餐飲、外送、加油），其餘收在「更多類別」後面；≥ 768px 全部展開、不顯示「更多類別」。目前選到的類別若剛好屬於被收起來的那批，面板會自動強制展開（不會讓使用中的選項被藏起來）；「一般消費」本身是保底狀態、不畫成按鈕，不算在這個規則裡 |
@@ -148,19 +147,47 @@ T12-2b（2026-10-15）：老闆改選**風格提案 D「錢包」**（`design-pr
 - 對話框遮罩：`--scrim`（`rgba(27,27,26,.32)`），「我的卡片」與附近商家共用。
 - 動畫：只有按鈕、清單項目的 150ms 回饋；地圖縮放動畫在 `prefers-reduced-motion` 下關閉。
 
-### 商家攻略頁（sprint 011 T03，方向 A）
+### 導覽（sprint 014 T01）
 
-`/guide/<merchantId>/`（建置時 `scripts/build-guides.mjs` 產靜態頁，瀏覽器 `src/guide/guide.mjs` 用當天日期重算重畫；畫面字串由 `src/guide/render.mjs` 產生，資料一律 `esc()`）。樣式：元件沿用 `styles.css`（`.answer-*`、`.notice-list`、`.kind-tag`、`.rest`／`.stack`、`.switch`、`.btn`、`.best-tag`），攻略頁自己的版面在 `guide.css`（分檔，不動首頁）。
+三個入口「找卡／攻略／我的卡」共用的頁首，`src/ui/site-nav.mjs` 的 `renderSiteNav({ current })` 產生（`index.html` 是靜態檔，頁首寫死，`test/ui-site-nav.test.mjs` 確認兩邊結構一致），樣式在 `nav.css`（在 `styles.css` 之後載入）。
 
 | 元件 | class | 長相與用法 |
 |---|---|---|
-| 容器 | `.guide` | 最大 1120px；內距 16（手機）／24（≥ 768）／32（≥ 960）；頁首 `.guide-head`「刷哪張」連回首頁＋右側 `.guide-updated`「資料更新：YYYY-MM-DD」（`--text-3` caption，不加過時提醒） |
-| 標題區 | `.guide-intro`、`.guide-title`、`.guide-lead` | h1「{商家}刷哪張？」`--fs-title`；下一行一句說明目前清單含哪些卡（跟開關連動，`aria-live`）；`.switch`「只看無腦刷」放這裡（≥ 768 靠右），因為它同時換第 1 名與比較表，切了結果就在正下方。資料載入前／失敗時開關停用，只淡化軌道 |
-| 第 1 名 | `.guide .answer-main`、`.guide-rate`、`.guide-rate-num`、`.guide-unit` | 白卡（`--surface`＋`--shadow-surface`、16px 圓角）：「最划算」→ 卡名（`--fs-h2`，≥ 960 `--fs-title`）→ 回饋率 `--fs-display`／`--brand`（全頁最大的數字）＋單位 `--fs-h3` → 試算「刷 NT$3,000 回饋約 …」（`.answer-gain`，`--fs-body`／`--gain`）→ 銀行・「活動到 M/D」或「官方未寫結束日」（跨年寫年份）。≥ 960 跟要注意白卡左右 1.1fr／1fr。要注意沒有條目時寫 `.guide-none`「沒有額外條件，直接刷就有。」 |
-| 比較表 | `.guide .rest`、`.row-until`、`.until-label` | 欄位：名次｜卡片｜回饋率｜刷 NT$3,000｜活動到｜箭頭（不放上限欄）。手機三行：卡名＋回饋率、試算、活動到（caption）；≥ 768 一列，表頭寫「活動到」，日期前的「活動到」只給螢幕閱讀器 |
-| 試算入口 | `.guide-cta` | 白卡一句「金額不是 NT$3,000？…」＋`.btn`「在刷哪張試算我的金額」連 `/?q={商家}`；≥ 768 文字左、按鈕右 |
-| 沒卡 | `.guide-empty` | 這組沒卡時取代答案與比較表的白卡說明，不留空白 |
-| 頁尾 | `.guide-foot` | 一行「實際回饋以銀行公告為準。」（`--text-3` caption） |
+| 頁首 | `header.app-header.site-nav` | 左「刷哪張」`.brand-name`（連回找卡頁，44px 高）；找卡頁右側另有 `#checked-at` 核對日小膠囊（`--surface` 底） |
+| 導覽 | `nav.site-nav-tabs`（`aria-label="主選單"`） | 手機：品牌一列，下面一條三等分的圓角分頁（`--sunken` 底），每顆 44px 高、圖示＋文字；電腦（≥ 1024）：一條細長橫列，品牌靠左、純文字導覽置中、核對日靠右，圖示隱藏，底部 `--hairline` 細線 |
+| 目前頁 | `a[aria-current="page"]` | 手機：白底（`--surface`）＋`--shadow-surface` 的膠囊；電腦：字色 `--text`＋底部 2px 底線。其他頁字色 `--text-2` |
+| 張數徽章 | `.badge`（`#toolbar-my-cards-count`） | 只在找卡頁（`live: true`）放在「我的卡」旁，`--text` 底小圓膠囊，沒有卡時隱藏 |
+
+### 我的卡頁（sprint 014 T03）
+
+`/my-cards/`（`my-cards/index.html`、`src/mycards/page.mjs`），樣式 `mycards.css`（在 `styles.css`、`nav.css` 之後載入）；加卡對話框、卡片清單、按鈕沿用 `styles.css` 的 `.my-cards-dialog`、`.chip-item`、`.btn`、`.btn-small`。
+
+| 元件 | class | 長相與用法 |
+|---|---|---|
+| 標題區 | `.page-title`、`.lede`、`.privacy` | h1「我的卡」`--fs-title`；一句說明；隱私一句放白底小膠囊 |
+| 區塊 | `.sec`（h2 `--fs-h3`） | 「我有哪些卡」「點數怎麼用」，區塊間距 28px |
+| 空狀態 | `.empty-box` | 白卡＋一段說明＋「加卡」`.btn`，沒加卡時顯示 |
+| 點數規則卡 | `.pr-grid`、`.pr-card` | 白卡（`--surface`＋`--shadow-surface`、16px 圓角、16px 內距），手機單欄、電腦兩欄；h3 卡名（`--fs-h3`） |
+| 規則列 | `.pr-rows`、`.pr-row`、`.pr-label`、`.pr-value`、`.pr-note` | 每列上方 `--hairline` 分隔；label `--fs-caption`／`--text-3`，value 粗體 `--text`；≥ 768 label 與 value 並排（label 9em） |
+| 標籤與連結 | `.pr-tag`、`.pr-src`、`.pr-link` | `.pr-tag` 是 `--sunken` 小膠囊（「未經官方確認」等）；`.pr-link` 底線連結，44px 高 |
+| 還沒整理 | `.pr-pending` | 該種點數沒有資料時，一句話寫明是哪張卡的點數用法還沒整理 |
+| 機票小算式 | `.pr-calc`、`.pr-calc-grid`、`.pr-result` | `--sunken` 底的區塊，「填機票價值自己算」：選哩程方案、填機票省下的錢與要用的哩數，結果一行粗體（`aria-live`），輸入即出結果 |
+
+### 蝦皮省錢攻略頁（sprint 014 T04）
+
+`/guide/shopee/`（建置時 `scripts/build-guides.mjs` 產靜態頁，瀏覽器 `src/guide/guide.mjs` 用當天日期重算後重畫 `<main>`；畫面字串由 `src/guide/render.mjs` 產生，資料一律 `esc()`）。樣式在 `guide.css`（在 `styles.css`、`nav.css` 之後載入），按鈕 `.btn`、標籤 `.kind-tag` 沿用 `styles.css`。頁首用共用導覽（攻略為目前頁）。
+
+| 元件 | class | 長相與用法 |
+|---|---|---|
+| 容器 | `.guide` | 最大 960px；內距 16（手機）／24（≥ 768）／32（≥ 960） |
+| 標題區 | `.guide-intro`、`.guide-title`、`.guide-lead`、`.guide-updated` | h1「在蝦皮怎麼省最多」`--fs-title`；一句導言（`--text-2`）；一行 caption「刷卡回饋資料更新：日期」（`--text-3`）。≥ 768 標題區在左、下一個省錢日在右 |
+| 下一個省錢日 | `.guide-next`、`.next-name`、`.next-when` | 白卡：小標、活動名（`--fs-h3`）、狀態（進行中・到 M/D 或 還有 N 天，`--brand` 粗體）＋起訖日；沒有未結束的活動就整塊不出現 |
+| 四步驟 | `ol.steps` › `.step`、`.step-n`、`.step-title`、`.step-body` | 每步一張白卡（16px 圓角）：左上黑底圓形編號（36px，≥ 960 為 40px）＋標題 `--fs-h3`；內容一句粗體 `.step-rule` 加 `.step-list`（每列最少 44px、`--hairline` 分隔）。≥ 960 編號、標題、內容排成一列 |
+| 來源連結 | `.src` | `--brand` 底線文字，44px 高，靠列尾；數字旁一律附來源 |
+| 未確認標籤 | `.tag-unverified` | `--sunken` 小膠囊「未經官方確認」，沒有來源的數字旁用 |
+| 一句＋按鈕 | `.pick`、`.pick-text`、`.pick-gain`、`.btn` | 第 3、4 步：一句話（回饋金額用 `--gain` 綠）＋ `.btn`；手機按鈕換到下一行，≥ 768 靠右同列 |
+| 近期省錢日 | `.guide-days`、`.day-list`、`.day-note` | `--sunken` 區塊：每列名稱、起訖日、來源連結（不換行）；底下一行 caption 寫資料日；全部過期顯示「近期沒有整理到的活動」 |
+| 頁尾 | `.guide-foot` | 一行 caption（`--text-3`）：疊加順序與回饋以官方為準 |
 
 ### 卡面圖（下一期，維持原規格）
 

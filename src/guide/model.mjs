@@ -56,3 +56,26 @@ export function buildGuideModel(data, { merchantId, today, amount = 3000 }) {
   // directEmpty / allEmpty：該組沒卡，畫面要改顯示說明而不是空清單
   return { merchantId, merchant: merchant.name, query: merchant.name, today, amount, updated, direct, all, directEmpty: direct.length === 0, allEmpty: all.length === 0 };
 }
+
+// ---- 省錢日（sprint 014 T04）：data/savings-days.json 的過濾與「下一個省錢日」，建置時與瀏覽器共用 ----
+const dayNum = (s) => Date.UTC(...s.split("-").map((n, i) => (i === 1 ? n - 1 : Number(n))));
+
+/** 還沒結束的省錢日（end >= today，訖日當天仍算），依開始日排序。 */
+export function activeSavingsDays(days, today) {
+  return days.filter((d) => d.end >= today).sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
+}
+
+/**
+ * @param {{name: string, start: string, end: string, dataDate: string, sourceUrl: string}[]} days
+ * @returns list：還沒結束的清單；next：最近一筆（進行中 ongoing＝true，否則 daysToStart 天後開始），沒有就 null；
+ *   coupon：進行中的領券活動（名稱含「領券」），沒有就 null；dataDate：全部資料裡最舊的查詢日
+ */
+export function buildSavingsModel(days, today) {
+  const list = activeSavingsDays(days, today);
+  const first = list[0];
+  const ongoing = first && first.start <= today;
+  const next = first ? { ...first, ongoing, daysToStart: ongoing ? 0 : Math.round((dayNum(first.start) - dayNum(today)) / 86400000) } : null;
+  const coupon = list.find((d) => d.start <= today && d.name.includes("領券")) ?? null;
+  const dataDate = days.map((d) => d.dataDate).sort()[0] ?? null;
+  return { list, next, coupon, dataDate };
+}

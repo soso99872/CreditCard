@@ -6,7 +6,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadAllData } from "../src/engine/index.mjs";
-import { buildGuideModel } from "../src/guide/model.mjs";
+import { buildGuideModel, buildSavingsModel } from "../src/guide/model.mjs";
 import { SITE, esc, renderGuidePage, shortName } from "../src/guide/render.mjs";
 import { localToday } from "../src/ui/date.mjs";
 
@@ -19,17 +19,18 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) throw new Error(`--today 要寫成 YYYY-
 const readJson = async (p) => JSON.parse(await readFile(join(root, p), "utf8"));
 const data = await loadAllData({ baseUrl: "data/", fetchJson: readJson });
 const guides = await readJson("data/guides.json");
+const savings = buildSavingsModel(await readJson("data/savings-days.json"), today);
 assert.equal(esc(`<a href="x">&'`), "&lt;a href=&quot;x&quot;&gt;&amp;&#39;"); // 跳脫是畫面安全的前提，壞了就不要產頁
 
 for (const { merchantId } of guides) {
   const model = buildGuideModel(data, { merchantId, today });
   if (!model) throw new Error(`找不到商家或比對不到：${merchantId}`);
-  const html = renderGuidePage(model, { name: shortName(data.merchants.find((m) => m.id === merchantId)) });
+  const html = renderGuidePage(model, savings, { name: shortName(data.merchants.find((m) => m.id === merchantId)) });
   assert.doesNotMatch(html, /undefined|NaN|\[object /, `${merchantId} 頁面有空值`);
   const dir = join(out, "guide", merchantId);
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, "index.html"), html);
-  console.log(`guide/${merchantId}/：${model.direct.length} 張無腦刷、${model.all.length} 張全部（${today}）`);
+  console.log(`guide/${merchantId}/：${model.direct.length} 張無腦刷、${model.all.length} 張全部、${savings.list.length} 筆省錢日（${today}）`);
 }
 const urls = [`${SITE}/`, ...guides.map((g) => `${SITE}/guide/${g.merchantId}/`)];
 const locs = urls.map((u) => `<url><loc>${u}</loc></url>`).join("\n");

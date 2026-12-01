@@ -178,6 +178,21 @@ function validateThirdPartySource(rule, ruleLoc) {
   return errors;
 }
 
+// 省錢日檢查（sprint 014 T04）：data/savings-days.json 每筆名稱、起訖日、查詢日、https 來源。
+export function validateSavingsDays(days) {
+  if (!Array.isArray(days)) return ["[savings-days.json] 必須是陣列"];
+  const errors = [];
+  days.forEach((d, i) => {
+    const loc = "[savings-days.json] #" + (i + 1) + (d?.name ? " " + d.name : "");
+    if (!d?.name) errors.push(loc + "：缺少 name");
+    for (const k of ["start", "end", "dataDate"]) if (!isValidDateString(d?.[k])) errors.push(loc + "：" + k + " 缺少或格式錯誤（YYYY-MM-DD）");
+    if (isValidDateString(d?.start) && isValidDateString(d?.end) && d.start > d.end) errors.push(loc + "：start 不能晚於 end");
+    if (!(d?.sourceUrl || "").startsWith("https://")) errors.push(loc + "：sourceUrl 必須是 https 網址");
+    if (d?.note !== undefined && typeof d.note !== "string") errors.push(loc + "：note 必須是字串");
+  });
+  return errors;
+}
+
 // 點數規則檢查（sprint 014 T02）：data/point-rules.json 結構、證據標記、單位要對得上卡片資料的 rewardUnit。
 const EVIDENCE = ["official", "inferred"];
 const EXPIRY_KINDS = ["per-batch", "all-at-once", "none"];
@@ -576,6 +591,9 @@ export async function validate(dataDir) {
 
   const pointRules = await loadJsonIfExists(path.join(dataDir, "point-rules.json"));
   if (pointRules !== null) errors.push(...validatePointRules(pointRules, bankFiles));
+
+  const savingsDays = await loadJsonIfExists(path.join(dataDir, "savings-days.json"));
+  if (savingsDays !== null) errors.push(...validateSavingsDays(savingsDays));
 
   return errors;
 }

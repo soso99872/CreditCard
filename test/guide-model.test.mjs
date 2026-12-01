@@ -8,7 +8,8 @@ import { recommend } from "../src/engine/recommend.mjs";
 import { loadAllData } from "../src/engine/data-loader.mjs";
 import { visibleCondition } from "../src/ui/condition-kind.mjs";
 import { buildResultList, planItem } from "../src/ui/result-list.mjs";
-import { buildGuideModel } from "../src/guide/model.mjs";
+import { buildGuideModel, buildSavingsModel } from "../src/guide/model.mjs";
+import { validateSavingsDays } from "../scripts/validate.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const readJson = async (p) => JSON.parse(await readFile(path.join(ROOT, p), "utf8"));
@@ -108,5 +109,51 @@ describe("buildGuideModel", () => {
     const none = buildGuideModel({ ...fx, cards: [] }, { merchantId: "shopee", today: TODAY });
     assert.equal(none.allEmpty, true);
     assert.equal(none.updated, null);
+  });
+});
+
+describe("省錢日（sprint 014 T04）", () => {
+  const day = (name, start, end) => ({ name, start, end, dataDate: "2026-12-01", sourceUrl: "https://shopee.tw/blog/1212-sale/" });
+  const DAYS = [day("雙 12 領券", "2026-11-14", "2026-12-12"), day("雙 12 返場", "2026-12-13", "2026-12-14")];
+
+  test("AC-04：訖日當天還顯示、隔天不顯示", () => {
+    assert.deepEqual(buildSavingsModel(DAYS, "2026-12-12").list.map((d) => d.name), ["雙 12 領券", "雙 12 返場"]);
+    assert.deepEqual(buildSavingsModel(DAYS, "2026-12-13").list.map((d) => d.name), ["雙 12 返場"]);
+    assert.deepEqual(buildSavingsModel(DAYS, "2026-12-14").list.map((d) => d.name), ["雙 12 返場"]);
+  });
+
+  test("全部過期：list 空、next 與 coupon 為 null", () => {
+    const s = buildSavingsModel(DAYS, "2026-12-15");
+    assert.equal(s.list.length, 0);
+    assert.equal(s.next, null);
+    assert.equal(s.coupon, null);
+    assert.equal(s.dataDate, "2026-12-01");
+  });
+
+  test("下一個省錢日：進行中 ongoing、還沒開始算天數（跨月）", () => {
+    const now = buildSavingsModel(DAYS, "2026-12-01");
+    assert.equal(now.next.name, "雙 12 領券");
+    assert.equal(now.next.ongoing, true);
+    assert.equal(now.coupon.name, "雙 12 領券");
+    const later = buildSavingsModel([day("元旦", "2027-01-02", "2027-01-03")], "2026-12-30");
+    assert.equal(later.next.ongoing, false);
+    assert.equal(later.next.daysToStart, 3);
+    assert.equal(later.coupon, null);
+  });
+
+  test("真資料 data/savings-days.json 格式過 validateSavingsDays，並依今天過濾", async () => {
+    const real = await readJson("data/savings-days.json");
+    assert.deepEqual(validateSavingsDays(real), []);
+    assert.equal(buildSavingsModel(real, "2026-12-14").list.length, 1);
+    assert.equal(buildSavingsModel(real, "2026-12-15").list.length, 0);
+  });
+
+  test("validateSavingsDays 抓得到日期格式、start > end、非 https", () => {
+    const bad = [{ name: "x", start: "2026-12-05", end: "2026-12-01", dataDate: "12/01", sourceUrl: "http://a" }];
+    const errs = validateSavingsDays(bad).join("\n");
+    assert.match(errs, /dataDate/);
+    assert.match(errs, /start 不能晚於 end/);
+    assert.match(errs, /https/);
+    assert.equal(validateSavingsDays({}).length, 1);
   });
 });
