@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-01",
+ "mode": "trial",
+ "pages": [
+  {
+   "page": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube/",
+   "today": "2026-12-01",
+   "gates": {
+    "官方來源": true,
+    "一致": false,
+    "原文": true,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [
+    "[一致] 只有 B 有：('cathay-cube', '集精選 LEVEL 1', 'merchant', (), ('7-ELEVEN實體門市', '全家便利商店實體門市', '台亞加油站', '台塑生醫實體門市', '台塑石油加油站', '台塑蔬菜實體門市', '台塑購物網', '福懋加油站', '統一速邁樂加油站', '萊爾富實體門市', '長庚生技實體門市'), (), 2.0, None, None, None, '2026-01-01', '2026-12-31')",
+    "[一致] 只有 B 有：('cathay-cube', '集精選 LEVEL 2', 'merchant', (), ('7-ELEVEN實體門市', '全家便利商店實體門市', '台亞加油站', '台塑生醫實體門市', '台塑石油加油站', '台塑蔬菜實體門市', '台塑購物網', '福懋加油站', '統一速邁樂加油站', '萊爾富實體門市', '長庚生技實體門市'), (), 2.0, None, None, None, '2026-01-01', '2026-12-31')",
+    "[一致] 只有 B 有：('cathay-cube', '集精選 LEVEL 3', 'merchant', (), ('7-ELEVEN實體門市', '全家便利商店實體門市', '台亞加油站', '台塑生醫實體門市', '台塑石油加油站', '台塑蔬菜實體門市', '台塑購物網', '福懋加油站', '統一速邁樂加油站', '萊爾富實體門市', '長庚生技實體門市'), (), 2.0, None, None, None, '2026-01-01', '2026-12-31')"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/",
+   "today": "2026-12-01",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": true,
+    "合理範圍": true,
+    "格式": false,
+    "推薦比對": true
+   },
+   "problems": [
+    "[格式] cathay-shopee 這頁現有 6 條、提案只有 1 條，少一半以上，可能抽漏"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.dbs.com.tw/personal-zh/cards/dbs-pchomeprime/index.html",
+   "today": "2026-12-01",
+   "gates": {
+    "官方來源": true,
+    "一致": false,
+    "原文": false,
+    "合理範圍": true,
+    "格式": false,
+    "推薦比對": true
+   },
+   "problems": [
+    "[一致] 只有 A 有：('dbs-pchomeprime', '', 'merchant', (), ('PChome 24h書店', 'PChome 24h購物'), (), 3.6, 1000, 'point', 'billing-cycle', '2026-01-01', '2026-12-31')",
+    "[一致] 只有 A 有：('dbs-pchomeprime', '', 'merchant', (), ('PChome 24h書店', 'PChome 24h購物'), (), 5.6, None, None, None, '2026-01-01', '2026-12-31')",
+    "[一致] 只有 B 有：('dbs-pchomeprime', '', 'merchant', (), ('PChome 24h書店', 'PChome 24h購物'), (), 3.6, 2000, 'point', 'billing-cycle', '2026-01-01', '2026-12-31')",
+    "[一致] 只有 B 有：('dbs-pchomeprime', '', 'merchant', (), ('PChome 24h書店', 'PChome 24h購物'), (), 5.6, 2000, 'point', 'billing-cycle', '2026-01-01', '2026-12-31')",
+    "[原文] dbs-pchomeprime/general 換算式的 80 在引用句裡找不到",
+    "[原文] dbs-pchomeprime/merchant 換算式的 80 在引用句裡找不到",
+    "[原文] dbs-pchomeprime/merchant 換算式的 80 在引用句裡找不到",
+    "[原文] dbs-pchomeprime/merchant 換算式的 80 在引用句裡找不到",
+    "[格式] validate 沒過：驗證失敗，共 1 個問題（資料目錄：/tmp/tmpz98fno_5/data）：\n  - [banks/dbs.json] 卡片 dbs-pchomeprime 規則 dbs-pchomeprime-auto-2：商家「Steam Games」對不上 merchants.json"
+   ],
+   "replacedThirdParty": [
+    "dbs-pchomeprime-general",
+    "dbs-pchomeprime-thursday"
+   ],
+   "benchDiffs": [
+    {
+     "query": "PChome 24h購物",
+     "before": {
+      "card": "dbs-pchomeprime",
+      "rate": 6
+     },
+     "after": {
+      "card": "dbs-pchomeprime",
+      "rate": 5.6
+     }
+    }
+   ],
+   "pass": false
+  },
+  {
+   "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+   "today": "2026-12-01",
+   "gates": {
+    "官方來源": true,
+    "一致": false,
+    "原文": true,
+    "合理範圍": true,
+    "格式": false,
+    "推薦比對": true
+   },
+   "problems": [
+    "[一致] 只有 A 有：('esun-kumamon', '', 'merchant', (), ('AMU PLAZA', 'JR博多City'), (), 7.5, None, None, None, '2026-08-20', '2027-08-31')",
+    "[格式] validate 沒過：家「JR鐵路公司」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-kumamon 規則 esun-kumamon-auto-3：商家「日本MITSUI」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-kumamon 規則 esun-kumamon-auto-3：商家「LaLaport購物園區」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-kumamon 規則 esun-kumamon-auto-5：商家「JR博多City」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-kumamon 規則 esun-kumamon-auto-5：商家「AMU PLAZA」對不上 merchants.json"
+   ],
+   "replacedThirdParty": [
+    "esun-kumamon-domestic-general",
+    "esun-kumamon-japan-general"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+   "today": "2026-12-01",
+   "gates": {
+    "官方來源": true,
+    "一致": false,
+    "原文": true,
+    "合理範圍": true,
+    "格式": false,
+    "推薦比對": true
+   },
+   "problems": [
+    "[一致] 只有 A 有：('esun-unicard', '', 'general', (), (), ('全聯',), 0.3, None, None, None, '2026-07-01', '2026-12-31')",
+    "[一致] 只有 A 有：('esun-unicard', '', 'general', (), (), ('全聯',), 1.0, None, None, None, '2026-07-01', '2026-12-31')",
+    "[一致] 只有 A 有：('esun-unicard', 'UP選', 'merchant', (), ('55688(台灣大車隊、機場接送)', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨(含SKM Park Outlets高雄草衙)', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活(含誠品書店與誠品線上)', '遠東Garden City', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 4.5, 5000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[一致] 只有 A 有：('esun-unicard', '任意選', 'merchant', (), ('55688(台灣大車隊、機場接送)', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨(含SKM Park Outlets高雄草衙)', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活(含誠品書店與誠品線上)', '遠東Garden City', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 3.5, 1000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[一致] 只有 A 有：('esun-unicard', '簡單選', 'merchant', (), ('55688(台灣大車隊、機場接送)', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨(含SKM Park Outlets高雄草衙)', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活(含誠品書店與誠品線上)', '遠東Garden City', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 3.0, 1000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-unicard', '', 'general', (), (), ('全聯', '四大超商'), 0.3, None, None, None, '2026-07-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-unicard', '', 'general', (), (), ('全聯', '四大超商'), 1.0, None, None, None, '2026-07-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-unicard', 'UP選', 'merchant', (), ('55688', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活', '遠東Garden City', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 4.5, 5000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-unicard', '任意選', 'merchant', (), ('55688', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活', '遠東Garden City', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 3.5, 1000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[一致] 只有 B 有：('esun-unicard', '簡單選', 'merchant', (), ('55688', 'Agoda', 'Apple直營店', 'Big City遠東巨城購物中心', 'Booking.com', 'Coupang酷澎', 'Expedia', 'Global Mall環球購物中心', 'HOLA', 'Hotels.com', 'KKday', 'Klook', 'LaLaport', 'NET', 'Trip.com', 'UNIQLO', 'Uber', 'Uber Eats', 'foodpanda', 'hoi好好生活', 'momo購物網', '三井OUTLET', '中華航空', '五福旅遊', '全國電子', '加利利旅行社', '卡多摩', '可樂旅遊', '台中漢神洲際購物廣場', '台北101', '台塑石油PAY', '台灣中油', '台灣虎航', '台鐵', '喜鴻假期', '國賓影城', '威秀影城', '小米台灣', '屈臣氏', '康是美', '微風百貨', '找到了旅行社', '拓元售票', '新光三越百貨', '新光影城', '日本航空', '昇恆昌', '杏一藥局', '東南旅遊', '樂桃航空', '淘寶網', '漢神百貨', '燦坤', '特力屋', '特斯拉', '玉山Wallet愛心捐款-單筆捐款', '玉山Wallet愛心捐款-定期定額', '王品瘋Pay', '秀泰生活', '統一時代百貨台北店/DREAM PLAZA', '華泰名品城', '萬家福/樂家康', '蝦皮購物', '誠品生活', '遠東Garden City', '遠東SOGO', '遠東百貨', '酷航', '錢櫃KTV', '長榮航空', '雄獅旅遊', '高鐵', '鳳凰旅遊'), (), 3.0, 1000, 'point', 'month', '2026-07-01', '2026-12-31')",
+    "[格式] validate 沒過：)」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-unicard 規則 esun-unicard-auto-9：商家「Global Mall環球購物中心」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-unicard 規則 esun-unicard-auto-9：商家「55688(台灣大車隊、機場接送)」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-unicard 規則 esun-unicard-auto-12：商家「玉山人壽」對不上 merchants.json\n  - [banks/esun.json] 卡片 esun-unicard 規則 esun-unicard-auto-13：商家「玉山人壽」對不上 merchants.json"
+   ],
+   "replacedThirdParty": [
+    "esun-unicard-general-ebill",
+    "esun-unicard-general-full"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/pi-card",
+   "today": "2026-12-01",
+   "gates": {
+    "官方來源": true,
+    "一致": false,
+    "原文": true,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [
+    "[一致] 只有 A 有：('esun-pi-wallet', '', 'general', (), (), ('全聯',), 0.3, None, None, None, '2026-09-01', '2027-02-28')",
+    "[一致] 只有 A 有：('esun-pi-wallet', '', 'general', (), (), ('全聯',), 1.0, None, None, None, '2026-09-01', '2027-02-28')",
+    "[一致] 只有 A 有：('esun-pi-wallet', '', 'general', (), (), ('全聯',), 1.8, 3000, 'point', 'month', '2026-09-01', '2027-02-28')",
+    "[一致] 只有 B 有：('esun-pi-wallet', '', 'general', (), (), ('全聯', '四大超商'), 0.3, None, None, None, '2026-09-01', '2027-02-28')",
+    "[一致] 只有 B 有：('esun-pi-wallet', '', 'general', (), (), ('全聯', '四大超商'), 1.0, None, None, None, '2026-09-01', '2027-02-28')",
+    "[一致] 只有 B 有：('esun-pi-wallet', '', 'general', (), (), (), 1.8, 3000, 'point', 'month', '2026-09-01', '2027-02-28')"
+   ],
+   "replacedThirdParty": [
+    "esun-pi-wallet-general-base",
+    "esun-pi-wallet-general-ebill",
+    "esun-pi-wallet-tier-10k",
+    "esun-pi-wallet-tier-30k"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/bonus_feedback_card/card_gourmet_bonus",
+   "today": "2026-12-01",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": false,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [
+    "[原文] hncb-gourmet/general 上限 10000 不在引用句裡"
+   ],
+   "benchDiffs": [],
+   "pass": false
+  },
+  {
+   "page": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy",
+   "today": "2026-12-01",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": true,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [],
+   "replacedThirdParty": [
+    "megabank-happy-online-shopping",
+    "megabank-happy-travel-platform"
+   ],
+   "benchDiffs": [],
+   "pass": true
+  },
+  {
+   "page": "https://www.megabank.com.tw/personal/credit-card/card/overview/young",
+   "today": "2026-12-01",
+   "gates": {
+    "官方來源": true,
+    "一致": true,
+    "原文": true,
+    "合理範圍": true,
+    "格式": true,
+    "推薦比對": true
+   },
+   "problems": [],
+   "replacedThirdParty": [
+    "megabank-young-general",
+    "megabank-young-online-shopping",
+    "megabank-young-online-shopping-ebill"
+   ],
+   "benchDiffs": [],
+   "pass": true
+  }
+ ]
+}

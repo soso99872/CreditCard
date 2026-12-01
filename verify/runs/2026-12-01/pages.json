@@ -1,0 +1,97 @@
+[
+ {
+  "n": 1,
+  "page": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube/",
+  "snapshot": "verify/snapshots/fc2fa565bfac.txt",
+  "cardIds": [
+   "cathay-cube"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 2,
+  "page": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/",
+  "snapshot": "verify/snapshots/1ba57195707a.txt",
+  "cardIds": [
+   "cathay-shopee"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 3,
+  "page": "https://www.dbs.com.tw/personal-zh/cards/dbs-pchomeprime/index.html",
+  "snapshot": "verify/snapshots/d7b82c97379c.txt",
+  "cardIds": [
+   "dbs-pchomeprime"
+  ],
+  "why": "changed",
+  "extraPages": [
+   {
+    "url": "https://www.dbs.com.tw/personal-zh/cards/rewards/bonus_redeem_creditcard_cash_back",
+    "snapshot": "verify/snapshots/ee86f5424031.txt"
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+  "snapshot": "verify/snapshots/92fbb70db0c8.txt",
+  "cardIds": [
+   "esun-kumamon"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 5,
+  "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+  "snapshot": "verify/snapshots/9d02de258ef7.txt",
+  "cardIds": [
+   "esun-unicard"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 6,
+  "page": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/pi-card",
+  "snapshot": "verify/snapshots/7f581040bb7e.txt",
+  "cardIds": [
+   "esun-pi-wallet"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 7,
+  "page": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/bonus_feedback_card/card_gourmet_bonus",
+  "snapshot": "verify/snapshots/fe8db90af883.txt",
+  "cardIds": [
+   "hncb-gourmet"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 8,
+  "page": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy",
+  "snapshot": "verify/snapshots/67832c5f9532.txt",
+  "cardIds": [
+   "megabank-happy"
+  ],
+  "why": "changed",
+  "extraPages": []
+ },
+ {
+  "n": 9,
+  "page": "https://www.megabank.com.tw/personal/credit-card/card/overview/young",
+  "snapshot": "verify/snapshots/921ff282f944.txt",
+  "cardIds": [
+   "megabank-young"
+  ],
+  "why": "changed",
+  "extraPages": []
+ }
+]

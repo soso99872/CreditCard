@@ -1,0 +1,106 @@
+{
+  "extractor": "B",
+  "page": "https://www.dbs.com.tw/personal-zh/cards/dbs-pchomeprime/index.html",
+  "extraPages": ["https://www.dbs.com.tw/personal-zh/cards/rewards/bonus_redeem_creditcard_cash_back"],
+  "cards": [
+    {
+      "cardId": "dbs-pchomeprime",
+      "rules": [
+        {
+          "plan": "",
+          "scope": {"type": "general"},
+          "rate": 0.4,
+          "rawReward": "國內外一般消費 0.5% PChome聯名點數",
+          "cap": {"amount": 1000, "unit": "point", "period": "billing-cycle"},
+          "conditions": ["適用國內與國外一般消費", "不含歐洲地區實體商店刷卡消費", "不含代扣繳費用、公用事業費用、學雜費、醫療院所費用、停車費", "不含電子票證自動加值、全支付和PX Pay各項交易及儲值", "不含全聯實業旗下品牌通路（如全聯／大全聯等）之任何線上交易", "不含稅款、政府規費、特約商店分期付款交易等排除項目", "聯名點數每100點兌換刷卡金NT$80"],
+          "validFrom": "2026-01-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "【國內外一般消費均享 0.5% 聯名點數回饋 - 舉例】",
+            "pointValue": "PChome聯名紅利點數：每 100 點可兌換刷卡金 NT$80，單筆最低兌換 100 點，須以 100 點為倍數。",
+            "validFrom": "活動期間：2026/01/01 ∼ 2026/12/31",
+            "validTo": "活動期間：2026/01/01 ∼ 2026/12/31",
+            "cap": "聯名點數每期帳單最高回饋 1,000 點"
+          },
+          "rateFormula": "0.5*80/100"
+        },
+        {
+          "plan": "",
+          "scope": {"type": "merchant", "merchants": ["Coupang", "ASOS", "Amazon", "Selfridges", "SHEIN", "iHerb", "DOKODEMO", "ZenMarket", "Gmarket", "Netflix", "Spotify", "Nintendo", "YouTube", "Disney+", "PlayStation store", "Steam Games", "拼多多", "Mercari"], "basis": "merchant-list"},
+          "rate": 2.9,
+          "rawReward": "最高3%（0.5% 聯名點數 + 2.5% 加碼P幣）",
+          "cap": {"amount": 2000, "unit": "point", "period": "year"},
+          "conditions": ["限國外交易（商店國別非台灣、非新臺幣交易並收取國外交易手續費）", "須直接使用聯名卡支付，排除Apple Pay、Samsung Pay、Google Pay、LINE Pay等行動支付及第三方支付", "信用卡帳單明細須明確顯示指定通路交易名稱", "指定通路原文列至「等」，後續新增以官網為準", "2.5%加碼P幣回饋至正卡綁定之PChome會員帳戶，P幣1點折抵NT$1", "0.5%聯名點數另受每期帳單最高1,000點限制", "加碼P幣年度上限正附卡合併計算"],
+          "validFrom": "2026-01-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "星展PChome Prime聯名卡之國外加碼通路最高 3% 回饋活動係由 國外消費0.5% PChome 聯名點數與國外指定通路加碼 2.5% P 幣所組成。",
+            "base": "【國內外一般消費均享 0.5% 聯名點數回饋 - 舉例】",
+            "pointValue": "PChome聯名紅利點數：每 100 點可兌換刷卡金 NT$80，單筆最低兌換 100 點，須以 100 點為倍數。",
+            "pCoinValue": "1P幣可折抵NT$1。",
+            "merchants": "國外加碼指定通路包含Coupang、ASOS、Amazon、Selfridges、SHEIN、iHerb、DOKODEMO、ZenMarket、Gmarket、Netflix、Spotify、Nintendo、YouTube、Disney+、PlayStation",
+            "validFrom": "活動期間：2026/01/01～2026/12/31",
+            "validTo": "活動期間：2026/01/01～2026/12/31",
+            "cap": "國外指定通路加碼 2.5% P 幣年度累計上限最高回饋 2,000 P 幣（正附卡合併計算，年度計算係指交易日於每年01/01-12/31間之P幣計算）。"
+          },
+          "rateFormula": "0.5*80/100+2.5"
+        },
+        {
+          "plan": "",
+          "scope": {"type": "merchant", "merchants": ["PChome 24h購物", "PChome 24h書店"], "basis": "merchant-list"},
+          "rate": 3.6,
+          "rawReward": "2% 聯名點數 + 2% P幣（週四另加碼2% P幣，最高6%）",
+          "cap": {"amount": 2000, "unit": "point", "period": "billing-cycle"},
+          "conditions": ["不適用PChome商店街、露天拍賣", "P幣2%需正卡與PChome線上購物帳號綁定", "上限分別為聯名點數1,000點及1,000 P幣", "購買PChome儲值金及以儲值金購物無P幣2%回饋", "P幣1點折抵NT$1、限PChome 24h購物使用、效期180天", "聯名點數每100點兌換刷卡金NT$80"],
+          "validFrom": "2026-01-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "- 聯名點數2%：於PChome站內一般消費之聯名點數2%回饋（含原國內外一般消費可得之0.5%聯名點數），即每期帳單新增之PChome站內一般消費金額 x",
+            "base": "聯名點數回饋比率0.5%（1點以下依「四捨五入」計算）+每期新增一般消費金額 x 額外聯名點數回饋比率1.5%（1點以下依「四捨五入」計算）。",
+            "pCoin": "- P幣2%：於PChome站內一般消費之P幣2%回饋，即每筆新增之PChome站內一般消費金額 x",
+            "pointValue": "PChome聯名紅利點數：每 100 點可兌換刷卡金 NT$80，單筆最低兌換 100 點，須以 100 點為倍數。",
+            "pCoinValue": "1P幣可折抵NT$1。",
+            "merchants": "PChome站內消費係指於「PChome 24h購物」之全站消費，包含：PChome 24h購物、PChome 24h書店，不適用於PChome商店街、露天拍賣。",
+            "validFrom": "活動期間：2026/01/01～2026/12/31",
+            "validTo": "活動期間：2026/01/01～2026/12/31",
+            "cap": "回饋上限：每帳單週期合計最高回饋2,000：分別為聯名點數1,000點及1,000 P 幣，惟PChome 站內分期消費、每週四加碼回饋 2%P 幣及國外指定通路加碼最高 3% 回饋中的 2.5%P 幣將不計入此一回饋上限。"
+          },
+          "rateFormula": "(0.5+1.5)*80/100+2"
+        },
+        {
+          "plan": "",
+          "scope": {"type": "merchant", "merchants": ["PChome 24h購物", "PChome 24h書店"], "basis": "merchant-list"},
+          "rate": 5.6,
+          "rawReward": "最高6%（2% 聯名點數 + 2% P幣 +2% 週四加碼P幣）",
+          "cap": {"amount": 2000, "unit": "point", "period": "billing-cycle"},
+          "conditions": ["限每週四於PChome站內消費", "週四加碼2% P幣不限筆數、無上限，不計入每帳單週期2,000上限", "週四加碼須以聯名卡或Apple Pay、LINE Pay、Samsung Pay、Pi 拍錢包、悠遊付、全盈+PAY綁定聯名卡全額支付，搭配儲值、禮券不適用", "不適用PChome商店街、露天拍賣", "P幣2%需正卡與PChome線上購物帳號綁定", "購買PChome儲值金及以儲值金購物無P幣2%及週四加碼", "P幣1點折抵NT$1、限PChome 24h購物使用、效期180天", "聯名點數每100點兌換刷卡金NT$80"],
+          "validFrom": "2026-01-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "- 每週四加碼回饋P幣2%：每週四於PChome站內消費，一般消費或分期消費均享2%加碼回饋P幣（1點以下依「四捨五入」計算），不限筆數且總回饋計算無上限。",
+            "base": "- 聯名點數2%：於PChome站內一般消費之聯名點數2%回饋（含原國內外一般消費可得之0.5%聯名點數），即每期帳單新增之PChome站內一般消費金額 x",
+            "pCoin": "- P幣2%：於PChome站內一般消費之P幣2%回饋，即每筆新增之PChome站內一般消費金額 x",
+            "rawReward": "最高6%（2% 聯名點數 + 2% P幣 +2% 週四加碼P幣）",
+            "pointValue": "PChome聯名紅利點數：每 100 點可兌換刷卡金 NT$80，單筆最低兌換 100 點，須以 100 點為倍數。",
+            "pCoinValue": "1P幣可折抵NT$1。",
+            "merchants": "PChome站內消費係指於「PChome 24h購物」之全站消費，包含：PChome 24h購物、PChome 24h書店，不適用於PChome商店街、露天拍賣。",
+            "validFrom": "活動期間：2026/01/01～2026/12/31",
+            "validTo": "活動期間：2026/01/01～2026/12/31",
+            "cap": "回饋上限：每帳單週期合計最高回饋2,000：分別為聯名點數1,000點及1,000 P 幣，惟PChome 站內分期消費、每週四加碼回饋 2%P 幣及國外指定通路加碼最高 3% 回饋中的 2.5%P 幣將不計入此一回饋上限。"
+          },
+          "rateFormula": "(0.5+1.5)*80/100+2+2"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "聯名點數換算用附加頁：PChome聯名紅利點數每 100 點兌換刷卡金 NT$80（兌換適用期間即日起～2027/6/30），1點=NT$0.8；P幣用主頁「1P幣可折抵NT$1」，但 P幣只能在 PChome 24h購物折抵、效期 180 天。",
+    "PChome 站內拆成兩條：平日 3.6%（2%聯名點數×0.8 + 2%P幣），週四 5.6%（再加 2%週四加碼P幣），週四那條條件寫「限每週四」。原文的「最高6%」是點數面額合計，換成新台幣不是 6%。",
+    "PChome 站內 cap 填原文「每帳單週期合計最高回饋2,000」（聯名點數1,000點＋1,000 P幣），單位混合兩種點數；聯名點數 1,000 點上限與一般消費共用。這格怎麼填拿不準，請人工核對。",
+    "國外加碼通路照第 2、17 條寫成合計 rate（0.5%聯名點數換算 0.4 + 2.5% P幣），cap 填加碼段年度 2,000 P幣；指定通路原文以「等」結尾。",
+    "一般消費的排除項目中「全聯實業旗下品牌通路（如全聯／大全聯等）之任何線上交易」是舉例式，照第 16 條寫進 conditions，不填 excludeMerchants。",
+    "不寫：PChome 站內分期消費 4% P幣（須登錄、活動期間每卡限回饋一筆，視同限量登錄活動）。",
+    "排除不收：新戶首刷禮最高1,000P幣、12月登錄限量P幣活動（雙12、全月、行動支付、週日星展日、機車館、APPLE旗艦館，皆有名額）、精選品牌最高16%（只寫最高、品牌以PChome活動網站為準，沒有清單）、威秀購票折扣、用星聚餐最高12%（快照沒有細則）、海外通路折扣（Klook 85折等）。",
+    "頁面內容未發現要求抽取員做事的句子。"
+  ]
+}

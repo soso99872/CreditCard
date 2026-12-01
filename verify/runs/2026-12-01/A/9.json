@@ -1,0 +1,98 @@
+{
+  "extractor": "A",
+  "page": "https://www.megabank.com.tw/personal/credit-card/card/overview/young",
+  "cards": [
+    {
+      "cardId": "megabank-young",
+      "rules": [
+        {
+          "plan": "",
+          "scope": {
+            "type": "general"
+          },
+          "rate": 0.5,
+          "rawReward": "非網路之一般消費享0.5%現金回饋，回饋無上限",
+          "cap": null,
+          "conditions": [
+            "限非網路之一般消費"
+          ],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "非網路之一般消費享0.5%現金回饋，回饋無上限",
+            "validTo": null,
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "",
+          "scope": {
+            "type": "category",
+            "categories": [
+              "online-shopping"
+            ]
+          },
+          "rate": 2.5,
+          "rawReward": "國內外所有網購商店不限購物金額均享2.5%現金回饋(每期最高回饋NT$200)",
+          "cap": {
+            "amount": 200,
+            "unit": "TWD",
+            "period": "billing-cycle"
+          },
+          "conditions": [
+            "限本行系統判定為網路購物，國內外皆適用",
+            "不含電話、傳真、授權自動扣款、面對面交易及第三方支付(如：街口、Line Pay、歐付寶)等交易方式"
+          ],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "國內外所有網購商店(包含網路購物、串流影音、AI服務、乘車APP…等)，不限購物金額均享2.5%現金回饋(每期最高回饋NT$200)",
+            "validTo": null,
+            "validFrom": null,
+            "cap": "網路購物之不限購物金額享2.5%現金回饋，每期最高回饋NT$200。"
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "",
+          "scope": {
+            "type": "category",
+            "categories": [
+              "online-shopping"
+            ]
+          },
+          "rate": 3,
+          "rawReward": "網購2.5%現金回饋＋申辦電子帳單且自動扣繳網購再加碼0.5%(回饋無上限)，最高3%",
+          "cap": null,
+          "conditions": [
+            "需申辦電子帳單(不含行動帳單)且無紙本帳單",
+            "前期帳單需由本行帳戶自動扣繳卡費成功(至少扣足最低應繳金額)",
+            "限本行系統判定為網路購物，國內外皆適用",
+            "不含電話、傳真、授權自動扣款、面對面交易及第三方支付(如：街口、Line Pay、歐付寶)等交易方式"
+          ],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "申辦電子帳單(不含行動帳單)且無紙本帳單且前期帳單由本行帳戶自動扣繳卡費成功(至少扣足最低應繳金額)網購再加碼回饋0.5%，回饋無上限。",
+            "base": "網路購物之不限購物金額享2.5%現金回饋，每期最高回饋NT$200。",
+            "validTo": null,
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": "2.5+0.5"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "原文寫「※上述權益適用期間至115年12月帳單結帳日。」，沒有具體日期，validTo 依第 4 條填 null，請人工決定。",
+    "網購 3% 合計規則依第 17 條 cap 填加碼段（原文「回饋無上限」）= null；但基本 2.5% 每期上限 NT$200，實際超過上限後只剩 0.5%，引擎可能高估，請主管留意。",
+    "新戶指定支付（Apple Pay、Google Pay、Samsung Pay、台灣Pay）再加碼1%屬新戶限定，不收；新戶好禮1+1（限量）不收。",
+    "本頁沒有寫國外消費的回饋率（只有「國外消費係指…」定義），所以沒有 overseas 規則。",
+    "優惠通路區只有活動標題（多需登錄），本頁沒有細則，未寫入。",
+    "網購 2.5% 原文以本行系統判定，不是 MCC，scope 未填 basis。",
+    "頁面沒有要抽取員做事的句子。"
+  ]
+}

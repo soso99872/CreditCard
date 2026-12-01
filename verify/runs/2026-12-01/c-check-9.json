@@ -1,0 +1,20 @@
+{
+ "page": "https://www.megabank.com.tw/personal/credit-card/card/overview/young",
+ "today": "2026-12-01",
+ "gates": {
+  "官方來源": true,
+  "一致": true,
+  "原文": true,
+  "合理範圍": true,
+  "格式": true,
+  "推薦比對": true
+ },
+ "problems": [],
+ "replacedThirdParty": [
+  "megabank-young-general",
+  "megabank-young-online-shopping",
+  "megabank-young-online-shopping-ebill"
+ ],
+ "benchDiffs": [],
+ "pass": true
+}

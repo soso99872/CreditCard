@@ -1,0 +1,145 @@
+{
+ "extractor": "B",
+ "page": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy",
+ "cards": [
+  {
+   "cardId": "megabank-happy",
+   "rules": [
+    {
+     "plan": "",
+     "scope": {
+      "type": "general"
+     },
+     "rate": 0.4,
+     "rawReward": "非網購國內一般新增消費享0.4%現金回饋，回饋無上限",
+     "cap": null,
+     "conditions": [
+      "限非網購國內一般消費",
+      "權益適用期間至115年12月帳單結帳日"
+     ],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "非網購國內一般新增消費享0.4%現金回饋，回饋無上限",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "overseas"
+      ]
+     },
+     "rate": 1.5,
+     "rawReward": "非網購國外一般新增消費享1.5%現金回饋，回饋無上限",
+     "cap": null,
+     "conditions": [
+      "限非網購",
+      "交易地點於國外且交易幣別為非新臺幣",
+      "權益適用期間至115年12月帳單結帳日"
+     ],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "非網購國外一般新增消費享1.5%現金回饋，回饋無上限",
+      "validTo": null,
+      "validFrom": null,
+      "cap": null
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "category",
+      "categories": [
+       "online-shopping"
+      ]
+     },
+     "rate": 2.5,
+     "rawReward": "國內外所有網購商店不限購物金額均享2.5%現金回饋(每期最高回饋NT$200)",
+     "cap": {
+      "amount": 200,
+      "unit": "TWD",
+      "period": "billing-cycle"
+     },
+     "conditions": [
+      "限本行系統判定為網路購物，國內外皆適用",
+      "不含電話、傳真、授權自動扣款、面對面交易及第三方支付(如：街口、Line Pay、歐付寶)等交易方式",
+      "權益適用期間至115年12月帳單結帳日"
+     ],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "網路購物之不限購物金額享2.5%現金回饋，每期最高回饋NT$200。",
+      "validTo": null,
+      "validFrom": null,
+      "cap": "網路購物之不限購物金額享2.5%現金回饋，每期最高回饋NT$200。",
+      "scope": "網路購物係指該筆交易為「一般消費」且經由手機、平板或電腦於網路商店刷卡付款(限以本行系統判定為網路購物為準)，國內外皆適用，惟不含電話、傳真、授權自動扣款、面對面交易及第三方支付 (如：街口、Line Pay、歐付寶)等交易方式。"
+     },
+     "rateFormula": null
+    },
+    {
+     "plan": "",
+     "scope": {
+      "type": "merchant",
+      "merchants": [
+       "Agoda",
+       "Hotels.com",
+       "Expedia",
+       "Booking.com",
+       "雄獅旅遊",
+       "東南旅遊",
+       "易遊網",
+       "可樂旅遊",
+       "Klook",
+       "KKday",
+       "Trip.com"
+      ],
+      "basis": "merchant-list"
+     },
+     "rate": 5,
+     "rawReward": "網購2.5%現金回饋，指定旅遊平台網購再加碼2.5%(每期最高回饋NT$200)，最高5%",
+     "cap": {
+      "amount": 200,
+      "unit": "TWD",
+      "period": "billing-cycle"
+     },
+     "conditions": [
+      "須申辦電子帳單(不含行動帳單)且無紙本帳單",
+      "須辦理帳戶自動扣繳卡費成功(至少扣足最低應繳金額)",
+      "限指定旅遊平台官網與App之線上交易",
+      "雄獅旅遊包含雄獅旅遊官網及APP/旅天下官網/寶獅旅行社/旅途中",
+      "基本網購2.5%另有每期最高回饋NT$200",
+      "權益適用期間至115年12月帳單結帳日"
+     ],
+     "validFrom": null,
+     "validTo": null,
+     "evidence": {
+      "rate": "申辦電子帳單(不含行動帳單)且無紙本帳單並辦理帳戶自動扣繳卡費成功(至少扣足最低應繳金額)，指定旅遊平台網購再加碼回饋2.5%，每期最高回饋NT$200。",
+      "base": "網路購物之不限購物金額享2.5%現金回饋，每期最高回饋NT$200。",
+      "validTo": null,
+      "validFrom": null,
+      "cap": "申辦電子帳單(不含行動帳單)且無紙本帳單並辦理帳戶自動扣繳卡費成功(至少扣足最低應繳金額)，指定旅遊平台網購再加碼回饋2.5%，每期最高回饋NT$200。",
+      "merchants": "雄獅旅遊(包含雄獅旅遊官網及APP/旅天下官網/寶獅旅行社/旅途中)、東南旅遊、易遊網、可樂旅遊"
+     },
+     "rateFormula": "2.5+2.5"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "所有權益只寫「適用期間115年12月帳單結帳日」，不是具體日期，依第4條 validTo 填 null，原句寫入 conditions；若要填日期需人工決定",
+  "指定旅遊平台商家名取自注意事項的完整清單；雄獅旅遊括號內是涵蓋範圍(官網及APP/旅天下官網/寶獅旅行社/旅途中)，依第13條拿掉括號、內容寫入 conditions",
+  "網購 2.5% 是以本行系統判定網路購物(非 MCC)，用 category online-shopping、未填 basis；國外 1.5% 依交易地點與幣別判定，也未填 basis",
+  "非網購國內一般消費另提撥0.1%捐贈野灣野生動物保育協會，不是給持卡人的回饋，不收",
+  "新戶好禮1+1(限量1,000只)、新戶首刷禮依第8條不收；消費自動分3期不提供回饋，不收",
+  "優惠通路區的活動(精選網購滿額筆筆享5%、台灣Pay掃碼1.5%、悠遊付最高10%、1212年終滿額2500元、Mastercard海外滿額回饋、早安咖啡等)快照只有標題與期間、需登錄，沒有完整條款，不收",
+  "未見要求抽取員做事的句子"
+ ]
+}

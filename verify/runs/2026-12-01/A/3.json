@@ -1,0 +1,169 @@
+{
+  "extractor": "A",
+  "page": "https://www.dbs.com.tw/personal-zh/cards/dbs-pchomeprime/index.html",
+  "cards": [
+    {
+      "cardId": "dbs-pchomeprime",
+      "rules": [
+        {
+          "plan": "",
+          "scope": {
+            "type": "general"
+          },
+          "rate": 0.4,
+          "rawReward": "國內外一般消費 0.5% PChome聯名點數",
+          "cap": {
+            "amount": 1000,
+            "unit": "point",
+            "period": "billing-cycle"
+          },
+          "conditions": [
+            "不含歐洲地區實體商店刷卡消費",
+            "不含代扣繳費用、公用事業費用、學雜費、停車費、小額支付平台消費（如便利商店、連鎖速食店等）",
+            "不含電子票證自動加值、全支付和PX Pay各項交易及儲值",
+            "不含全聯實業旗下品牌通路（如全聯／大全聯等）之任何線上交易",
+            "不含特約商店分期付款交易"
+          ],
+          "validFrom": "2026-01-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "【國內外一般消費均享 0.5% 聯名點數回饋 - 舉例】",
+            "validFrom": "活動期間：2026/01/01 ∼ 2026/12/31",
+            "validTo": "活動期間：2026/01/01 ∼ 2026/12/31",
+            "cap": "聯名點數每期帳單最高回饋 1,000 點"
+          },
+          "rateFormula": "0.5*80/100"
+        },
+        {
+          "plan": "",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "Coupang",
+              "ASOS",
+              "Amazon",
+              "Selfridges",
+              "SHEIN",
+              "iHerb",
+              "DOKODEMO",
+              "ZenMarket",
+              "Gmarket",
+              "Netflix",
+              "Spotify",
+              "Nintendo",
+              "YouTube",
+              "Disney+",
+              "PlayStation store",
+              "Steam Games",
+              "拼多多",
+              "Mercari"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 2.9,
+          "rawReward": "國外加碼通路最高3%（0.5% 聯名點數 + 2.5% 加碼P幣）",
+          "cap": {
+            "amount": 2000,
+            "unit": "point",
+            "period": "year"
+          },
+          "conditions": [
+            "限國外交易（商店國別非台灣、非新臺幣交易，且帳單列收國外交易手續費）",
+            "須直接使用本卡支付，不含行動支付、電子票證、第三方支付",
+            "帳單明細須明確顯示上述通路名稱",
+            "2.5% P幣回饋至正卡綁定之PChome會員帳戶",
+            "正附卡合併計算加碼上限"
+          ],
+          "validFrom": "2026-01-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "國外指定通路加碼 2.5% P 幣所組成",
+            "base": "國外消費0.5% PChome 聯名點數",
+            "validFrom": "活動期間：2026/01/01～2026/12/31",
+            "validTo": "活動期間：2026/01/01～2026/12/31",
+            "cap": "國外指定通路加碼 2.5% P 幣年度累計上限最高回饋 2,000 P 幣"
+          },
+          "rateFormula": "0.5*80/100+2.5"
+        },
+        {
+          "plan": "",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "PChome 24h購物",
+              "PChome 24h書店"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 3.6,
+          "rawReward": "PChome站內一般消費 2% 聯名點數（含0.5%）+ 2% P幣",
+          "cap": {
+            "amount": 1000,
+            "unit": "point",
+            "period": "billing-cycle"
+          },
+          "conditions": [
+            "正卡需與PChome線上購物帳號綁定才有P幣",
+            "不適用PChome商店街、露天拍賣",
+            "購買PChome儲值金及以儲值金購物不適用P幣2%",
+            "聯名點數另受每期帳單最高1,000點限制"
+          ],
+          "validFrom": "2026-01-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "- P幣2%：於PChome站內一般消費之P幣2%回饋",
+            "base": "- 聯名點數2%：於PChome站內一般消費之聯名點數2%回饋（含原國內外一般消費可得之0.5%聯名點數）",
+            "validFrom": "活動期間：2026/01/01～2026/12/31",
+            "validTo": "活動期間：2026/01/01～2026/12/31",
+            "cap": "2% P幣（每期帳單最高回饋 1,000）"
+          },
+          "rateFormula": "2*80/100+2"
+        },
+        {
+          "plan": "",
+          "scope": {
+            "type": "merchant",
+            "merchants": [
+              "PChome 24h購物",
+              "PChome 24h書店"
+            ],
+            "basis": "merchant-list"
+          },
+          "rate": 5.6,
+          "rawReward": "最高6%（2% 聯名點數 + 2% P幣 +2% 週四加碼P幣）",
+          "cap": null,
+          "conditions": [
+            "限每週四於PChome站內消費",
+            "須以本卡或Apple Pay、LINE Pay、Samsung Pay、Pi拍錢包、悠遊付、全盈+PAY綁定本卡全額支付",
+            "正卡需與PChome線上購物帳號綁定",
+            "不適用PChome商店街、露天拍賣",
+            "購買PChome儲值金及以儲值金購物不適用",
+            "聯名點數、2% P幣各受每期帳單最高1,000之限制；週四加碼無上限"
+          ],
+          "validFrom": "2026-01-01",
+          "validTo": "2026-12-31",
+          "evidence": {
+            "rate": "- 每週四加碼回饋P幣2%：每週四於PChome站內消費，一般消費或分期消費均享2%加碼回饋P幣（1點以下依「四捨五入」計算），不限筆數且總回饋計算無上限。",
+            "base": "最高6%（2% 聯名點數 + 2% P幣 +2% 週四加碼P幣）",
+            "validFrom": "活動期間：2026/01/01～2026/12/31",
+            "validTo": "活動期間：2026/01/01～2026/12/31",
+            "cap": null
+          },
+          "rateFormula": "2*80/100+2+2"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "換算：PChome聯名紅利點數每100點換刷卡金NT$80（附加頁「PChome聯名紅利點數：每 100 點可兌換刷卡金 NT$80」），1點=0.8元；P幣「1P幣可折抵NT$1。」（本頁）。",
+    "國外一般消費同為0.5%聯名點數，與 general 同率，未另寫 overseas 規則。",
+    "國外加碼通路清單原文以「…Mercari等」結尾、另寫「後續通路若有新增將再持續加入」，merchants 只列原文寫出的名稱；「PlayStation store」原文跨行，合併成一個名稱。",
+    "PChome站內兩條（每日3.6%、週四5.6%）的 cap 判斷拿不準：每日那條 cap 填 P幣 2% 那段的每期1,000上限（聯名點數另有每期1,000點上限寫在 conditions）；週四那條加碼段原文寫無上限，cap 填 null。原文另寫「每帳單週期合計最高回饋2,000：分別為聯名點數1,000點及1,000 P 幣」。",
+    "不收：PChome站內分期消費4% P幣（需登錄、活動期間每卡限回饋一筆）、新戶首刷禮、12月各項限量登錄分期滿額P幣、精選品牌最高16%（品牌清單在PChome活動網站，快照沒有）、用星聚餐最高12%（無細則）、威秀購票折扣、Klook折扣、機場接送。",
+    "註1寫「2025年起…」是說明國外0.5%計算方式，非已結束活動。頁面第401行寫「11月登錄回饋活動」但月月優惠列的是12月活動，跟抽取無關，僅記錄。",
+    "快照中沒有看到要求抽取員做事的句子。"
+  ],
+  "extraPages": [
+    "https://www.dbs.com.tw/personal-zh/cards/rewards/bonus_redeem_creditcard_cash_back"
+  ]
+}

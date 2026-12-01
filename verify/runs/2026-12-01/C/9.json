@@ -1,0 +1,71 @@
+{
+  "extractor": "C",
+  "page": "https://www.megabank.com.tw/personal/credit-card/card/overview/young",
+  "cards": [
+    {
+      "cardId": "megabank-young",
+      "rules": [
+        {
+          "plan": "",
+          "scope": { "type": "general" },
+          "rate": 0.5,
+          "rawReward": "非網路之一般消費享0.5%現金回饋，回饋無上限",
+          "cap": null,
+          "conditions": ["限非網路之一般消費"],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "非網路之一般消費享0.5%現金回饋，回饋無上限",
+            "validTo": null,
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "",
+          "scope": { "type": "category", "categories": ["online-shopping"], "basis": "mcc" },
+          "rate": 2.5,
+          "rawReward": "網路購物之不限購物金額享2.5%現金回饋，每期最高回饋NT$200",
+          "cap": { "amount": 200, "unit": "TWD", "period": "billing-cycle" },
+          "conditions": ["限本行系統判定為網路購物", "不含電話、傳真、授權自動扣款、面對面交易及第三方支付(如：街口、Line Pay、歐付寶)等交易方式"],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "網路購物之不限購物金額享2.5%現金回饋，每期最高回饋NT$200。",
+            "validTo": null,
+            "validFrom": null,
+            "cap": "網路購物之不限購物金額享2.5%現金回饋，每期最高回饋NT$200。"
+          },
+          "rateFormula": null
+        },
+        {
+          "plan": "",
+          "scope": { "type": "category", "categories": ["online-shopping"], "basis": "mcc" },
+          "rate": 3,
+          "rawReward": "網購2.5%現金回饋＋網購再加碼回饋0.5%（加碼回饋無上限）",
+          "cap": null,
+          "conditions": ["限本行系統判定為網路購物", "不含電話、傳真、授權自動扣款、面對面交易及第三方支付(如：街口、Line Pay、歐付寶)等交易方式", "需申辦電子帳單(不含行動帳單)且無紙本帳單", "前期帳單由本行帳戶自動扣繳卡費成功(至少扣足最低應繳金額)"],
+          "validFrom": null,
+          "validTo": null,
+          "evidence": {
+            "rate": "申辦電子帳單(不含行動帳單)且無紙本帳單且前期帳單由本行帳戶自動扣繳卡費成功(至少扣足最低應繳金額)網購再加碼回饋0.5%，回饋無上限。",
+            "base": "網路購物之不限購物金額享2.5%現金回饋，每期最高回饋NT$200。",
+            "validTo": null,
+            "validFrom": null,
+            "cap": null
+          },
+          "rateFormula": "2.5+0.5"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "權益期限原文寫「※上述權益適用期間至115年12月帳單結帳日。」，不是具體日期（結帳日因人而異），validTo 依規則 4 填 null。",
+    "網購加碼 0.5% 原文寫「回饋無上限」，依規則 17 合計規則 cap 填 null；原卡網購 2.5% 的每期 NT$200 上限寫在網購基本那條。",
+    "新戶指定支付（Apple Pay、Google Pay、Samsung Pay、台灣Pay掃碼）再加碼1%（每期最高NT$100）限新戶，依規則 8 不收；「非網購一般消費最高1.5%」也是新戶獨享文案，且非網購細則只寫 0.5%，不收。",
+    "新戶好禮1+1、115年新戶首刷禮（新戶限定、限量）不收；優惠通路區的 1212年終購物滿額、精選網購滿額筆筆享5%、台灣Pay掃碼1.5%、悠遊付最高10%、Mastercard海外滿額、早安咖啡等為需登錄或滿額的另頁活動，本頁只有標題沒有細則，不收。",
+    "網購規則的 scope.basis 填 mcc 是依 SCHEMA 建議；原文是「以本行系統判定為網路購物為準」，不是商家名單。",
+    "頁面內容沒有要抽取員做事的句子。"
+  ]
+}
