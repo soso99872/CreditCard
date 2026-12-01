@@ -178,6 +178,42 @@ function validateThirdPartySource(rule, ruleLoc) {
   return errors;
 }
 
+// 點數規則檢查（sprint 014 T02）：data/point-rules.json 結構、證據標記、單位要對得上卡片資料的 rewardUnit。
+const EVIDENCE = ["official", "inferred"];
+const EXPIRY_KINDS = ["per-batch", "all-at-once", "none"];
+export function validatePointRules(pointRules, bankFiles) {
+  const errors = [];
+  if (!isValidDateString(pointRules?.checkedAt)) errors.push("[point-rules.json] 缺少或格式錯誤的 checkedAt");
+  if (!Array.isArray(pointRules?.rules)) return [...errors, "[point-rules.json] rules 必須是陣列"];
+  const cardUnits = new Set();
+  for (const { data } of bankFiles) for (const c of data?.cards || []) for (const u of [c.rewardUnit, ...(c.rules || []).map((r) => r.rewardUnit)]) if (u) cardUnits.add(u);
+  const ids = new Set();
+  const units = new Set();
+  for (const r of pointRules.rules) {
+    const loc = "[point-rules.json] " + (r?.id ?? "(無 id)");
+    if (!r?.id || ids.has(r.id)) errors.push(loc + "：id 缺少或重複");
+    ids.add(r?.id);
+    if (!r?.unit || units.has(r.unit)) errors.push(loc + "：unit 缺少或重複");
+    units.add(r?.unit);
+    if (r?.unit && !cardUnits.has(r.unit)) errors.push(loc + "：unit「" + r.unit + "」沒有任何卡片的 rewardUnit 對得上");
+    if (!isValidDateString(r?.checkedAt)) errors.push(loc + "：缺少或格式錯誤的 checkedAt");
+    if (r?.sourceUrl !== null && !(r?.sourceUrl || "").startsWith("https://")) errors.push(loc + "：sourceUrl 必須是 https 網址或 null");
+    const pv = r?.pointValue;
+    if (!(pv?.twd > 0) || !EVIDENCE.includes(pv?.evidence)) errors.push(loc + "：pointValue 要有 twd（正數）與 evidence");
+    const items = [...(r?.uses || []), ...(r?.miles?.items || []), ...(r?.expiry?.items || []), ...(r?.miles?.programs || [])];
+    if (!r?.uses?.length || !r?.miles || !r?.expiry?.rule || !r?.expiry?.items?.length) errors.push(loc + "：缺 uses、miles 或 expiry");
+    for (const it of items) if (!EVIDENCE.includes(it.evidence)) errors.push(loc + "：項目缺 evidence（official／inferred）");
+    if (!EXPIRY_KINDS.includes(r?.expiry?.rule?.kind)) errors.push(loc + "：expiry.rule.kind 不合法");
+    if (r?.sourceUrl === null && items.concat(pv || []).some((it) => it.evidence === "official" && !it.sourceUrl)) errors.push(loc + "：沒有來源網址的規則不能標 official");
+    for (const p of r?.miles?.programs || []) {
+      if (!(p.points > 0 && p.miles > 0)) errors.push(loc + "：哩程方案 points／miles 必須是正數");
+      else if (p.costPerMile != null && Math.abs(p.costPerMile - (pv?.twd * p.points) / p.miles) > 0.005) errors.push(loc + "：" + p.airline + " 每哩成本與 1 點值×點數÷哩數對不上");
+      if (!isValidDateString(p.from) || !isValidDateString(p.to)) errors.push(loc + "：" + p.airline + " 缺 from／to");
+    }
+  }
+  return errors;
+}
+
 // 商家庫檢查：merchants.json 本身（id 不重複、類別有效、正規化名稱不重複），
 // 以及 verified 卡的 merchant 規則商家名稱都要對得上商家庫。草稿卡不檢查。
 function validateMerchants(merchants, categoryIds, bankFiles) {
@@ -537,6 +573,9 @@ export async function validate(dataDir) {
   } else {
     errors.push(...validateMerchants(merchants, categoryIds, bankFiles));
   }
+
+  const pointRules = await loadJsonIfExists(path.join(dataDir, "point-rules.json"));
+  if (pointRules !== null) errors.push(...validatePointRules(pointRules, bankFiles));
 
   return errors;
 }

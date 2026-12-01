@@ -1,0 +1,143 @@
+{
+  "checkedAt": "2026-11-30",
+  "note": "第一批 6 種點數的用法。內容只來自 sprint 014 PRD 點數規則表與 research；evidence 為 official（官方頁讀到）或 inferred（推測，畫面要寫「未經官方確認」）。",
+  "rules": [
+    {
+      "id": "cathay-xiaoshudian",
+      "unit": "小樹點",
+      "name": "國泰小樹點（信用卡）",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://www.cathaybk.com.tw/cathaybk/promo/event/credit-card/discount/2027/pointannounceInfo/index.html",
+      "pointValue": { "twd": 1, "text": "1 點 = 1 元", "evidence": "official" },
+      "uses": [
+        { "text": "即時折抵：1 點折抵 1 元", "evidence": "official" },
+        { "text": "單筆最高折抵 30%、4 元以上、結帳日前申請", "evidence": "inferred", "sourceUrl": "https://www.cathaybk.com.tw/eservice/bonus/IndexS0", "note": "只有搜尋摘要，沒讀到原頁" }
+      ],
+      "miles": {
+        "available": true,
+        "programs": [
+          { "airline": "長榮", "points": 380, "miles": 1000, "costPerMile": 0.38, "from": "2027-01-01", "to": "2027-12-31", "evidence": "official" },
+          { "airline": "亞洲萬里通", "points": 390, "miles": 1000, "costPerMile": 0.39, "from": "2027-01-01", "to": "2027-12-31", "evidence": "official" },
+          { "airline": "華夏", "points": 1000, "miles": 1000, "costPerMile": 1, "from": "2027-01-01", "to": "2027-12-31", "evidence": "official" }
+        ],
+        "items": [
+          { "text": "以整組計；公告沒寫能不能換零頭、最低量", "evidence": "inferred" },
+          { "text": "只能轉入正卡人本人的航空會員號；公告寫至少需四至六週作業時間", "evidence": "official" },
+          { "text": "長榮、亞萬、蝦皮聯名卡等不適用本活動（不累積小樹點）", "evidence": "official" }
+        ]
+      },
+      "expiry": {
+        "rule": { "kind": "per-batch", "years": 3, "monthBased": true },
+        "items": [{ "text": "每筆各自算 3 年、以月計（2027/1/27 入點 → 2030/1/31 到期）", "evidence": "official" }]
+      }
+    },
+    {
+      "id": "esun-epoint",
+      "unit": "玉山e point",
+      "name": "玉山 e point",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/article?id=credit-card%2Fepoint%2Fepoint",
+      "pointValue": { "twd": 1, "text": "1 點 = 1 元", "evidence": "official" },
+      "uses": [
+        { "text": "特約商店單筆最高折抵 30%；未出帳消費單筆 30%", "evidence": "official" },
+        { "text": "玉山 Wallet 在台灣Pay、TWQR、日本 PayPay 最高 100%", "evidence": "official", "sourceUrl": "https://event.esunbank.com.tw/credit/epoint-operate/index.html" }
+      ],
+      "miles": {
+        "available": true,
+        "programs": [],
+        "items": [
+          { "text": "可換華航、長榮、亞萬", "evidence": "official" },
+          { "text": "兌換比例還沒查到", "evidence": "inferred" }
+        ]
+      },
+      "expiry": {
+        "rule": { "kind": "per-batch", "days": 365 },
+        "items": [{ "text": "加點日 + 365 天，每筆各自算", "evidence": "official" }]
+      }
+    },
+    {
+      "id": "taishin-point",
+      "unit": "台新Point",
+      "name": "台新 Point",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/about-taishin/taishin-article/TSBankGridPage-000422/",
+      "pointValue": { "twd": 1, "text": "1 點 = 1 元", "evidence": "official" },
+      "uses": [
+        { "text": "台新Pay 即時折抵；信用卡消費折抵（Richart Life App）；上限沒寫", "evidence": "official" }
+      ],
+      "miles": {
+        "available": true,
+        "programs": [
+          { "airline": "華航", "points": 11, "miles": 14, "costPerMile": null, "from": "2026-11-01", "to": "2026-12-31", "evidence": "official", "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002318/", "note": "活動期間，限信用卡點" },
+          { "airline": "長榮", "points": 11, "miles": 13, "costPerMile": null, "from": "2026-11-01", "to": "2026-12-31", "evidence": "official", "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002318/", "note": "活動期間，限信用卡點" },
+          { "airline": "亞洲萬里通", "points": 10, "miles": 18, "costPerMile": null, "from": "2026-11-01", "to": "2026-12-31", "evidence": "official", "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002318/", "note": "活動期間，限信用卡點" }
+        ],
+        "items": [{ "text": "上面是 2026/11/1～12/31 的活動比例，是否常態沒確認", "evidence": "inferred" }]
+      },
+      "expiry": {
+        "rule": { "kind": "per-batch", "years": 2 },
+        "items": [
+          { "text": "信用卡點：一般卡每筆 2 年；無限卡持卡期間有效", "evidence": "official", "note": "出處 ImportantNotice-000456（完整網址還沒整理）" },
+          { "text": "任務點：獲得年度的次一年度 3 月底", "evidence": "official" }
+        ]
+      }
+    },
+    {
+      "id": "line-points",
+      "unit": "LINE POINTS",
+      "name": "LINE POINTS",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://help.line.me/linepoints/web?lang=zh-Hant",
+      "pointValue": { "twd": 1, "text": "1 點 = 1 元", "evidence": "inferred", "sourceUrl": "https://official-blog.line.me/tw/archives/70404438.html", "note": "只有舊官方部落格，日期未核" },
+      "uses": [
+        { "text": "LINE Pay 付款可折抵", "evidence": "official" },
+        { "text": "折抵沒有上限", "evidence": "inferred", "note": "只有搜尋摘要" }
+      ],
+      "miles": {
+        "available": false,
+        "programs": [],
+        "items": [{ "text": "沒找到換哩程的管道", "evidence": "inferred" }]
+      },
+      "expiry": {
+        "rule": { "kind": "all-at-once", "days": 180, "from": "last-earn" },
+        "items": [{ "text": "最後一次獲得點數當天起 180 天，全部一起到期", "evidence": "official" }]
+      }
+    },
+    {
+      "id": "shopee-coin",
+      "unit": "蝦幣",
+      "name": "蝦幣",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://shopee.tw/blog/how-to-use-shopeey/",
+      "pointValue": { "twd": 1, "text": "1 蝦幣 = 1 元", "evidence": "inferred", "note": "常見說法，沒找到原句" },
+      "uses": [{ "text": "單筆訂單最高折抵 25%；每 24 小時最高 2,000 蝦幣", "evidence": "official" }],
+      "miles": {
+        "available": false,
+        "programs": [],
+        "items": [{ "text": "不能換哩程", "evidence": "inferred", "note": "規則表寫「無」，研究沒有另外查證" }]
+      },
+      "expiry": {
+        "rule": { "kind": "per-batch", "months": 3, "monthBased": true },
+        "items": [{ "text": "3 個月、以月計（8/1～8/31 賺的到 11/30），先扣最早的", "evidence": "official" }]
+      }
+    },
+    {
+      "id": "cash-back",
+      "unit": "現金回饋",
+      "name": "現金回饋",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": null,
+      "pointValue": { "twd": 1, "text": "1 元 = 1 元", "evidence": "inferred", "note": "現金面額；沒有官網原句" },
+      "uses": [
+        { "text": "多數直接折次期帳單，不用操作", "evidence": "inferred" },
+        { "text": "少數先給點數、要自己兌換", "evidence": "inferred" }
+      ],
+      "miles": { "available": false, "programs": [], "items": [{ "text": "不能換哩程", "evidence": "inferred" }] },
+      "expiry": {
+        "rule": { "kind": "none" },
+        "items": [{ "text": "多數不會到期", "evidence": "inferred" }]
+      },
+      "note": "研究只有搜尋摘要，上線前要補一家官網原句與網址"
+    }
+  ]
+}

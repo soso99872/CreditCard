@@ -10,6 +10,7 @@ data/
   issuers.json             發卡銀行與官方網域白名單（T04 產出）
   merchants.json           商家庫與別名（T08 產出）
   category-keywords.json   類別關鍵字（T08 產出）
+  point-rules.json         點數規則表（sprint 014 T02，我的卡頁用）
   index.json               銀行資料檔清單，供瀏覽器載入（T02 的 build-index.mjs 產生）
   banks/
     <銀行 id>.json         每家銀行一檔（T05～T07 產出）
@@ -200,3 +201,35 @@ data/
 - 第一層是 OpenStreetMap 標籤鍵（`amenity`、`shop`、`tourism`），第二層是標籤值 → `categories.json` 的類別 id。
 - 供 `src/engine/nearby.mjs` 的 `parseNearby` 在店名對不到商家庫時，依 OSM 類型推測類別（`category-guess`，`by: "osm-tag"`）。對不到的店為 `general`。
 - 類別 id 必須存在於 `categories.json`（`test/nearby.test.mjs` 會檢查）。
+
+## `point-rules.json`（sprint 014 T02）
+
+「我的卡」頁的點數規則卡資料，第一批 6 種點數。邏輯在 `src/mycards/point-rules.mjs`（`pointRuleCards` 依使用者的卡去重輸出）；格式檢查在 `scripts/validate.mjs` 的 `validatePointRules`。
+
+```json
+{
+  "checkedAt": "2026-11-30",
+  "rules": [{
+    "id": "cathay-xiaoshudian",
+    "unit": "小樹點",
+    "name": "國泰小樹點（信用卡）",
+    "checkedAt": "2026-11-30",
+    "sourceUrl": "https://…",
+    "pointValue": { "twd": 1, "text": "1 點 = 1 元", "evidence": "official" },
+    "uses": [{ "text": "即時折抵：1 點折抵 1 元", "evidence": "official" }],
+    "miles": {
+      "available": true,
+      "programs": [{ "airline": "長榮", "points": 380, "miles": 1000, "costPerMile": 0.38, "from": "2027-01-01", "to": "2027-12-31", "evidence": "official" }],
+      "items": [{ "text": "…", "evidence": "inferred" }]
+    },
+    "expiry": { "rule": { "kind": "per-batch", "years": 3, "monthBased": true }, "items": [{ "text": "…", "evidence": "official" }] }
+  }]
+}
+```
+
+- `unit`：必須等於某張卡的 `rewardUnit`（卡層或規則層）；不重複。
+- `sourceUrl`：https 網址；`null` 只給還沒有官網原句的規則（現金回饋），這種規則底下不能有 `official`。項目可有自己的 `sourceUrl` 蓋過規則層的。
+- `evidence`：`official`（官方頁讀到）或 `inferred`（推測，畫面要寫「未經官方確認」）。每個 `pointValue`、`uses[]`、`miles.items[]`、`miles.programs[]`、`expiry.items[]` 都要有。
+- `miles.programs[]`：`points` 點換 `miles` 哩，`from`／`to` 是方案期間；`costPerMile` ＝ `pointValue.twd × points ÷ miles`（驗證會對），不知道或不顯示填 `null`。
+- `expiry.rule`（給第二期到期提醒用，可程式判斷）：`kind` 為 `per-batch`（每筆各自算，帶 `years`／`months`／`days`，`monthBased: true` 表示以月計、算到該月月底）、`all-at-once`（`days` 天、`from: "last-earn"` 從最後一次獲得起算，全部一起到期）或 `none`（不會到期）。
+- 資料裡沒有的單位（例：現金積點、OPENPOINT）由 `pointRuleCards` 輸出 `status: "pending"`「這種點數的用法還沒整理」。
