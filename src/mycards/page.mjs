@@ -34,7 +34,8 @@ export function ruleCardView(entry, today) {
   if (entry.status !== "known") return { kind: "pending", title: entry.unit, cards, text: entry.text, rows: [], calc: null, source: null };
   const r = entry.rule;
   const rows = [];
-  const row = (label, o) => rows.push({ label, value: o.text, inferred: o.evidence === "inferred", sourceUrl: o.sourceUrl || null, note: o.note || "" });
+  // 資料裡的 note 是組內研究筆記，不給使用者看；只有換哩程方案的期間說明（下面 note 參數）會顯示
+  const row = (label, o, note = "") => rows.push({ label, value: o.text, inferred: o.evidence === "inferred", sourceUrl: o.sourceUrl || null, note });
   if (r.pointValue) row("1 點值", r.pointValue);
   for (const u of r.uses || []) row("能怎麼用", u);
   const programs = (r.miles?.programs || [])
@@ -45,7 +46,7 @@ export function ruleCardView(entry, today) {
     });
   for (const p of programs) {
     const text = `${fmtInt.format(p.points)} 點換 ${fmtInt.format(p.miles)} 哩・每哩成本 ${fmtMoney(p.cost)} 元${p.derived ? "（依 1 點 1 元換算）" : ""}`;
-    row(`換哩程：${p.airline}`, { text, evidence: p.evidence, sourceUrl: p.sourceUrl, note: [period(p), p.note].filter(Boolean).join("・") });
+    row(`換哩程：${p.airline}`, { text, evidence: p.evidence, sourceUrl: p.sourceUrl }, [period(p), p.note].filter(Boolean).join("・"));
   }
   if ((r.miles?.programs || []).length > 0 && programs.length === 0) row("換哩程", { text: "目前沒有進行中的換哩程方案" });
   for (const it of r.miles?.items || []) row("換哩程", it);
@@ -56,7 +57,7 @@ export function ruleCardView(entry, today) {
     cards,
     rows,
     calc: programs.length ? { programs: programs.map((p) => ({ label: `${p.airline}（每哩成本 ${fmtMoney(p.cost)} 元）`, cost: p.cost })) } : null,
-    source: { url: r.sourceUrl || null, checkedAt: r.checkedAt || "", noSourceText: r.sourceUrl ? "" : NO_SOURCE_TEXT, note: r.note || "" },
+    source: { url: r.sourceUrl || null, checkedAt: r.checkedAt || "", noSourceText: r.sourceUrl ? "" : NO_SOURCE_TEXT },
   };
 }
 
@@ -100,6 +101,14 @@ function setIds(next) {
 const addCard = (id) => setIds(state.ids.includes(id) ? state.ids : [...state.ids, id]);
 const removeCard = (id) => setIds(state.ids.filter((x) => x !== id));
 
+// 從清單移除一張：焦點移到原位置的下一張卡的「移除」鈕（最後一張就到前一張），沒卡了回「加卡」鈕
+function removeFromList(id) {
+  const at = visibleIds().indexOf(id);
+  removeCard(id);
+  const btns = $("my-cards-list").querySelectorAll("button");
+  (btns[Math.min(at, btns.length - 1)] || $("add-card-btn-empty")).focus();
+}
+
 function renderCards() {
   const ids = visibleIds();
   $("toolbar-my-cards-count").textContent = String(ids.length);
@@ -115,7 +124,7 @@ function renderCards() {
     const btn = make("button", "btn-small", "移除");
     btn.type = "button";
     btn.setAttribute("aria-label", `移除 ${card.name}`);
-    btn.addEventListener("click", () => removeCard(id));
+    btn.addEventListener("click", () => removeFromList(id));
     li.append(btn);
     list.append(li);
   }
@@ -204,7 +213,6 @@ function ruleCardEl(entry, n) {
   src.append(v.source.url ? linkEl("官方來源", v.source.url) : v.source.noSourceText);
   if (v.source.checkedAt) src.append(`・查核 ${v.source.checkedAt}`);
   art.append(src);
-  if (v.source.note) art.append(make("p", "pr-help", v.source.note));
   return art;
 }
 
@@ -286,6 +294,8 @@ async function main() {
   $("add-card-btn").addEventListener("click", openAdd);
   $("add-card-btn-empty").addEventListener("click", openAdd);
   $("close-add-card-btn").addEventListener("click", () => dlg.close());
+  // 關對話框（按鈕、Esc 都算）：焦點回「加卡」鈕；沒卡時畫面上看得到的是空狀態那顆
+  dlg.addEventListener("close", () => (visibleIds().length ? $("add-card-btn") : $("add-card-btn-empty")).focus());
   $("card-search-input").addEventListener("input", (e) => {
     state.search = e.target.value;
     renderSearch();

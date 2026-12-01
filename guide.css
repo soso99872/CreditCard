@@ -1,12 +1,8 @@
 /* 蝦皮省錢攻略頁（sprint 014 T04）：標題＋下一個省錢日、四步驟、近期省錢日。
    頁首用 nav.css；按鈕 .btn、標籤 .kind-tag 沿用 styles.css。變數全用 styles.css :root（DESIGN.md 第 2、3 節）。 */
 
+/* 外框沿用 .app（styles.css）的寬度與邊距，頁首導覽才會和找卡頁、我的卡頁同位置同寬度 */
 .guide {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 20px 16px 48px;
-  display: flex;
-  flex-direction: column;
   gap: 20px;
 }
 
@@ -40,12 +36,6 @@
   line-height: 1.6;
   color: var(--text-2);
   text-wrap: pretty;
-}
-
-.guide-updated {
-  margin: 0;
-  font-size: var(--fs-caption);
-  color: var(--text-3);
 }
 
 .guide-next {
@@ -215,8 +205,44 @@
   line-height: 1.6;
 }
 
+/* 第 3 步的答案：回饋金額是這頁的主角數字 */
+.pick-answer {
+  align-items: flex-start;
+}
+
+.pick-main {
+  flex: 1 1 260px;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pick-main .pick-text {
+  flex: none;
+}
+
 .pick-gain {
+  margin: 0;
   color: var(--gain);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.pick-gain-n {
+  font-size: var(--fs-display);
+  line-height: 1.15;
+}
+
+.pick-checked {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+.pick-main .step-list {
+  margin-top: 8px;
 }
 
 .pick .btn {
@@ -276,10 +302,6 @@
 }
 
 @media (min-width: 768px) {
-  .guide {
-    padding: 24px 24px 56px;
-  }
-
   .guide-top {
     grid-template-columns: 1fr 300px;
     align-items: end;
@@ -293,10 +315,6 @@
 
 /* 電腦：編號、標題、內容排成一列，眼睛由上往下掃就知道順序 */
 @media (min-width: 960px) {
-  .guide {
-    padding: 24px 32px 64px;
-  }
-
   .step {
     grid-template-columns: 40px 240px 1fr;
     gap: 0 24px;

@@ -122,3 +122,9 @@ describe("頁面檔", () => {
 function allCashbackCard() {
   return [data.cards.find((c) => c.rewardUnit === "現金回饋").id];
 }
+
+test("T03-R1：資料裡的研究筆記 note 不進畫面（只有換哩程方案的期間說明會顯示）", () => {
+  const all = views(data.cards.map((c) => c.id));
+  const text = JSON.stringify(all);
+  for (const k of ["搜尋摘要", "原頁", "研究"]) assert.ok(!text.includes(k), k);
+});

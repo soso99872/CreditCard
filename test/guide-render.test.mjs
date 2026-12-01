@@ -7,7 +7,7 @@ import { buildSavingsModel } from "../src/guide/model.mjs";
 const day = (name, start, end) => ({ name, start, end, dataDate: "2026-12-01", sourceUrl: "https://shopee.tw/blog/1212-sale/" });
 const DAYS = [day("雙 12 領券", "2026-11-14", "2026-12-12"), day("雙 12 返場", "2026-12-13", "2026-12-14")];
 const card = (cardName, group = "direct") => ({
-  cardName, group, need: "月刷滿 3 萬", gain: "回饋約 NT$146 等值現金積點",
+  cardName, group, checkedAt: "2026-11-20", need: "月刷滿 3 萬", gain: "回饋約 NT$146 等值現金積點",
   notes: [{ tag: "必須", text: "需設定自動扣繳" }, { tag: "不含", text: "不含外送" }],
 });
 const base = { merchantId: "shopee", today: "2026-12-01", amount: 3000, updated: "2026-10-14", direct: [card("甲卡")], all: [card("乙卡")] };
@@ -36,7 +36,7 @@ test("AC-01：四步依序出現，標題含券、蝦幣、刷、點數；頁首
 test("AC-02：第 3 步只有一張卡＝direct 第 1 名，按鈕帶 ?q=蝦皮&amount=3000", () => {
   const html = page();
   assert.ok(html.includes("<b>甲卡</b>") && !html.includes("乙卡"));
-  assert.ok(html.includes("NT$3,000") && html.includes("回饋約 NT$146 等值現金積點"));
+  assert.ok(html.includes("NT$3,000") && html.includes("回饋約 <strong class=\"pick-gain-n num\">NT$146</strong> 等值現金積點"));
   assert.ok(html.includes('href="/?q=%E8%9D%A6%E7%9A%AE&amp;amount=3000"'));
   assert.ok(html.includes("需設定自動扣繳") && !html.includes("不含外送"), "只列必須條件");
 });
@@ -62,7 +62,7 @@ test("AC-05：第 2 步每個數字旁有來源連結；1 蝦幣折 1 元標未�
 test("下一個省錢日與第 1 步：進行中寫「進行中・到」，還沒開始寫「還有 N 天」，全過期整塊不顯示", () => {
   const ongoing = page();
   assert.ok(ongoing.includes("進行中・到 12/12"));
-  assert.match(ongoing, /雙 12 領券：進行中・到 12\/12/);
+  assert.ok(ongoing.includes("現在有雙 12 領券（到 12/12）") && !ongoing.includes("雙 12 領券：進行中"), "第 1 步只寫到哪天，不帶起訖與來源");
   const soon = page({ ...base, today: "2026-12-13" }, [day("下檔", "2026-12-20", "2026-12-25")]);
   assert.ok(soon.includes("還有 7 天") && !soon.includes("進行中"));
   const none = page({ ...base, today: "2026-12-15" });
@@ -80,4 +80,12 @@ test("近期清單每筆有名稱、起訖日、來源；頁尾與步驟 4 按�
 test("資料欄位會被跳脫", () => {
   const html = page(base, [day("<b>x</b>", "2026-12-01", "2026-12-02")]);
   assert.ok(!html.includes("<b>x</b>") && html.includes("&lt;b&gt;"));
+});
+
+test("T04-R1：頁首含我的卡徽章位置；第 3 步放該卡核對日；不再有「刷卡回饋資料更新」", () => {
+  const html = page();
+  assert.ok(html.includes('id="toolbar-my-cards-count"') && html.includes('id="checked-at"'));
+  assert.ok(html.includes('<div class="app guide"'));
+  assert.ok(!html.includes("刷卡回饋資料更新") && !html.includes("guide-updated"));
+  assert.match(html, /這張卡資料核對：<span class="num">\d+\/\d+<\/span>/);
 });

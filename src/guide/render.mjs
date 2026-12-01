@@ -38,7 +38,7 @@ function step(n, title, body) {
 }
 
 function step1(coupon, today) {
-  const live = coupon ? `<li><span>${esc(coupon.name)}：進行中・到 ${mdText(coupon.end, today)}</span>${src(coupon.sourceUrl, "蝦皮官方部落格")}</li>` : "";
+  const live = coupon ? `<li><span>現在有${esc(coupon.name)}（到 ${mdText(coupon.end, today)}）</span></li>` : "";
   return step(1, "先領平台券、免運券", `<p class="step-rule">結帳前，先把能領的券領起來。</p>
 <ul class="step-list">${live}<li><span>券能不能一起用，以結帳頁顯示為準。</span></li></ul>`);
 }
@@ -49,7 +49,7 @@ function step2() {
 <ul class="step-list">${li("單筆最多折訂單金額 25%")}${li("每 24 小時最多 2,000 蝦幣，七日無上限")}${li("3 個月到期、以月計，先扣最早拿到的")}<li><span>1 蝦幣折 1 元</span><em class="tag-unverified">未經官方確認</em></li></ul>`);
 }
 
-function step3(m, name) {
+function step3(m, name, today) {
   const top = m.direct[0] || m.all[0];
   const more = btn(`/?q=${encodeURIComponent(name)}&amount=${m.amount}`, "看全部卡");
   if (!top) {
@@ -58,9 +58,13 @@ function step3(m, name) {
   const gated = top.group === "gated";
   const needs = gated ? [{ tag: "有條件", text: top.need }] : top.notes.filter((n) => n.tag === "必須");
   const list = needs.filter((n) => n.text).map((n) => `<li><span class="kind-tag" data-kind="required">${esc(n.tag)}</span><span>${esc(n.text)}</span></li>`).join("");
-  return step(3, "剩下的刷這張卡", `<div class="pick">
-<p class="pick-text">刷 <span class="num">NT$${fmt.format(m.amount)}</span> 用 <b>${esc(top.cardName)}</b>${top.gain ? `，<span class="pick-gain num">${esc(top.gain)}</span>` : ""}</p>${more}</div>
-${list ? `<ul class="step-list">${list}</ul>` : ""}`);
+  const checked = top.checkedAt ? `<p class="pick-checked">這張卡資料核對：<span class="num">${mdText(top.checkedAt, today)}</span></p>` : "";
+  // 條件清單放在按鈕前面：手機直排時，要先看到「必須」條件才看到「看全部卡」
+  return step(3, "剩下的刷這張卡", `<div class="pick pick-answer">
+<div class="pick-main">
+<p class="pick-text">刷 <span class="num">NT$${fmt.format(m.amount)}</span> 用 <b>${esc(top.cardName)}</b></p>
+${top.gain ? `<p class="pick-gain">${esc(top.gain).replace(/NT\$[\d,]+/, (n) => `<strong class="pick-gain-n num">${n}</strong>`)}</p>` : ""}${checked}
+${list ? `<ul class="step-list">${list}</ul>` : ""}</div>${more}</div>`);
 }
 
 function step4() {
@@ -80,11 +84,10 @@ export function renderGuideMain(m, s, { name }) {
 <div class="guide-intro">
 <h1 class="guide-title">在${esc(name)}怎麼省最多</h1>
 <p class="guide-lead">照順序來：先領券、再用蝦幣、最後刷卡，拿到的點數再想怎麼花。</p>
-<p class="guide-updated num" id="guide-updated">刷卡回饋資料更新：${esc(m.updated ?? m.today)}</p>
 </div>
 ${nextBlock(s.next, m.today)}
 </div>
-<ol class="steps">${step1(s.coupon, m.today)}${step2()}${step3(m, name)}${step4()}</ol>
+<ol class="steps">${step1(s.coupon, m.today)}${step2()}${step3(m, name, m.today)}${step4()}</ol>
 ${daysBlock(s, m.today)}
 <p class="guide-foot">疊加順序依蝦皮結帳頁實際顯示為準；刷卡回饋以銀行公告為準</p>`;
 }
@@ -110,8 +113,8 @@ export function renderGuidePage(m, s, { name }) {
 <script type="module" src="/src/guide/guide.mjs"></script>
 </head>
 <body>
-<div class="guide" data-merchant="${esc(m.merchantId)}">
-${renderSiteNav({ current: "guide" })}
+<div class="app guide" data-merchant="${esc(m.merchantId)}">
+${renderSiteNav({ current: "guide", live: true })}
 <main class="guide-main" id="guide-main">
 ${renderGuideMain(m, s, { name })}
 </main>
