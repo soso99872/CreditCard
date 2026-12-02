@@ -1,8 +1,11 @@
 // sprint 014 T04：蝦皮省錢攻略頁渲染
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SITE, esc, mdText, renderGuidePage } from "../src/guide/render.mjs";
-import { buildSavingsModel } from "../src/guide/model.mjs";
+import { existsSync, readFileSync } from "node:fs";
+import { SITE, coinName, esc, guideHead, mdText, renderGuidePage, shortName } from "../src/guide/render.mjs";
+import { buildGuideModel, buildSavingsModel } from "../src/guide/model.mjs";
+import { loadAllData } from "../src/engine/index.mjs";
+import { localToday } from "../src/ui/date.mjs";
 
 const day = (name, start, end) => ({ name, start, end, dataDate: "2026-12-01", sourceUrl: "https://shopee.tw/blog/1212-sale/" });
 const DAYS = [day("雙 12 領券", "2026-11-14", "2026-12-12"), day("雙 12 返場", "2026-12-13", "2026-12-14")];
@@ -11,7 +14,7 @@ const card = (cardName, group = "direct") => ({
   notes: [{ tag: "必須", text: "需設定自動扣繳" }, { tag: "不含", text: "不含外送" }],
 });
 const base = { merchantId: "shopee", today: "2026-12-01", amount: 3000, updated: "2026-10-14", direct: [card("甲卡")], all: [card("乙卡")] };
-const page = (m = base, days = DAYS) => renderGuidePage(m, buildSavingsModel(days, m.today), { name: "蝦皮" });
+const page = (m = base, days = DAYS) => renderGuidePage(m, buildSavingsModel(days, m.today), { name: "蝦皮", coin: "蝦幣" });
 
 test("esc 跳脫五個特殊字元", () => {
   assert.equal(esc(`<a href="x">&'`), "&lt;a href=&quot;x&quot;&gt;&amp;&#39;");
@@ -88,4 +91,18 @@ test("T04-R1：頁首含我的卡徽章位置；第 3 步放該卡核對日；�
   assert.ok(html.includes('<div class="app guide"'));
   assert.ok(!html.includes("刷卡回饋資料更新") && !html.includes("guide-updated"));
   assert.match(html, /這張卡資料核對：<span class="num">\d+\/\d+<\/span>/);
+});
+
+test("Astro 產出的 dist/guide/shopee 的 title／description／canonical 與 guideHead 相同（沒有 dist 就略過）", async (t) => {
+  const file = "dist/guide/shopee/index.html";
+  if (!existsSync(file)) return t.skip("沒有 dist：先跑 node scripts/build-public.mjs");
+  const readJson = async (p) => JSON.parse(readFileSync(p, "utf8"));
+  const data = await loadAllData({ baseUrl: "data/", fetchJson: readJson });
+  const m = buildGuideModel(data, { merchantId: "shopee", today: localToday() });
+  const head = guideHead(m, { name: shortName(data.merchants.find((x) => x.id === "shopee")), coin: coinName(await readJson("data/point-rules.json"), "shopee") });
+  const html = readFileSync(file, "utf8");
+  assert.ok(html.includes(`<title>${esc(head.title)}</title>`));
+  assert.ok(html.includes(`<meta name="description" content="${esc(head.desc)}">`));
+  assert.ok(html.includes(`<link rel="canonical" href="${head.canonical}">`));
+  assert.match(head.title, /蝦幣/); // 幣名來自點數規則
 });

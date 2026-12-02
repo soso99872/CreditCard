@@ -14,7 +14,7 @@ const base = (process.argv[2] || "https://creditcardpick.pages.dev").replace(/\/
 const dist = resolve(process.env.CHECK_PUBLIC_DIST || join(root, "dist"));
 const TIMEOUT = Number(process.env.CHECK_PUBLIC_TIMEOUT) || 20000;
 // src/*.mjs 本來就是前端程式，會公開，不能列進來
-const SENSITIVE = /^(scripts|test|\.github)\/|\.test\.|\.(py|toml|ya?ml|sh|ps1|env)$/;
+const SENSITIVE = /^(scripts|test|\.github|node_modules)\/|(^|\/)(astro\.config\.mjs|package(-lock)?\.json|\.node-version)$|\.astro$|\.test\.|\.(py|toml|ya?ml|sh|ps1|env)$/;
 
 if (!existsSync(dist)) { console.error("先跑 node scripts/build-public.mjs"); process.exit(1); }
 const shipped = new Set();

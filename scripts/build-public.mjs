@@ -3,7 +3,7 @@
 // 用白名單：新增網頁要用的檔案時，記得加進下面的清單，不然線上會 404。
 // 用法：npm ci && node scripts/build-public.mjs（攻略中心要 Astro，需先 npm ci）
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,11 +39,22 @@ for (const [d, exts] of Object.entries(dirs)) {
 // sitemap.xml 與商家攻略頁（舊產生器；/guide/shopee/ 下一步由 Astro 蓋掉，正式站只跑這一條建置指令）
 execFileSync(process.execPath, [join(root, "scripts", "build-guides.mjs"), "--out=" + out], { stdio: "inherit" });
 
-// 攻略中心由 Astro 產生（astro.config.mjs 的 outDir），產出的 guide/ 合進 dist/
+// 攻略中心由 Astro 產生（astro.config.mjs 的 outDir），整個產出合進 dist/（原始碼不會進 outDir）
 const astroOut = join(root, ".astro-out");
 rmSync(astroOut, { recursive: true, force: true });
-execFileSync(process.execPath, [join(root, "node_modules", "astro", "bin", "astro.mjs"), "build"], { cwd: root, stdio: "inherit" });
-cpSync(join(astroOut, "guide"), join(out, "guide"), { recursive: true });
+execFileSync(process.execPath, [join(root, "node_modules", "astro", "bin", "astro.mjs"), "build"], {
+  cwd: root, stdio: "inherit", env: { ...process.env, ASTRO_TELEMETRY_DISABLED: "1" },
+});
+cpSync(astroOut, out, { recursive: true });
+
+// 合併後整頁檢查：不管哪一條建置產的攻略頁，都不能有空值
+(function check(p) {
+  for (const e of readdirSync(p, { withFileTypes: true })) {
+    const f = join(p, e.name);
+    if (e.isDirectory()) check(f);
+    else if (e.name.endsWith(".html") && /undefined|NaN|\[object /.test(readFileSync(f, "utf8"))) throw new Error(f + " 有空值（undefined／NaN／[object）");
+  }
+})(join(out, "guide"));
 
 let n = 0;
 (function count(p) { for (const e of readdirSync(p, { withFileTypes: true })) e.isDirectory() ? count(join(p, e.name)) : n++; })(out);

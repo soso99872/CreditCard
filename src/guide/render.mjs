@@ -92,11 +92,22 @@ ${daysBlock(s, m.today)}
 <p class="guide-foot">疊加順序依蝦皮結帳頁實際顯示為準；刷卡回饋以銀行公告為準</p>`;
 }
 
-/** 整頁 HTML 文件（建置時寫成 /guide/<merchantId>/index.html）。 */
-export function renderGuidePage(m, s, { name }) {
+/** 幣名跟點數規則走（id 慣例 <merchantId>-coin）；找不到就寫「點數」，不寫死在模板。 */
+export const coinName = (pointRules, merchantId) => pointRules?.rules?.find((r) => r.id === `${merchantId}-coin`)?.unit ?? "點數";
+
+/** 攻略頁 head 的 title、description、canonical；build-guides.mjs 與 Astro 頁共用這一份。 */
+export function guideHead(m, { name, coin }) {
   const top = m.direct[0] || m.all[0];
-  const title = `${name}怎麼省最多？領券、蝦幣、刷卡、點數四步｜刷哪張`;
-  const desc = `${name}怎麼省最多？照順序：先領平台券、免運券，再用蝦幣折抵，剩下的刷${top ? ` ${top.cardName}` : "回饋高的卡"}，最後看點數怎麼花。附近期省錢日。`;
+  return {
+    title: `${name}怎麼省最多？領券、${coin}、刷卡、點數四步｜刷哪張`,
+    desc: `${name}怎麼省最多？照順序：先領平台券、免運券，再用${coin}折抵，剩下的刷${top ? ` ${top.cardName}` : "回饋高的卡"}，最後看點數怎麼花。附近期省錢日。`,
+    canonical: `${SITE}/guide/${m.merchantId}/`,
+  };
+}
+
+/** 整頁 HTML 文件（建置時寫成 /guide/<merchantId>/index.html）。 */
+export function renderGuidePage(m, s, { name, coin }) {
+  const { title, desc, canonical } = guideHead(m, { name, coin });
   return `<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -104,7 +115,7 @@ export function renderGuidePage(m, s, { name }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}/guide/${esc(m.merchantId)}/">
+<link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#f2f1ee">
 <link rel="stylesheet" href="/styles.css">
