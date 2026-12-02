@@ -2,13 +2,12 @@
 // 台灣境內先讀靜態商家檔（data/merchants-geo.json），沒有結果或在國外才問 Overpass（T21）。
 // 純邏輯在 nearby-view.mjs、引擎在 engine/nearby.mjs；本檔只處理 DOM 與地圖。
 
-import { buildMerchantIndex, buildOverpassQuery, parseNearby, decodeGeo, nearbyFromGeo, inTaiwan, MAX_RESULTS } from "../engine/index.mjs";
-import { DEFAULT_CENTER, SEARCH_RADIUS_M, distanceText, matchLabel, entryForItem, fetchOverpass, nearbyStatusText, noCoverageNote, dotStyle, BUSY_TEXT, ALL_FAILED_TEXT } from "./nearby-view.mjs";
+import { buildMerchantIndex, parseNearby, decodeGeo, nearbyFromGeo, inTaiwan, MAX_RESULTS } from "../engine/index.mjs";
+import { getGeo, getOsmCategories, getNearbyPlaces, MAP_TILES } from "../data/source.mjs";
+import { DEFAULT_CENTER, SEARCH_RADIUS_M, distanceText, matchLabel, entryForItem, nearbyStatusText, noCoverageNote, dotStyle, BUSY_TEXT, ALL_FAILED_TEXT } from "./nearby-view.mjs";
 
 const LEAFLET_JS = "vendor/leaflet/leaflet.js";
 const LEAFLET_CSS = "vendor/leaflet/leaflet.css";
-const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者';
 const GEO_TIMEOUT_MS = 8000;
 const STALE_DISTANCE_M = 60; // 地圖中心離上次查詢超過這個距離，「查這裡」就變成建議動作
 
@@ -34,13 +33,13 @@ function loadLeaflet() {
 /**
  * @param {{
  *   getData: () => {merchants: object[], categories: object[]},
- *   baseUrl: string, generalId: string,
+ *   generalId: string,
  *   onPick: (entry: {kind: string, id?: string, name: string}) => void,
  *   onSearchByName: () => void,
  * }} options
  * @returns {{open: () => void}}
  */
-export function createNearbyPanel({ getData, baseUrl, generalId, onPick, onSearchByName }) {
+export function createNearbyPanel({ getData, generalId, onPick, onSearchByName }) {
   const $ = (id) => document.getElementById(id);
   const dialog = $("nearby-dialog");
   const statusEl = $("nearby-status");
@@ -70,8 +69,7 @@ export function createNearbyPanel({ getData, baseUrl, generalId, onPick, onSearc
   }
 
   async function loadGeo() {
-    geoPromise ??= fetch(`${baseUrl}merchants-geo.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    geoPromise ??= getGeo()
       .then((geo) => ({ date: (geo.osmBase ?? geo.generated).slice(0, 10), places: decodeGeo(geo) }));
     try {
       return await geoPromise;
@@ -188,8 +186,8 @@ export function createNearbyPanel({ getData, baseUrl, generalId, onPick, onSearc
           return;
         }
       }
-      osmCategories ??= await (await fetch(`${baseUrl}osm-categories.json`)).json();
-      const json = await fetchOverpass(buildOverpassQuery(origin.lat, origin.lng, SEARCH_RADIUS_M), {
+      osmCategories ??= await getOsmCategories();
+      const json = await getNearbyPlaces(origin.lat, origin.lng, SEARCH_RADIUS_M, {
         onRetry: () => mine === token && setStatus(BUSY_TEXT),
       });
       if (mine !== token) return;
@@ -245,7 +243,7 @@ export function createNearbyPanel({ getData, baseUrl, generalId, onPick, onSearc
     const center = here ?? DEFAULT_CENTER;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     map = L.map("nearby-map", { zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still }).setView([center.lat, center.lng], 16);
-    L.tileLayer(TILE_URL, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
+    L.tileLayer(MAP_TILES.url, { maxZoom: 19, attribution: MAP_TILES.attribution }).addTo(map);
     markers = L.layerGroup().addTo(map);
     // 點地圖：把那個位置移到中心並查附近；拖動後中心離上次查詢太遠，就把「查這裡」標成建議動作
     map.on("click", (e) => {

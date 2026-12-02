@@ -1,7 +1,8 @@
 // 「我的卡」頁（sprint 014 T03）：C1 我有哪些卡、C2 點數怎麼用（不用輸入任何數字就看得到）。
 // 上半是純函式（把 T02 的規則卡轉成畫面用的列，可單元測試），下半是 DOM 接線（只在瀏覽器跑）。
 // 卡片讀寫一律走 src/ui/storage.mjs（cardpick:my-cards），不新增 localStorage 鍵；機票小算式只在畫面算、不存。
-import { loadAllData, normalize } from "../engine/index.mjs";
+import { normalize } from "../engine/index.mjs";
+import { configure, getCatalog, getPointRules } from "../data/source.mjs";
 import { getSafeLocalStorage, loadMyCardIds, saveMyCardIds } from "../ui/storage.mjs";
 import { localToday } from "../ui/date.mjs";
 import { latestCheckedAt, checkedAtBadge } from "../ui/footer.mjs";
@@ -260,15 +261,8 @@ function render() {
 
 async function main() {
   try {
-    const fetchJson = async (url) => {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`${res.status} ${url}`);
-      return res.json();
-    };
-    [state.data, state.rules] = await Promise.all([
-      loadAllData({ baseUrl: "/data/", includeUnverified: isDraftMode(window.location.search) }),
-      fetchJson("/data/point-rules.json"),
-    ]);
+    configure({ baseUrl: "/data/", includeUnverified: isDraftMode(window.location.search) });
+    [state.data, state.rules] = await Promise.all([getCatalog(), getPointRules()]);
   } catch (err) {
     console.error("資料載入失敗", err); // 細節留給開發者看，畫面不放內部路徑
     $("loading-hint").hidden = true;

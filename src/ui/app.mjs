@@ -6,7 +6,8 @@
 // suggest.mjs、card-color.mjs、bank-name.mjs、result-list.mjs、condition-kind.mjs，本檔只處理 DOM，不另外寫測試
 // （見 tasks.md T03、T12-2b）。
 
-import { normalize, loadAllData, recommend, CATEGORY_PICK_QUERY } from "../engine/index.mjs";
+import { normalize, recommend, CATEGORY_PICK_QUERY } from "../engine/index.mjs";
+import { configure, getCatalog } from "../data/source.mjs";
 import { localToday } from "./date.mjs";
 import { getSafeLocalStorage, loadMyCardIds, addMyCardId, removeMyCardId, loadOnlyDirect, saveOnlyDirect } from "./storage.mjs";
 import { resolveDataBaseUrl, isDraftMode, parseInitialQuery, parseInitialAmount } from "./query-params.mjs";
@@ -976,7 +977,8 @@ function wireEvents() {
 async function loadData() {
   const baseUrl = resolveDataBaseUrl(window.location.search);
   try {
-    const data = await loadAllData({ baseUrl, includeUnverified: state.draftMode });
+    configure({ baseUrl, includeUnverified: state.draftMode });
+    const data = await getCatalog();
     state.data = data;
     state.loadError = null;
     state.storage = getSafeLocalStorage();
@@ -1008,7 +1010,6 @@ function bootstrap() {
   cacheEls();
   nearbyPanel = createNearbyPanel({
     getData: () => state.data,
-    baseUrl: resolveDataBaseUrl(window.location.search),
     generalId: GENERAL_CATEGORY_ID,
     onPick: (entry) => {
       runEntry(entry);
