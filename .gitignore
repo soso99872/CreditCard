@@ -4,3 +4,4 @@ preview/
 .playwright-cli/
 *.log
 dist/
+checks/dist-before/
