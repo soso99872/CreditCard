@@ -51,10 +51,14 @@ describe("規則卡畫面資料（AC-06a、16a、17）", () => {
     assert.equal(INFERRED_TEXT, "未經官方確認");
   });
 
-  test("現金回饋沒有官方來源網址：寫「各銀行規定不同，未經官方確認」", () => {
+  test("現金回饋有官方來源網址（BUG-01）；規則沒有網址時寫「各銀行規定不同，未經官方確認」", () => {
     const v = views(allCashbackCard())[0];
-    assert.equal(v.source.url, null);
-    assert.equal(v.source.noSourceText, NO_SOURCE_TEXT);
+    assert.match(v.source.url, /^https:\/\/www\.esunbank\.com\//);
+    assert.equal(v.source.noSourceText, "");
+    const noUrl = { ...rules, rules: rules.rules.map((r) => (r.unit === "現金回饋" ? { ...r, sourceUrl: null } : r)) };
+    const [w] = pointRuleCards(data.cards, allCashbackCard(), noUrl).map((e) => ruleCardView(e, "2026-12-01"));
+    assert.equal(w.source.url, null);
+    assert.equal(w.source.noSourceText, NO_SOURCE_TEXT);
   });
 
   test("過期的哩程方案不顯示、沒有方案就沒有小算式；還沒開始的方案照樣顯示", () => {

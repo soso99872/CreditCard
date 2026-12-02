@@ -69,8 +69,8 @@ test("每筆規則卡有來源網址與查核日，推測欄位有標記（AC-17
     if (r.sourceUrl) assert.match(r.sourceUrl, /^https:\/\//);
     else assert.ok(items.every((i) => i.evidence === "inferred"), `${r.id} 沒來源網址就不能標官方`);
   }
-  // 現金回饋是目前唯一沒有官網原句的（PRD：上線前補）
-  assert.deepEqual(pointRules.rules.filter((r) => !r.sourceUrl).map((r) => r.unit), ["現金回饋"]);
+  // 現金回饋 12/02 補了玉山 U Bear 官網原句（BUG-01），每筆都有來源網址
+  assert.deepEqual(pointRules.rules.filter((r) => !r.sourceUrl).map((r) => r.unit), []);
   const byUnit = Object.fromEntries(pointRules.rules.map((r) => [r.unit, r]));
   assert.equal(byUnit["LINE POINTS"].pointValue.evidence, "inferred");
   assert.equal(byUnit["蝦幣"].pointValue.evidence, "inferred");
