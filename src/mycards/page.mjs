@@ -1,9 +1,9 @@
 // 「我的卡」頁（sprint 014 T03）：C1 我有哪些卡、C2 點數怎麼用（不用輸入任何數字就看得到）。
 // 上半是純函式（把 T02 的規則卡轉成畫面用的列，可單元測試），下半是 DOM 接線（只在瀏覽器跑）。
-// 卡片讀寫一律走 src/ui/storage.mjs（cardpick:my-cards），不新增 localStorage 鍵；機票小算式只在畫面算、不存。
+// 卡片讀寫一律走 src/data/user-store.mjs（cardpick:my-cards），不新增 localStorage 鍵；機票小算式只在畫面算、不存。
 import { normalize } from "../engine/index.mjs";
 import { configure, getCatalog, getPointRules } from "../data/source.mjs";
-import { getSafeLocalStorage, loadMyCardIds, saveMyCardIds } from "../ui/storage.mjs";
+import { userStore } from "../data/user-store.mjs";
 import { localToday } from "../ui/date.mjs";
 import { latestCheckedAt, checkedAtBadge } from "../ui/footer.mjs";
 import { shortBankName } from "../ui/bank-name.mjs";
@@ -79,7 +79,7 @@ export function parseAmount(text) {
 
 // ---------- 以下是 DOM 接線 ----------
 
-const state = { data: null, rules: null, ids: [], storage: null, storageBlocked: false, search: "", today: localToday() };
+const state = { data: null, rules: null, ids: [], storageBlocked: false, search: "", today: localToday() };
 const $ = (id) => document.getElementById(id);
 
 function make(tag, cls, text) {
@@ -94,10 +94,13 @@ const cardLabel = (card) => `${shortBankName(bankName(card.bankId))}　${card.na
 // 畫面只認資料裡看得到的卡；storage 裡看不到的 id（草稿卡）原樣保留，不被覆寫掉
 const visibleIds = () => state.ids.filter((id) => state.data.cards.some((c) => c.id === id));
 
-function setIds(next) {
+async function setIds(next) {
   state.ids = next;
-  if (!saveMyCardIds(state.storage, next)) state.storageBlocked = true;
-  render();
+  render(); // 先畫（呼叫端接著要移焦點），存不進去再補提示
+  if (!(await userStore.myCards.set(next)) && !state.storageBlocked) {
+    state.storageBlocked = true;
+    render();
+  }
 }
 const addCard = (id) => setIds(state.ids.includes(id) ? state.ids : [...state.ids, id]);
 const removeCard = (id) => setIds(state.ids.filter((x) => x !== id));
@@ -270,9 +273,8 @@ async function main() {
     $("load-error").hidden = false;
     return;
   }
-  state.storage = getSafeLocalStorage();
-  state.storageBlocked = !state.storage;
-  state.ids = loadMyCardIds(state.storage);
+  state.storageBlocked = !(await userStore.available());
+  state.ids = await userStore.myCards.list();
   $("loading-hint").hidden = true;
   $("page-body").hidden = false;
   const badge = checkedAtBadge(latestCheckedAt(state.data.cards), state.today);

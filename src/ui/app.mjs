@@ -9,7 +9,6 @@
 import { normalize, recommend, CATEGORY_PICK_QUERY } from "../engine/index.mjs";
 import { configure, getCatalog } from "../data/source.mjs";
 import { localToday } from "./date.mjs";
-import { getSafeLocalStorage, loadMyCardIds, addMyCardId, removeMyCardId, loadOnlyDirect, saveOnlyDirect } from "./storage.mjs";
 import { resolveDataBaseUrl, isDraftMode, parseInitialQuery, parseInitialAmount } from "./query-params.mjs";
 import {
   SCOPE,
@@ -26,7 +25,7 @@ import {
 import { latestCheckedAt, checkedAtBadge } from "./footer.mjs";
 import { rewardUnitOf, rateUnitText, gainText } from "./reward-text.mjs";
 import { findSuggestions } from "./suggest.mjs";
-import { loadRecent, addRecent, clearRecent } from "./recent.mjs";
+import { userStore } from "../data/user-store.mjs";
 import { resolveQuickPicks, resolveScenarios } from "./quick-picks.mjs";
 import { showsCategoryFallback, typedQueryEntry } from "./entry.mjs";
 import { bankColor, bankColorOrder } from "./card-color.mjs";
@@ -49,7 +48,6 @@ const els = {};
 const state = {
   data: null, // loadAllData() 的結果
   loadError: null,
-  storage: null,
   query: "",
   selectedCategoryId: null,
   pickedCategory: null, // 從快捷、建議或最近查詢直接點類別：{ id, name }；打字會清掉
@@ -572,10 +570,8 @@ function renderCardSearchResults() {
     button.type = "button";
     button.className = "btn-small";
     button.textContent = inMyCards ? "移除" : "加入";
-    button.addEventListener("click", () => {
-      state.myCardIds = inMyCards
-        ? removeMyCardId(state.storage, state.myCardIds, card.id)
-        : addMyCardId(state.storage, state.myCardIds, card.id);
+    button.addEventListener("click", async () => {
+      state.myCardIds = await (inMyCards ? userStore.myCards.remove(card.id) : userStore.myCards.add(card.id));
       recompute();
     });
     li.appendChild(button);
@@ -605,8 +601,8 @@ function renderMyCards() {
     removeBtn.type = "button";
     removeBtn.className = "btn-small";
     removeBtn.textContent = "移除";
-    removeBtn.addEventListener("click", () => {
-      state.myCardIds = removeMyCardId(state.storage, state.myCardIds, cardId);
+    removeBtn.addEventListener("click", async () => {
+      state.myCardIds = await userStore.myCards.remove(cardId);
       recompute();
     });
     li.appendChild(removeBtn);
@@ -737,7 +733,7 @@ function recompute() {
  * 讓「點一下就出結果」只有一條路徑（T19）。
  * @param {{kind: "merchant" | "category", id?: string, name: string}} entry
  */
-function runEntry(entry) {
+async function runEntry(entry) {
   state.query = entry.name;
   state.pickedCategory = entry.kind === "category" ? { id: entry.id, name: entry.name } : null;
   state.via = entry.via ?? null;
@@ -746,7 +742,7 @@ function runEntry(entry) {
   els.queryInput.value = entry.via?.store ?? entry.name; // 附近商家點進來時輸入框放店名，最近查詢仍記類別
   els.queryInput.blur(); // 收起手機鍵盤，結果才看得到
   hideSuggestions();
-  state.recent = addRecent(state.storage, state.recent, {
+  state.recent = await userStore.recent.push({
     kind: entry.kind,
     name: entry.name,
     ...(entry.kind === "category" ? { id: entry.id } : {}),
@@ -759,7 +755,7 @@ function runEntry(entry) {
 function rememberTypedQuery() {
   if (state.pickedCategory) return;
   const entry = typedQueryEntry(state.match);
-  if (entry) state.recent = addRecent(state.storage, state.recent, entry);
+  if (entry) userStore.recent.push(entry).then((list) => (state.recent = list));
 }
 
 /** 情境入口小卡（超商、網購…）：線條圖示＋字，點了查該類別，跟點常用 chip 同一條路徑。 */
@@ -893,8 +889,8 @@ function wireEvents() {
     els.queryInput.focus();
   });
 
-  els.recentClearBtn.addEventListener("click", () => {
-    state.recent = clearRecent(state.storage);
+  els.recentClearBtn.addEventListener("click", async () => {
+    state.recent = await userStore.recent.clear();
     renderQuickAndRecent();
     els.queryInput.focus(); // 清除鈕隨最近查詢消失，焦點移回輸入框，不要掉到頁面頂端
   });
@@ -939,7 +935,7 @@ function wireEvents() {
 
   els.onlyDirect.addEventListener("change", (event) => {
     state.onlyDirect = event.target.checked;
-    saveOnlyDirect(state.storage, state.onlyDirect);
+    userStore.prefs.set("onlyDirect", state.onlyDirect);
     state.showAll = false;
     renderMatchAndResults(); // 第 1 名跟著清單重算
   });
@@ -981,17 +977,21 @@ async function loadData() {
     const data = await getCatalog();
     state.data = data;
     state.loadError = null;
-    state.storage = getSafeLocalStorage();
-    // 讀出完整清單即可，不在這裡篩掉看不到的 id——篩選交給 currentVisibleMyCardIds()，
-    // 否則新增或移除卡片時會把看不到的 id 一起覆寫掉，永久從 storage 消失（tasks.md T17）。
-    state.myCardIds = loadMyCardIds(state.storage);
-    state.recent = loadRecent(state.storage);
-    state.onlyDirect = loadOnlyDirect(state.storage) ?? DEFAULT_ONLY_DIRECT;
   } catch (err) {
     console.error("資料載入失敗", baseUrl, err); // 細節留給開發者看，畫面不放內部路徑（product-pitfalls 第 7 條）
     state.loadError = "資料載入失敗，請重新整理。";
   }
-  render();
+  render(); // 先用預設狀態畫出來，使用者資料到了再補（首屏不等它）
+  if (state.data) {
+    // 讀出完整清單即可，不在這裡篩掉看不到的 id——篩選交給 currentVisibleMyCardIds()，
+    // 否則新增或移除卡片時會把看不到的 id 一起覆寫掉，永久從 storage 消失（tasks.md T17）。
+    [state.myCardIds, state.recent, state.onlyDirect] = await Promise.all([
+      userStore.myCards.list(),
+      userStore.recent.list(),
+      userStore.prefs.get("onlyDirect").then((v) => v ?? DEFAULT_ONLY_DIRECT),
+    ]);
+    render();
+  }
   // ?q=<商家名>：帶進查詢框並走一般打字查詢的路徑
   const q = state.data && parseInitialQuery(window.location.search);
   // ?amount=：攻略頁的試算金額一起帶過來，回首頁數字才對得上
@@ -1011,8 +1011,8 @@ function bootstrap() {
   nearbyPanel = createNearbyPanel({
     getData: () => state.data,
     generalId: GENERAL_CATEGORY_ID,
-    onPick: (entry) => {
-      runEntry(entry);
+    onPick: async (entry) => {
+      await runEntry(entry);
       els.resultTitle.focus(); // 面板關閉後焦點落在結果標題，螢幕閱讀器直接讀到結果
     },
     onSearchByName: () => els.queryInput.focus(), // 地圖查不到時的退路：回搜尋框
