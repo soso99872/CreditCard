@@ -5,3 +5,5 @@ preview/
 *.log
 dist/
 checks/dist-before/
+.astro-out/
+.astro/

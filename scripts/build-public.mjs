@@ -1,7 +1,7 @@
 // 把網站真的會載入的檔案複製到 dist/，Cloudflare Pages 只發布 dist/（伺服器、驗證腳本、測試不公開）。
 // 推薦引擎和 UI 在瀏覽器跑，src/ 的 .mjs 必須留著。
 // 用白名單：新增網頁要用的檔案時，記得加進下面的清單，不然線上會 404。
-// 用法：node scripts/build-public.mjs（不需要安裝任何套件）
+// 用法：npm ci && node scripts/build-public.mjs（攻略中心要 Astro，需先 npm ci）
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -30,14 +30,20 @@ for (const [d, exts] of Object.entries(dirs)) {
     recursive: true,
     filter: (src) => {
       const name = src.split(/[\\/]/).pop();
-      if (name.startsWith(".")) return false;
+      if (name.startsWith(".") || src.replaceAll("\\", "/").endsWith("src/pages")) return false; // src/pages 是 Astro 原始碼，不公開
       return statSync(src).isDirectory() || exts.some((e) => name.endsWith(e));
     },
   });
 }
 
-// 商家攻略頁與 sitemap.xml（正式站只跑這一條建置指令）
+// sitemap.xml 與商家攻略頁（舊產生器；/guide/shopee/ 下一步由 Astro 蓋掉，正式站只跑這一條建置指令）
 execFileSync(process.execPath, [join(root, "scripts", "build-guides.mjs"), "--out=" + out], { stdio: "inherit" });
+
+// 攻略中心由 Astro 產生（astro.config.mjs 的 outDir），產出的 guide/ 合進 dist/
+const astroOut = join(root, ".astro-out");
+rmSync(astroOut, { recursive: true, force: true });
+execFileSync(process.execPath, [join(root, "node_modules", "astro", "bin", "astro.mjs"), "build"], { cwd: root, stdio: "inherit" });
+cpSync(join(astroOut, "guide"), join(out, "guide"), { recursive: true });
 
 let n = 0;
 (function count(p) { for (const e of readdirSync(p, { withFileTypes: true })) e.isDirectory() ? count(join(p, e.name)) : n++; })(out);

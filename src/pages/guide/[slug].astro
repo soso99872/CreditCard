@@ -1,0 +1,52 @@
+---
+// 小樣：/guide/shopee/ 由 Astro 產生。內容與 scripts/build-guides.mjs 同一套（model.mjs／render.mjs），
+// 瀏覽器端仍載入原本的 src/guide/guide.mjs（is:inline，不讓 Astro 打包改寫）。
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { loadAllData } from "../../engine/index.mjs";
+import { buildGuideModel, buildSavingsModel } from "../../guide/model.mjs";
+import { SITE, renderGuideMain, shortName } from "../../guide/render.mjs";
+import { renderSiteNav } from "../../ui/site-nav.mjs";
+import { localToday } from "../../ui/date.mjs";
+
+export async function getStaticPaths() {
+  return [{ params: { slug: "shopee" } }]; // 小樣只產蝦皮，其餘文章後續任務再加
+}
+
+const merchantId = Astro.params.slug;
+const today = localToday();
+const readJson = async (p) => JSON.parse(await readFile(new URL(`../../../${p}`, import.meta.url), "utf8"));
+const data = await loadAllData({ baseUrl: "data/", fetchJson: readJson });
+const savings = buildSavingsModel(await readJson("data/savings-days.json"), today);
+const m = buildGuideModel(data, { merchantId, today });
+if (!m) throw new Error(`找不到商家或比對不到：${merchantId}`);
+const name = shortName(data.merchants.find((x) => x.id === merchantId));
+const top = m.direct[0] || m.all[0];
+const title = `${name}怎麼省最多？領券、蝦幣、刷卡、點數四步｜刷哪張`;
+const desc = `${name}怎麼省最多？照順序：先領平台券、免運券，再用蝦幣折抵，剩下的刷${top ? ` ${top.cardName}` : "回饋高的卡"}，最後看點數怎麼花。附近期省錢日。`;
+const main = renderGuideMain(m, savings, { name });
+assert.doesNotMatch(main, /undefined|NaN|\[object /, `${merchantId} 頁面有空值`);
+---
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={desc}>
+<link rel="canonical" href={`${SITE}/guide/${merchantId}/`}>
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#f2f1ee">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/guide.css">
+<script is:inline type="module" src="/src/guide/guide.mjs"></script>
+</head>
+<body>
+<div class="app guide" data-merchant={merchantId}>
+<Fragment set:html={renderSiteNav({ current: "guide", live: true })} />
+<main class="guide-main" id="guide-main">
+<Fragment set:html={main} />
+</main>
+</div>
+</body>
+</html>
