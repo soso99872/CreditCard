@@ -3,6 +3,7 @@
 import json, glob, os, sys, datetime as dt
 sys.path.insert(0, "verify/pipeline")
 from snapindex import load
+ok0 = lambda r: r and r.get("status") == 200
 S = "verify/snapshots"; DAYS = int(sys.argv[1]) if len(sys.argv) > 1 else 30
 cur = {"fetchedAt": json.load(open(f"{S}/index.json", encoding="utf-8"))["fetchedAt"], "pages": load()}
 hist = sorted(glob.glob(f"{S}/history/*.json"))
@@ -10,6 +11,10 @@ prev = json.load(open(hist[-1], encoding="utf-8"))["pages"] if hist else {}
 for h in sorted(glob.glob("verify/snapshots-tw/history/*.json"))[-1:]:   # 台灣那份的上一次
     for u, r in json.load(open(h, encoding="utf-8"))["pages"].items():
         if not (prev.get(u, {}).get("status") == 200): prev[u] = r
+if os.path.exists(f"{S}/processed.json"):   # 比「最後成功處理」的版本，不是「上次抓取」：抽取失敗或沒做，變動明天還會再報
+    proc = json.load(open(f"{S}/processed.json", encoding="utf-8"))["pages"]
+    for u, r in proc.items():
+        if ok0(r): prev[u] = r
 today = dt.date.fromisoformat(cur["fetchedAt"][:10])
 ok = lambda r: r and r.get("status") == 200 and (r.get("chars") or 0) >= 300
 uses = {}                                           # 網址 → 用到它的卡與規則
