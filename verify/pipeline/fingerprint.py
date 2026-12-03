@@ -8,3 +8,17 @@ def relevant(text):
     return sorted({re.sub(r"\s+", "", l) for l in t.splitlines() if REL.search(l) and not NOISE.search(l)})
 def fingerprint(text):
     return hashlib.sha256("\n".join(relevant(text)).encode()).hexdigest()[:16]
+
+NUM = re.compile(r"\d+(?:\.\d+)?")
+def prefix(l): return l[:20]
+def line_key(l):
+    """句子頭 20 字加所有數字：尾巴黏到旁邊廣告文字、數字沒變時，key 不變"""
+    return prefix(l) + "|" + ",".join(NUM.findall(l))
+def fingerprint2(text, shared):
+    """fp2：去掉很多頁共用的句子（側欄、相關文章輪播），其餘句子用 line_key 算雜湊。
+    共用以句子前 20 字認，因為輪播文字會黏在正文句尾，整句比對認不出來。"""
+    return hashlib.sha256("\n".join(sorted({line_key(l) for l in relevant(text) if prefix(l) not in shared})).encode()).hexdigest()[:16]
+def shared_lines(texts, min_pages=4):
+    from collections import Counter
+    c = Counter(p for t in texts for p in {prefix(l) for l in relevant(t)})
+    return {p for p, n in c.items() if n >= min_pages}

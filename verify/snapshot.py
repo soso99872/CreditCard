@@ -3,7 +3,7 @@
 import json, glob, hashlib, os, re, subprocess, sys, time, datetime as dt
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, "verify/pipeline")
-from fingerprint import fingerprint
+from fingerprint import fingerprint, fingerprint2, shared_lines
 TW = bool(os.environ.get("TW"))      # 台灣網路模式（Soso 的電腦）：只抓雲端抓不到的頁，存到 snapshots-tw
 MD = bool(os.environ.get("MD"))      # 表格轉 Markdown 模式：存到 snapshots-md（不覆蓋現有快照），格子對應不丟
 BASE = "verify/snapshots" + ("-md" if MD else "")
@@ -80,4 +80,7 @@ with sync_playwright() as p:
             rec["error"] = str(e)[:200]
         idx[u] = rec; print(rec.get("status"), rec.get("chars"), u, flush=True); time.sleep(12 if RETRY else 1)
     br.close()
+_t = {u: open(f"{OUT}/{r['file']}", encoding="utf-8").read() for u, r in idx.items() if r.get("file") and os.path.exists(f"{OUT}/{r['file']}") and r.get("fp")}
+_sh = shared_lines(_t.values())
+for u, t in _t.items(): idx[u]["fp2"] = fingerprint2(t, _sh)   # 去共用側欄的指紋，變動偵測優先比它
 json.dump({"fetchedAt": dt.datetime.utcnow().isoformat() + "Z", "pages": idx}, open(f"{OUT}/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
