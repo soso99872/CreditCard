@@ -5,7 +5,9 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, "verify/pipeline")
 from fingerprint import fingerprint
 TW = bool(os.environ.get("TW"))      # 台灣網路模式（Soso 的電腦）：只抓雲端抓不到的頁，存到 snapshots-tw
-OUT = "verify/snapshots-tw" if TW else "verify/snapshots"; os.makedirs(OUT, exist_ok=True)
+MD = bool(os.environ.get("MD"))      # 表格轉 Markdown 模式：存到 snapshots-md（不覆蓋現有快照），格子對應不丟
+BASE = "verify/snapshots" + ("-md" if MD else "")
+OUT = BASE + ("-tw" if TW else ""); os.makedirs(OUT, exist_ok=True)
 U = set()
 for f in glob.glob("data/banks/*.json"):
     b = json.load(open(f, encoding="utf-8"))
@@ -18,13 +20,14 @@ for f in glob.glob("data/banks/*.json"):
 for i in json.load(open("data/issuers.json", encoding="utf-8")):   # 信用卡列表頁：偵測新卡、停卡
     if i.get("cardListUrl"): U.add(i["cardListUrl"])
 U.discard(None)
+if os.environ.get("ONLY"): U = {u for u in U if any(k in u for k in os.environ["ONLY"].split(","))}   # 測試用：網址含關鍵字才抓
 idx = {}
 if os.path.exists(f"{OUT}/index.json") and not os.environ.get("RETRY"):     # 舊索引留一份，給變動偵測比對
     os.makedirs(f"{OUT}/history", exist_ok=True)
     old = json.load(open(f"{OUT}/index.json", encoding="utf-8"))
     json.dump(old, open(f"{OUT}/history/{old['fetchedAt'][:19].replace(':', '')}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 if TW:
-    cloud = json.load(open("verify/snapshots/index.json", encoding="utf-8"))["pages"]
+    cloud = json.load(open(f"{BASE}/index.json", encoding="utf-8"))["pages"]
     U = {u for u in U if not (cloud.get(u, {}).get("status") == 200 and (cloud.get(u, {}).get("chars") or 0) >= 300)}
 RETRY = os.environ.get("RETRY")      # 只重抓上次被擋或內容太短的頁，放慢速度
 if RETRY:
@@ -35,6 +38,26 @@ if RETRY:
 JS = """() => { const c = document.body.cloneNode(true);
   c.querySelectorAll('script,style,noscript,svg').forEach(e => e.remove());
   return c.textContent.replace(/[ \\t\\u00a0]+/g,' ').replace(/\\s*\\n\\s*/g,'\\n'); }"""
+# 表格轉 Markdown：補齊 rowspan/colspan 讓每格都有值；字元仍是原文，引文關卡照用
+JS_MD = """() => { const c = document.body.cloneNode(true);
+  c.querySelectorAll('script,style,noscript,svg').forEach(e => e.remove());
+  const cell = e => e.textContent.replace(/[ \\t\\u00a0\\n]+/g,' ').trim().replace(/\\|/g,'\\\\|');
+  let t;
+  while ((t = Array.from(c.querySelectorAll('table')).find(x => !x.querySelector('table')))) {
+    const g = [];
+    Array.from(t.rows).forEach((tr, ri) => {
+      g[ri] = g[ri] || []; let ci = 0;
+      Array.from(tr.cells).forEach(td => {
+        while (g[ri][ci] !== undefined) ci++;
+        const rs = Math.min(td.rowSpan || 1, 50), cs = Math.min(td.colSpan || 1, 50), v = cell(td);
+        for (let a = 0; a < rs; a++) for (let b = 0; b < cs; b++) { g[ri + a] = g[ri + a] || []; g[ri + a][ci + b] = v; }
+        ci += cs; }); });
+    const rows = Array.from(g).filter(r => r), w = Math.max(0, ...rows.map(r => r.length));
+    const lines = rows.map(r => '| ' + Array.from({length: w}, (_, i) => r[i] ?? '').join(' | ') + ' |');
+    if (lines.length) lines.splice(1, 0, '|' + ' --- |'.repeat(w));
+    t.replaceWith(document.createTextNode('\\n' + lines.join('\\n') + '\\n')); }
+  return c.textContent.replace(/[ \\t\\u00a0]+/g,' ').replace(/\\s*\\n\\s*/g,'\\n'); }"""
+if MD: JS = JS_MD
 with sync_playwright() as p:
     br = p.chromium.launch()
     ctx = br.new_context(locale="zh-TW", user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36")
