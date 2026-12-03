@@ -45,8 +45,10 @@ for f in glob.glob("data/banks/*.json"):
             v = r.get("validTo")
             if v and 0 <= (dt.date.fromisoformat(v) - today).days <= DAYS:
                 expiring.append({"rule": r["id"], "card": c["id"], "validTo": v, "url": r.get("sourceUrl")})
-out = {"date": str(today), "compared": hist[-1] if hist else None, "changed": changed, "blocked": blocked, "expiring": expiring, "minor": minor, "shrunk": shrunk,
-       "summary": {"pages": len(cur["pages"]), "changed": len(changed), "blocked": len(blocked), "expiringRules": len(expiring), "minor": len(minor), "shrunk": len(shrunk)}}
+chg_urls = {c["url"] for c in changed}               # 到期規則的來源頁剛好變了＝銀行可能已公布新年度回饋，優先重抽
+renewal = [e for e in expiring if e["url"] in chg_urls]
+out = {"date": str(today), "renewalLikely": renewal, "compared": hist[-1] if hist else None, "changed": changed, "blocked": blocked, "expiring": expiring, "minor": minor, "shrunk": shrunk,
+       "summary": {"pages": len(cur["pages"]), "changed": len(changed), "blocked": len(blocked), "expiringRules": len(expiring), "minor": len(minor), "shrunk": len(shrunk), "renewalLikely": len(renewal)}}
 os.makedirs("verify/changes", exist_ok=True)
 json.dump(out, open(f"verify/changes/{today}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(out, open("verify/changes/latest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
