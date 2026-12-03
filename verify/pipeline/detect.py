@@ -21,9 +21,11 @@ for f in glob.glob("data/banks/*.json"):
         if not c.get("verified"): continue
         for r in c["rules"]:
             uses.setdefault(r.get("sourceUrl"), []).append(r["id"])
-changed, blocked, expiring, minor = [], [], [], []
+changed, blocked, expiring, minor, shrunk = [], [], [], [], []
 for u, r in cur["pages"].items():
     p = prev.get(u)
+    if ok(r) and p and ok(p) and (p.get("chars") or 0) >= 1000 and r["chars"] < p["chars"] * 0.7:   # 字數驟降：改版後內容可能被藏起來，關卡只查抽到的、不查漏的
+        shrunk.append({"url": u, "was": p["chars"], "now": r["chars"], "uses": len(uses.get(u, []))})
     if not ok(r): blocked.append({"url": u, "status": r.get("status"), "chars": r.get("chars"), "rules": len(uses.get(u, []))})
     elif p and ok(p) and ((p["fp"] != r["fp"]) if p.get("fp") and r.get("fp") else (p.get("sha") != r.get("sha"))):
         # 兩邊都有指紋才比指紋（只看跟回饋有關的句子）；舊快照沒指紋就退回比全文雜湊，不拿指紋去比雜湊（2026-11-05 誤報 93 頁的原因）
@@ -38,8 +40,8 @@ for f in glob.glob("data/banks/*.json"):
             v = r.get("validTo")
             if v and 0 <= (dt.date.fromisoformat(v) - today).days <= DAYS:
                 expiring.append({"rule": r["id"], "card": c["id"], "validTo": v, "url": r.get("sourceUrl")})
-out = {"date": str(today), "compared": hist[-1] if hist else None, "changed": changed, "blocked": blocked, "expiring": expiring, "minor": minor,
-       "summary": {"pages": len(cur["pages"]), "changed": len(changed), "blocked": len(blocked), "expiringRules": len(expiring), "minor": len(minor)}}
+out = {"date": str(today), "compared": hist[-1] if hist else None, "changed": changed, "blocked": blocked, "expiring": expiring, "minor": minor, "shrunk": shrunk,
+       "summary": {"pages": len(cur["pages"]), "changed": len(changed), "blocked": len(blocked), "expiringRules": len(expiring), "minor": len(minor), "shrunk": len(shrunk)}}
 os.makedirs("verify/changes", exist_ok=True)
 json.dump(out, open(f"verify/changes/{today}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(out, open("verify/changes/latest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
