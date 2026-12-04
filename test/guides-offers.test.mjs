@@ -11,7 +11,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const readJson = async (p) => JSON.parse(await readFile(path.join(ROOT, p), "utf8"));
 const guides = await readJson("data/guides.json");
 const offers = await readJson("data/offers.json");
-const cardIds = new Set(["taishin-jkopay", "hsbc-cashback-signature", "sc-signature", "cathay-shopee"]);
+const cardIds = new Set(["taishin-jkopay", "hsbc-cashback-signature", "sc-signature", "cathay-shopee", "ctbc-linepay-visa", "ctbc-linepay-jcb", "fubon-jcard"]);
 const merchantIds = new Set(["shopee"]);
 const clone = (x) => structuredClone(x);
 
@@ -56,7 +56,7 @@ describe("validate：guides.json", () => {
     bad.push({ ...clone(bad[0]), slug: "Bad_Slug", type: "other", relatedCards: ["nope"], sources: ["http://x.tw/"] });
     bad.push({ ...clone(bad[0]) });
     const errs = validateGuides(bad, cardIds, merchantIds).join("\n");
-    for (const re of [/第 2 筆（Bad_Slug）.*slug/, /type/, /nope.*不存在/, /sources.*https/, /第 3 筆（shopee）.*slug 重複/]) assert.match(errs, re);
+    for (const re of [new RegExp(`第 ${guides.length + 1} 筆（Bad_Slug）.*slug`), /type/, /nope.*不存在/, /sources.*https/, new RegExp(`第 ${guides.length + 2} 筆（${guides[0].slug}）.*slug 重複`)]) assert.match(errs, re);
   });
 });
 

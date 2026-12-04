@@ -10,5 +10,16 @@
     "checkedAt": "2026-12-04",
     "relatedCards": ["cathay-shopee"],
     "sources": ["https://shopee.tw/blog/how-to-use-shopeey/"]
+  },
+  {
+    "slug": "line-points",
+    "type": "points",
+    "title": "LINE Points 怎麼拿最多？怎麼用才不浪費",
+    "summary": "一點值多少、180 天怎麼算才不過期，以及哪幾張卡回饋 LINE Points、一般消費與國外實體店各拿幾趴。",
+    "tags": ["LINE Points", "點數", "LINE Pay"],
+    "keywords": ["LINE Points", "line points", "LINE POINTS", "LP", "賴點", "LINE Pay", "點數"],
+    "checkedAt": "2026-12-04",
+    "relatedCards": ["ctbc-linepay-visa", "ctbc-linepay-jcb", "fubon-jcard"],
+    "sources": ["https://help.line.me/linepoints/web?lang=zh-Hant", "https://official-blog.line.me/tw/archives/70404438.html", "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html", "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html"]
   }
 ]
