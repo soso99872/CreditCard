@@ -36,7 +36,7 @@ async function start() {
     if (!model) return;
     const name = data.merchants.find((m) => m.id === root.dataset.merchant).aliases?.[0] || model.merchant;
     // ui-lint-allow inner-html: renderGuideMain 的每個資料欄位都經 esc() 跳脫；建置時與瀏覽器共用同一份模板，改 DOM 寫法就得維護兩份畫面
-    main.innerHTML = renderGuideMain(model, buildSavingsModel(days, today), { name });
+    main.innerHTML = renderGuideMain(model, buildSavingsModel(days, today), { name, coin: root.dataset.coin || null });
   } catch (err) {
     console.warn("攻略頁資料載入失敗，保留建置時的內容", err);
   }

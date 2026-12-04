@@ -3,10 +3,11 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { taiwanToday } from "../src/ui/date.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-export const taiwanToday = (now = new Date()) => now.toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
+export { taiwanToday };
 
 export function buildSearchIndex(guides, offers, today) {
   return {

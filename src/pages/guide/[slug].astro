@@ -1,28 +1,44 @@
 ---
-// 小樣：/guide/shopee/ 由 Astro 產生。內容與 scripts/build-guides.mjs 同一套（model.mjs／render.mjs），
+// 文章頁 /guide/<slug>/：文章清單來自 data/guides.json，內文來自 content/guides/<slug>.md。
+// 有 merchantId 的文章多一個「即時區塊」（沿用 src/guide/model.mjs／render.mjs，與瀏覽器端 guide.mjs 同一份）。
 // 瀏覽器端仍載入原本的 src/guide/guide.mjs（is:inline，不讓 Astro 打包改寫）。
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { loadAllData } from "../../engine/index.mjs";
 import { buildGuideModel, buildSavingsModel } from "../../guide/model.mjs";
-import { coinName, guideHead, renderGuideMain, shortName } from "../../guide/render.mjs";
+import { assertFilled, coinName, guideHead, renderArticleFoot, renderArticleHead, renderGuideMain, shortName } from "../../guide/render.mjs";
 import { renderSiteNav } from "../../ui/site-nav.mjs";
-import { localToday } from "../../ui/date.mjs";
+import { taiwanToday } from "../../ui/date.mjs";
 
+const readJson = async (p) => JSON.parse(await readFile(join(process.cwd(), p), "utf8")); // 建置一律從專案根目錄跑（build-public 設 cwd）
+// getStaticPaths 會被 Astro 提到元件外執行，用到的東西都要寫在它裡面
 export async function getStaticPaths() {
-  return [{ params: { slug: "shopee" } }]; // 小樣只產蝦皮，其餘文章後續任務再加
+  const bodies = import.meta.glob("/content/guides/*.md", { eager: true });
+  const guides = JSON.parse(await readFile(join(process.cwd(), "data/guides.json"), "utf8"));
+  return guides.map((guide) => {
+    const body = bodies[`/content/guides/${guide.slug}.md`];
+    if (!body) throw new Error(`找不到文章內文 content/guides/${guide.slug}.md`);
+    return { params: { slug: guide.slug }, props: { guide, Content: body.Content } };
+  });
 }
 
-const merchantId = Astro.params.slug;
-const today = localToday();
-const readJson = async (p) => JSON.parse(await readFile(join(process.cwd(), p), "utf8")); // 建置一律從專案根目錄跑（build-public 設 cwd）
+const { guide, Content } = Astro.props;
+const today = process.env.CARDPICK_TODAY ?? taiwanToday(); // build-public 傳入台灣日期（Cloudflare 建置機是 UTC）
 const data = await loadAllData({ baseUrl: "data/", fetchJson: readJson });
-const savings = buildSavingsModel(await readJson("data/savings-days.json"), today);
-const m = buildGuideModel(data, { merchantId, today });
-if (!m) throw new Error(`找不到商家或比對不到：${merchantId}`);
-const name = shortName(data.merchants.find((x) => x.id === merchantId));
-const { title, desc, canonical } = guideHead(m, { name, coin: coinName(await readJson("data/point-rules.json"), merchantId) });
-const main = renderGuideMain(m, savings, { name });
+const cards = guide.relatedCards.map((id) => data.cards.find((c) => c.id === id) ?? (() => { throw new Error(`${guide.slug} 的相關卡不存在：${id}`); })());
+let live = null; // 商家文章才有即時區塊
+if (guide.merchantId) {
+  const model = buildGuideModel(data, { merchantId: guide.merchantId, today });
+  if (!model) throw new Error(`找不到商家或比對不到：${guide.merchantId}`);
+  const name = shortName(data.merchants.find((x) => x.id === guide.merchantId));
+  const coin = coinName(await readJson("data/point-rules.json"), guide.merchantId);
+  live = { model, name, coin, main: renderGuideMain(model, buildSavingsModel(await readJson("data/savings-days.json"), today), { name, coin }) };
+}
+const { title, desc, canonical } = guideHead(guide, live?.model, live);
+const articleHead = renderArticleHead(guide, { live: Boolean(live) });
+const articleFoot = renderArticleFoot(guide, { cards, name: live?.name });
+const Wrap = live ? "div" : "main"; // 沒有即時區塊的文章，內文自己就是 <main>
+assertFilled(guide.slug, { title, desc, canonical, articleHead, articleFoot });
 ---
 <html lang="zh-Hant">
 <head>
@@ -39,11 +55,14 @@ const main = renderGuideMain(m, savings, { name });
 <script is:inline type="module" src="/src/guide/guide.mjs"></script>
 </head>
 <body>
-<div class="app guide" data-merchant={merchantId}>
+<div class="app guide" data-merchant={guide.merchantId ?? ""} data-coin={live?.coin ?? ""}>
 <Fragment set:html={renderSiteNav({ current: "guide", live: true })} />
-<main class="guide-main" id="guide-main">
-<Fragment set:html={main} />
-</main>
+{live && <main class="guide-main" id="guide-main"><Fragment set:html={live.main} /></main>}
+<Wrap class="guide-main guide-article">
+<Fragment set:html={articleHead} />
+<div class="guide-body"><Content /></div>
+<Fragment set:html={articleFoot} />
+</Wrap>
 </div>
 </body>
 </html>

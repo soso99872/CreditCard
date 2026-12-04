@@ -334,3 +334,77 @@
     grid-column: auto;
   }
 }
+
+/* 文章固定區（種類、核對日、內文、相關卡、官方來源） */
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.guide-type {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.guide-body {
+  display: grid;
+  gap: 12px;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.guide-body > * {
+  margin: 0;
+}
+
+.guide-body h2 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}
+
+.guide-body ul,
+.guide-body ol {
+  padding-left: 1.4em;
+}
+
+.guide-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.guide-body th,
+.guide-body td {
+  padding: 6px 10px;
+  border: 1px solid var(--text-3);
+  text-align: left;
+}
+
+.guide-related,
+.guide-sources {
+  display: grid;
+  gap: 8px;
+}
+
+.related-list,
+.source-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+
+.related-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}

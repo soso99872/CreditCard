@@ -14,3 +14,6 @@ export function localToday(now = new Date()) {
   const d = String(now.getDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
 }
+
+/** 台灣日期 YYYY-MM-DD（建置用：Cloudflare 建置機是 UTC，不能用本地日期）。 */
+export const taiwanToday = (now = new Date()) => now.toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });

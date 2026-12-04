@@ -33,34 +33,34 @@ function nextBlock(next, today) {
 </section>`;
 }
 
-function step(n, title, body) {
-  return `<li class="step"><span class="step-n num" aria-hidden="true">${n}</span><h2 class="step-title">${title}</h2><div class="step-body">${body}</div></li>`;
-}
+// 步驟編號由 renderGuideMain 依實際有幾步補上（沒有平台幣的商家少一步）
+const step = (title, body) => ({ title, body });
+const stepHtml = ({ title, body }, n) => `<li class="step"><span class="step-n num" aria-hidden="true">${n}</span><h2 class="step-title">${title}</h2><div class="step-body">${body}</div></li>`;
 
 function step1(coupon, today) {
   const live = coupon ? `<li><span>現在有${esc(coupon.name)}（到 ${mdText(coupon.end, today)}）</span></li>` : "";
-  return step(1, "先領平台券、免運券", `<p class="step-rule">結帳前，先把能領的券領起來。</p>
+  return step("先領平台券、免運券", `<p class="step-rule">結帳前，先把能領的券領起來。</p>
 <ul class="step-list">${live}<li><span>券能不能一起用，以結帳頁顯示為準。</span></li></ul>`);
 }
 
-function step2() {
+function step2(coin) {
   const li = (t) => `<li><span>${t}</span>${src(SHOPEE_COIN_SOURCE)}</li>`;
-  return step(2, "再用蝦幣折抵", `<p class="step-rule">蝦幣當折扣用，但有上限。</p>
-<ul class="step-list">${li("單筆最多折訂單金額 25%")}${li("每 24 小時最多 2,000 蝦幣，七日無上限")}${li("3 個月到期、以月計，先扣最早拿到的")}<li><span>1 蝦幣折 1 元</span><em class="tag-unverified">未經官方確認</em></li></ul>`);
+  return step(`再用${esc(coin)}折抵`, `<p class="step-rule">${esc(coin)}當折扣用，但有上限。</p>
+<ul class="step-list">${li("單筆最多折訂單金額 25%")}${li(`每 24 小時最多 2,000 ${esc(coin)}，七日無上限`)}${li("3 個月到期、以月計，先扣最早拿到的")}<li><span>1 ${esc(coin)}折 1 元</span><em class="tag-unverified">未經官方確認</em></li></ul>`);
 }
 
 function step3(m, name, today) {
   const top = m.direct[0] || m.all[0];
   const more = btn(`/?q=${encodeURIComponent(name)}&amount=${m.amount}`, "看全部卡");
   if (!top) {
-    return step(3, "剩下的刷這張卡", `<div class="pick"><p class="pick-text">目前沒有整理到${esc(name)}的刷卡回饋，到找卡頁用你的金額試算。</p>${more}</div>`);
+    return step("剩下的刷這張卡", `<div class="pick"><p class="pick-text">目前沒有整理到${esc(name)}的刷卡回饋，到找卡頁用你的金額試算。</p>${more}</div>`);
   }
   const gated = top.group === "gated";
   const needs = gated ? [{ tag: "有條件", text: top.need }] : top.notes.filter((n) => n.tag === "必須");
   const list = needs.filter((n) => n.text).map((n) => `<li><span class="kind-tag" data-kind="required">${esc(n.tag)}</span><span>${esc(n.text)}</span></li>`).join("");
   const checked = top.checkedAt ? `<p class="pick-checked">這張卡資料核對：<span class="num">${mdText(top.checkedAt, today)}</span></p>` : "";
   // 條件清單放在按鈕前面：手機直排時，要先看到「必須」條件才看到「看全部卡」
-  return step(3, "剩下的刷這張卡", `<div class="pick pick-answer">
+  return step("剩下的刷這張卡", `<div class="pick pick-answer">
 <div class="pick-main">
 <p class="pick-text">刷 <span class="num">NT$${fmt.format(m.amount)}</span> 用 <b>${esc(top.cardName)}</b></p>
 ${top.gain ? `<p class="pick-gain">${esc(top.gain).replace(/NT\$[\d,]+/, (n) => `<strong class="pick-gain-n num">${n}</strong>`)}</p>` : ""}${checked}
@@ -68,7 +68,7 @@ ${list ? `<ul class="step-list">${list}</ul>` : ""}</div>${more}</div>`);
 }
 
 function step4() {
-  return step(4, "拿到的點數怎麼花", `<div class="pick"><p class="pick-text">每種點數怎麼折、能不能換哩程、何時到期都不一樣。</p>${btn("/my-cards/#point-rules-section", "看我的卡的點數用法")}</div>`);
+  return step("拿到的點數怎麼花", `<div class="pick"><p class="pick-text">每種點數怎麼折、能不能換哩程、何時到期都不一樣。</p>${btn("/my-cards/#point-rules-section", "看我的卡的點數用法")}</div>`);
 }
 
 function daysBlock(s, today) {
@@ -78,36 +78,64 @@ function daysBlock(s, today) {
   return `<section class="guide-days" aria-labelledby="days-h"><h2 class="days-title" id="days-h">近期省錢日</h2>${body}${note}</section>`;
 }
 
-/** <main> 裡面的全部。m：buildGuideModel 的結果；s：buildSavingsModel 的結果；name：短名稱（shortName）。 */
-export function renderGuideMain(m, s, { name }) {
+/** <main> 裡面的全部。m：buildGuideModel 的結果；s：buildSavingsModel 的結果；name：短名稱（shortName）；coin：平台幣名（coinName，沒有就 null、少「用幣折抵」那一步）。 */
+export function renderGuideMain(m, s, { name, coin = null }) {
+  const steps = [step1(s.coupon, m.today), ...(coin ? [step2(coin)] : []), step3(m, name, m.today), step4()];
   return `<div class="guide-top">
 <div class="guide-intro">
 <h1 class="guide-title">在${esc(name)}怎麼省最多</h1>
-<p class="guide-lead">照順序來：先領券、再用蝦幣、最後刷卡，拿到的點數再想怎麼花。</p>
+<p class="guide-lead">照順序來：先領券、${coin ? `再用${esc(coin)}、` : ""}最後刷卡，拿到的點數再想怎麼花。</p>
 </div>
 ${nextBlock(s.next, m.today)}
 </div>
-<ol class="steps">${step1(s.coupon, m.today)}${step2()}${step3(m, name, m.today)}${step4()}</ol>
+<ol class="steps">${steps.map((x, i) => stepHtml(x, i + 1)).join("")}</ol>
 ${daysBlock(s, m.today)}
-<p class="guide-foot">疊加順序依蝦皮結帳頁實際顯示為準；刷卡回饋以銀行公告為準</p>`;
+<p class="guide-foot">疊加順序依${esc(name)}結帳頁實際顯示為準；刷卡回饋以銀行公告為準</p>`;
 }
 
-/** 幣名跟點數規則走（id 慣例 <merchantId>-coin）；找不到就寫「點數」，不寫死在模板。 */
-export const coinName = (pointRules, merchantId) => pointRules?.rules?.find((r) => r.id === `${merchantId}-coin`)?.unit ?? "點數";
+/** 平台幣名跟點數規則走（id 慣例 <merchantId>-coin）；找不到回 null（沒有平台幣的商家，頁面不寫那一步）。 */
+export const coinName = (pointRules, merchantId) => pointRules?.rules?.find((r) => r.id === `${merchantId}-coin`)?.unit ?? null;
 
-/** 攻略頁 head 的 title、description、canonical；build-guides.mjs 與 Astro 頁共用這一份。 */
-export function guideHead(m, { name, coin }) {
-  const top = m.direct[0] || m.all[0];
+/**
+ * 文章頁 head 的 title、description、canonical；build-guides.mjs 與 Astro 頁共用這一份。
+ * guide：guides.json 一筆；m：商家文章才有的 buildGuideModel 結果（沒有就用 guide.summary 當 description）。
+ */
+export function guideHead(guide, m, { name, coin } = {}) {
+  const top = m && (m.direct[0] || m.all[0]);
   return {
-    title: `${name}怎麼省最多？領券、${coin}、刷卡、點數四步｜刷哪張`,
-    desc: `${name}怎麼省最多？照順序：先領平台券、免運券，再用${coin}折抵，剩下的刷${top ? ` ${top.cardName}` : "回饋高的卡"}，最後看點數怎麼花。附近期省錢日。`,
-    canonical: `${SITE}/guide/${m.merchantId}/`,
+    title: `${guide.title}｜刷哪張`,
+    desc: m ? `${name}怎麼省最多？照順序：先領平台券、免運券，${coin ? `再用${coin}折抵，` : ""}剩下的刷${top ? ` ${top.cardName}` : "回饋高的卡"}，最後看點數怎麼花。附近期省錢日。` : guide.summary,
+    canonical: `${SITE}/guide/${guide.slug}/`,
   };
 }
 
-/** 整頁 HTML 文件（建置時寫成 /guide/<merchantId>/index.html）。 */
-export function renderGuidePage(m, s, { name, coin }) {
-  const { title, desc, canonical } = guideHead(m, { name, coin });
+/** Astro 範本直接輸出欄位，undefined 會變空字串、整頁檢查抓不到，所以輸出前先確認每個欄位都有值。 */
+export function assertFilled(label, fields) {
+  for (const [k, v] of Object.entries(fields)) if (typeof v !== "string" || !v.trim()) throw new Error(`${label} 的 ${k} 是空的`);
+}
+
+export const GUIDE_TYPE = { points: "點數攻略", channel: "通路攻略", "card-change": "換卡攻略", news: "活動快訊" };
+
+/** 文章固定區上半：種類、最後核對日（沒有即時區塊的文章，h1 也在這裡）。 */
+export function renderArticleHead(guide, { live }) {
+  return `<header class="guide-article-head">${live ? "" : `<h1 class="guide-title">${esc(guide.title)}</h1>`}
+<p class="guide-meta"><span class="guide-type">${esc(GUIDE_TYPE[guide.type])}</span><span>最後核對：<time class="num" datetime="${esc(guide.checkedAt)}">${esc(guide.checkedAt)}</time></span></p>
+</header>`;
+}
+
+/** 文章固定區下半：相關卡（到找卡頁試算、到我的卡頁加入）與官方來源。cards：[{ name }]；name：商家短名稱（沒有商家文章不帶）。 */
+export function renderArticleFoot(guide, { cards, name }) {
+  const list = cards.map((c) => `<li>${esc(c.name)}</li>`).join("");
+  const sources = guide.sources.map((u) => `<li><a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a></li>`).join("");
+  return `<section class="guide-related" aria-labelledby="related-h"><h2 class="days-title" id="related-h">相關卡</h2>
+${list ? `<ul class="related-list">${list}</ul>` : ""}<p class="related-actions">${btn(name ? `/?q=${encodeURIComponent(name)}` : "/", "到找卡頁試算")}${btn("/my-cards/", "到我的卡頁加入")}</p>
+</section>
+<section class="guide-sources" aria-labelledby="sources-h"><h2 class="days-title" id="sources-h">官方來源</h2><ul class="source-list">${sources}</ul></section>`;
+}
+
+/** 商家文章的整頁 HTML 文件（舊產生器 build-guides.mjs 用；正式頁由 Astro 的 [slug].astro 產生）。 */
+export function renderGuidePage(guide, m, s, { name, coin }) {
+  const { title, desc, canonical } = guideHead(guide, m, { name, coin });
   return `<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -124,10 +152,10 @@ export function renderGuidePage(m, s, { name, coin }) {
 <script type="module" src="/src/guide/guide.mjs"></script>
 </head>
 <body>
-<div class="app guide" data-merchant="${esc(m.merchantId)}">
+<div class="app guide" data-merchant="${esc(m.merchantId)}" data-coin="${esc(coin ?? "")}">
 ${renderSiteNav({ current: "guide", live: true })}
 <main class="guide-main" id="guide-main">
-${renderGuideMain(m, s, { name })}
+${renderGuideMain(m, s, { name, coin })}
 </main>
 </div>
 </body>
