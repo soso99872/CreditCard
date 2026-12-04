@@ -30,6 +30,11 @@ describe("換卡攻略 card-changes-2027", () => {
     assert.ok(html.includes("銀行還沒公布 2027 規則"));
   });
 
+  test("卡名已含銀行簡稱時不重複加（例：不出現「滙豐 滙豐」）", () => {
+    for (const c of model.announced) assert.ok(!html.includes(`${c.bank} ${c.bank}`), `${c.bank} 重複`);
+    assert.ok(model.announced.some((c) => c.name.startsWith(c.bank)), "資料裡要有卡名含銀行名的卡，這條才有測到");
+  });
+
   test("只寫「到期」，不寫取消、縮水、結束、沒了", async () => {
     const md = await readFile(path.join(ROOT, "content/guides/card-changes-2027.md"), "utf8");
     assert.doesNotMatch(html + md, /取消|縮水|結束|沒了/);

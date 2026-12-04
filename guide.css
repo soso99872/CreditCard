@@ -384,6 +384,21 @@
   padding: 6px 10px;
   border: 1px solid var(--text-3);
   text-align: left;
+  min-width: 4.5em;
+  overflow-wrap: normal;
+}
+
+/* 多欄表格在手機改橫捲：欄位保底寬度，表頭不拆行，卡名欄與最後的說明欄較寬 */
+.guide-body th {
+  white-space: nowrap;
+}
+
+.guide-body td:first-child {
+  min-width: 7em;
+}
+
+.guide-body td:last-child {
+  min-width: 12em;
 }
 
 .guide-related,

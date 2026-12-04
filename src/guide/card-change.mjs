@@ -46,7 +46,7 @@ const link = (url) => `<a class="src" href="${esc(url)}" target="_blank" rel="no
 export function renderCardChange(m, today) {
   const num = (n) => `<strong class="num">${fmt.format(n)}</strong>`;
   const rows = m.announced.flatMap((c) =>
-    c.announced.map((a) => `<tr><td>${esc(c.bank)} ${esc(c.name)}</td><td>${esc(a.label)}</td><td class="num">${a.oldRate === null ? "－" : `${a.oldRate}%`}</td><td class="num">${a.rate}%${c.unit ? ` ${esc(c.unit)}` : ""}${a.diff && a.diff !== "相同" ? `（${a.diff}）` : ""}</td><td class="num">${mdText(a.validFrom, today)}～${mdText(a.validTo, today)}</td><td>${link(a.sourceUrl)}</td></tr>`),
+    c.announced.map((a) => `<tr><td>${c.name.startsWith(c.bank) ? "" : `${esc(c.bank)} `}${esc(c.name)}</td><td>${esc(a.label)}</td><td class="num">${a.oldRate === null ? "－" : `${a.oldRate}%`}</td><td class="num">${a.rate}%${c.unit ? ` ${esc(c.unit)}` : ""}${a.diff && a.diff !== "相同" ? `（${a.diff}）` : ""}</td><td class="num">${mdText(a.validFrom, today)}～${mdText(a.validTo, today)}</td><td>${link(a.sourceUrl)}</td></tr>`),
   );
   const table = rows.length
     ? `<table><thead><tr><th>卡</th><th>規則</th><th>現行（12/31 到期）</th><th>2027 公布</th><th>期間</th><th>來源</th></tr></thead><tbody>${rows.join("")}</tbody></table>`
