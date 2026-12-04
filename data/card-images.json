@@ -708,6 +708,70 @@
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.entiebank.com.tw/upload/1710836139959.png",
       "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "coop-infinite-diamond",
+      "file": "coop-infinite-diamond.webp",
+      "sourceUrl": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/infinite",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.tcb-bank.com.tw/-/media/images/bank/personal-banking/credit-card/intro/infinite/infinite-card.png?iar=0&sc_lang=zh-tw&hash=75957A27DEFBB5E98A8DB43F3FA096B0"
+    },
+    {
+      "cardId": "fubon-momo",
+      "file": "fubon-momo.webp",
+      "sourceUrl": "https://www.fubon.com/banking/personal/credit_card/all_card/momo/momo.htm",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.fubon.com/banking/images/personal/credit_card/TW/momo2026new.gif"
+    },
+    {
+      "cardId": "hncb-bearq",
+      "file": "hncb-bearq.webp",
+      "sourceUrl": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.hncb.com.tw/wps/wcm/connect/cfdf1e79-a89b-475a-bf01-c6d13e0949f4/%E8%8F%AF%E5%8D%97VISA%E7%86%8AQ%E6%84%9B%E9%87%91%E7%84%A1%E9%99%90%E5%8D%A1VI_109%28PETG%29.jpg?MOD=AJPERES&CACHEID=ROOTWORKSPACE-cfdf1e79-a89b-475a-bf01-c6d13e0949f4-q3NyLBf"
+    },
+    {
+      "cardId": "hwatai-visa-gold",
+      "file": "hwatai-visa-gold.webp",
+      "sourceUrl": "https://www.hwataibank.com.tw/personal/card01-02-01/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.hwataibank.com.tw/wp-content/uploads/2018/11/goldcare.png"
+    },
+    {
+      "cardId": "hwatai-jcb",
+      "file": "hwatai-jcb.webp",
+      "sourceUrl": "https://www.hwataibank.com.tw/personal/card01-02-01/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.hwataibank.com.tw/wp-content/uploads/2018/11/precious.png"
+    },
+    {
+      "cardId": "kgi-cash-back",
+      "file": "kgi-cash-back.webp",
+      "sourceUrl": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/cash-back-card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.kgibank.com.tw/zh-tw/-/media/images/kgib/personal/0004-credit-card-detail/03/cash-back-card_1146x1160.png?h=1146&iar=0&w=1160"
+    },
+    {
+      "cardId": "rakuten-panda-j",
+      "file": "rakuten-panda-j.webp",
+      "sourceUrl": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://image.card.tw.r10s.com/images/common/landing/ad04/card.gif"
+    },
+    {
+      "cardId": "taishin-rose",
+      "file": "taishin-rose.webp",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg013/card0001/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2018/createCard/NEW20221102_a-216x130-043.gif"
     }
   ]
 }
