@@ -30,7 +30,7 @@ test("AC-01：四步依序出現，步驟標題含券、蝦幣、刷、點數；
   const titles = [...html.matchAll(/<h2 class="step-title">(.*?)<\/h2>/g)].map((m) => m[1]);
   assert.equal(titles.length, 4);
   ["券", "蝦幣", "刷", "點數"].forEach((k, i) => assert.ok(titles[i].includes(k), titles[i]));
-  assert.ok(html.includes('href="/guide/shopee/" aria-current="page"'));
+  assert.ok(html.includes('href="/guide/" aria-current="page"'));
   assert.match(html, /<title>蝦皮怎麼省最多？刷哪張卡、什麼時候刷，一頁看完｜刷哪張<\/title>/);
   assert.ok(html.includes(`<link rel="canonical" href="${SITE}/guide/shopee/">`));
   assert.doesNotMatch(html, /undefined|NaN|\[object /);

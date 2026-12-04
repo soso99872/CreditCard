@@ -30,7 +30,7 @@ describe("沒有 merchantId 的文章", () => {
     assert.deepEqual(guideHead(FIXTURE, null), { title: "測試文章：沒有商家｜刷哪張", desc: "沒有商家的文章摘要", canonical: `${SITE}/guide/fixture-no-merchant/` });
   });
   test("固定區：h1、種類、核對日、來源都有；沒有即時區塊的任何元素；不出現 undefined", () => {
-    const head = renderArticleHead(FIXTURE, { live: false });
+    const head = renderArticleHead(FIXTURE, { live: false, today: "2026-12-04" });
     const foot = renderArticleFoot(FIXTURE, { cards: [{ name: "測試卡" }], name: undefined });
     const html = head + foot;
     assert.match(head, /<h1 class="guide-title">測試文章：沒有商家<\/h1>/);
@@ -39,7 +39,7 @@ describe("沒有 merchantId 的文章", () => {
     assert.doesNotMatch(html, /undefined|NaN|\[object |guide-days|class="steps"|pick-answer/);
   });
   test("有即時區塊的文章，h1 不在固定區（已在即時區塊裡）", () => {
-    assert.doesNotMatch(renderArticleHead(guides[0], { live: true }), /<h1/);
+    assert.doesNotMatch(renderArticleHead(guides[0], { live: true, today: "2026-12-04" }), /<h1/);
   });
   test("assertFilled：空字串、undefined 都丟錯", () => {
     assert.doesNotThrow(() => assertFilled("x", { a: "有" }));

@@ -1,0 +1,79 @@
+---
+// 攻略中心首頁 /guide/（sprint 015 T09）：文章清單、近期優惠、日期條都在建置時產出 HTML（關 JS 也看得到）；
+// 瀏覽器端 src/guide/hub-page.mjs（is:inline，不讓 Astro 打包改寫）只做搜尋、種類篩選與過期再濾。
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { buildSearchIndex } from "../../../scripts/build-search-index.mjs";
+import { NO_ARTICLE_TEXT, TYPE_ORDER, renderArticle, renderDayStrip, renderOffer, upcomingDays, visibleOffers } from "../../guide/hub.mjs";
+import { GUIDE_TYPE, SITE } from "../../guide/render.mjs";
+import { renderSiteNav } from "../../ui/site-nav.mjs";
+import { taiwanToday } from "../../ui/date.mjs";
+
+const readJson = async (p) => JSON.parse(await readFile(join(process.cwd(), p), "utf8")); // 建置一律從專案根目錄跑（build-public 設 cwd）
+const today = process.env.CARDPICK_TODAY ?? taiwanToday(); // build-public 傳入台灣日期（Cloudflare 建置機是 UTC）
+const index = buildSearchIndex(await readJson("data/guides.json"), await readJson("data/offers.json"), today); // 與 dist/search-index.json 同一份邏輯
+const offers = visibleOffers(index.offers, today);
+const articles = [...index.guides].sort((a, b) => b.checkedAt.localeCompare(a.checkedAt) || a.slug.localeCompare(b.slug));
+const title = "刷哪張攻略中心：年底換卡、點數、通路、活動快訊｜刷哪張";
+const desc = "年底前換卡、點數怎麼拿、通路怎麼省，每篇附官方來源與核對日；另整理近期信用卡優惠與活動。";
+const canonical = `${SITE}/guide/`;
+const chips = [["all", "全部"], ...TYPE_ORDER.map((t) => [t, GUIDE_TYPE[t]])];
+---
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={desc}>
+<link rel="canonical" href={canonical}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={desc}>
+<meta property="og:url" content={canonical}>
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#f2f1ee">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/guide.css">
+<script is:inline type="module" src="/src/guide/hub-page.mjs"></script>
+</head>
+<body>
+<div class="app guide hub">
+<Fragment set:html={renderSiteNav({ current: "guide", live: true })} />
+<main class="hub-main" id="hub-main">
+<section class="hub-top">
+<h1 class="hub-title">刷哪張攻略中心</h1>
+<p class="hub-lede">年底前換卡、點數怎麼拿、通路怎麼省，每篇附官方來源與核對日</p>
+<form class="hub-search" id="hub-search" role="search" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+<label class="sr-only" for="hub-q">搜尋攻略或優惠</label>
+<input id="hub-q" type="search" placeholder="搜攻略或優惠，例如：蝦皮" autocomplete="off" enterkeyhint="search">
+</form>
+<div class="hub-chips" id="hub-chips" role="group" aria-label="攻略種類" hidden>
+{chips.map(([type, label], i) => <button class="hub-chip" type="button" data-type={type} aria-pressed={String(i === 0)}>{label}</button>)}
+</div>
+<Fragment set:html={renderDayStrip(upcomingDays(index.offers, today), today)} />
+</section>
+<div id="hub-results" class="hub-results" aria-live="polite" hidden></div>
+<div id="hub-browse" class="hub-grid">
+<section class="hub-panel" aria-labelledby="hub-articles-h">
+<h2 class="hub-h2" id="hub-articles-h">攻略</h2>
+<ul class="hub-list">
+{articles.map((g, i) => <Fragment set:html={renderArticle(g, today, { eager: i === 0 })} />)}
+</ul>
+<p class="hub-empty" id="hub-type-empty" hidden>{NO_ARTICLE_TEXT}</p>
+{articles.length === 0 && <p class="hub-empty">還沒有文章。</p>}
+</section>
+<section class="hub-panel" aria-labelledby="hub-offers-h">
+<h2 class="hub-h2" id="hub-offers-h">近期優惠</h2>
+<ul class="hub-list">
+{offers.map((o) => <Fragment set:html={renderOffer(o, today)} />)}
+</ul>
+<p class="hub-empty" id="hub-offers-empty" hidden={offers.length > 0}>近期沒有整理到的優惠。</p>
+<p class="hub-note">優惠以銀行官網公告為準，過期會自動拿掉。</p>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

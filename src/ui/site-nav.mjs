@@ -2,7 +2,7 @@
 // index.html 是靜態檔，頁首直接寫死；test/ui-site-nav.test.mjs 確認兩邊結構一致。
 // 攻略頁建置（T04）與我的卡頁（T03）呼叫這支函式，目前頁帶 aria-current="page"。
 
-export const NAV_URLS = { home: "/", guide: "/guide/shopee/", myCards: "/my-cards/" };
+export const NAV_URLS = { home: "/", guide: "/guide/", myCards: "/my-cards/" };
 
 const ICONS = {
   home: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>',

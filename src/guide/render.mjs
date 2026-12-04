@@ -83,14 +83,14 @@ function daysBlock(s, today) {
   return `<section class="guide-days" aria-labelledby="days-h"><h2 class="days-title" id="days-h">近期省錢日</h2>${body}${note}</section>`;
 }
 
-/** <main> 裡面的全部。m：buildGuideModel 的結果；s：buildSavingsModel 的結果；name：短名稱（shortName）；coin：平台幣名（coinName，沒有就 null、少「用幣折抵」那一步）。 */
+/** <main> 裡面的全部。meta：renderArticleMeta 的結果（文章種類與核對日，放在 h1 下面；沒有就不放）。m：buildGuideModel 的結果；s：buildSavingsModel 的結果；name：短名稱（shortName）；coin：平台幣名（coinName，沒有就 null、少「用幣折抵」那一步）。 */
 export function renderGuideMain(m, s, opts) {
-  const { name, coin = null } = opts ?? {};
+  const { name, coin = null, meta = "" } = opts ?? {};
   const steps = [step1(s.coupon, m.today), ...(coin ? [step2(coin, m.merchantId)] : []), step3(m, name, m.today), step4()];
   return `<div class="guide-top">
 <div class="guide-intro">
 <h1 class="guide-title">在${esc(name)}怎麼省最多</h1>
-<p class="guide-lead">照順序來：先領券、${coin ? `再用${esc(coin)}、` : ""}最後刷卡，拿到的點數再想怎麼花。</p>
+${meta}<p class="guide-lead">照順序來：先領券、${coin ? `再用${esc(coin)}、` : ""}最後刷卡，拿到的點數再想怎麼花。</p>
 </div>
 ${nextBlock(s.next, m.today)}
 </div>
@@ -123,11 +123,16 @@ export function assertFilled(label, fields) {
 
 export const GUIDE_TYPE = { points: "點數攻略", channel: "通路攻略", "card-change": "換卡攻略", news: "活動快訊" };
 
-/** 文章固定區上半：種類、最後核對日（沒有即時區塊的文章，h1 也在這裡）。 */
-export function renderArticleHead(guide, { live }) {
-  return `<header class="guide-article-head">${live ? "" : `<h1 class="guide-title">${esc(guide.title)}</h1>`}
-<p class="guide-meta"><span class="guide-type">${esc(GUIDE_TYPE[guide.type])}</span><span>最後核對：<time class="num" datetime="${esc(guide.checkedAt)}">${esc(guide.checkedAt)}</time></span></p>
-</header>`;
+/** 種類與核對日（h1 下面一行）。「本文」是這篇的核對日；頁首「卡片資料」是找卡頁用的卡片資料核對日，兩個不是同一天。today 只用來決定要不要寫年份。 */
+export function renderArticleMeta(guide, today) {
+  return `<p class="guide-meta"><span class="guide-type">${esc(GUIDE_TYPE[guide.type])}</span><span>本文 <time class="num" datetime="${esc(guide.checkedAt)}">${mdText(guide.checkedAt, today)}</time> 核對</span></p>
+`;
+}
+
+/** 文章固定區上半：沒有即時區塊的文章，h1 與種類、核對日在這裡；有即時區塊的文章，h1 在即時區塊裡，種類與核對日也跟著放在那裡（renderGuideMain 的 meta）。 */
+export function renderArticleHead(guide, { live, today }) {
+  return live ? "" : `<header class="guide-article-head"><h1 class="guide-title">${esc(guide.title)}</h1>
+${renderArticleMeta(guide, today)}</header>`;
 }
 
 /** 文章固定區下半：相關卡（到找卡頁試算、到我的卡頁加入）與官方來源。cards：[{ name }]；name：商家短名稱（沒有商家文章不帶）。 */
@@ -162,7 +167,7 @@ export function renderGuidePage(guide, m, s, { name, coin }) {
 <div class="app guide" data-merchant="${esc(m.merchantId)}" data-coin="${esc(coin ?? "")}">
 ${renderSiteNav({ current: "guide", live: true })}
 <main class="guide-main" id="guide-main">
-${renderGuideMain(m, s, { name, coin })}
+${renderGuideMain(m, s, { name, coin, meta: renderArticleMeta(guide, m.today) })}
 </main>
 </div>
 </body>

@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { loadAllData } from "../../engine/index.mjs";
 import { buildGuideModel, buildSavingsModel } from "../../guide/model.mjs";
-import { assertFilled, coinName, guideHead, renderArticleFoot, renderArticleHead, renderGuideMain, shortName } from "../../guide/render.mjs";
+import { assertFilled, coinName, guideHead, renderArticleFoot, renderArticleHead, renderArticleMeta, renderGuideMain, shortName } from "../../guide/render.mjs";
 import { ogImageUrl, OG_SIZE } from "../../guide/cover.mjs";
 import { renderSiteNav } from "../../ui/site-nav.mjs";
 import { taiwanToday } from "../../ui/date.mjs";
@@ -33,14 +33,14 @@ if (guide.merchantId) {
   if (!model) throw new Error(`找不到商家或比對不到：${guide.merchantId}`);
   const name = shortName(data.merchants.find((x) => x.id === guide.merchantId));
   const coin = coinName(await readJson("data/point-rules.json"), guide.merchantId);
-  live = { model, name, coin, main: renderGuideMain(model, buildSavingsModel(await readJson("data/savings-days.json"), today), { name, coin }) };
+  live = { model, name, coin, main: renderGuideMain(model, buildSavingsModel(await readJson("data/savings-days.json"), today), { name, coin, meta: renderArticleMeta(guide, today) }) };
 }
 const { title, desc, canonical } = guideHead(guide, live?.model, live ?? undefined);
-const articleHead = renderArticleHead(guide, { live: Boolean(live) });
+const articleHead = renderArticleHead(guide, { live: Boolean(live), today });
 const articleFoot = renderArticleFoot(guide, { cards, name: live?.name });
 const Wrap = live ? "div" : "main"; // 沒有即時區塊的文章，內文自己就是 <main>
 const ogImage = ogImageUrl(guide);
-assertFilled(guide.slug, { title, desc, canonical, ogImage, articleHead, articleFoot });
+assertFilled(guide.slug, { title, desc, canonical, ogImage, articleFoot, ...(live ? {} : { articleHead }) }); // 有即時區塊的文章，種類與核對日在即時區塊裡，固定區上半本來就是空的
 ---
 <html lang="zh-Hant">
 <head>

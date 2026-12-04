@@ -2,26 +2,12 @@
 // 資料載入失敗就保留建置時的靜態內容。
 import { configure, getCatalog, getSavingsDays } from "../data/source.mjs";
 import { localToday } from "../ui/date.mjs";
-import { userStore } from "../data/user-store.mjs";
-import { latestCheckedAt, checkedAtBadge } from "../ui/footer.mjs";
+import { updateNav } from "./nav-live.mjs";
 import { buildGuideModel, buildSavingsModel } from "./model.mjs";
 import { renderGuideMain } from "./render.mjs";
 
 const root = document.querySelector(".guide");
 const main = document.getElementById("guide-main");
-
-// 頁首「我的卡」張數徽章與核對日：寫法同我的卡頁（src/mycards/page.mjs），三頁導覽看起來一致
-async function updateNav(data, today) {
-  const count = (await userStore.myCards.list()).filter((id) => data.cards.some((c) => c.id === id)).length;
-  const badge = document.getElementById("toolbar-my-cards-count");
-  badge.textContent = String(count);
-  badge.hidden = count === 0;
-  const checked = document.getElementById("checked-at");
-  const b = checkedAtBadge(latestCheckedAt(data.cards), today);
-  checked.hidden = !b;
-  checked.textContent = b ? b.text : "";
-  checked.dataset.level = b ? b.level : "";
-}
 
 async function start() {
   try {
@@ -35,8 +21,9 @@ async function start() {
     const model = buildGuideModel(data, { merchantId: root.dataset.merchant, today });
     if (!model) return;
     const name = data.merchants.find((m) => m.id === root.dataset.merchant).aliases?.[0] || model.merchant;
+    const meta = main.querySelector(".guide-meta")?.outerHTML ?? ""; // 建置時放在 h1 下面的種類與核對日，重畫時帶著走
     // ui-lint-allow inner-html: renderGuideMain 的每個資料欄位都經 esc() 跳脫；建置時與瀏覽器共用同一份模板，改 DOM 寫法就得維護兩份畫面
-    main.innerHTML = renderGuideMain(model, buildSavingsModel(days, today), { name, coin: root.dataset.coin || null });
+    main.innerHTML = renderGuideMain(model, buildSavingsModel(days, today), { name, coin: root.dataset.coin || null, meta });
   } catch (err) {
     console.warn("攻略頁資料載入失敗，保留建置時的內容", err);
   }

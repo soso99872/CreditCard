@@ -14,7 +14,7 @@ const errors = [];
 const must = (ok, msg) => { if (!ok) errors.push(msg); };
 
 try {
-  for (const f of ["astro.config.mjs", "package.json", "src", "content", "data"]) cpSync(join(root, f), join(tmp, f), { recursive: true });
+  for (const f of ["astro.config.mjs", "package.json", "src", "scripts", "content", "data"]) cpSync(join(root, f), join(tmp, f), { recursive: true });
   symlinkSync(join(root, "node_modules"), join(tmp, "node_modules"), "junction");
   const guides = JSON.parse(readFileSync(join(tmp, "data/guides.json"), "utf8"));
   guides.push({ slug: SLUG, type: "card-change", title: TITLE, summary: "假文章摘要，用來驗證沒有商家的文章", tags: [], keywords: [], checkedAt: "2026-12-04", relatedCards: ["cathay-shopee"], sources: ["https://example.com/official"] });

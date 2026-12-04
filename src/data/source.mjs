@@ -38,6 +38,8 @@ const readData = (name) => config.fetchJson(`${config.baseUrl}${name}`);
 /** 卡片、規則、商家、類別（loadAllData 的結果）。 */
 export const getCatalog = () => loadAllData({ ...config });
 export const getSavingsDays = () => readData("savings-days.json");
+/** 攻略中心搜尋索引（dist/search-index.json，建置時由 scripts/build-search-index.mjs 產生；放在 data/ 的上一層）。 */
+export const getSearchIndex = () => readData("../search-index.json");
 export const getPointRules = () => readData("point-rules.json");
 /** 台灣商家位置檔（merchants-geo.json 原樣）。 */
 export const getGeo = () => readData("merchants-geo.json");

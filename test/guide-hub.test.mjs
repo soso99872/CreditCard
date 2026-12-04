@@ -1,0 +1,71 @@
+// sprint 015 T09：攻略中心首頁的純函式（優惠狀態、過期、日期條、搜尋、渲染）與建置產物
+import { test, describe } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { offerState, visibleOffers, upcomingDays, renderOffer, renderArticle, renderDayStrip, searchHub, NO_RESULT_HINT } from "../src/guide/hub.mjs";
+import { renderArticleMeta } from "../src/guide/render.mjs";
+
+const offer = (id, startDate, endDate, extra = {}) => ({ id, title: `優惠 ${id}`, merchants: [], cards: [], startDate, endDate, sourceUrl: "https://example.com/a?x=1&y=2", keywords: ["蝦皮"], ...extra });
+const OFFERS = [offer("c", "2026-12-01", "2027-06-30"), offer("a", "2026-01-01", "2026-12-12"), offer("b", "2027-01-01", "2027-03-31"), offer("old", "2026-01-01", "2026-12-01")];
+const GUIDE = { slug: "shopee", type: "channel", title: "蝦皮怎麼省最多", summary: "先領券", tags: ["電商"], keywords: ["蝦皮", "LINE Points"], checkedAt: "2026-12-04" };
+
+describe("O2／AC-05：優惠狀態與過期", () => {
+  test("結束日當天仍算進行中，隔天 ended", () => {
+    assert.equal(offerState(OFFERS[3], "2026-12-01").state, "ongoing");
+    assert.equal(offerState(OFFERS[3], "2026-12-02").state, "ended");
+  });
+  test("還沒開始標「X 月 X 日開始」", () => {
+    assert.deepEqual(offerState(OFFERS[2], "2026-12-04"), { state: "upcoming", text: "1 月 1 日開始" });
+  });
+  test("visibleOffers：過期的拿掉，依結束日近到遠", () => {
+    assert.deepEqual(visibleOffers(OFFERS, "2026-12-02").map((o) => o.id), ["a", "b", "c"]);
+    assert.deepEqual(visibleOffers(OFFERS, "2026-12-13").map((o) => o.id), ["b", "c"]);
+  });
+});
+
+test("日期條：今天＋接下來的日子（同天合併），今天格寫進行中幾項", () => {
+  const days = upcomingDays(OFFERS, "2026-12-04");
+  assert.deepEqual(days.map((d) => d.date), ["2026-12-04", "2026-12-12", "2027-01-01", "2027-03-31", "2027-06-30"]);
+  assert.equal(days[0].text, "進行中 2 項");
+  assert.equal(days[2].text, "1 項開始");
+  assert.match(renderDayStrip(days, "2026-12-04"), /data-today="true"[\s\S]*12\/12/);
+});
+
+describe("搜尋（AC-16）", () => {
+  const index = { guides: [GUIDE], offers: OFFERS };
+  test("空字串回 null", () => assert.equal(searchHub(index, "  ", "2026-12-04"), null));
+  test("蝦皮：攻略、優惠兩組都有；過期的優惠不出現", () => {
+    const r = searchHub(index, "蝦皮", "2026-12-13");
+    assert.equal(r.guides.length, 1);
+    assert.deepEqual(r.offers.map((o) => o.id), ["b", "c"]);
+  });
+  test("normalize：大小寫、空白、全形不影響", () => assert.equal(searchHub(index, "ｌｉｎｅ points", "2026-12-04").guides.length, 1));
+  test("搜 zzz：兩組都空，提示文字固定", () => {
+    const r = searchHub(index, "zzz", "2026-12-04");
+    assert.deepEqual([r.guides.length, r.offers.length], [0, 0]);
+    assert.equal(NO_RESULT_HINT, "試試：LINE Points、蝦皮、換卡");
+  });
+  test("種類名也比得到（換卡攻略）", () => assert.equal(searchHub({ guides: [{ ...GUIDE, type: "card-change" }], offers: [] }, "換卡", "2026-12-04").guides.length, 1));
+});
+
+test("渲染：資料欄位跳脫、連結 rel、縮圖引用 cover.svg、第一張不 lazy", () => {
+  const html = renderOffer(offer("x", "2026-01-01", "2026-12-12", { title: '<b>"x"</b>' }), "2026-12-04");
+  assert.ok(html.includes("&lt;b&gt;") && html.includes('rel="noopener"') && html.includes("x=1&amp;y=2") && html.includes("到 12/12"));
+  const a = renderArticle(GUIDE, "2026-12-04", { eager: true });
+  assert.ok(a.includes('src="/guide/shopee/cover.svg"') && !a.includes("lazy") && a.includes("通路攻略") && a.includes("本文 <time"));
+  assert.ok(renderArticle(GUIDE, "2026-12-04").includes('loading="lazy"'));
+});
+
+test("文章頁種類與核對日：寫「本文 M/D 核對」，頁首是「卡片資料」，兩個不混", () => {
+  assert.match(renderArticleMeta(GUIDE, "2026-12-04"), /通路攻略<\/span><span>本文 <time class="num" datetime="2026-12-04">12\/4<\/time> 核對/);
+});
+
+test("建置產物 dist/guide/index.html（沒有 dist 就略過：先跑 node scripts/build-public.mjs）", (t) => {
+  if (!existsSync("dist/guide/index.html")) return t.skip("沒有 dist");
+  const html = readFileSync("dist/guide/index.html", "utf8");
+  const { today } = JSON.parse(readFileSync("dist/build-info.json", "utf8"));
+  assert.ok(html.includes("近期優惠") && html.includes("hub-article") && html.includes("這類還沒有文章") && html.includes('rel="canonical" href="https://creditcardpick.pages.dev/guide/"'));
+  assert.doesNotMatch(html, /undefined|NaN|\[object /);
+  const idx = JSON.parse(readFileSync("dist/search-index.json", "utf8"));
+  assert.equal([...html.matchAll(/class="hub-offer"/g)].length, idx.offers.length, `優惠筆數＝search-index（${today}）`);
+});
