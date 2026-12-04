@@ -34,7 +34,7 @@ export function createUserStore(getStorage = getSafeLocalStorage) {
     },
     /** 整份換掉；回傳是否存成功。 */
     set: async (ids) => {
-      mem.ids = ids;
+      mem.ids = [...ids];
       return saveMyCardIds(getStorage(), ids);
     },
   };

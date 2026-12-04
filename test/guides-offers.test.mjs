@@ -24,11 +24,11 @@ describe("validate：offers.json（AC-18 前半）", () => {
       await cp(path.join(ROOT, "data"), dir, { recursive: true, filter: (s) => !s.endsWith("merchants-geo.json") });
       assert.deepEqual((await validate(dir)).filter((e) => /offers|guides/.test(e)), []);
       const bad = clone(offers);
-      bad.items[1].endDate = "2025-12-31";
+      bad.items[0].endDate = "2025-12-31";
       await writeFile(path.join(dir, "offers.json"), JSON.stringify(bad));
       const errs = await validate(dir);
       assert.equal(errs.length, 1);
-      assert.match(errs[0], /offers\.json.*第 2 筆（taishin-jkopay-2026-2027）.*早於 startDate/);
+      assert.match(errs[0], /offers\.json.*第 1 筆（taishin-jkopay-2026-2027）.*早於 startDate/);
       await writeFile(path.join(dir, "offers.json"), JSON.stringify(offers));
       assert.deepEqual(await validate(dir), []);
     } finally {
@@ -41,10 +41,10 @@ describe("validate：offers.json（AC-18 前半）", () => {
     delete bad.items[0].title;
     bad.items[1].startDate = "2026-13-01";
     bad.items[2].cards = ["no-such-card"];
-    bad.items[3].sourceUrl = "http://example.com/";
+    bad.items.push({ ...clone(offers.items[0]), id: "http-src", sourceUrl: "http://example.com/" });
     bad.items.push(clone(bad.items[0]));
     const errs = validateOffers(bad, cardIds, merchantIds).join("\n");
-    for (const re of [/shopee-1212-2026.*缺少 title/, /startDate/, /no-such-card.*不存在/, /sourceUrl/, /id 重複/]) assert.match(errs, re);
+    for (const re of [/taishin-jkopay-2026-2027.*缺少 title/, /startDate/, /no-such-card.*不存在/, /sourceUrl/, /id 重複/]) assert.match(errs, re);
   });
 });
 
@@ -62,12 +62,12 @@ describe("validate：guides.json", () => {
 
 describe("search-index（AC-05 打包端）", () => {
   const ids = (today) => buildSearchIndex(guides, offers, today).offers.map((o) => o.id);
-  const shopee = offers.items.find((o) => o.id === "shopee-1212-2026");
+  const taishin = offers.items.find((o) => o.id === "taishin-jkopay-2026-2027");
 
   test("結束日當天還在，隔天沒有", () => {
-    assert.ok(ids(shopee.endDate).includes(shopee.id));
-    assert.ok(!ids("2026-12-13").includes(shopee.id));
-    assert.ok(ids("2026-12-13").includes("taishin-jkopay-2026-2027"));
+    assert.equal(taishin.endDate, "2027-06-30");
+    assert.ok(ids(taishin.endDate).includes(taishin.id));
+    assert.ok(!ids("2027-07-01").includes(taishin.id));
   });
 
   test("還沒開始的優惠也收；文章全收", () => {
@@ -78,9 +78,9 @@ describe("search-index（AC-05 打包端）", () => {
   test("build-search-index --today= 實際寫檔", async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "si-"));
     try {
-      execFileSync(process.execPath, [path.join(ROOT, "scripts/build-search-index.mjs"), "--today=2026-12-13", "--out=" + dir]);
+      execFileSync(process.execPath, [path.join(ROOT, "scripts/build-search-index.mjs"), "--today=2027-07-01", "--out=" + dir]);
       const idx = await readJson(path.relative(ROOT, path.join(dir, "search-index.json")));
-      assert.ok(!idx.offers.some((o) => o.id === shopee.id));
+      assert.ok(!idx.offers.some((o) => o.id === taishin.id));
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
