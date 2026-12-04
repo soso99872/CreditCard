@@ -42,12 +42,12 @@ T12-2b（2026-10-15）：老闆改選**風格提案 D「錢包」**（`design-pr
 - 之後要換色盤，只改 `src/ui/card-color.mjs` 的 `CARD_HUES` 這一個陣列。
 
 規則：
-- 顏色只有三處：「卡」（答案色條 `.answer-name .card-dot`、比較表每列小方塊 `.card-dot`，依 `bankColor()`）、品牌色（只上面表列的幾處）、狀態色（錯誤紅、新鮮度橘、回饋金額綠）；查詢面板、情境入口、橫幅一律中性灰黑。
+- 顏色只有三處：「卡」（卡面 `.card-face`：有圖用官網卡面，沒圖是 `bankColor()` 銀行色卡，見第 5 節「卡面圖」）、品牌色（只上面表列的幾處）、狀態色（錯誤紅、新鮮度橘、回饋金額綠）；查詢面板、情境入口、橫幅一律中性灰黑。
 - 草稿、資料核對中兩種狀態刻意不上色（`--sunken` + `--text-2`），不跟錯誤（紅）混在一起，不拿品牌色或錯誤紅來表示——這兩種狀態是「還沒核對完」，不是「出問題」。
 - 綠色（`--gain`）只表示「拿到的回饋金額」，不拿來表示成功、推薦或好壞。
 
 **不走 `:root` 變數、保留字面值的例外**（照抄 d-wallet.html 本來就有的用法，不是自己發明）：
-- sprint 012 T08 拿掉實體卡面、卡堆後，原本的 `#333` 保底、卡面白字、金色晶片漸層、卡堆白色焦點框都已刪除；`.card-dot` 沒拿到 `--c` 時退回 `var(--text-3)`，不再有寫死色碼的例外。
+- sprint 012 T08 拿掉實體卡面、卡堆後，原本的 `#333` 保底、卡面白字、金色晶片漸層、卡堆白色焦點框都已刪除；（sprint 016 起 `.card-dot` 已由 `.card-face` 取代。）
 
 ## 3. 字體與字級
 
@@ -101,9 +101,9 @@ T12-2b（2026-10-15）：老闆改選**風格提案 D「錢包」**（`design-pr
 | 類別快選鈕 | `.category-quick-picker`、`.category-quick-list`、`.category-quick-btn`、`.category-more-btn` | 查無商家、也推測不出類別時顯示在一般消費排行上方的膠囊按鈕（目前共 21 顆）。< 768px 預設只顯示 6 顆常用類別（超商、量販超市、咖啡、餐飲、外送、加油），其餘收在「更多類別」後面；≥ 768px 全部展開、不顯示「更多類別」。目前選到的類別若剛好屬於被收起來的那批，面板會自動強制展開（不會讓使用中的選項被藏起來）；「一般消費」本身是保底狀態、不畫成按鈕，不算在這個規則裡 |
 | 加卡提示 | `.banner.banner-inline`（`#empty-my-cards`） | 「我的卡片」是空的、而且已經查詢時才顯示（空狀態不顯示，T07）；一行小字＋文字鈕（`.link-button`），不是橫幅底色。文案分兩種（主管 T17 建議）：真的沒加過卡顯示「『我的卡片』還沒有加入任何卡片」；已加過卡但目前全部看不到（例如存的是草稿卡 id、沒開 `?draft=1`）顯示「你加入的卡片目前還沒通過核對、暫時看不到」 |
 | 結果標題 | `.result-title`（`#result-title`） | 「在 {商家}，刷這張」／「依名稱推測的 {類別}，刷這張」／「依你選的 {類別}，刷這張」／「找不到符合的類別，以一般消費排序」，依 `match.type` 決定。從附近商家點進來、類別是系統推測的（`state.via`）改寫成「依店家類型推測 {店名} 為 {類別}，刷這張」／「{店名} 對不到商家，以一般消費排序」，輸入框放店名，不寫「你選的」 |
-| 第 1 名：答案 | `.answer`（`#top`）、`.answer-lead`、`.answer-kicker`（`#best-tag`＋`#result-title`）、`.answer-main` | 由上到下：`.best-tag`「最划算」＋結果標題（「在 X，刷這張」）→ `.answer-name` 卡名（手機 `--fs-title`、≥ 960 `--fs-display`，前面一條 10px 寬、一行高的 `bankColor()` 色條 `.card-dot`）→ `.answer-gain` 試算「刷 NT$X」＋「回饋約 …」兩段（`--gain`，手機 `--fs-h3`、≥ 960 `--fs-h2`；兩段各是 inline-block＋`word-break: keep-all`，先在兩段之間換行，回饋那段太長才在空格處換行）→ `.answer-meta`「銀行・回饋率（`--brand` 粗體）＋單位・上限」，有門檻再加 `.row-flag`「有條件」與「需要：…／需切換：方案」→ `.tag-list` 條件 chip。sprint 012 T11 起不放說明小字、理由、檢核日期、看原文（老闆 2026-11-26：「使用者不需要知道資料怎麼來 怎麼算」）。`#gated-hint`：開關開、而且有有條件的卡實拿比第 1 名高時，一顆 `.link-button`「關掉「只看無腦刷」可看 N 張有條件、回饋更高的卡」，點了直接關開關（`betterGatedCount()`），焦點移到 `#result-title` |
+| 第 1 名：答案 | `.answer`（`#top`）、`.answer-lead`、`.answer-kicker`（`#best-tag`＋`#result-title`）、`.answer-main` | 由上到下：`.best-tag`「最划算」＋結果標題（「在 X，刷這張」）→ `.answer-name` 卡名（手機 `--fs-title`、≥ 960 `--fs-display`，前面 64px 卡面 `.card-face`，sprint 016）→ `.answer-gain` 試算「刷 NT$X」＋「回饋約 …」兩段（`--gain`，手機 `--fs-h3`、≥ 960 `--fs-h2`；兩段各是 inline-block＋`word-break: keep-all`，先在兩段之間換行，回饋那段太長才在空格處換行）→ `.answer-meta`「銀行・回饋率（`--brand` 粗體）＋單位・上限」，有門檻再加 `.row-flag`「有條件」與「需要：…／需切換：方案」→ `.tag-list` 條件 chip。sprint 012 T11 起不放說明小字、理由、檢核日期、看原文（老闆 2026-11-26：「使用者不需要知道資料怎麼來 怎麼算」）。`#gated-hint`：開關開、而且有有條件的卡實拿比第 1 名高時，一顆 `.link-button`「關掉「只看無腦刷」可看 N 張有條件、回饋更高的卡」，點了直接關開關（`betterGatedCount()`），焦點移到 `#result-title` |
 | 第 1 名：要注意 | `.answer-notice`（`#answer-notice`，`aside`） | 白底 16px 圓角＋`--shadow-surface`，`h3`「要注意」＋`.notice-list`：每條兩欄（4.3em 標籤欄＋文字欄，換行對齊文字），`.kind-tag`「必須」實心、「可選」「會變少」空心。沒有條目整塊隱藏。說明類（info）放答案的小字，講來源的（source，例：「第三方稱…」）不顯示 |
-| 其他選擇：比較表 | `.rest`（`#rest`）、`.rest-title`（右邊 `#rest-count`「N 張・依刷 NT$X 實拿排序」）、`.rest-cols`（表頭，≥ 768 才出現）、`.stack > li > details > summary` | 標題下 2px `--text` 粗線，每列 `--hairline` 分隔線。欄位用 `.rest` 的 `--cols` 變數，表頭與每列共用：手機「名次｜卡片｜回饋率｜箭頭」兩行（試算 `.row-amt` 在卡名下一整行）；≥ 768 加「刷 NT$X」欄；≥ 960 再加「上限」欄 `.row-cap`。卡片格 `.row-card`：`.card-dot` 銀行色小方塊＋卡名（16px 粗）＋小字銀行、`.row-flag`「有條件」、`.row-need`（整段一起換行）。每列 `<details>`：hover 白底、按下 `--sunken`、`:focus-visible` 外框，展開整列浮成白卡（`--surface`＋`--shadow-surface`）、箭頭轉 180°，回饋率格 `.row-rate` 下一行 `.row-unit` 單位（`--fs-caption`／600／`--text-2`）。內容 `.row-body`：`.cap-line` 上限一行（≥ 960 收合列已有上限欄，展開不再重複）、「要注意」＋`.notice-list`。不放理由、檢核日期、看原文（T11） |
+| 其他選擇：比較表 | `.rest`（`#rest`）、`.rest-title`（右邊 `#rest-count`「N 張・依刷 NT$X 實拿排序」）、`.rest-cols`（表頭，≥ 768 才出現）、`.stack > li > details > summary` | 標題下 2px `--text` 粗線，每列 `--hairline` 分隔線。欄位用 `.rest` 的 `--cols` 變數，表頭與每列共用：手機「名次｜卡片｜回饋率｜箭頭」兩行（試算 `.row-amt` 在卡名下一整行）；≥ 768 加「刷 NT$X」欄；≥ 960 再加「上限」欄 `.row-cap`。卡片格 `.row-card`：`.card-face--sm` 48px 卡面（sprint 016）＋卡名（16px 粗）＋小字銀行、`.row-flag`「有條件」、`.row-need`（整段一起換行）。每列 `<details>`：hover 白底、按下 `--sunken`、`:focus-visible` 外框，展開整列浮成白卡（`--surface`＋`--shadow-surface`）、箭頭轉 180°，回饋率格 `.row-rate` 下一行 `.row-unit` 單位（`--fs-caption`／600／`--text-2`）。內容 `.row-body`：`.cap-line` 上限一行（≥ 960 收合列已有上限欄，展開不再重複）、「要注意」＋`.notice-list`。不放理由、檢核日期、看原文（T11） |
 | 第 1 名換人動畫 | `.answer-main.is-fresh` | 查詢換了（或第 1 名換了）才播：答案從上方工具列方向落下 8px、淡入，320ms `--ease-out`；輸入金額重算同一張卡不重播 |
 | 攻略中心換內容動畫 | `.drop-in`（guide.css、`src/guide/drop-in.mjs` 的 `dropIn(node)`） | 搜尋結果區換內容、種類篩選換文章清單時播：同「第 1 名換人動畫」（上方 8px 落下＋淡入、320ms、`--ease-out`），`prefers-reduced-motion` 關掉；首頁搜尋之後也用這個 class。日期條 `.hub-days`：≥ 640 flex 置中，每格 110～160px，過期格藏掉不會被拉寬 |
 | 比較表動畫 | `.stack.is-in` / `.stack.dealt` | 捲到畫面內才一列列滑上來（8px、260ms，每列間隔 30ms，封頂第 8 列，總長約 500ms），說明「清單換了、順序重排了」；有兜底 `.dealt`；展開用 `::details-content` 的 `block-size` 過渡；`prefers-reduced-motion` 全關 |
@@ -213,13 +213,15 @@ T12-2b（2026-10-15）：老闆改選**風格提案 D「錢包」**（`design-pr
 - 沒文章的種類：點鈕後顯示「這類還沒有文章」。搜不到：「試試：LINE Points、蝦皮、換卡」。搜尋與種類鈕在沒有 JS 時是藏的（`hidden`），清單與優惠照常顯示。
 - 核對日說法：頁首「卡片資料 M/D 核對」＝找卡頁用的卡片資料最近一次核對；文章「本文 M/D 核對」＝這篇自己的核對日。文章種類與核對日放在 h1 下面。
 
-### 卡面圖（下一期，維持原規格）
+### 卡面圖（sprint 016）
 
-sprint 012 T08 起第 1 名不再畫卡面，只用卡名大字＋銀行色條；之後要放真的卡面圖時，放在答案區卡名旁（不要再回到大色塊卡面）。規格：
-- 比例固定為信用卡的 1.586 : 1
-- `<img>` 寫明 `width`、`height`，`loading="lazy"`；`alt` 寫「<銀行> <卡名> 卡面」
-- 沒有圖時顯示同尺寸的替代方塊：`--sunken` 底、銀行簡稱文字
-- 圖片來源先用發卡銀行官網的卡面圖，官網沒有才用競品網站的（老闆 2026-12-02）；一律下載存在本機（`data/card-images/`，WebP 寬 320、≤ 20KB），不連外站圖；每張在 `data/card-images.json` 記來源網址與抓取日。卡面不自己畫、不用 AI 畫
+共用模組 `src/ui/card-face.mjs`（`cardFace`／`cardFaceEl`／`cardFaceHtml`），共用樣式 `.card-face`（`styles.css`）。四處一起用：找卡第 1 名、比較表、攻略推薦卡、我的卡牆與面板。不要再回到大色塊卡面（sprint 012 T08 起取消）。
+- 比例固定為信用卡的 1.586 : 1，6px 圓角（sm 4px、lg 12px）
+- 尺寸：`.card-face--sm` 48px（比較表每列、攻略推薦卡，接在卡名前同一行，取代舊的 `.card-dot` 銀行色點）；找卡第 1 名卡名旁 64px（`.answer-name .card-face`）；`.card-face--md` 112px（我的卡牆，撐滿格寬）；`.card-face--lg` min(280px, 100%)（我的卡面板）
+- 有圖：`<img>` 寫明 `width`、`height`、`loading="lazy"`；`alt` 寫「<銀行> <卡名> 卡面」
+- 沒圖：同尺寸銀行色卡（銀行色底、白字粗體銀行簡稱，`.card-face--color`）；sm 放不下可讀的字，字只留給讀屏（`aria-label`）。銀行色與找卡頁同一套
+- 標來源：有卡面圖的頁頁尾一行「卡面圖取自各銀行官網」。找卡頁 `.footer-credit` 常駐；攻略文章併進 `.guide-foot` 那句；我的卡頁併進 `.app-footer`；我的卡面板有圖的卡另有「卡面來源」連結到該卡 `sourceUrl`（新分頁）
+- 圖片來源先用發卡銀行官網的卡面圖，官網沒有才用競品網站的（老闆 2026-12-02）；一律下載存在本機（`data/card-images/`，WebP 寬 320、≤ 20KB），建置時 `build-public.mjs` 一起複製到 `dist/data/card-images/`，不連外站圖；每張在 `data/card-images.json` 記來源網址與抓取日。卡面不自己畫、不用 AI 畫。找不到官網圖的卡就用銀行色卡，不硬湊
 
 ### 攻略封面（sprint 015 T02）
 
@@ -252,7 +254,7 @@ sprint 012 T08 起第 1 名不再畫卡面，只用卡名大字＋銀行色條�
 
 ## 8. 已知與規範不一致（待排入下一期）
 
-0. 還沒有卡面圖（**下一期**，不在本期範圍）：資料格式（`data/SCHEMA.md`）要新增卡面圖欄位、要收集各卡的官網卡面，介面要把 `.card` 的純色塊換成 `<img>`。這是資料＋介面兩邊的工作，不只是 UI 任務。
+0. （sprint 016 已處理）卡面圖，見第 5 節「卡面圖」。目前 17 張有官網圖，其餘用銀行色卡。
 1. 查詢的商家、範圍沒有反映在網址，重新整理後要重打（`?data=` 參數已經有，可以一起處理；PRD 沒要求，記為建議）。
 2. （sprint 012 已取消）第三方來源標籤，見第 5 節「來源說明」。
 3. 類別快選鈕的「手機收納 6 顆＋更多」邏輯已實作並通過單元測試與手動驗證，但目前 `preview/categories.json` 只有 15 個非一般消費類別（少了 T14 新增的 `cinema`／`korea`／`thailand`／`singapore`／`americas`／`europe` 6 個），無法用 `?data=preview` 直接看到完整 21 顆的畫面；正式 `data/categories.json` 已經是 21 顆，等 preview 資料同步後畫面就會自動對上，不需要再改 UI。
