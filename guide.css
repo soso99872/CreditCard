@@ -624,7 +624,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1200 / 630;
+  aspect-ratio: 1200 / 300; /* 縮圖是 4:1 橫條（圖示＋分類），手機只佔約 90px 高，不把摘要推遠 */
   border-radius: 10px;
   background: var(--sunken);
 }
@@ -644,6 +644,16 @@
   color: var(--brand);
   font-size: var(--fs-caption);
   font-weight: 700;
+}
+
+/* 文章卡縮圖已寫分類，文字區的分類標籤只留給讀屏（縮圖 alt 為空），搜尋結果列沒有縮圖所以照常顯示 */
+.hub-article .hub-kind {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .hub-article-title {
