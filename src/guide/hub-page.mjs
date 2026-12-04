@@ -3,7 +3,7 @@
 import { configure, getCatalog, getSearchIndex } from "../data/source.mjs";
 import { taiwanToday } from "../ui/date.mjs";
 import { updateNav } from "./nav-live.mjs";
-import { NO_ONGOING_TEXT, NO_RESULT_SUGGESTIONS, offerState, searchHub, mdShort } from "./hub.mjs";
+import { NO_ONGOING_TEXT, offerState, searchHub, suggestWords, mdShort } from "./hub.mjs";
 import { GUIDE_TYPE, mdText } from "./render.mjs";
 import { dropIn } from "./drop-in.mjs";
 
@@ -101,11 +101,41 @@ function setupSearch(loadIndex) {
   const results = $("#hub-results");
   const browse = $("#hub-browse");
   let index = null;
+  let lastSig = ""; // 上次顯示的結果；只有結果變了才重播進場動畫，連打字不閃
+  const typeLabel = () => document.querySelector(`.hub-chip[data-type="${currentType}"]`).textContent;
+  const button = (text, onClick) => {
+    const b = el("button", "link-button hub-suggest", text);
+    b.type = "button";
+    b.addEventListener("click", onClick);
+    return b;
+  };
+  const noResult = (q, allHasHits) => {
+    const p = el("p", "hub-empty");
+    if (currentType === "all") {
+      p.append(`找不到「${q}」`);
+    } else {
+      p.append(`「${typeLabel()}」裡找不到「${q}」。`);
+      if (allHasHits) p.append(button("改搜全部", () => document.querySelector('.hub-chip[data-type="all"]').click()));
+    }
+    const words = suggestWords(index, today, currentType);
+    if (words.length) {
+      p.append(currentType !== "all" && allHasHits ? " 或試試：" : "。試試：");
+      words.forEach((word, i) => {
+        p.append(i ? "、" : "", button(word, () => {
+          input.value = word;
+          run();
+          input.focus();
+        }));
+      });
+    }
+    return p;
+  };
   const run = async () => {
     const showList = () => {
       results.hidden = true;
       browse.hidden = false;
       results.replaceChildren();
+      lastSig = "";
     };
     if (!input.value.trim()) return showList();
     try {
@@ -118,27 +148,21 @@ function setupSearch(loadIndex) {
     }
     const hits = searchHub(index, input.value, today, currentType);
     if (!hits) return showList(); // 只輸入標點等，normalize 後是空的：回到清單
+    const all = currentType === "all" ? hits : searchHub(index, input.value, today, "all");
+    const hasHits = hits.guides.length || hits.offers.length;
     results.replaceChildren();
-    if (!hits.guides.length && !hits.offers.length) {
-      const p = el("p", "hub-empty", `找不到「${input.value.trim()}」。試試：`);
-      NO_RESULT_SUGGESTIONS.forEach((word, i) => {
-        const b = el("button", "link-button hub-suggest", word);
-        b.type = "button";
-        b.addEventListener("click", () => {
-          input.value = word;
-          run();
-          input.focus();
-        });
-        p.append(i ? "、" : "", b);
-      });
-      results.append(p);
+    if (!hasHits) {
+      results.append(noResult(input.value.trim(), all.guides.length || all.offers.length));
     } else {
       results.append(resultGroup("攻略", hits.guides.map(guideResult)));
       if (currentType === "all") results.append(resultGroup("優惠", hits.offers.map(offerResult)));
+      else if (all.offers.length) results.append(el("p", "hub-empty", `優惠沒有種類，選「${typeLabel()}」時不列；切到「全部」可看到 ${all.offers.length} 項優惠。`));
     }
     results.hidden = false;
     browse.hidden = true;
-    dropIn(results);
+    const sig = hasHits ? JSON.stringify([hits.guides.map((g) => g.slug), hits.offers.map((o) => o.id), currentType]) : "none" + currentType;
+    if (sig !== lastSig) dropIn(results);
+    lastSig = sig;
   };
   rerunSearch = () => {
     if (input.value.trim()) run();

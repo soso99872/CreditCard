@@ -2,7 +2,7 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { offerState, visibleOffers, upcomingDays, renderOffer, renderArticle, renderDayStrip, searchHub, NO_RESULT_HINT, NO_RESULT_SUGGESTIONS, NO_ONGOING_TEXT, titleHtml } from "../src/guide/hub.mjs";
+import { offerState, visibleOffers, upcomingDays, renderOffer, renderArticle, renderDayStrip, searchHub, suggestWords, NO_RESULT_SUGGESTIONS, NO_ONGOING_TEXT, titleHtml } from "../src/guide/hub.mjs";
 import { renderArticleMeta } from "../src/guide/render.mjs";
 
 const offer = (id, startDate, endDate, extra = {}) => ({ id, title: `優惠 ${id}`, merchants: [], cards: [], startDate, endDate, sourceUrl: "https://example.com/a?x=1&y=2", keywords: ["蝦皮"], ...extra });
@@ -50,10 +50,9 @@ describe("搜尋（AC-16）", () => {
     assert.deepEqual(r.offers.map((o) => o.id), ["b", "c"]);
   });
   test("normalize：大小寫、空白、全形不影響", () => assert.equal(searchHub(index, "ｌｉｎｅ points", "2026-12-04").guides.length, 1));
-  test("搜 zzz：兩組都空，提示文字固定", () => {
+  test("搜 zzz：兩組都空，建議詞都不空", () => {
     const r = searchHub(index, "zzz", "2026-12-04");
     assert.deepEqual([r.guides.length, r.offers.length], [0, 0]);
-    assert.equal(NO_RESULT_HINT, "試試：LINE Points、蝦皮、換卡");
   });
   test("套用目前種類：攻略只留該種類、優惠不給；all 照舊", () => {
     const idx = { guides: [GUIDE, { ...GUIDE, slug: "n", type: "news" }], offers: OFFERS };
@@ -66,7 +65,30 @@ describe("搜尋（AC-16）", () => {
   test("只有標點／空白（normalize 後為空）回 null，畫面回到清單", () => {
     for (const q of ["，。！", "  ", "- -"]) assert.equal(searchHub(index, q, "2026-12-04"), null, q);
   });
-  test("無結果建議詞三個，串起來等於提示", () => assert.equal("試試：" + NO_RESULT_SUGGESTIONS.join("、"), NO_RESULT_HINT));
+  test("建議詞：每個種類下都搜得到結果（不會點了又是死路）", () => {
+    const idx = { guides: [GUIDE, { ...GUIDE, slug: "n", type: "news", title: "換卡", tags: [], keywords: [], summary: "" }], offers: OFFERS };
+    for (const type of ["all", "news", "points", "channel"]) {
+      const words = suggestWords(idx, "2026-12-04", type);
+      assert.ok(words.every((w) => NO_RESULT_SUGGESTIONS.includes(w)), type);
+      for (const w of words) {
+        const r = searchHub(idx, w, "2026-12-04", type);
+        assert.ok(r.guides.length + r.offers.length > 0, `${type}:${w}`);
+      }
+    }
+    assert.deepEqual(suggestWords({ guides: [], offers: [] }, "2026-12-04", "all"), []);
+  });
+  test("種類篩掉：該詞在全部有、在該種類沒有（畫面據此顯示「改搜全部」）", () => {
+    const idx = { guides: [GUIDE], offers: OFFERS };
+    const t = GUIDE.type === "points" ? "news" : "points";
+    const r = searchHub(idx, "蝦皮", "2026-12-04", t);
+    assert.equal(r.guides.length + r.offers.length, 0);
+    assert.ok(searchHub(idx, "蝦皮", "2026-12-04", "all").guides.length > 0);
+  });
+  test("逐欄比對：跨欄湊出來的字不算命中", () => {
+    const g = { ...GUIDE, title: "甲乙", summary: "丙丁", tags: ["戊"], keywords: ["己"] };
+    assert.equal(searchHub({ guides: [g], offers: [] }, "乙丙", "2026-12-04").guides.length, 0);
+    assert.equal(searchHub({ guides: [g], offers: [] }, "丙丁", "2026-12-04").guides.length, 1);
+  });
   test("種類名也比得到（換卡攻略）", () => assert.equal(searchHub({ guides: [{ ...GUIDE, type: "card-change" }], offers: [] }, "換卡", "2026-12-04").guides.length, 1));
 });
 

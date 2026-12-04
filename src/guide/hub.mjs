@@ -9,8 +9,7 @@ const dayNum = (s) => Date.UTC(...s.split("-").map((n, i) => (i === 1 ? n - 1 : 
 /** 種類篩選鈕的順序（G1 固定四種）。 */
 export const TYPE_ORDER = ["points", "channel", "card-change", "news"];
 export const NO_ARTICLE_TEXT = "這類還沒有文章";
-export const NO_RESULT_HINT = "試試：LINE Points、蝦皮、換卡";
-/** 無結果提示裡可點的建議詞（畫面上做成按鈕，點了就搜該詞）。 */
+/** 無結果時的建議詞候選（畫面上做成按鈕，點了就搜該詞）；實際顯示哪些由 suggestWords() 依目前種類篩。 */
 export const NO_RESULT_SUGGESTIONS = ["LINE Points", "蝦皮", "換卡"];
 export const NO_ONGOING_TEXT = "沒有進行中";
 
@@ -76,9 +75,16 @@ export function searchHub(index, query, today, type = "all") {
   const key = (str) => normalize(str).replace(/[\p{P}\p{S}\s]/gu, ""); // 標點符號也不算（normalize 不處理全形標點）
   const q = key(query ?? "");
   if (!q) return null;
-  const hit = (...parts) => key(parts.flat().join(" ")).includes(q);
+  const hit = (...parts) => parts.flat().some((p) => key(p ?? "").includes(q)); // 逐欄比對，不跨欄湊字
   return {
     guides: index.guides.filter((g) => (type === "all" || g.type === type) && hit(g.title, g.summary, g.tags, g.keywords, GUIDE_TYPE[g.type])),
     offers: type !== "all" ? [] : visibleOffers(index.offers, today).filter((o) => hit(o.title, o.keywords, o.merchants)),
   };
 }
+
+/** 建議詞：只列「在目前種類下真的搜得到結果」的，點了不會又是死路。 */
+export const suggestWords = (index, today, type) =>
+  NO_RESULT_SUGGESTIONS.filter((w) => {
+    const r = searchHub(index, w, today, type);
+    return r.guides.length || r.offers.length;
+  });
