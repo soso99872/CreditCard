@@ -505,7 +505,7 @@
   font-size: var(--fs-small);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
 }
 
 .hub-chip[aria-pressed="true"] {
@@ -650,7 +650,11 @@
   font-size: var(--fs-body);
   font-weight: 700;
   line-height: 1.4;
-  text-wrap: balance;
+  text-wrap: pretty;
+}
+
+.nw {
+  white-space: nowrap;
 }
 
 .hub-article-link:hover .hub-article-title {
@@ -785,7 +789,15 @@
 
 @media (min-width: 640px) {
   .hub-days {
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* 每格 110～160px：格數少（過期藏掉）不會被拉寬，置中；4 格在 608px 內也排成一列 */
+  .hub-day {
+    flex: 1 1 110px;
+    max-width: 160px;
   }
 
   .hub-article-link {
@@ -811,7 +823,28 @@
   }
 }
 
+/* 內容換了的進場：同 styles.css 的 answer-in（8px、320ms、--ease-out），搜尋結果與文章清單共用 */
+.drop-in {
+  animation: hub-drop 320ms var(--ease-out) both;
+}
+
+@keyframes hub-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.hub-suggest {
+  min-height: 44px;
+  padding: 0 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .drop-in {
+    animation: none;
+  }
+
   .hub-chip {
     transition: none;
   }

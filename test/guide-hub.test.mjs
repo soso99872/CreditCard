@@ -2,7 +2,7 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { offerState, visibleOffers, upcomingDays, renderOffer, renderArticle, renderDayStrip, searchHub, NO_RESULT_HINT } from "../src/guide/hub.mjs";
+import { offerState, visibleOffers, upcomingDays, renderOffer, renderArticle, renderDayStrip, searchHub, NO_RESULT_HINT, NO_RESULT_SUGGESTIONS, NO_ONGOING_TEXT, titleHtml } from "../src/guide/hub.mjs";
 import { renderArticleMeta } from "../src/guide/render.mjs";
 
 const offer = (id, startDate, endDate, extra = {}) => ({ id, title: `優惠 ${id}`, merchants: [], cards: [], startDate, endDate, sourceUrl: "https://example.com/a?x=1&y=2", keywords: ["蝦皮"], ...extra });
@@ -31,6 +31,16 @@ test("日期條：今天＋接下來的日子（同天合併），今天格寫�
   assert.match(renderDayStrip(days, "2026-12-04"), /data-today="true"[\s\S]*12\/12/);
 });
 
+test("沒有進行中優惠：今天格說明不重複寫「今天」", () => {
+  const days = upcomingDays([offer("x", "2026-01-01", "2026-06-30")], "2026-07-01");
+  assert.equal(days[0].text, NO_ONGOING_TEXT);
+  assert.ok(!renderDayStrip(days, "2026-07-01").includes("<em>今天</em>"));
+});
+
+test("標題「刷哪張卡」包 nowrap，其餘照常 esc", () => {
+  assert.equal(titleHtml("刷哪張卡 <b>"), '<span class="nw">刷哪張卡</span> &lt;b&gt;');
+});
+
 describe("搜尋（AC-16）", () => {
   const index = { guides: [GUIDE], offers: OFFERS };
   test("空字串回 null", () => assert.equal(searchHub(index, "  ", "2026-12-04"), null));
@@ -45,6 +55,18 @@ describe("搜尋（AC-16）", () => {
     assert.deepEqual([r.guides.length, r.offers.length], [0, 0]);
     assert.equal(NO_RESULT_HINT, "試試：LINE Points、蝦皮、換卡");
   });
+  test("套用目前種類：攻略只留該種類、優惠不給；all 照舊", () => {
+    const idx = { guides: [GUIDE, { ...GUIDE, slug: "n", type: "news" }], offers: OFFERS };
+    const all = searchHub(idx, "蝦皮", "2026-12-04");
+    assert.equal(all.guides.length, 2);
+    const news = searchHub(idx, "蝦皮", "2026-12-04", "news");
+    assert.deepEqual(news.guides.map((g) => g.slug), ["n"]);
+    assert.deepEqual(news.offers, []);
+  });
+  test("只有標點／空白（normalize 後為空）回 null，畫面回到清單", () => {
+    for (const q of ["，。！", "  ", "- -"]) assert.equal(searchHub(index, q, "2026-12-04"), null, q);
+  });
+  test("無結果建議詞三個，串起來等於提示", () => assert.equal("試試：" + NO_RESULT_SUGGESTIONS.join("、"), NO_RESULT_HINT));
   test("種類名也比得到（換卡攻略）", () => assert.equal(searchHub({ guides: [{ ...GUIDE, type: "card-change" }], offers: [] }, "換卡", "2026-12-04").guides.length, 1));
 });
 

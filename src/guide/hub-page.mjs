@@ -3,8 +3,9 @@
 import { configure, getCatalog, getSearchIndex } from "../data/source.mjs";
 import { taiwanToday } from "../ui/date.mjs";
 import { updateNav } from "./nav-live.mjs";
-import { NO_RESULT_HINT, offerState, searchHub, mdShort } from "./hub.mjs";
+import { NO_ONGOING_TEXT, NO_RESULT_SUGGESTIONS, offerState, searchHub, mdShort } from "./hub.mjs";
 import { GUIDE_TYPE, mdText } from "./render.mjs";
+import { dropIn } from "./drop-in.mjs";
 
 const $ = (sel) => document.querySelector(sel);
 const today = taiwanToday();
@@ -31,10 +32,13 @@ function refilter() {
   for (const cell of document.querySelectorAll(".hub-day[data-date]")) cell.hidden = cell.dataset.date <= today;
   $(".hub-day[data-today] b").textContent = mdShort(today);
   const ongoing = items.filter((li) => !li.hidden && li.querySelector(".hub-state").dataset.state === "ongoing").length;
-  $(".hub-day[data-today] em").textContent = ongoing ? `進行中 ${ongoing} 項` : "今天";
+  $(".hub-day[data-today] em").textContent = ongoing ? `進行中 ${ongoing} 項` : NO_ONGOING_TEXT;
 }
 
 // ---- ② 種類篩選 ----
+let currentType = "all";
+let rerunSearch = () => {};
+
 function setupChips() {
   const chips = [...document.querySelectorAll(".hub-chip")];
   const articles = [...document.querySelectorAll(".hub-article")];
@@ -42,6 +46,7 @@ function setupChips() {
   for (const chip of chips) {
     chip.addEventListener("click", () => {
       const type = chip.dataset.type;
+      currentType = type;
       for (const c of chips) c.setAttribute("aria-pressed", String(c === chip));
       let shown = 0;
       for (const li of articles) {
@@ -49,6 +54,8 @@ function setupChips() {
         if (!li.hidden) shown++;
       }
       empty.hidden = shown > 0;
+      dropIn($(".hub-list"));
+      rerunSearch(); // 搜尋中換種類，結果跟著套用
     });
   }
 }
@@ -95,13 +102,12 @@ function setupSearch(loadIndex) {
   const browse = $("#hub-browse");
   let index = null;
   const run = async () => {
-    const query = input.value;
-    if (!query.trim()) {
+    const showList = () => {
       results.hidden = true;
       browse.hidden = false;
       results.replaceChildren();
-      return;
-    }
+    };
+    if (!input.value.trim()) return showList();
     try {
       index ??= await loadIndex();
     } catch (err) {
@@ -110,16 +116,32 @@ function setupSearch(loadIndex) {
       results.hidden = false;
       return;
     }
-    const hits = searchHub(index, input.value, today);
-    if (!hits) return;
+    const hits = searchHub(index, input.value, today, currentType);
+    if (!hits) return showList(); // 只輸入標點等，normalize 後是空的：回到清單
     results.replaceChildren();
     if (!hits.guides.length && !hits.offers.length) {
-      results.append(el("p", "hub-empty", `找不到「${input.value.trim()}」。${NO_RESULT_HINT}`));
+      const p = el("p", "hub-empty", `找不到「${input.value.trim()}」。試試：`);
+      NO_RESULT_SUGGESTIONS.forEach((word, i) => {
+        const b = el("button", "link-button hub-suggest", word);
+        b.type = "button";
+        b.addEventListener("click", () => {
+          input.value = word;
+          run();
+          input.focus();
+        });
+        p.append(i ? "、" : "", b);
+      });
+      results.append(p);
     } else {
-      results.append(resultGroup("攻略", hits.guides.map(guideResult)), resultGroup("優惠", hits.offers.map(offerResult)));
+      results.append(resultGroup("攻略", hits.guides.map(guideResult)));
+      if (currentType === "all") results.append(resultGroup("優惠", hits.offers.map(offerResult)));
     }
     results.hidden = false;
     browse.hidden = true;
+    dropIn(results);
+  };
+  rerunSearch = () => {
+    if (input.value.trim()) run();
   };
   input.addEventListener("input", run);
   form.addEventListener("submit", (e) => { e.preventDefault(); run(); });

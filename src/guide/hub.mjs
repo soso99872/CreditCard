@@ -10,6 +10,9 @@ const dayNum = (s) => Date.UTC(...s.split("-").map((n, i) => (i === 1 ? n - 1 : 
 export const TYPE_ORDER = ["points", "channel", "card-change", "news"];
 export const NO_ARTICLE_TEXT = "這類還沒有文章";
 export const NO_RESULT_HINT = "試試：LINE Points、蝦皮、換卡";
+/** 無結果提示裡可點的建議詞（畫面上做成按鈕，點了就搜該詞）。 */
+export const NO_RESULT_SUGGESTIONS = ["LINE Points", "蝦皮", "換卡"];
+export const NO_ONGOING_TEXT = "沒有進行中";
 
 /** 優惠狀態：ended（結束日已過，結束日當天仍算進行中）、upcoming（顯示「X 月 X 日開始」）、ongoing（進行中）。 */
 export function offerState(o, today) {
@@ -38,7 +41,7 @@ export function upcomingDays(offers, today, limit = 4) {
     text: [c.start && `${c.start} 項開始`, c.end && `${c.end} 項結束`].filter(Boolean).join("、"),
   }));
   const ongoing = offers.filter((o) => offerState(o, today).state === "ongoing").length;
-  return [{ date: today, text: ongoing ? `進行中 ${ongoing} 項` : "今天", today: true }, ...days];
+  return [{ date: today, text: ongoing ? `進行中 ${ongoing} 項` : NO_ONGOING_TEXT, today: true }, ...days];
 }
 
 export const weekdayText = (date) => `週${WEEK[new Date(dayNum(date)).getUTCDay()]}`;
@@ -57,20 +60,25 @@ export function renderOffer(o, today) {
 </li>`;
 }
 
+/** 標題輸出：品牌名「刷哪張卡」包 nowrap，換行時不拆開（先 esc 再包，資料不會進 HTML）。 */
+export const titleHtml = (title) => esc(title).replaceAll("刷哪張卡", '<span class="nw">刷哪張卡</span>');
+
 export function renderArticle(g, today, { eager = false } = {}) {
   return `<li class="hub-article" data-type="${esc(g.type)}"><a class="hub-article-link" href="/guide/${esc(g.slug)}/">
 <img class="hub-thumb" src="/guide/${esc(g.slug)}/cover.svg" alt="" width="1200" height="630"${eager ? "" : ' loading="lazy"'}>
-<span class="hub-article-text"><span class="hub-kind">${esc(GUIDE_TYPE[g.type])}</span><span class="hub-article-title">${esc(g.title)}</span><span class="hub-article-sum">${esc(g.summary)}</span><span class="hub-meta">本文 <time class="num" datetime="${esc(g.checkedAt)}">${mdText(g.checkedAt, today)}</time> 核對</span></span>
+<span class="hub-article-text"><span class="hub-kind">${esc(GUIDE_TYPE[g.type])}</span><span class="hub-article-title">${titleHtml(g.title)}</span><span class="hub-article-sum">${esc(g.summary)}</span><span class="hub-meta">本文 <time class="num" datetime="${esc(g.checkedAt)}">${mdText(g.checkedAt, today)}</time> 核對</span></span>
 </a></li>`;
 }
 
-/** 搜尋：比對用引擎 normalize()（全形半形、大小寫、空白連字號不影響）。空字串回 null；優惠只收還沒結束的。 */
-export function searchHub(index, query, today) {
-  const q = normalize(query ?? "");
+/** 搜尋：比對用引擎 normalize()（全形半形、大小寫、空白連字號不影響）。normalize 後為空（空白、只有標點）回 null；優惠只收還沒結束的。
+ *  type 是目前選的種類：不是 "all" 時攻略只留該種類，優惠沒有種類所以不給（空陣列）。 */
+export function searchHub(index, query, today, type = "all") {
+  const key = (str) => normalize(str).replace(/[\p{P}\p{S}\s]/gu, ""); // 標點符號也不算（normalize 不處理全形標點）
+  const q = key(query ?? "");
   if (!q) return null;
-  const hit = (...parts) => normalize(parts.flat().join(" ")).includes(q);
+  const hit = (...parts) => key(parts.flat().join(" ")).includes(q);
   return {
-    guides: index.guides.filter((g) => hit(g.title, g.summary, g.tags, g.keywords, GUIDE_TYPE[g.type])),
-    offers: visibleOffers(index.offers, today).filter((o) => hit(o.title, o.keywords, o.merchants)),
+    guides: index.guides.filter((g) => (type === "all" || g.type === type) && hit(g.title, g.summary, g.tags, g.keywords, GUIDE_TYPE[g.type])),
+    offers: type !== "all" ? [] : visibleOffers(index.offers, today).filter((o) => hit(o.title, o.keywords, o.merchants)),
   };
 }
