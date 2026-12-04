@@ -1,6 +1,7 @@
 // 資料來源：畫面與引擎讀資料、問第三方的唯一入口（sprint 015 T04）。
 // 之後要改接 API，只換這個檔的網址與讀法，回傳格式不變。裝置功能（定位）不在這裡，留在畫面。
 import { loadAllData } from "../engine/data-loader.mjs";
+import { defaultFetchJson } from "./fetch-json.mjs";
 import { buildOverpassQuery } from "../engine/nearby.mjs";
 
 /** 地圖圖磚與版權標示：換圖磚服務只改這裡。 */
@@ -18,13 +19,6 @@ export const OVERPASS_URLS = [
 ];
 export const OVERPASS_TIMEOUT_MS = 10000; // 每台的等待上限；逾時就換下一台
 export const OVERPASS_LAST_TIMEOUT_MS = 40000; // 最後一台沒有下一台可換，等久一點（實測 mail.ru 一次查詢要 17～25 秒）
-
-/** 預設的 JSON 讀取函式，使用全域 fetch（瀏覽器與 Node 皆內建）。 */
-export async function defaultFetchJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`載入 ${url} 失敗：HTTP ${res.status}`);
-  return res.json();
-}
 
 const config = { baseUrl: "data/", includeUnverified: false, fetchJson: defaultFetchJson };
 

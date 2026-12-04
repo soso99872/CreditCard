@@ -2,7 +2,7 @@
 // 瀏覽器無法列目錄，所以銀行檔清單來自 data/index.json（由 scripts/build-index.mjs 產生）。
 // 本模組只用 fetch，不使用任何 Node 專屬模組，瀏覽器與 Node 都能 import。
 
-import { defaultFetchJson } from "../data/source.mjs"; // 預設的 JSON 讀取函式（全域 fetch）統一放在資料來源模組
+import { defaultFetchJson } from "../data/fetch-json.mjs"; // 預設的 JSON 讀取函式（全域 fetch）
 
 /**
  * 載入推薦引擎需要的全部資料。

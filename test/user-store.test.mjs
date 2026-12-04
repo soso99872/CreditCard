@@ -54,3 +54,33 @@ test("storage 不能用或丟錯：讀回空值、寫入回 false、不丟例外
   }
   assert.equal(await createUserStore(() => null).available(), false);
 });
+
+test("storage 不能用：連續操作以記憶體為準，不掉資料", async () => {
+  const s = createUserStore(() => null);
+  await s.myCards.add("A");
+  await s.myCards.add("B");
+  assert.deepEqual(await s.myCards.add("C"), ["A", "B", "C"]);
+  assert.deepEqual(await s.myCards.list(), ["A", "B", "C"]);
+  assert.deepEqual(await s.myCards.remove("B"), ["A", "C"]);
+  let r;
+  for (let i = 1; i <= 6; i++) r = await s.recent.push({ kind: "merchant", name: `M${i}` });
+  assert.equal(r.length, 5);
+  assert.equal((await s.recent.list())[0].name, "M6");
+  await s.prefs.set("onlyDirect", true);
+  assert.equal(await s.prefs.get("onlyDirect"), true);
+  await s.points.set("p", 3);
+  await s.points.set("q", 4);
+  assert.equal(await s.points.get("p"), 3);
+  assert.equal(await s.points.get("q"), 4);
+});
+
+test("讀得到、寫不進：連續 add／remove 仍以記憶體為準", async () => {
+  const m = new Map([["cardpick:my-cards", '["X"]']]);
+  const st = { getItem: (k) => m.get(k) ?? null, setItem: () => { throw new Error("full"); } };
+  const s = createUserStore(() => st);
+  await s.myCards.add("A");
+  assert.deepEqual(await s.myCards.add("B"), ["X", "A", "B"]);
+  assert.deepEqual(await s.myCards.remove("X"), ["A", "B"]);
+  await s.recent.push({ kind: "merchant", name: "A" });
+  assert.equal((await s.recent.push({ kind: "merchant", name: "B" })).length, 2);
+});

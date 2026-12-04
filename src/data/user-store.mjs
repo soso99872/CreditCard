@@ -1,55 +1,64 @@
 // 使用者資料：我的卡、最近查詢、偏好、點數（sprint 015 T05）。畫面一律從這裡讀寫，全部回傳 Promise，
 // 之後改存雲端只換這個檔。現在背後是 localStorage（鍵名不變；不能用時讀到空值、寫入回 false，畫面照常）。
-import { getSafeLocalStorage, loadMyCardIds, saveMyCardIds, loadOnlyDirect, saveOnlyDirect } from "./storage.mjs";
+import { getSafeLocalStorage, loadMyCardIds, saveMyCardIds, addMyCardId, removeMyCardId, loadOnlyDirect, saveOnlyDirect } from "./storage.mjs";
 import { loadRecent, addRecent, clearRecent } from "./recent.mjs";
 
 const POINTS_KEY = "cardpick:points"; // 新鍵，這期只建介面、不接畫面
 
 /** @param {() => Storage | null} [getStorage] 測試時注入假的 storage */
 export function createUserStore(getStorage = getSafeLocalStorage) {
-  const readPoints = () => {
+  // 以記憶體為準：第一次用到才從 storage 讀進來，之後改記憶體再盡量存回（storage 壞掉時畫面照常，只是不記住）。
+  const mem = {};
+  const lazy = (key, read) => () => (key in mem ? mem[key] : (mem[key] = read()));
+  const getIds = lazy("ids", () => loadMyCardIds(getStorage()));
+  const getRecent = lazy("recent", () => loadRecent(getStorage()));
+  const getOnlyDirect = lazy("onlyDirect", () => loadOnlyDirect(getStorage()));
+  const getPoints = lazy("points", () => {
     try {
       const v = JSON.parse(getStorage()?.getItem(POINTS_KEY) || "{}");
       return v && typeof v === "object" && !Array.isArray(v) ? v : {};
     } catch {
       return {};
     }
-  };
+  });
   const myCards = {
-    list: async () => loadMyCardIds(getStorage()),
+    list: async () => getIds(),
     /** 回傳新清單；存不進去時仍回傳更新後的清單（畫面即時反映）。 */
     add: async (id) => {
-      const ids = loadMyCardIds(getStorage());
-      const next = ids.includes(id) ? ids : [...ids, id];
-      saveMyCardIds(getStorage(), next);
-      return next;
+      mem.ids = addMyCardId(getStorage(), getIds(), id);
+      return mem.ids;
     },
     remove: async (id) => {
-      const next = loadMyCardIds(getStorage()).filter((x) => x !== id);
-      saveMyCardIds(getStorage(), next);
-      return next;
+      mem.ids = removeMyCardId(getStorage(), getIds(), id);
+      return mem.ids;
     },
     /** 整份換掉；回傳是否存成功。 */
-    set: async (ids) => saveMyCardIds(getStorage(), ids),
+    set: async (ids) => {
+      mem.ids = ids;
+      return saveMyCardIds(getStorage(), ids);
+    },
   };
   const recent = {
-    list: async () => loadRecent(getStorage()),
+    list: async () => getRecent(),
     /** 放到最前面，回傳新清單。 */
-    push: async (entry) => addRecent(getStorage(), loadRecent(getStorage()), entry),
-    clear: async () => clearRecent(getStorage()),
+    push: async (entry) => (mem.recent = addRecent(getStorage(), getRecent(), entry)),
+    clear: async () => (mem.recent = clearRecent(getStorage())),
   };
   const prefs = {
     /** 只有 "onlyDirect"（只看無腦刷）；沒存過回 null。 */
-    get: async (key) => (key === "onlyDirect" ? loadOnlyDirect(getStorage()) : null),
+    get: async (key) => (key === "onlyDirect" ? getOnlyDirect() : null),
     set: async (key, v) => {
-      if (key === "onlyDirect") saveOnlyDirect(getStorage(), v);
+      if (key !== "onlyDirect") return;
+      mem.onlyDirect = !!v;
+      saveOnlyDirect(getStorage(), v);
     },
   };
   const points = {
-    get: async (program) => readPoints()[program] ?? null,
+    get: async (program) => getPoints()[program] ?? null,
     set: async (program, n) => {
+      mem.points = { ...getPoints(), [program]: n };
       try {
-        getStorage().setItem(POINTS_KEY, JSON.stringify({ ...readPoints(), [program]: n }));
+        getStorage().setItem(POINTS_KEY, JSON.stringify(mem.points));
         return true;
       } catch {
         return false;
