@@ -665,6 +665,49 @@
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_68459771b9000000bda59120d7c0ea29.png"
+    },
+    {
+      "cardId": "cathay-world",
+      "file": "cathay-world.webp",
+      "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/world.png"
+    },
+    {
+      "cardId": "kgi-more-fun",
+      "file": "kgi-more-fun.webp",
+      "sourceUrl": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.kgibank.com.tw/zh-tw/-/media/images/kgib/personal/0004-credit-card-detail/06/credit-card-listing-06---desktop.png?h=195&iar=0&w=195"
+    },
+    {
+      "cardId": "megabank-next-bank",
+      "file": "megabank-next-bank.webp",
+      "sourceUrl": "https://www.megabank.com.tw/personal/credit-card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.megabank.com.tw/-/media/mega/images/bankv2/personal/credit-card/card/credit-card-detail/520x520/05_nextbank.png?h=520&iar=0&w=520",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "entie-visa",
+      "file": "entie-visa.webp",
+      "sourceUrl": "https://www.entiebank.com.tw/entie/1_3_1_2",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.entiebank.com.tw/upload/1710834202446.png",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "entie-visa-installment-platinum",
+      "file": "entie-visa-installment-platinum.webp",
+      "sourceUrl": "https://www.entiebank.com.tw/entie/1_3_1_2",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.entiebank.com.tw/upload/1710836139959.png",
+      "note": "直式卡面，轉 90 度成橫式"
     }
   ]
 }
