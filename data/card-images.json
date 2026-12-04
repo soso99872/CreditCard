@@ -396,6 +396,39 @@
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_2ef21a9876000000a8cd40283564728c.jpg"
+    },
+    {
+      "cardId": "bok-gold",
+      "file": "bok-gold.webp",
+      "sourceUrl": "https://www.bok.com.tw/credit-card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.bok.com.tw/documents/10181/197853/%E4%B8%80%E8%88%AC%E9%87%91%E5%8D%A1.png/23c5cad2-3a63-4c21-ae95-af6e8936328a?t=1484215849650"
+    },
+    {
+      "cardId": "bok-titanium",
+      "file": "bok-titanium.webp",
+      "sourceUrl": "https://www.bok.com.tw/credit-card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.bok.com.tw/documents/10181/197853/%E9%88%A6%E9%87%91%E5%8D%A1.png/442f6191-b3d7-4187-b1b8-cd9695a36bdd?t=1484215850993"
+    },
+    {
+      "cardId": "sc-beyond",
+      "file": "sc-beyond.webp",
+      "sourceUrl": "https://www.sc.com/tw/credit-cards/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.sc.com/content/dam/sc/tw/zh_tw/credit-cards/beyond-card/beyond%20card%20face.png"
+    },
+    {
+      "cardId": "hncb-diamond",
+      "file": "hncb-diamond.webp",
+      "sourceUrl": "https://www.hncb.com.tw/wps/portal/HNCB/card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.hncb.com.tw/wps/wcm/connect/a3901b24-5f9b-440c-bccb-7e9f6761368e/cc-card-cash-back-infinite.jpg?MOD=AJPERES&CACHEID=ROOTWORKSPACE-a3901b24-5f9b-440c-bccb-7e9f6761368e-oVGzKp8",
+      "note": "直式卡面，轉 90 度成橫式"
     }
   ]
 }
