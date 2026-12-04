@@ -11,7 +11,7 @@ import { cardFace, cardHighlight, cardFaceEl } from "../ui/card-face.mjs";
 import { bankColor, bankColorOrder } from "../ui/card-color.mjs";
 import { isDraftMode } from "../ui/query-params.mjs";
 import { pointRuleCards, costPerMile, mileWorth } from "./point-rules.mjs";
-import { playIntro, playDraw, playSwap, measure } from "./motion.mjs";
+import { playIntro, playDraw, playSwap } from "./motion.mjs";
 
 export const INFERRED_TEXT = "未經官方確認";
 export const NO_SOURCE_TEXT = "各銀行規定不同，未經官方確認";
@@ -111,12 +111,11 @@ const removeCard = (id) => setIds(state.ids.filter((x) => x !== id));
 // 對話框按「加入」：關對話框，新卡從畫面中央翻面飛進牆（動畫在 motion.mjs；減少動態效果時直接出現）
 function addFromDialog(id) {
   const list = $("my-cards-list");
-  const before = measure(list);
   addCard(id); // 同步畫好牆（存檔在背景做）
   $("add-card-dialog").close();
   const li = list.querySelector(`[data-card-id="${CSS.escape(id)}"]`)?.parentElement;
   if (!li) return; // 草稿卡之類畫面看不到的 id
-  playDraw({ list, li, before, faceEl: cardFaceEl(faceOf(cardOf(id), colorOrder()), { size: "lg" }) });
+  playDraw({ li, faceEl: cardFaceEl(faceOf(cardOf(id), colorOrder()), { size: "lg" }) });
 }
 
 const cardOf = (id) => state.data.cards.find((c) => c.id === id);
