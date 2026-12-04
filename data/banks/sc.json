@@ -107,6 +107,21 @@
           "sourcePublishedAt": "2026-10-15",
           "sourceNote": "同 sc-signature-general",
           "checkedAt": "2026-10-25"
+        },
+        {
+          "id": "sc-signature-general-2027",
+          "plan": "",
+          "scope": { "type": "general" },
+          "rate": 1,
+          "rawReward": "2027/1/1~2027/6/30刷渣打現金回饋御璽卡均享1%現金回饋(不含保險費與學費)",
+          "cap": null,
+          "conditionTags": [],
+          "conditions": ["不含保險費與學費"],
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "sourceUrl": "https://www.sc.com/tw/credit-cards/signature-card/",
+          "announcedAhead": true,
+          "checkedAt": "2026-12-04"
         }
       ],
       "verified": true

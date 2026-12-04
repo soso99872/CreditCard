@@ -167,7 +167,9 @@ function validateThirdPartySource(rule, ruleLoc) {
 
   // 權益期間要涵蓋整理日
   if (checkedOk) {
-    if (isValidDateString(rule.validFrom) && rule.validFrom > rule.checkedAt) {
+    // announcedAhead：官方已公告、起日在整理日之後的規則（例：2027-01-01 起），只能搭配官方來源
+    const ahead = rule.announcedAhead === true && (rule.sourceType ?? "official") === "official";
+    if (isValidDateString(rule.validFrom) && rule.validFrom > rule.checkedAt && !ahead) {
       errors.push(`${ruleLoc}：validFrom（${rule.validFrom}）晚於 checkedAt（${rule.checkedAt}），期間未涵蓋整理日`);
     }
     if (isValidDateString(rule.validTo) && rule.validTo < rule.checkedAt) {

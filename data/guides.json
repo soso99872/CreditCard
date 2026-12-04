@@ -21,5 +21,16 @@
     "checkedAt": "2026-12-04",
     "relatedCards": ["ctbc-linepay-visa", "ctbc-linepay-jcb", "fubon-jcard"],
     "sources": ["https://help.line.me/linepoints/web?lang=zh-Hant", "https://official-blog.line.me/tw/archives/70404438.html", "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html", "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html"]
+  },
+  {
+    "slug": "card-changes-2027",
+    "type": "card-change",
+    "title": "12/31 到期：313 條信用卡回饋規則，你的卡在不在？",
+    "summary": "哪些卡的回饋規則 12/31 到期、哪些銀行已在官網公布 2027 規則，附新舊並排與官方連結；沒公布的標「銀行還沒公布 2027 規則」。",
+    "tags": ["換卡", "2027", "到期"],
+    "keywords": ["換卡", "2027", "到期", "12/31", "年底", "權益", "信用卡"],
+    "checkedAt": "2026-12-04",
+    "relatedCards": ["hsbc-cashback-signature", "hsbc-liveplus", "sc-signature", "taishin-jkopay"],
+    "sources": ["https://www.hsbc.com.tw/credit-cards/products/cashback-signature/", "https://www.hsbc.com.tw/credit-cards/products/liveplus/", "https://www.sc.com/tw/credit-cards/signature-card/", "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg038/card001/"]
   }
 ]

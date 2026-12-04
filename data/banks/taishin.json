@@ -2199,6 +2199,37 @@
           "secondSourcePublishedAt": "2026-09-20",
           "sourceNote": "第一來源列 8 大類 38 項通路；商家名單以第一來源為準，另對照 creditcards.com.tw 街口卡專文（更新 2026-05-29，超過 90 天，未列為來源）名單一致，三商餐飲子品牌合併為「三商餐飲系列」。第二來源（2026-09-20）確認 3.5%、加碼 2.5% 每月上限 10,000 街口幣、至 2026/12/31；該文另有一段稱「3.5% 無上限」與同篇上限說法自相矛盾，取較具體的 10,000 街口幣／月。",
           "checkedAt": "2026-10-25"
+        },
+        {
+          "id": "taishin-jkopay-general-2027",
+          "plan": "",
+          "scope": { "type": "general" },
+          "rate": 1,
+          "rawReward": "一般消費回饋1%無上限（活動期間：交易日2026/1/1~2027/6/30之消費適用）",
+          "cap": null,
+          "conditionTags": [],
+          "conditions": ["TWQR 形式消費僅享一般消費 1%，不適用精選通路加碼"],
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg038/card001/",
+          "announcedAhead": true,
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "id": "taishin-jkopay-select-2027",
+          "plan": "八大精選通路",
+          "scope": { "type": "merchant", "merchants": ["韓國", "易遊網", "Agoda", "Airbnb", "Klook", "KKday", "高鐵", "Uber", "台灣快綫", "聯通", "USPACE", "俥亭停車", "新光三越", "遠東百貨", "遠東巨城", "LaLaport", "三井OUTLET PARK", "康是美", "美廉社", "聖德科斯", "Uber Eats", "foodpanda", "Foodomo", "EZTABLE", "85度C", "清心福全", "三商餐飲系列", "威秀影城", "國賓影城", "新光影城", "喜樂時代影城", "秀泰影城", "錢櫃", "好樂迪", "享溫馨", "凱悅KTV", "星聚點"], "basis": "merchant-list" },
+          "rate": 3.5,
+          "rawReward": "精選通路最高3.5%：一般消費回饋1%無上限＋精選加碼2.5%，精選加碼合計每月上限10,000元（活動期間：交易日2026/1/1~2027/6/30之消費適用）",
+          "cap": { "amount": 10000, "unit": "point", "period": "month" },
+          "baseRate": 1,
+          "conditionTags": [],
+          "conditions": ["上限 10,000 街口幣／月僅計精選通路加碼 2.5%，基本 1% 不計入", "TWQR 形式消費不適用加碼，僅享一般消費 1%", "生活購物精選通路限國內消費適用"],
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg038/card001/",
+          "announcedAhead": true,
+          "checkedAt": "2026-12-04"
         }
       ]
     },

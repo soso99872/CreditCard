@@ -8,6 +8,7 @@ import { loadAllData } from "../../engine/index.mjs";
 import { buildGuideModel, buildSavingsModel } from "../../guide/model.mjs";
 import { assertFilled, coinName, guideHead, renderArticleFoot, renderArticleHead, renderArticleMeta, renderGuideMain, shortName } from "../../guide/render.mjs";
 import { ogImageUrl, OG_SIZE } from "../../guide/cover.mjs";
+import { buildCardChangeModel, renderCardChange } from "../../guide/card-change.mjs";
 import { renderSiteNav } from "../../ui/site-nav.mjs";
 import { taiwanToday } from "../../ui/date.mjs";
 
@@ -35,6 +36,7 @@ if (guide.merchantId) {
   const coin = coinName(await readJson("data/point-rules.json"), guide.merchantId);
   live = { model, name, coin, main: renderGuideMain(model, buildSavingsModel(await readJson("data/savings-days.json"), today), { name, coin, meta: renderArticleMeta(guide, today) }) };
 }
+const cardChange = guide.type === "card-change" ? renderCardChange(buildCardChangeModel(data), today) : ""; // 換卡攻略：條數、張數、清單用建置當天的資料算
 const { title, desc, canonical } = guideHead(guide, live?.model, live ?? undefined);
 const articleHead = renderArticleHead(guide, { live: Boolean(live), today });
 const articleFoot = renderArticleFoot(guide, { cards, name: live?.name });
@@ -71,7 +73,7 @@ assertFilled(guide.slug, { title, desc, canonical, ogImage, articleFoot, ...(liv
 {live && <main class="guide-main" id="guide-main"><Fragment set:html={live.main} /></main>}
 <Wrap class="guide-main guide-article">
 <Fragment set:html={articleHead} />
-<div class="guide-body"><Content /></div>
+<div class="guide-body"><Fragment set:html={cardChange} /><Content /></div>
 <Fragment set:html={articleFoot} />
 </Wrap>
 </div>

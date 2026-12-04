@@ -147,6 +147,7 @@ data/
     - `secondSourceUrl`、`secondSourcePublishedAt`：選填，但有填就要兩個都填；第二來源必須是 https、網域與 `sourceUrl` 不同，日期規則同上。
     - `sourceNote`：選填，兩來源數字不一致時的說明。
     - 期間要涵蓋整理日：`validFrom` 若有值不得晚於 `checkedAt`，`validTo` 若有值不得早於 `checkedAt`。
+    - 例外：官方已公告、起日在整理日之後的規則（例：2027-01-01 起），填 `"announcedAhead": true`（只限 `sourceType` 為官方），`validFrom` 才可晚於 `checkedAt`；引擎照 `validFrom` 到期才生效，之前不會被推薦。
     - v2.1 的 `officialUnavailableReason` 與「一定要 2 個來源」不再必填。
   - 引擎推薦結果會帶出 `sourceType`、`sourcePublishedAt`、`secondSourceUrl`、`secondSourcePublishedAt`（沒有的為 `null`，`sourceType` 預設 `official`）。`npm run freshness` 另列「第三方文章日期超過 90 天」，`npm run coverage` 另印 verified 卡中全官方來源與含第三方規則的張數。
   - `verified: true` 在 v2.4 的意思是「整理完成、可以推薦」，有沒有核對過官方看規則的 `sourceType`。

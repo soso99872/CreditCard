@@ -11,7 +11,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const readJson = async (p) => JSON.parse(await readFile(path.join(ROOT, p), "utf8"));
 const guides = await readJson("data/guides.json");
 const offers = await readJson("data/offers.json");
-const cardIds = new Set(["taishin-jkopay", "hsbc-cashback-signature", "sc-signature", "cathay-shopee", "ctbc-linepay-visa", "ctbc-linepay-jcb", "fubon-jcard"]);
+const cardIds = new Set(["taishin-jkopay", "hsbc-cashback-signature", "sc-signature", "hsbc-liveplus","cathay-shopee", "ctbc-linepay-visa", "ctbc-linepay-jcb", "fubon-jcard"]);
 const merchantIds = new Set(["shopee"]);
 const clone = (x) => structuredClone(x);
 

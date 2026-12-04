@@ -31,6 +31,7 @@ export const OVERRIDES = {
   "kgi-eslite-store-black-autodebit": { baseRate: 0.3, subCaps: [{ rate: 2, cap: { amount: 400, unit: "point", period: "month" } }, { rate: 4.7, cap: { amount: 4200, unit: "point", period: "month" } }], why: "「0.3%基本＋2%自動扣繳＋4.7%黑卡加碼」，兩段各有上限（400、4,200 點），主 cap 4,600 點是合計；兩段都放 subCaps，主加碼剩 0" },
   "megabank-young-online-shopping-ebill": { baseRate: 0.5, why: "2.5% 受每期200元上限，另加0.5%「無上限，超過後實際仍有0.5%」→ 不受上限的是 0.5%" },
   "megabank-young-mobile-payment-new": { baseRate: 0.5, why: "「0.5%＋指定支付加碼1%」，條件「加碼1%每期上限100元（cap僅計加碼部分）」" },
+  "hsbc-liveplus-triple-channels-2027": { baseRate: 0.88, why: "官方頁表列「一般通路消費0.88%」「三大通路加碼3%，每期上限888點」，上限只計加碼3%（2027 公布，同 2026 版 triple-channels）" },
   // 有兩段上限
   "hsbc-liveplus-triple-channels-autopay": {
     baseRate: 0.88,

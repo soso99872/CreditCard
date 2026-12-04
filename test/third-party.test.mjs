@@ -106,6 +106,13 @@ describe("validate — 第三方來源規則", () => {
     assert.ok(errors.some((e) => e.includes("validFrom") && e.includes("晚於 checkedAt")));
   });
 
+  test("validFrom 晚於 checkedAt：announcedAhead 只對官方來源放行", async (t) => {
+    const official = await errorsFor(t, { validFrom: "2026-09-02", announcedAhead: true, sourceType: "official", sourceUrl: "https://www.cathaybk.com.tw/x" });
+    assert.ok(!official.some((e) => e.includes("晚於 checkedAt（")  && e.includes("validFrom")));
+    const third = await errorsFor(t, { validFrom: "2026-09-02", announcedAhead: true });
+    assert.ok(third.some((e) => e.includes("validFrom") && e.includes("晚於 checkedAt")));
+  });
+
   test("非 https（sourceUrl 與 secondSourceUrl）", async (t) => {
     const first = await errorsFor(t, { sourceUrl: "http://blog-a.example.net/post/1" });
     assert.ok(first.some((e) => e.includes("sourceUrl") && e.includes("https")));

@@ -54,6 +54,36 @@
           "secondSourceUrl": "https://creditcards.com.tw/creditcard/hsbc-cashback-signature-credit-card/",
           "secondSourcePublishedAt": "2026-10-19",
           "checkedAt": "2026-10-25"
+        },
+        {
+          "id": "hsbc-cashback-signature-general-2027",
+          "plan": "",
+          "scope": { "type": "general" },
+          "rate": 1.22,
+          "rawReward": "國內1.22%現金回饋，無上限（2027年1月1日至2027年3月31日，官方：新活動辦法維持不變）",
+          "cap": null,
+          "conditionTags": [],
+          "conditions": [],
+          "validFrom": "2027-01-01",
+          "validTo": "2027-03-31",
+          "sourceUrl": "https://www.hsbc.com.tw/credit-cards/products/cashback-signature/",
+          "announcedAhead": true,
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "id": "hsbc-cashback-signature-overseas-2027",
+          "plan": "",
+          "scope": { "type": "category", "categories": ["overseas"], "excludeRegions": ["europe"], "basis": "mcc" },
+          "rate": 2.22,
+          "rawReward": "海外2.22%現金回饋，無上限，海外不含歐盟及英國實體通路（2027年1月1日至2027年3月31日，官方：新活動辦法維持不變）",
+          "cap": null,
+          "conditionTags": [],
+          "conditions": ["不含歐盟及英國實體通路"],
+          "validFrom": "2027-01-01",
+          "validTo": "2027-03-31",
+          "sourceUrl": "https://www.hsbc.com.tw/credit-cards/products/cashback-signature/",
+          "announcedAhead": true,
+          "checkedAt": "2026-12-04"
         }
       ]
     },
@@ -192,6 +222,37 @@
           "secondSourcePublishedAt": "2026-10-14",
           "sourceNote": "兩篇數字一致；回饋上限週期，市場先生寫「每期」、CreditCards 寫「每月」，依較新的 CreditCards 填 month",
           "checkedAt": "2026-10-25"
+        },
+        {
+          "id": "hsbc-liveplus-general-2027",
+          "plan": "",
+          "scope": { "type": "general" },
+          "rate": 0.88,
+          "rawReward": "一般通路消費0.88%，無上限（2027年1月1日至2027年3月31日，官方：新活動辦法維持不變）",
+          "cap": null,
+          "conditionTags": [],
+          "conditions": [],
+          "validFrom": "2027-01-01",
+          "validTo": "2027-03-31",
+          "sourceUrl": "https://www.hsbc.com.tw/credit-cards/products/liveplus/",
+          "announcedAhead": true,
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "id": "hsbc-liveplus-triple-channels-2027",
+          "plan": "",
+          "scope": { "type": "category", "categories": ["dining", "department-store", "online-shopping", "entertainment", "cinema"], "basis": "mcc" },
+          "rate": 3.88,
+          "rawReward": "三大通路（餐飲、購物、娛樂）加碼3%，享3.88%回饋，加碼3%每期上限888（2027年1月1日至2027年3月31日，官方：新活動辦法維持不變）",
+          "cap": { "amount": 888, "unit": "point", "period": "month" },
+          "baseRate": 0.88,
+          "conditionTags": [],
+          "conditions": ["加碼通路回饋可能因綁定第三方支付而不適用（官方提醒）", "上限只計加碼3%部分"],
+          "validFrom": "2027-01-01",
+          "validTo": "2027-03-31",
+          "sourceUrl": "https://www.hsbc.com.tw/credit-cards/products/liveplus/",
+          "announcedAhead": true,
+          "checkedAt": "2026-12-04"
         }
       ]
     }
