@@ -180,7 +180,7 @@ T12-2b（2026-10-15）：老闆改選**風格提案 D「錢包」**（`design-pr
 | 機票小算式 | `.pr-calc`、`.pr-calc-grid`、`.pr-result` | `--sunken` 底的區塊，「填機票價值自己算」：選哩程方案、填機票省下的錢與要用的哩數，結果一行粗體（`aria-live`），輸入即出結果 |
 | 面板操作列 | `.panel-bar`（`position: sticky; top: 0`） | 上一張／下一張／關閉那一列黏在面板（抽屜、彈窗）上緣，`--bg` 底，內容捲動時一直在手邊（sprint 016 T03）。面板或加卡對話框開著時 `html` 不能捲（`html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable }`） |
 | 進頁疊牌攤開 | `src/mycards/motion.mjs` `playIntro` | 同一個瀏覽分頁第一次進頁、有卡才播（`sessionStorage` 鍵 `cardpick:mycards-intro-played`，不新增 localStorage 鍵）：前 12 張疊在第一格，依序 40ms 錯開、460ms `--ease-out` 攤到各自位置（transform＋opacity，全長 900ms），第 13 張起直接出現；播放中點畫面、按鍵、滾輪就結束（動畫取消，卡都回到格子上）；0 張不播 |
-| 加卡抽卡翻面 | `.draw`、`.draw-back`、`.draw-front`、`playDraw` | 在加卡對話框按「加入」→ 對話框關閉 → 畫面中央出現新卡背面（寬 min(220px, 60vw)，深色斜紋）0–200ms 縮放淡入 → 200–700ms 翻面（`rotateY`，`ease-in-out`）→ 560–980ms 亮光掃過（`.draw-front::after` 的 `translateX`＋`opacity`）→ 700–1000ms 飛到牆上位置（translate＋scale，約 1.1 秒內收尾）。其他卡用 FLIP（300ms）讓位；新卡的格子先 `opacity: 0` 留空，落地後現身。點擊、按鍵、滾輪可打斷，直接到結束狀態。不做傾斜、跟隨滑鼠的反光 |
+| 加卡抽卡翻面 | `.draw`、`.draw-back`、`.draw-front`、`playDraw` | 在加卡對話框按「加入」→ 對話框關閉 → 畫面中央出現新卡背面（寬 min(220px, 60vw)，深色斜紋）0–180ms 縮放淡入 → 150–600ms 翻面（`rotateY`，`ease-in-out`）→ 500–860ms 亮光掃過（`.draw-front::after` 的 `translateX`＋`opacity`）→ 630–900ms 飛到牆上位置（translate＋scale，全長 900ms，留給慢手機的餘裕）。新卡接在牆尾，它的格子先 `opacity: 0` 留空（＝讓出的空位），落地後現身；其他卡若因此換位置用 FLIP（300ms）滑過去。點擊、按鍵、滾輪可打斷，直接到結束狀態。不做傾斜、跟隨滑鼠的反光 |
 | 面板轉場 | `.card-panel[open]`、`playSwap` | 手機抽屜 300ms 從底部滑上（`cubic-bezier(0.32, 0.72, 0, 1)`），電腦彈窗 220ms 淡入＋`scale(.96→1)`，背景遮罩淡入；上一張／下一張時內容（卡面、卡名、銀行、重點、規則卡）一起從該方向滑入 16px＋淡入 180ms，不錯開。只做進場，關閉直接消失 |
 | 減少動態效果 | `@media (prefers-reduced-motion: reduce)` | 全部不播：進頁、抽卡、抽屜／彈窗、上一張／下一張都直接顯示（動畫只在 `no-preference` 或 `motion.mjs` 檢查通過時才建立）。所有動畫只動 `transform`、`opacity` |
 

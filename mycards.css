@@ -496,7 +496,7 @@ html:has(dialog[open]) {
   inset: 0;
   background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.7) 50%, transparent 65%);
   opacity: 0;
-  animation: draw-shine 420ms 560ms ease-out both;
+  animation: draw-shine 360ms 500ms ease-out both;
 }
 
 @keyframes draw-shine {

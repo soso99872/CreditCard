@@ -4,7 +4,7 @@ const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)";
 const INTRO_KEY = "cardpick:mycards-intro-played"; // sessionStorage：同一個分頁只播第一次
 const INTRO_STAGGER_MAX = 12; // 前 12 張錯開，其餘直接出現
-const DRAW_MS = 1000; // 抽卡全長（≤ 1.2 秒，量到移除畫面約 1.1 秒）
+const DRAW_MS = 900; // 抽卡全長（≤ 1.2 秒，留給慢手機的餘裕）
 
 export const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -103,7 +103,7 @@ export function playDraw({ list, li, faceEl, before }) {
       ],
       { duration: DRAW_MS, fill: "forwards" }
     ),
-    inner.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(180deg)" }], { duration: 500, delay: 200, easing: EASE_IN_OUT, fill: "both" }),
+    inner.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(180deg)" }], { duration: 450, delay: 150, easing: EASE_IN_OUT, fill: "both" }),
     ...flip(list, before),
   ];
   start(anims, () => {
