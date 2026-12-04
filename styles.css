@@ -840,6 +840,43 @@ input:focus-visible {
   background: var(--c, var(--text-3));
 }
 
+/* 卡面（sprint 016）：有圖是官網卡面 <img>，沒圖是同尺寸銀行色卡＋白字銀行簡稱；比例 1.586:1，寬度由尺寸 class 決定 */
+.card-face {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  height: auto;
+  aspect-ratio: 1.586 / 1;
+  border-radius: 6px;
+  object-fit: cover;
+  overflow: hidden;
+  background: var(--sunken);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.card-face--sm {
+  width: 48px;
+  border-radius: 4px;
+}
+
+/* 小尺寸放不下可讀的字，銀行簡稱只留給讀屏（aria-label） */
+.card-face--sm.card-face--color {
+  font-size: 0;
+}
+
+.card-face--md {
+  width: 112px;
+  font-size: 13px;
+}
+
+.card-face--lg {
+  width: min(280px, 100%);
+  border-radius: 12px;
+  font-size: 20px;
+}
+
 .answer-name {
   display: flex;
   gap: 12px;
