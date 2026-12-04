@@ -27,9 +27,10 @@ test("LINE Points 文章：點數換算、期限、回饋率與資料一致", ()
   }
   assert.match(md, /2026-12-31/);
   assert.equal(rate(fubon, "fubon-jcard-general"), 1);
-  // 富邦這條是第三方來源，數字旁要標未經官方確認（主管 12/04 T12 退件）
+  // 富邦這條是第三方來源；來源類型只留在資料，文章不標未經官方確認（老闆 2026-12-04）
   assert.equal(fubon.rules.find((r) => r.id === "fubon-jcard-general").sourceType, "third-party");
-  assert.match(md, /富邦 J 卡 \| 1%（未經官方確認） \|/);
+  assert.match(md, /富邦 J 卡 \| 1% \|/);
+  assert.doesNotMatch(md, /未經官方確認|未經官網/);
 });
 
 test("LINE Points 文章：不出現內部用語", () => {

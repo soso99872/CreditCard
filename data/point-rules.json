@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-11-30",
-  "note": "第一批 6 種點數的用法。內容只來自 sprint 014 PRD 點數規則表與 research；evidence 為 official（官方頁讀到）或 inferred（推測，畫面要寫「未經官方確認」）。",
+  "note": "第一批 6 種點數的用法。內容只來自 sprint 014 PRD 點數規則表與 research；evidence 為 official（官方頁讀到）或 inferred（推測，只留在資料、畫面不標；老闆 2026-12-04）。",
   "rules": [
     {
       "id": "cathay-xiaoshudian",
@@ -72,7 +72,7 @@
           { "airline": "長榮", "points": 11, "miles": 13, "costPerMile": null, "from": "2026-11-01", "to": "2026-12-31", "evidence": "official", "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002318/", "note": "活動期間，限信用卡點" },
           { "airline": "亞洲萬里通", "points": 10, "miles": 18, "costPerMile": null, "from": "2026-11-01", "to": "2026-12-31", "evidence": "official", "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002318/", "note": "活動期間，限信用卡點" }
         ],
-        "items": [{ "text": "上面是 2026/11/1～12/31 的活動比例，是否常態沒確認", "evidence": "inferred" }]
+        "items": [{ "text": "上面是 2026/11/1～12/31 的活動比例，之後以銀行公告為準", "evidence": "inferred" }]
       },
       "expiry": {
         "rule": { "kind": "per-batch", "years": 2 },

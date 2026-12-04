@@ -13,8 +13,8 @@ import { isDraftMode } from "../ui/query-params.mjs";
 import { pointRuleCards, costPerMile, mileWorth } from "./point-rules.mjs";
 import { playIntro, playDraw, playSwap } from "./motion.mjs";
 
-export const INFERRED_TEXT = "未經官方確認";
-export const NO_SOURCE_TEXT = "各銀行規定不同，未經官方確認";
+// 推測與否（inferred）只留在資料，畫面不標（老闆 2026-12-04：內部資訊，使用者不需要知道）
+export const NO_SOURCE_TEXT = "以各銀行公告為準";
 
 const fmtInt = new Intl.NumberFormat("zh-TW");
 const fmtMoney = (n) => String(Number(n.toFixed(2))); // 0.38、1、0.79：最多兩位小數
@@ -196,7 +196,6 @@ function rowEl(row) {
   li.append(make("span", "pr-label", row.label));
   const val = make("span", "pr-value num");
   val.append(row.value);
-  if (row.inferred) val.append(" ", make("span", "pr-tag", INFERRED_TEXT));
   li.append(val);
   if (row.note || row.sourceUrl) {
     const note = make("span", "pr-note", row.note);

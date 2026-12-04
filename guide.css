@@ -180,16 +180,6 @@
   outline-offset: 2px;
 }
 
-.tag-unverified {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--sunken);
-  color: var(--text);
-  font-size: var(--fs-caption);
-  font-style: normal;
-  font-weight: 600;
-}
-
 /* 第 3、4 步：一句話＋一顆按鈕 */
 .pick {
   display: flex;

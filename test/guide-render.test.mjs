@@ -51,13 +51,14 @@ test("direct 空：用 all 第 1 名並標「有條件」；都沒有：一句�
   assert.ok(none.includes("目前沒有整理到蝦皮的刷卡回饋") && none.includes("看全部卡"));
 });
 
-test("AC-05：第 2 步每個數字旁有來源連結；1 蝦幣折 1 元標未經官方確認；頁面沒有 50%", () => {
+test("AC-05：第 2 步每個數字旁有來源連結；1 蝦幣折 1 元不標未經官方確認（老闆 2026-12-04）；頁面沒有 50%", () => {
   const html = page();
   const step2 = html.match(/<li class="step"><span class="step-n num" aria-hidden="true">2<\/span>[\s\S]*?<\/li><\/ul>/)[0];
   const items = step2.match(/<li>[\s\S]*?<\/li>/g);
   assert.equal(items.length, 4);
   for (const li of items.slice(0, 3)) assert.ok(li.includes('href="https://shopee.tw/blog/how-to-use-shopeey/"'), li);
-  assert.match(items[3], /1 蝦幣折 1 元[\s\S]*未經官方確認/);
+  assert.match(items[3], /1 蝦幣折 1 元/);
+  assert.doesNotMatch(html, /未經官方確認|tag-unverified/);
   assert.doesNotMatch(html, /50%/);
   for (const t of ["25%", "2,000 蝦幣", "七日無上限", "3 個月到期"]) assert.ok(step2.includes(t), t);
 });

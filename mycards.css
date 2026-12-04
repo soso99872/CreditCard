@@ -332,17 +332,6 @@
   color: var(--text-3);
 }
 
-.pr-tag {
-  display: inline-block;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: var(--sunken);
-  color: var(--text-2);
-  font-size: var(--fs-caption);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 .pr-link {
   display: inline-flex;
   align-items: center;

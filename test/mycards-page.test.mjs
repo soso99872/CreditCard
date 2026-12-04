@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { loadAllData } from "../src/engine/index.mjs";
 import { renderSiteNav } from "../src/ui/site-nav.mjs";
 import { pointRuleCards, PENDING_TEXT } from "../src/mycards/point-rules.mjs";
-import { ruleCardView, mileWorthText, parseAmount, programExpired, INFERRED_TEXT, NO_SOURCE_TEXT } from "../src/mycards/page.mjs";
+import { ruleCardView, mileWorthText, parseAmount, programExpired, NO_SOURCE_TEXT } from "../src/mycards/page.mjs";
 
 const read = (p) => readFile(new URL("../" + p, import.meta.url), "utf8");
 const data = await loadAllData({ baseUrl: "./data/", fetchJson: async (u) => JSON.parse(await read(u)) });
@@ -44,14 +44,14 @@ describe("規則卡畫面資料（AC-06a、16a、17）", () => {
     assert.deepEqual(v.map((x) => [x.title, x.kind]), [["國泰小樹點（信用卡）", "known"], ["玉山 e point", "known"], ["現金積點", "pending"]]);
   });
 
-  test("推測的欄位標「未經官方確認」；官方的不標", () => {
+  test("推測與否只留在資料，畫面文字不出現「未經官方確認」（老闆 2026-12-04）", () => {
     const [v] = views(["cathay-cube"]);
     assert.ok(v.rows.some((r) => r.inferred));
     assert.ok(v.rows.find((r) => r.label === "1 點值" && !r.inferred));
-    assert.equal(INFERRED_TEXT, "未經官方確認");
+    assert.doesNotMatch(JSON.stringify(views(allCashbackCard().concat(["cathay-cube"]))), /未經官方確認|未經官網/);
   });
 
-  test("現金回饋有官方來源網址（BUG-01）；規則沒有網址時寫「各銀行規定不同，未經官方確認」", () => {
+  test("現金回饋有官方來源網址（BUG-01）；規則沒有網址時寫「以各銀行公告為準」", () => {
     const v = views(allCashbackCard())[0];
     assert.match(v.source.url, /^https:\/\/www\.esunbank\.com\//);
     assert.equal(v.source.noSourceText, "");

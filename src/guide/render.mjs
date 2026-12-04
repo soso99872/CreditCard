@@ -52,7 +52,7 @@ function step2(coin, merchantId) {
 <ul class="step-list"><li><span>能折多少、何時到期，以結帳頁與平台公告為準。</span></li></ul>`);
   }
   return step(`再用${esc(coin)}折抵`, `<p class="step-rule">${esc(coin)}當折扣用，但有上限。</p>
-<ul class="step-list">${li("單筆最多折訂單金額 25%")}${li(`每 24 小時最多 2,000 ${esc(coin)}，七日無上限`)}${li("3 個月到期、以月計，先扣最早拿到的")}<li><span>1 ${esc(coin)}折 1 元</span><em class="tag-unverified">未經官方確認</em></li></ul>`);
+<ul class="step-list">${li("單筆最多折訂單金額 25%")}${li(`每 24 小時最多 2,000 ${esc(coin)}，七日無上限`)}${li("3 個月到期、以月計，先扣最早拿到的")}<li><span>1 ${esc(coin)}折 1 元</span></li></ul>`);
 }
 
 // onlyDirect：使用者在找卡頁的「只看無腦刷」設定（沒存過＝開）；關掉時第一名跟找卡頁一樣從全部卡取（AC-04）
