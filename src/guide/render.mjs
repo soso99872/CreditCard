@@ -98,7 +98,7 @@ ${nextBlock(s.next, m.today)}
 </div>
 <ol class="steps">${steps.map((x, i) => stepHtml(x, i + 1)).join("")}</ol>
 ${daysBlock(s, m.today)}
-<p class="guide-foot">疊加順序依${esc(name)}結帳頁實際顯示為準；刷卡回饋以銀行公告為準。卡面圖取自各銀行官網</p>`;
+<p class="guide-foot">疊加順序依${esc(name)}結帳頁實際顯示為準；刷卡回饋以銀行公告為準。卡面圖僅供參考</p>`;
 }
 
 /** 平台幣名跟點數規則走（id 慣例 <merchantId>-coin）；找不到回 null（沒有平台幣的商家，頁面不寫那一步）。 */

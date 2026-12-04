@@ -79,7 +79,7 @@ test("近期清單每筆有名稱、起訖日、來源；頁尾與步驟 4 按�
   assert.match(html, /<li><span class="day-name">雙 12 返場<\/span><span class="day-range num">12\/13～12\/14<\/span><a class="src" href="https:\/\/shopee\.tw\/blog\/1212-sale\/"/);
   assert.ok(html.includes('href="/my-cards/"'));
   assert.ok(html.includes("疊加順序依蝦皮結帳頁實際顯示為準；刷卡回饋以銀行公告為準"));
-  assert.ok(html.includes("卡面圖取自各銀行官網"));
+  assert.ok(html.includes("卡面圖僅供參考"));
 });
 
 test("第 3 步推薦卡帶小卡面：有圖是 <img>（src 指向 /data/card-images/、alt 跳脫），沒圖是銀行色卡", () => {
