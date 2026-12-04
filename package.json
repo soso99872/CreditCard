@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "check:guides": "node scripts/check-guides.mjs",
     "validate": "node scripts/validate.mjs",
     "precheck": "node scripts/precheck.mjs",
     "freshness": "node scripts/freshness.mjs",

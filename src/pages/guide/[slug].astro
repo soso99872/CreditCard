@@ -34,7 +34,7 @@ if (guide.merchantId) {
   const coin = coinName(await readJson("data/point-rules.json"), guide.merchantId);
   live = { model, name, coin, main: renderGuideMain(model, buildSavingsModel(await readJson("data/savings-days.json"), today), { name, coin }) };
 }
-const { title, desc, canonical } = guideHead(guide, live?.model, live);
+const { title, desc, canonical } = guideHead(guide, live?.model, live ?? undefined);
 const articleHead = renderArticleHead(guide, { live: Boolean(live) });
 const articleFoot = renderArticleFoot(guide, { cards, name: live?.name });
 const Wrap = live ? "div" : "main"; // 沒有即時區塊的文章，內文自己就是 <main>

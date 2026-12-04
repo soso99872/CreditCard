@@ -144,8 +144,9 @@ describe("省錢日（sprint 014 T04）", () => {
   test("真資料 data/savings-days.json 格式過 validateSavingsDays，並依今天過濾", async () => {
     const real = await readJson("data/savings-days.json");
     assert.deepEqual(validateSavingsDays(real), []);
-    assert.equal(buildSavingsModel(real, "2026-12-14").list.length, 1);
-    assert.equal(buildSavingsModel(real, "2026-12-15").list.length, 0);
+    // 不寫死筆數（真資料會隨查證增減）：過濾結果都還沒結束，遠在未來之後一筆不剩
+    assert.ok(buildSavingsModel(real, "2026-12-14").list.every((d) => d.end >= "2026-12-14"));
+    assert.equal(buildSavingsModel(real, "2099-01-01").list.length, 0);
   });
 
   test("validateSavingsDays 抓得到日期格式、start > end、非 https", () => {

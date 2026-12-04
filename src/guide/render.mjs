@@ -43,8 +43,13 @@ function step1(coupon, today) {
 <ul class="step-list">${live}<li><span>券能不能一起用，以結帳頁顯示為準。</span></li></ul>`);
 }
 
-function step2(coin) {
+// 蝦幣上限數字只對蝦皮寫（來源是蝦皮官方）；其他商家的平台幣只寫通用句，不編數字
+function step2(coin, merchantId) {
   const li = (t) => `<li><span>${t}</span>${src(SHOPEE_COIN_SOURCE)}</li>`;
+  if (merchantId !== "shopee") {
+    return step(`再用${esc(coin)}折抵`, `<p class="step-rule">${esc(coin)}當折扣用，折抵上限與到期日依該平台規定。</p>
+<ul class="step-list"><li><span>能折多少、何時到期，以結帳頁與平台公告為準。</span></li></ul>`);
+  }
   return step(`再用${esc(coin)}折抵`, `<p class="step-rule">${esc(coin)}當折扣用，但有上限。</p>
 <ul class="step-list">${li("單筆最多折訂單金額 25%")}${li(`每 24 小時最多 2,000 ${esc(coin)}，七日無上限`)}${li("3 個月到期、以月計，先扣最早拿到的")}<li><span>1 ${esc(coin)}折 1 元</span><em class="tag-unverified">未經官方確認</em></li></ul>`);
 }
@@ -79,8 +84,9 @@ function daysBlock(s, today) {
 }
 
 /** <main> 裡面的全部。m：buildGuideModel 的結果；s：buildSavingsModel 的結果；name：短名稱（shortName）；coin：平台幣名（coinName，沒有就 null、少「用幣折抵」那一步）。 */
-export function renderGuideMain(m, s, { name, coin = null }) {
-  const steps = [step1(s.coupon, m.today), ...(coin ? [step2(coin)] : []), step3(m, name, m.today), step4()];
+export function renderGuideMain(m, s, opts) {
+  const { name, coin = null } = opts ?? {};
+  const steps = [step1(s.coupon, m.today), ...(coin ? [step2(coin, m.merchantId)] : []), step3(m, name, m.today), step4()];
   return `<div class="guide-top">
 <div class="guide-intro">
 <h1 class="guide-title">在${esc(name)}怎麼省最多</h1>
@@ -100,7 +106,8 @@ export const coinName = (pointRules, merchantId) => pointRules?.rules?.find((r) 
  * 文章頁 head 的 title、description、canonical；build-guides.mjs 與 Astro 頁共用這一份。
  * guide：guides.json 一筆；m：商家文章才有的 buildGuideModel 結果（沒有就用 guide.summary 當 description）。
  */
-export function guideHead(guide, m, { name, coin } = {}) {
+export function guideHead(guide, m, opts) {
+  const { name, coin } = opts ?? {}; // 預設參數擋不住 null（無商家文章會傳 null）
   const top = m && (m.direct[0] || m.all[0]);
   return {
     title: `${guide.title}｜刷哪張`,

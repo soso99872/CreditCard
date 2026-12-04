@@ -65,6 +65,13 @@ describe("AC-04：即時區塊第一名＝找卡頁同條件第一名", () => {
   });
 });
 
+test("guideHead 吃得下 null（無商家文章傳 null 不丟錯）", () => {
+  const h = guideHead(FIXTURE, null, null);
+  assert.equal(h.desc, FIXTURE.summary);
+  assert.doesNotThrow(() => guideHead(FIXTURE, undefined, undefined));
+  assert.doesNotThrow(() => renderGuideMain(buildGuideModel(data, { merchantId: "shopee", today: TODAY }), buildSavingsModel([], TODAY), null));
+});
+
 describe("AC-02：dist 的文章頁與 sitemap", () => {
   test("每篇都有 title、description、canonical，關 JS 看得到內文與固定區；sitemap 列每一篇", (t) => {
     if (!existsSync("dist/sitemap.xml")) return t.skip("沒有 dist：先跑 node scripts/build-public.mjs");
@@ -74,7 +81,8 @@ describe("AC-02：dist 的文章頁與 sitemap", () => {
       assert.match(html, /<title>[^<]+｜刷哪張<\/title>/);
       assert.match(html, /<meta name="description" content="[^"]+">/);
       assert.ok(html.includes(`<link rel="canonical" href="${SITE}/guide/${g.slug}/">`));
-      assert.ok(html.includes("這篇怎麼看") && html.includes("guide-related") && html.includes("guide-sources") && html.includes(g.checkedAt));
+      assert.match(html, /<div class="guide-body">\s*\S[\s\S]*?<\/div>\s*<section class="guide-related"/); // .guide-body 非空
+      assert.ok(html.includes("guide-related") && html.includes("guide-sources") && html.includes(g.checkedAt));
       assert.ok(sitemap.includes(`<loc>${SITE}/guide/${g.slug}/</loc>`));
     }
     // /guide/ 首頁（T09）有原始碼才該列，沒有就不能列

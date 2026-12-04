@@ -1,6 +1,1 @@
-[
-  { "name": "雙 12 領券", "start": "2026-11-14", "end": "2026-12-12", "dataDate": "2026-12-01", "sourceUrl": "https://shopee.tw/blog/1212-sale/" },
-  { "name": "雙 12 蝦幣回饋券", "start": "2026-11-19", "end": "2026-12-12", "dataDate": "2026-12-01", "sourceUrl": "https://shopee.tw/blog/1212-sale/" },
-  { "name": "雙 12 當天下單", "start": "2026-12-12", "end": "2026-12-12", "dataDate": "2026-12-01", "sourceUrl": "https://shopee.tw/blog/1212-sale/" },
-  { "name": "雙 12 返場", "start": "2026-12-13", "end": "2026-12-14", "dataDate": "2026-12-01", "sourceUrl": "https://shopee.tw/blog/1212-sale/" }
-]
+[]

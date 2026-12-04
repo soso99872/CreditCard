@@ -117,3 +117,13 @@ test("沒有平台幣的商家：少「用幣折抵」那一步、編號接續�
   assert.match(html, /先領券、最後刷卡/);
   assert.equal(guideHead({ ...guide, slug: "x" }, base, { name: "全聯", coin: null }).desc.includes("折抵"), false);
 });
+
+test("蝦幣上限數字與蝦皮來源只在蝦皮出現；其他商家有平台幣只寫幣名與通用句", () => {
+  const days = buildSavingsModel(DAYS, base.today);
+  const other = renderGuideMain({ ...base, merchantId: "momo" }, days, { name: "momo", coin: "momo幣" });
+  assert.match(other, /momo幣/);
+  assert.match(other, /依該平台規定/);
+  assert.doesNotMatch(other, /25%|2,000|3 個月|how-to-use-shopeey|未經官方確認|undefined|null/);
+  const shopee = renderGuideMain(base, days, { name: "蝦皮", coin: "蝦幣" });
+  for (const t of ["25%", "2,000 蝦幣", "3 個月", "how-to-use-shopeey"]) assert.ok(shopee.includes(t), t);
+});
