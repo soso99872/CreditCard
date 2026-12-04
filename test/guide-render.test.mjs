@@ -76,7 +76,7 @@ test("下一個省錢日與第 1 步：進行中寫「進行中・到」，還�
 test("近期清單每筆有名稱、起訖日、來源；頁尾與步驟 4 按鈕", () => {
   const html = page();
   assert.match(html, /<li><span class="day-name">雙 12 返場<\/span><span class="day-range num">12\/13～12\/14<\/span><a class="src" href="https:\/\/shopee\.tw\/blog\/1212-sale\/"/);
-  assert.ok(html.includes('href="/my-cards/#point-rules-section"'));
+  assert.ok(html.includes('href="/my-cards/"'));
   assert.ok(html.includes("疊加順序依蝦皮結帳頁實際顯示為準；刷卡回饋以銀行公告為準"));
   assert.ok(html.includes("卡面圖取自各銀行官網"));
 });

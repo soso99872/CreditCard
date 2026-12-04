@@ -75,7 +75,7 @@ ${list ? `<ul class="step-list">${list}</ul>` : ""}</div>${more}</div>`);
 }
 
 function step4() {
-  return step("拿到的點數怎麼花", `<div class="pick"><p class="pick-text">每種點數怎麼折、能不能換哩程、何時到期都不一樣。</p>${btn("/my-cards/#point-rules-section", "看我的卡的點數用法")}</div>`);
+  return step("拿到的點數怎麼花", `<div class="pick"><p class="pick-text">每種點數怎麼折、能不能換哩程、何時到期都不一樣。</p>${btn("/my-cards/", "看我的卡的點數用法")}</div>`);
 }
 
 function daysBlock(s, today) {
