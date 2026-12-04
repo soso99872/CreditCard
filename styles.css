@@ -2184,8 +2184,37 @@ input:focus-visible {
   text-decoration: none;
 }
 
-.related-link:hover {
+/* 標題加底線、列尾 ›（站內）或「官網 ↗」（外連），跟「顯示全部」「找附近的店」同一套文字連結慣例 */
+.related-name {
+  flex: 1;
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.related-link:not(:has(.related-ext))::after {
+  content: "›";
+  flex: none;
+  color: var(--text-2);
+  font-size: var(--fs-body);
+}
+
+.related-ext {
+  flex: none;
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.related-link:hover .related-name {
+  text-decoration-thickness: 2px;
+}
+
+.related-link:active {
+  background: var(--hairline);
+}
+
+.related-link:active .related-name {
+  text-decoration-thickness: 2px;
 }
 
 .related-kind {

@@ -563,6 +563,7 @@ function renderRelated() {
     const kind = document.createElement("span");
     kind.className = "related-kind";
     const title = document.createElement("span");
+    title.className = "related-name";
     title.textContent = it.title;
     if (it.slug) {
       a.href = `/guide/${it.slug}/`;
@@ -572,8 +573,15 @@ function renderRelated() {
       a.target = "_blank";
       a.rel = "noopener";
       kind.textContent = "優惠";
+      a.setAttribute("aria-label", `${it.title}（官網，另開新分頁）`);
     }
     a.append(kind, title);
+    if (!it.slug) {
+      const ext = document.createElement("span");
+      ext.className = "related-ext";
+      ext.textContent = "官網 ↗";
+      a.append(ext);
+    }
     const li = document.createElement("li");
     li.append(a);
     list.append(li);
