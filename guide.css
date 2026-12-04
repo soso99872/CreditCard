@@ -409,15 +409,6 @@
   margin: 0;
 }
 
-/* 文章封面縮圖（建置時產生的 SVG，不放標題；裝飾用 alt 留空）：手機整寬、桌機最寬 640px 靠左與內文對齊 */
-.guide-cover {
-  display: block;
-  width: 100%;
-  max-width: 640px;
-  height: auto;
-  aspect-ratio: 1200 / 630;
-  border-radius: 12px;
-}
 
 /* ---------- 攻略中心首頁 /guide/（sprint 015 T09）：A 搜尋優先＋C 日期條 ---------- */
 .hub-main {

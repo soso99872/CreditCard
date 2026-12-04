@@ -68,7 +68,6 @@ assertFilled(guide.slug, { title, desc, canonical, ogImage, articleFoot, ...(liv
 <body>
 <div class="app guide" data-merchant={guide.merchantId ?? ""} data-coin={live?.coin ?? ""}>
 <Fragment set:html={renderSiteNav({ current: "guide", live: true })} />
-<img class="guide-cover" src={`/guide/${guide.slug}/cover.svg`} alt="" width="1200" height="630">
 {live && <main class="guide-main" id="guide-main"><Fragment set:html={live.main} /></main>}
 <Wrap class="guide-main guide-article">
 <Fragment set:html={articleHead} />

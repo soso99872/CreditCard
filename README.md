@@ -53,6 +53,10 @@ npm run coverage -- test/fixtures/valid
 - `freshness`：可用 `--today=YYYY-MM-DD` 指定「今天」，方便寫可重現的測試；不指定則用系統當天日期。
 - `coverage`：統計 `issuers.json` 銀行數、各銀行收錄／未收錄卡片數，以及未收錄原因清單。
 
+### 攻略分享圖（og:image）
+
+`node scripts/make-og.mjs [slug…]` 依 `data/guides.json` 產生 `public/og/<slug>.png`（1200×630）。需要全域 `@playwright/cli`（`npm i -g @playwright/cli`）與本機 Chrome；不加專案依賴，Cloudflare 建置不跑它（Linux 沒中文字型）。**新增或改標題的攻略要跑一次並 commit PNG**（`npm test` 會檢查每篇都有 PNG）。
+
 ## 目錄結構
 
 ```
