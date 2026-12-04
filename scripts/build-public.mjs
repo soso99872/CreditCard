@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { coverSvg } from "../src/guide/cover.mjs";
 import { taiwanToday } from "../src/ui/date.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -52,6 +53,9 @@ execFileSync(process.execPath, [astroBin, "build"], {
   cwd: root, stdio: "inherit", env: { ...process.env, ASTRO_TELEMETRY_DISABLED: "1", CARDPICK_TODAY: today },
 });
 cpSync(astroOut, out, { recursive: true });
+
+// 分享圖 PNG（本機預先產出，scripts/make-og.mjs）在 public/og/，Astro 會原樣帶進 outDir；站內縮圖 SVG 每次建置由 guides.json 重算
+for (const g of JSON.parse(readFileSync(join(root, "data/guides.json"), "utf8"))) writeFileSync(join(out, "guide", g.slug, "cover.svg"), coverSvg(g));
 
 // 搜尋索引（文章＋沒過期的優惠）；--today=YYYY-MM-DD 可覆寫建置日（預設台灣時間今天）
 execFileSync(process.execPath, [join(root, "scripts", "build-search-index.mjs"), "--out=" + out, "--today=" + today], { stdio: "inherit" });

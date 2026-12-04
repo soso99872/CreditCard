@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { loadAllData } from "../../engine/index.mjs";
 import { buildGuideModel, buildSavingsModel } from "../../guide/model.mjs";
 import { assertFilled, coinName, guideHead, renderArticleFoot, renderArticleHead, renderGuideMain, shortName } from "../../guide/render.mjs";
+import { ogImageUrl, OG_SIZE } from "../../guide/cover.mjs";
 import { renderSiteNav } from "../../ui/site-nav.mjs";
 import { taiwanToday } from "../../ui/date.mjs";
 
@@ -38,7 +39,8 @@ const { title, desc, canonical } = guideHead(guide, live?.model, live ?? undefin
 const articleHead = renderArticleHead(guide, { live: Boolean(live) });
 const articleFoot = renderArticleFoot(guide, { cards, name: live?.name });
 const Wrap = live ? "div" : "main"; // 沒有即時區塊的文章，內文自己就是 <main>
-assertFilled(guide.slug, { title, desc, canonical, articleHead, articleFoot });
+const ogImage = ogImageUrl(guide);
+assertFilled(guide.slug, { title, desc, canonical, ogImage, articleHead, articleFoot });
 ---
 <html lang="zh-Hant">
 <head>
@@ -47,6 +49,15 @@ assertFilled(guide.slug, { title, desc, canonical, articleHead, articleFoot });
 <title>{title}</title>
 <meta name="description" content={desc}>
 <link rel="canonical" href={canonical}>
+<meta property="og:type" content="article">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={desc}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content={OG_SIZE.width}>
+<meta property="og:image:height" content={OG_SIZE.height}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content={ogImage}>
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#f2f1ee">
 <link rel="stylesheet" href="/styles.css">
@@ -57,6 +68,7 @@ assertFilled(guide.slug, { title, desc, canonical, articleHead, articleFoot });
 <body>
 <div class="app guide" data-merchant={guide.merchantId ?? ""} data-coin={live?.coin ?? ""}>
 <Fragment set:html={renderSiteNav({ current: "guide", live: true })} />
+<img class="guide-cover" src={`/guide/${guide.slug}/cover.svg`} alt="" width="1200" height="630">
 {live && <main class="guide-main" id="guide-main"><Fragment set:html={live.main} /></main>}
 <Wrap class="guide-main guide-article">
 <Fragment set:html={articleHead} />
