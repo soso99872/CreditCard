@@ -6,16 +6,17 @@ import { conditionKind, visibleCondition } from "../ui/condition-kind.mjs";
 import { rewardUnitOf, rateUnitText, gainText } from "../ui/reward-text.mjs";
 import { shortBankName } from "../ui/bank-name.mjs";
 import { bankColor, bankColorOrder } from "../ui/card-color.mjs";
+import { cardFace } from "../ui/card-face.mjs";
 
 const TOP = 10;
 const KIND = { optional: "可選", downgrade: "會變少", exclude: "不含" };
 
 /**
  * @param {object} data loadAllData() 的結果
- * @param {{merchantId: string, today: string, amount?: number}} opts
+ * @param {{merchantId: string, today: string, amount?: number, images?: object}} opts
  * @returns 找不到商家或比對不到該商家時回傳 null
  */
-export function buildGuideModel(data, { merchantId, today, amount = 3000 }) {
+export function buildGuideModel(data, { merchantId, today, amount = 3000, images }) {
   const merchant = data.merchants.find((m) => m.id === merchantId);
   if (!merchant) return null;
   const { match, recommendations } = recommend({ ...data, query: merchant.name, cardIds: null, today, amount });
@@ -35,7 +36,7 @@ export function buildGuideModel(data, { merchantId, today, amount = 3000 }) {
     return {
       cardName: rec.cardName,
       bank: shortBankName(bankName.get(rec.bankId) || rec.bankId),
-      color: bankColor(rec.bankId, order),
+      face: cardFace({ id: rec.cardId, name: rec.cardName }, { bankName: bankName.get(rec.bankId) || rec.bankId, images, color: bankColor(rec.bankId, order) }),
       group: rec.group,
       rateText: rec.rateText,
       unit: rateUnitText(u),

@@ -247,6 +247,12 @@
   margin-top: 8px;
 }
 
+/* 推薦卡的小卡面：接在「用」後面、與卡名同一行 */
+.pick-text .card-face {
+  margin: 0 8px 0 4px;
+  vertical-align: middle;
+}
+
 .pick .btn {
   flex: none;
   text-decoration: none;

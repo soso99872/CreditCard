@@ -30,7 +30,7 @@ const data = await loadAllData({ baseUrl: "data/", fetchJson: readJson });
 const cards = guide.relatedCards.map((id) => data.cards.find((c) => c.id === id) ?? (() => { throw new Error(`${guide.slug} 的相關卡不存在：${id}`); })());
 let live = null; // 商家文章才有即時區塊
 if (guide.merchantId) {
-  const model = buildGuideModel(data, { merchantId: guide.merchantId, today });
+  const model = buildGuideModel(data, { merchantId: guide.merchantId, today, images: await readJson("data/card-images.json").catch(() => ({ items: [] })) });
   if (!model) throw new Error(`找不到商家或比對不到：${guide.merchantId}`);
   const name = shortName(data.merchants.find((x) => x.id === guide.merchantId));
   const coin = coinName(await readJson("data/point-rules.json"), guide.merchantId);

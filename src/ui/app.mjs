@@ -7,7 +7,7 @@
 // （見 tasks.md T03、T12-2b）。
 
 import { normalize, recommend, CATEGORY_PICK_QUERY } from "../engine/index.mjs";
-import { configure, getCatalog, getSearchIndex } from "../data/source.mjs";
+import { configure, getCardImages, getCatalog, getSearchIndex } from "../data/source.mjs";
 import { searchHub } from "../guide/hub.mjs";
 import { GUIDE_TYPE } from "../guide/render.mjs";
 import { localToday } from "./date.mjs";
@@ -31,6 +31,7 @@ import { userStore } from "../data/user-store.mjs";
 import { resolveQuickPicks, resolveScenarios } from "./quick-picks.mjs";
 import { showsCategoryFallback, typedQueryEntry } from "./entry.mjs";
 import { bankColor, bankColorOrder } from "./card-color.mjs";
+import { cardFace, cardFaceEl } from "./card-face.mjs";
 import { shortBankName } from "./bank-name.mjs";
 import { createNearbyPanel } from "./nearby-panel.mjs";
 import { buildResultList, betterGatedCount, isPlanDup, needText, planItem, TAG_TEXT } from "./result-list.mjs";
@@ -68,6 +69,7 @@ const state = {
   cardSearch: "",
   match: null,
   recommendations: [],
+  images: { items: [] }, // 卡面圖清單（getCardImages）；讀不到就全是銀行色卡
   draftMode: false, // ?draft=1 時為 true：loadAllData／recommend 都帶 includeUnverified（tasks.md T17）
   checkingMode: false, // 資料載入成功，但目前沒有任何張 verified 卡（主管 T14 建議：不要顯示開發者文案）
 };
@@ -347,12 +349,9 @@ function buildGatedTag() {
   return make("em", "row-flag", "有條件");
 }
 
-/** 銀行色小方塊：顏色只留給「卡」（DESIGN.md 第 2 節），這裡是卡的代表色。 */
-function buildDot(color) {
-  const dot = make("span", "card-dot");
-  dot.setAttribute("aria-hidden", "true");
-  dot.style.setProperty("--c", color);
-  return dot;
+/** 小卡面：有官方卡面圖用圖，沒圖是銀行色卡（顏色只留給「卡」，DESIGN.md 第 2 節）。 */
+function buildFace(rec, color) {
+  return cardFaceEl(cardFace({ id: rec.cardId, name: rec.cardName }, { bankName: bankNameById(rec.bankId), images: state.images, color }), { size: "sm" });
 }
 
 /** 第 1 名答案：卡名大字、試算金額、銀行・回饋率＋單位・上限、條件標籤。 */
@@ -360,7 +359,7 @@ function buildAnswer(rec, color) {
   const box = make("div", "answer-main");
 
   const name = make("p", "answer-name");
-  name.append(buildDot(color), make("span", null, rec.cardName));
+  name.append(buildFace(rec, color), make("span", null, rec.cardName));
   box.append(name);
 
   const parts = rewardParts(rec);
@@ -401,7 +400,7 @@ function buildStackItem(rec, rank, color) {
   const card = make("span", "row-card");
   const sub = make("small", null, shortBankName(bankNameById(rec.bankId)));
   if (rec.group === "gated") sub.append(" ", buildGatedTag(), " ", make("span", "row-need", needText(rec)));
-  card.append(buildDot(color), make("b", null, rec.cardName), sub);
+  card.append(buildFace(rec, color), make("b", null, rec.cardName), sub);
 
   // 電腦版欄名寫「刷 NT$X」，手機版標題列寫，每列只露「回饋約 NT$Y」；螢幕閱讀器每列都讀完整一句
   const amount = make("span", "row-amt num");
@@ -1028,8 +1027,9 @@ async function loadData() {
   const baseUrl = resolveDataBaseUrl(window.location.search);
   try {
     configure({ baseUrl, includeUnverified: state.draftMode });
-    const data = await getCatalog();
+    const [data, images] = await Promise.all([getCatalog(), getCardImages()]);
     state.data = data;
+    state.images = images;
     state.loadError = null;
   } catch (err) {
     console.error("資料載入失敗", baseUrl, err); // 細節留給開發者看，畫面不放內部路徑（product-pitfalls 第 7 條）

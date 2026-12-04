@@ -9,7 +9,7 @@ import { loadAllData } from "../src/engine/index.mjs";
 const day = (name, start, end) => ({ name, start, end, dataDate: "2026-12-01", sourceUrl: "https://shopee.tw/blog/1212-sale/" });
 const DAYS = [day("雙 12 領券", "2026-11-14", "2026-12-12"), day("雙 12 返場", "2026-12-13", "2026-12-14")];
 const card = (cardName, group = "direct") => ({
-  cardName, group, checkedAt: "2026-11-20", need: "月刷滿 3 萬", gain: "回饋約 NT$146 等值現金積點",
+  cardName, group, face: { kind: "color", color: "#345", label: "國泰", alt: `國泰 ${cardName} 卡面` }, checkedAt: "2026-11-20", need: "月刷滿 3 萬", gain: "回饋約 NT$146 等值現金積點",
   notes: [{ tag: "必須", text: "需設定自動扣繳" }, { tag: "不含", text: "不含外送" }],
 });
 const base = { merchantId: "shopee", today: "2026-12-01", amount: 3000, updated: "2026-10-14", direct: [card("甲卡")], all: [card("乙卡")] };
@@ -78,6 +78,15 @@ test("近期清單每筆有名稱、起訖日、來源；頁尾與步驟 4 按�
   assert.match(html, /<li><span class="day-name">雙 12 返場<\/span><span class="day-range num">12\/13～12\/14<\/span><a class="src" href="https:\/\/shopee\.tw\/blog\/1212-sale\/"/);
   assert.ok(html.includes('href="/my-cards/#point-rules-section"'));
   assert.ok(html.includes("疊加順序依蝦皮結帳頁實際顯示為準；刷卡回饋以銀行公告為準"));
+  assert.ok(html.includes("卡面圖取自各銀行官網"));
+});
+
+test("第 3 步推薦卡帶小卡面：有圖是 <img>（src 指向 /data/card-images/、alt 跳脫），沒圖是銀行色卡", () => {
+  const img = { kind: "img", src: "/data/card-images/x.webp", width: 320, height: 202, alt: "國泰 <甲卡> 卡面", sourceUrl: "https://example.com" };
+  const withImg = page({ ...base, direct: [{ ...card("甲卡"), face: img }] });
+  assert.ok(withImg.includes('<img class="card-face card-face--sm" src="/data/card-images/x.webp"'));
+  assert.ok(withImg.includes('alt="國泰 &lt;甲卡&gt; 卡面"'));
+  assert.match(page(), /<span class="card-face card-face--sm card-face--color"[^>]*aria-label="國泰 甲卡 卡面"/);
 });
 
 test("資料欄位會被跳脫", () => {

@@ -831,15 +831,6 @@ input:focus-visible {
   }
 }
 
-/* 銀行色小方塊：顏色只留給卡（取代原本的實體卡面，答案與比較表同一套） */
-.card-dot {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: var(--c, var(--text-3));
-}
-
 /* 卡面（sprint 016）：有圖是官網卡面 <img>，沒圖是同尺寸銀行色卡＋白字銀行簡稱；比例 1.586:1，寬度由尺寸 class 決定 */
 .card-face {
   flex: none;
@@ -889,9 +880,9 @@ input:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.answer-name .card-dot {
-  width: 10px;
-  height: 1.2em;
+.answer-name .card-face {
+  width: 64px; /* 第 1 名比表列的 sm（48px）大一級，不撐高標題列 */
+  align-self: center;
 }
 
 .answer-gain {
@@ -1412,6 +1403,10 @@ input:focus-visible {
   }
 }
 
+.footer-credit {
+  margin: 0 0 6px;
+}
+
 .footer-more p {
   margin: 0 0 6px;
   text-wrap: pretty;
@@ -1689,7 +1684,7 @@ input:focus-visible {
     align-items: baseline;
   }
 
-  .row-card .card-dot {
+  .row-card .card-face {
     align-self: center;
   }
 

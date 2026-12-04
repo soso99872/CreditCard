@@ -1,6 +1,6 @@
 // 蝦皮省錢攻略頁瀏覽器端：用使用者當天日期重算（過期的省錢日不顯示，AC-04）後重畫 <main>。
 // 資料載入失敗就保留建置時的靜態內容。
-import { configure, getCatalog, getSavingsDays } from "../data/source.mjs";
+import { configure, getCardImages, getCatalog, getSavingsDays } from "../data/source.mjs";
 import { userStore } from "../data/user-store.mjs";
 import { localToday } from "../ui/date.mjs";
 import { updateNav } from "./nav-live.mjs";
@@ -14,13 +14,14 @@ async function start() {
   try {
     const today = localToday();
     configure({ baseUrl: "/data/" });
-    const [data, days, onlyDirect] = await Promise.all([
+    const [data, days, onlyDirect, images] = await Promise.all([
       getCatalog(),
       getSavingsDays(),
       userStore.prefs.get("onlyDirect").catch(() => null), // 找卡頁的「只看無腦刷」，第 3 步第一名跟著它（AC-04）
+      getCardImages(),
     ]);
     await updateNav(data, today);
-    const model = buildGuideModel(data, { merchantId: root.dataset.merchant, today });
+    const model = buildGuideModel(data, { merchantId: root.dataset.merchant, today, images });
     if (!model) return;
     const name = data.merchants.find((m) => m.id === root.dataset.merchant).aliases?.[0] || model.merchant;
     const meta = main.querySelector(".guide-meta")?.outerHTML ?? ""; // 建置時放在 h1 下面的種類與核對日，重畫時帶著走

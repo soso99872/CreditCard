@@ -21,12 +21,13 @@ const readJson = async (p) => JSON.parse(await readFile(join(root, p), "utf8"));
 const data = await loadAllData({ baseUrl: "data/", fetchJson: readJson });
 const guides = await readJson("data/guides.json");
 const pointRules = await readJson("data/point-rules.json");
+const images = await readJson("data/card-images.json").catch(() => ({ items: [] })); // 卡面圖清單，缺檔就全用銀行色卡
 const savings = buildSavingsModel(await readJson("data/savings-days.json"), today);
 assert.equal(esc(`<a href="x">&'`), "&lt;a href=&quot;x&quot;&gt;&amp;&#39;"); // 跳脫是畫面安全的前提，壞了就不要產頁
 
 for (const guide of guides.filter((g) => g.merchantId)) {
   const { merchantId } = guide;
-  const model = buildGuideModel(data, { merchantId, today });
+  const model = buildGuideModel(data, { merchantId, today, images });
   if (!model) throw new Error(`找不到商家或比對不到：${merchantId}`);
   const html = renderGuidePage(guide, model, savings, { name: shortName(data.merchants.find((m) => m.id === merchantId)), coin: coinName(pointRules, merchantId) });
   assert.doesNotMatch(html, /undefined|NaN|\[object /, `${merchantId} 頁面有空值`);

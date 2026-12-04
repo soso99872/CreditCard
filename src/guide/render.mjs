@@ -2,6 +2,7 @@
 // 建置時（scripts/build-guides.mjs）與瀏覽器（guide.mjs 用當天日期重算後重畫）共用同一份，所有資料都經 esc()。
 // 頁首用共用導覽 renderSiteNav；元件沿用 styles.css（.btn），版面在 guide.css。
 import { renderSiteNav } from "../ui/site-nav.mjs";
+import { cardFaceHtml } from "../ui/card-face.mjs";
 
 export const SITE = "https://creditcardpick.pages.dev";
 const SHOPEE_COIN_SOURCE = "https://shopee.tw/blog/how-to-use-shopeey/";
@@ -68,7 +69,7 @@ function step3(m, name, today, onlyDirect) {
   // 條件清單放在按鈕前面：手機直排時，要先看到「必須」條件才看到「看全部卡」
   return step("剩下的刷這張卡", `<div class="pick pick-answer">
 <div class="pick-main">
-<p class="pick-text">刷 <span class="num">NT$${fmt.format(m.amount)}</span> 用 <b>${esc(top.cardName)}</b></p>
+<p class="pick-text">刷 <span class="num">NT$${fmt.format(m.amount)}</span> 用 ${cardFaceHtml(top.face, { size: "sm" })}<b>${esc(top.cardName)}</b></p>
 ${top.gain ? `<p class="pick-gain">${esc(top.gain).replace(/NT\$[\d,]+/, (n) => `<strong class="pick-gain-n num">${n}</strong>`)}</p>` : ""}${checked}
 ${list ? `<ul class="step-list">${list}</ul>` : ""}</div>${more}</div>`);
 }
@@ -97,7 +98,7 @@ ${nextBlock(s.next, m.today)}
 </div>
 <ol class="steps">${steps.map((x, i) => stepHtml(x, i + 1)).join("")}</ol>
 ${daysBlock(s, m.today)}
-<p class="guide-foot">疊加順序依${esc(name)}結帳頁實際顯示為準；刷卡回饋以銀行公告為準</p>`;
+<p class="guide-foot">疊加順序依${esc(name)}結帳頁實際顯示為準；刷卡回饋以銀行公告為準。卡面圖取自各銀行官網</p>`;
 }
 
 /** 平台幣名跟點數規則走（id 慣例 <merchantId>-coin）；找不到回 null（沒有平台幣的商家，頁面不寫那一步）。 */
