@@ -772,6 +772,22 @@
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2018/createCard/NEW20221102_a-216x130-043.gif"
+    },
+    {
+      "cardId": "chb-myle",
+      "file": "chb-myle.webp",
+      "sourceUrl": "https://www.bankchb.com/frontend/mashup.jsp?funcId=cdf27f7215",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.bankchb.com/chb_2a_resource/leap_do/card_picture/1574323930764/My%E6%A8%82%E7%8F%BE%E9%87%91%E5%9B%9E%E9%A5%8B%E5%8D%A1.png"
+    },
+    {
+      "cardId": "kgi-more-buy",
+      "file": "kgi-more-buy.webp",
+      "sourceUrl": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/more-buy-credit-card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.kgibank.com.tw/zh-tw/-/media/images/kgib/personal/0004-credit-card-detail/02/credit-card-listing-02---desktop/0004-02_hero_banner_desktop_pad.png?h=1160&iar=0&w=1146"
     }
   ]
 }
