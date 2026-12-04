@@ -40,6 +40,8 @@ export const getCatalog = () => loadAllData({ ...config });
 export const getSavingsDays = () => readData("savings-days.json");
 /** 攻略中心搜尋索引（dist/search-index.json，建置時由 scripts/build-search-index.mjs 產生；放在 data/ 的上一層）。 */
 export const getSearchIndex = () => readData("../search-index.json");
+/** 卡面圖清單（card-images.json 原樣 { schemaVersion, items }）；讀不到回 { items: [] }，頁面照常顯示銀行色卡面。 */
+export const getCardImages = () => readData("card-images.json").catch(() => ({ items: [] }));
 export const getPointRules = () => readData("point-rules.json");
 /** 台灣商家位置檔（merchants-geo.json 原樣）。 */
 export const getGeo = () => readData("merchants-geo.json");

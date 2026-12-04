@@ -21,7 +21,7 @@ const rootFiles = ["index.html", "styles.css", "guide.css", "nav.css", "mycards.
 // 整個資料夾複製，但只收這些副檔名
 const dirs = {
   src: [".mjs"],
-  data: [".json"],
+  data: [".json", ".webp"], // .webp＝卡面圖 data/card-images/
   vendor: [".js", ".css", ".png", "LICENSE"],
 };
 
