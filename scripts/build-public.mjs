@@ -47,6 +47,9 @@ execFileSync(process.execPath, [join(root, "node_modules", "astro", "bin", "astr
 });
 cpSync(astroOut, out, { recursive: true });
 
+// 搜尋索引（文章＋沒過期的優惠）；--today=YYYY-MM-DD 可覆寫建置日（預設台灣時間今天）
+execFileSync(process.execPath, [join(root, "scripts", "build-search-index.mjs"), "--out=" + out, ...process.argv.slice(2).filter((a) => a.startsWith("--today="))], { stdio: "inherit" });
+
 // 合併後整頁檢查：不管哪一條建置產的攻略頁，都不能有空值
 (function check(p) {
   for (const e of readdirSync(p, { withFileTypes: true })) {

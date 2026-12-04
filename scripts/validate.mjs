@@ -103,7 +103,6 @@ function validateIssuers(issuers) {
       errors.push(`${label}：batch 必須是 ${VALID_BATCHES.join("、")} 之一`);
     }
   }
-
   return errors;
 }
 
@@ -595,6 +594,67 @@ export async function validate(dataDir) {
   const savingsDays = await loadJsonIfExists(path.join(dataDir, "savings-days.json"));
   if (savingsDays !== null) errors.push(...validateSavingsDays(savingsDays));
 
+  const cardIds = new Set(bankFiles.flatMap(({ data }) => (data?.cards || []).map((c) => c.id)));
+  const merchantIds = new Set((merchants || []).map((m) => m.id));
+  const guides = await loadJsonIfExists(path.join(dataDir, "guides.json"));
+  if (guides !== null) errors.push(...validateGuides(guides, cardIds, merchantIds));
+  const offers = await loadJsonIfExists(path.join(dataDir, "offers.json"));
+  if (offers !== null) errors.push(...validateOffers(offers, cardIds, merchantIds));
+
+  return errors;
+}
+
+const GUIDE_TYPES = ["points", "channel", "card-change", "news"];
+const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const isHttps = (u) => typeof u === "string" && hostnameOf(u) !== null && u.startsWith("https://");
+
+/** 檢查 guides.json（文章清單）與 offers.json，回傳錯誤訊息陣列；錯誤訊息帶出是哪一筆。 */
+export function validateGuides(guides, cardIds, merchantIds) {
+  const errors = [];
+  if (!Array.isArray(guides)) return ["[data/guides.json] 內容必須是陣列"];
+  const slugs = new Set();
+  for (const [i, g] of guides.entries()) {
+    const loc = `[data/guides.json] 第 ${i + 1} 筆（${g?.slug ?? "沒有 slug"}）`;
+    if (typeof g?.slug !== "string" || !SLUG_RE.test(g.slug)) errors.push(`${loc}：slug 要是小寫英數與連字號`);
+    else if (slugs.has(g.slug)) errors.push(`${loc}：slug 重複`);
+    else slugs.add(g.slug);
+    if (!GUIDE_TYPES.includes(g?.type)) errors.push(`${loc}：type 要是 ${GUIDE_TYPES.join("、")} 其中之一`);
+    for (const k of ["title", "summary"]) if (typeof g?.[k] !== "string" || g[k] === "") errors.push(`${loc}：缺少 ${k}`);
+    for (const k of ["tags", "keywords"]) if (!Array.isArray(g?.[k]) || g[k].some((x) => typeof x !== "string" || x === "")) errors.push(`${loc}：${k} 要是字串陣列`);
+    if (!isValidDateString(g?.checkedAt)) errors.push(`${loc}：checkedAt 要是有效的 YYYY-MM-DD`);
+    if (!Array.isArray(g?.relatedCards)) errors.push(`${loc}：relatedCards 要是陣列`);
+    else for (const c of g.relatedCards) if (!cardIds.has(c)) errors.push(`${loc}：relatedCards 的卡 id「${c}」不存在`);
+    if (!Array.isArray(g?.sources) || g.sources.length === 0) errors.push(`${loc}：sources 至少要有 1 個官方來源網址`);
+    else for (const u of g.sources) if (!isHttps(u)) errors.push(`${loc}：sources「${u}」不是 https 網址`);
+    if (g?.merchantId !== undefined && merchantIds && !merchantIds.has(g.merchantId)) errors.push(`${loc}：merchantId「${g.merchantId}」不存在`);
+  }
+  return errors;
+}
+
+export function validateOffers(offers, cardIds, merchantIds) {
+  const errors = [];
+  if (offers?.schemaVersion !== 1) errors.push("[data/offers.json] schemaVersion 要是 1");
+  if (!Array.isArray(offers?.items)) return [...errors, "[data/offers.json] items 要是陣列"];
+  const ids = new Set();
+  for (const [i, o] of offers.items.entries()) {
+    const loc = `[data/offers.json] 第 ${i + 1} 筆（${o?.id ?? "沒有 id"}）`;
+    if (typeof o?.id !== "string" || !SLUG_RE.test(o.id)) errors.push(`${loc}：id 要是小寫英數與連字號`);
+    else if (ids.has(o.id)) errors.push(`${loc}：id 重複`);
+    else ids.add(o.id);
+    if (typeof o?.title !== "string" || o.title === "") errors.push(`${loc}：缺少 title`);
+    if (o?.type !== "news") errors.push(`${loc}：type 目前只能是 news（活動快訊）`);
+    if (!Array.isArray(o?.keywords) || o.keywords.some((x) => typeof x !== "string" || x === "")) errors.push(`${loc}：keywords 要是字串陣列`);
+    const startOk = isValidDateString(o?.startDate), endOk = isValidDateString(o?.endDate);
+    if (!startOk) errors.push(`${loc}：startDate 要是有效的 YYYY-MM-DD`);
+    if (!endOk) errors.push(`${loc}：endDate 要是有效的 YYYY-MM-DD`);
+    if (startOk && endOk && o.endDate < o.startDate) errors.push(`${loc}：endDate（${o.endDate}）早於 startDate（${o.startDate}）`);
+    if (!isValidDateString(o?.checkedAt)) errors.push(`${loc}：checkedAt 要是有效的 YYYY-MM-DD`);
+    if (!isHttps(o?.sourceUrl)) errors.push(`${loc}：sourceUrl 要是 https 官方網址`);
+    for (const [k, set] of [["cards", cardIds], ["merchants", merchantIds]]) {
+      if (!Array.isArray(o?.[k])) errors.push(`${loc}：${k} 要是陣列`);
+      else if (set) for (const x of o[k]) if (!set.has(x)) errors.push(`${loc}：${k} 的 id「${x}」不存在`);
+    }
+  }
   return errors;
 }
 

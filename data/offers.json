@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "shopee-1212-2026",
+      "title": "蝦皮 1212 購物節：11/14–12/12 領優惠券、蝦幣回饋加碼",
+      "type": "news",
+      "merchants": ["shopee"],
+      "cards": [],
+      "startDate": "2026-11-14",
+      "endDate": "2026-12-12",
+      "sourceUrl": "https://shopee.tw/blog/1212-sale/",
+      "checkedAt": "2026-12-04",
+      "keywords": ["蝦皮", "1212", "雙12", "蝦幣", "優惠券"]
+    },
+    {
+      "id": "taishin-jkopay-2026-2027",
+      "title": "台新街口聯名卡（街口豬富卡）精選通路最高 3.5% 回饋，活動期間 2026/1/1–2027/6/30",
+      "type": "news",
+      "merchants": [],
+      "cards": ["taishin-jkopay"],
+      "startDate": "2026-01-01",
+      "endDate": "2027-06-30",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg038/card001/",
+      "checkedAt": "2026-12-04",
+      "keywords": ["台新", "街口", "豬富卡", "3.5%"]
+    },
+    {
+      "id": "hsbc-cashback-2027-q1",
+      "title": "滙豐現金回饋御璽卡：活動辦法 2027/1/1–2027/3/31 維持不變",
+      "type": "news",
+      "merchants": [],
+      "cards": ["hsbc-cashback-signature"],
+      "startDate": "2027-01-01",
+      "endDate": "2027-03-31",
+      "sourceUrl": "https://www.hsbc.com.tw/credit-cards/products/cashback-signature/",
+      "checkedAt": "2026-12-04",
+      "keywords": ["滙豐", "現金回饋御璽卡", "2027"]
+    },
+    {
+      "id": "sc-signature-2027-h1",
+      "title": "渣打現金回饋御璽卡：2027/1/1–2027/6/30 刷卡享 1% 現金回饋",
+      "type": "news",
+      "merchants": [],
+      "cards": ["sc-signature"],
+      "startDate": "2027-01-01",
+      "endDate": "2027-06-30",
+      "sourceUrl": "https://www.sc.com/tw/credit-cards/signature-card/",
+      "checkedAt": "2026-12-04",
+      "keywords": ["渣打", "現金回饋御璽卡", "1%", "2027"]
+    }
+  ]
+}

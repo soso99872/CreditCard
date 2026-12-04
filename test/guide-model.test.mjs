@@ -20,10 +20,10 @@ const TODAY = "2026-11-30";
 const recs = (d, today) => recommend({ ...d, query: "蝦皮", cardIds: null, today, amount: 3000 }).recommendations;
 
 describe("guides.json", () => {
-  test("AC-02：每筆只有 merchantId，且商家存在", () => {
+  test("AC-02：每筆有 merchantId，且商家存在", () => {
     assert.ok(guides.length > 0);
     for (const g of guides) {
-      assert.deepEqual(Object.keys(g), ["merchantId"]);
+      assert.ok(g.slug && g.merchantId, "蝦皮那筆保留 merchantId 與 slug");
       assert.ok(data.merchants.some((m) => m.id === g.merchantId));
     }
   });

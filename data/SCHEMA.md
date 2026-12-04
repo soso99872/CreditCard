@@ -246,3 +246,40 @@ data/
 - `start`、`end`：YYYY-MM-DD，`start` ≤ `end`；單日活動兩個一樣。
 - `dataDate`：查官方頁的日期；`sourceUrl`：https 網址（官方頁）。
 - 過濾：`end` < 今天的不顯示（訖日當天仍顯示），建置時與瀏覽器各算一次。「下一個省錢日」＝還沒結束的第一筆（依 `start` 排）；名稱含「領券」且進行中的，會帶進第 1 步。
+
+## 文章清單 `guides.json`（sprint 015 T06）
+
+攻略中心的文章清單（頂層是陣列）。檢查在 `scripts/validate.mjs` 的 `validateGuides`；文章內文放 `content/guides/<slug>.md`（T07）。
+
+```json
+[{ "merchantId": "shopee", "slug": "shopee", "type": "channel", "title": "…", "summary": "一句話摘要", "tags": ["蝦皮"], "keywords": ["shopee"], "checkedAt": "2026-12-04", "relatedCards": ["cathay-shopee"], "sources": ["https://…"] }]
+```
+
+- `slug`：網址代號 `/guide/<slug>/`，小寫英數加連字號，不重複，發布後不改。
+- `type`：只能是 `points`（點數攻略，哩程用標籤）、`channel`（通路攻略）、`card-change`（換卡攻略）、`news`（活動快訊）。
+- `title`、`summary` 非空；`tags`、`keywords` 字串陣列（可空）；`checkedAt`：最後核對日 YYYY-MM-DD。
+- `relatedCards`：卡 id 陣列，每個都要在 `data/banks/` 存在；`sources`：官方來源 https 網址，至少 1 個。
+- `merchantId`（可選）：商家攻略頁（`build-guides.mjs`、即時區塊）用，要是 `merchants.json` 的 id；蝦皮那筆保留。
+
+## 優惠 `offers.json`（sprint 015 T06）
+
+```json
+{ "schemaVersion": 1, "items": [{ "id": "shopee-1212-2026", "title": "…", "type": "news", "merchants": ["shopee"], "cards": [], "startDate": "2026-11-14", "endDate": "2026-12-12", "sourceUrl": "https://shopee.tw/blog/1212-sale/", "checkedAt": "2026-12-04", "keywords": ["蝦皮", "雙12"] }] }
+```
+
+- `id`：小寫英數加連字號，不重複；`type` 目前只有 `news`（活動快訊）；`title` 非空；`keywords` 字串陣列。
+- `startDate`、`endDate`、`checkedAt`：YYYY-MM-DD；`endDate` 不早於 `startDate`。
+- `merchants`、`cards`：陣列（可空），裡面的 id 要在 `merchants.json`、`data/banks/` 存在。
+- `sourceUrl`：銀行或商家官方的 https 網址，內容要對得上標題與日期。
+- 過期判斷：`endDate` 早於今天才算過期（結束日當天仍顯示）；優惠不單獨成頁。
+
+## 搜尋索引 `search-index.json`（建置產物，不手寫）
+
+`scripts/build-search-index.mjs` 在建置時寫到 `dist/search-index.json`（`build-public.mjs` 會呼叫；`--today=YYYY-MM-DD` 可覆寫建置日，預設台灣時間今天）。
+
+```json
+{ "schemaVersion": 1, "builtFor": "2026-12-04", "guides": [{ "slug", "type", "title", "summary", "tags", "keywords", "checkedAt" }], "offers": [{ "id", "title", "merchants", "cards", "startDate", "endDate", "sourceUrl", "keywords" }] }
+```
+
+- `guides`：`guides.json` 每篇的搜尋欄位；`offers`：`endDate >= builtFor` 的優惠（還沒開始的也收，畫面標「X 月 X 日開始」）。
+- 瀏覽器載入後在本機比對，不送伺服器；`schemaVersion` 不是 1 時畫面要顯示「資料更新中」。

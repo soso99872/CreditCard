@@ -1,1 +1,14 @@
-[{"merchantId":"shopee"}]
+[
+  {
+    "merchantId": "shopee",
+    "slug": "shopee",
+    "type": "channel",
+    "title": "蝦皮怎麼省最多？領券、蝦幣、刷卡、點數四步",
+    "summary": "先領平台券、免運券，再用蝦幣折抵，剩下的刷回饋高的卡，最後看點數怎麼花；附近期省錢日。",
+    "tags": ["蝦皮", "電商", "蝦幣"],
+    "keywords": ["蝦皮", "shopee", "蝦幣", "省錢日"],
+    "checkedAt": "2026-12-04",
+    "relatedCards": ["cathay-shopee"],
+    "sources": ["https://shopee.tw/blog/1212-sale/"]
+  }
+]
