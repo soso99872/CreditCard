@@ -1,12 +1,14 @@
-// 「我的卡」頁（sprint 014 T03）：C1 我有哪些卡、C2 點數怎麼用（不用輸入任何數字就看得到）。
+// 「我的卡」頁（sprint 014 T03；016 T02 改卡片牆）：我有哪些卡＝卡片牆，點卡開面板（手機抽屜、電腦彈窗）看回饋重點與這張卡的點數怎麼用。
 // 上半是純函式（把 T02 的規則卡轉成畫面用的列，可單元測試），下半是 DOM 接線（只在瀏覽器跑）。
 // 卡片讀寫一律走 src/data/user-store.mjs（cardpick:my-cards），不新增 localStorage 鍵；機票小算式只在畫面算、不存。
 import { normalize } from "../engine/index.mjs";
-import { configure, getCatalog, getPointRules } from "../data/source.mjs";
+import { configure, getCatalog, getPointRules, getCardImages } from "../data/source.mjs";
 import { userStore } from "../data/user-store.mjs";
 import { localToday } from "../ui/date.mjs";
 import { latestCheckedAt, checkedAtBadge } from "../ui/footer.mjs";
 import { shortBankName } from "../ui/bank-name.mjs";
+import { cardFace, cardHighlight, cardFaceEl } from "../ui/card-face.mjs";
+import { bankColor, bankColorOrder } from "../ui/card-color.mjs";
 import { isDraftMode } from "../ui/query-params.mjs";
 import { pointRuleCards, costPerMile, mileWorth } from "./point-rules.mjs";
 
@@ -79,7 +81,7 @@ export function parseAmount(text) {
 
 // ---------- 以下是 DOM 接線 ----------
 
-const state = { data: null, rules: null, ids: [], storageBlocked: false, search: "", today: localToday() };
+const state = { data: null, rules: null, images: null, openId: null, focusId: null, calcN: 0, ids: [], storageBlocked: false, search: "", today: localToday() };
 const $ = (id) => document.getElementById(id);
 
 function make(tag, cls, text) {
@@ -105,13 +107,11 @@ async function setIds(next) {
 const addCard = (id) => setIds(state.ids.includes(id) ? state.ids : [...state.ids, id]);
 const removeCard = (id) => setIds(state.ids.filter((x) => x !== id));
 
-// 從清單移除一張：焦點移到原位置的下一張卡的「移除」鈕（最後一張就到前一張），沒卡了回「加卡」鈕
-function removeFromList(id) {
-  const at = visibleIds().indexOf(id);
-  removeCard(id);
-  const btns = $("my-cards-list").querySelectorAll("button");
-  (btns[Math.min(at, btns.length - 1)] || $("add-card-btn-empty")).focus();
-}
+const cardOf = (id) => state.data.cards.find((c) => c.id === id);
+// 銀行色依「我的卡」清單裡銀行出現的順序分配（同一家同色）
+const colorOrder = () => bankColorOrder(visibleIds().map((id) => ({ bankId: cardOf(id).bankId })));
+const faceOf = (card, order) => cardFace(card, { bankName: bankName(card.bankId), images: state.images, color: bankColor(card.bankId, order) });
+const highlightOf = (card) => cardHighlight(card, { today: state.today, categories: state.data.categories });
 
 function renderCards() {
   const ids = visibleIds();
@@ -119,19 +119,64 @@ function renderCards() {
   $("toolbar-my-cards-count").hidden = ids.length === 0;
   $("my-cards-empty").hidden = ids.length > 0;
   $("my-cards-has").hidden = ids.length === 0;
+  const order = colorOrder();
   const list = $("my-cards-list");
   list.replaceChildren();
   for (const id of ids) {
-    const card = state.data.cards.find((c) => c.id === id);
-    const li = make("li", "chip-item");
-    li.append(make("span", null, cardLabel(card)));
-    const btn = make("button", "btn-small", "移除");
+    const card = cardOf(id);
+    const li = make("li");
+    const btn = make("button", "wall-card");
     btn.type = "button";
-    btn.setAttribute("aria-label", `移除 ${card.name}`);
-    btn.addEventListener("click", () => removeFromList(id));
+    btn.dataset.cardId = id; // 動畫（T03）與焦點都靠這個找回同一張卡
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.append(cardFaceEl(faceOf(card, order), { size: "md" }), make("span", "wall-name", card.name), make("span", "wall-hl num", highlightOf(card)));
+    btn.addEventListener("click", () => openPanel(id));
     li.append(btn);
     list.append(li);
   }
+}
+
+// ---------- 卡片面板（<dialog>：手機底部抽屜、電腦置中彈窗，樣式在 mycards.css） ----------
+function fillPanel(id) {
+  const ids = visibleIds();
+  const at = ids.indexOf(id);
+  const card = cardOf(id);
+  const face = faceOf(card, colorOrder());
+  state.openId = id;
+  $("panel-face").replaceChildren(cardFaceEl(face, { size: "lg" }));
+  $("panel-name").textContent = card.name;
+  $("panel-bank").textContent = bankName(card.bankId);
+  $("panel-highlight").textContent = highlightOf(card);
+  $("panel-source").hidden = face.kind !== "img";
+  if (face.kind === "img") $("panel-source").replaceChildren(linkEl("卡面來源", face.sourceUrl));
+  $("panel-rules").replaceChildren(...pointRuleCards(state.data.cards, [id], state.rules).map((e) => ruleCardEl(e, ++state.calcN)));
+  for (const b of [$("panel-prev"), $("panel-next")]) b.hidden = ids.length < 2; // 只有 1 張不出現切換
+  $("panel-prev").disabled = at <= 0;
+  $("panel-next").disabled = at >= ids.length - 1;
+  $("card-panel").scrollTop = 0;
+}
+
+function openPanel(id) {
+  fillPanel(id);
+  $("card-panel").showModal();
+}
+
+function stepPanel(d) {
+  const ids = visibleIds();
+  const to = ids[ids.indexOf(state.openId) + d];
+  if (!to) return;
+  fillPanel(to);
+  const b = $(d < 0 ? "panel-prev" : "panel-next");
+  if (b.disabled) $(d < 0 ? "panel-next" : "panel-prev").focus(); // 走到頭，鈕停用了，焦點換到另一顆
+}
+
+// 移除目前這張：關面板，焦點落在原位置的下一張（最後一張就前一張），沒卡了回「加卡」
+function removeFromPanel() {
+  const ids = visibleIds();
+  const at = ids.indexOf(state.openId);
+  state.focusId = ids[at + 1] ?? ids[at - 1] ?? null;
+  removeCard(state.openId);
+  $("card-panel").close();
 }
 
 function rowEl(row) {
@@ -204,7 +249,7 @@ function calcEl(calc, n) {
 function ruleCardEl(entry, n) {
   const v = ruleCardView(entry, state.today);
   const art = make("article", "pr-card");
-  art.append(make("h3", null, v.title), make("p", "pr-for", `用到的卡：${v.cards.join("、")}`));
+  art.append(make("h3", null, v.title));
   if (v.kind === "pending") {
     art.append(make("p", "pr-pending", v.text));
     return art;
@@ -218,18 +263,6 @@ function ruleCardEl(entry, n) {
   if (v.source.checkedAt) src.append(`・查核 ${v.source.checkedAt}`);
   art.append(src);
   return art;
-}
-
-function renderRules() {
-  const ids = visibleIds();
-  const entries = pointRuleCards(state.data.cards, ids, state.rules);
-  $("point-rules-section").hidden = ids.length === 0;
-  const box = $("point-rules");
-  // 機票小算式填到一半時，加／移除別張卡不要把欄位清掉：規則卡清單沒變就不重畫
-  const key = JSON.stringify(entries.map((e) => [e.unit, e.cardIds]));
-  if (box.dataset.key === key) return;
-  box.dataset.key = key;
-  box.replaceChildren(...entries.map(ruleCardEl));
 }
 
 function renderSearch() {
@@ -257,7 +290,6 @@ function renderSearch() {
 
 function render() {
   renderCards();
-  renderRules();
   renderSearch();
   $("storage-warn").hidden = !state.storageBlocked;
 }
@@ -265,7 +297,7 @@ function render() {
 async function main() {
   try {
     configure({ baseUrl: "/data/", includeUnverified: isDraftMode(window.location.search) });
-    [state.data, state.rules] = await Promise.all([getCatalog(), getPointRules()]);
+    [state.data, state.rules, state.images] = await Promise.all([getCatalog(), getPointRules(), getCardImages()]);
   } catch (err) {
     console.error("資料載入失敗", err); // 細節留給開發者看，畫面不放內部路徑
     $("loading-hint").hidden = true;
@@ -292,6 +324,25 @@ async function main() {
   $("close-add-card-btn").addEventListener("click", () => dlg.close());
   // 關對話框（按鈕、Esc 都算）：焦點回「加卡」鈕；沒卡時畫面上看得到的是空狀態那顆
   dlg.addEventListener("close", () => (visibleIds().length ? $("add-card-btn") : $("add-card-btn-empty")).focus());
+
+  const panel = $("card-panel");
+  $("panel-prev").addEventListener("click", () => stepPanel(-1));
+  $("panel-next").addEventListener("click", () => stepPanel(1));
+  $("panel-close").addEventListener("click", () => panel.close());
+  $("panel-remove").addEventListener("click", removeFromPanel);
+  panel.addEventListener("click", (e) => e.target === panel && panel.close()); // 點背景（內容區鋪滿，只有背景會點到 dialog 本身）
+  panel.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input, select, textarea")) return;
+    if (e.key === "ArrowLeft") stepPanel(-1);
+    if (e.key === "ArrowRight") stepPanel(1);
+  });
+  // 關面板（按鈕、Esc、背景、移除都算）：焦點回那張卡；移除後那張不在了，改落在相鄰卡，沒卡回「加卡」
+  panel.addEventListener("close", () => {
+    const id = state.focusId ?? state.openId;
+    state.focusId = state.openId = null;
+    const btn = id && $("my-cards-list").querySelector(`[data-card-id="${CSS.escape(id)}"]`);
+    (btn || (visibleIds().length ? $("add-card-btn") : $("add-card-btn-empty"))).focus();
+  });
   $("card-search-input").addEventListener("input", (e) => {
     state.search = e.target.value;
     renderSearch();

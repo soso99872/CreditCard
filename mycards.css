@@ -72,20 +72,178 @@
   color: var(--text-2);
 }
 
-/* 已加的卡：不要像對話框那樣限高捲動 */
-.mycards .mycards-list {
-  max-height: none;
-  overflow: visible;
-}
-
+/* 卡片牆（sprint 016 T02）：每張卡一顆按鈕＝小卡面＋卡名＋回饋重點。
+   欄數交給 auto-fill：每欄最小 150px，390 寬兩欄、768 三欄、1280 六欄 */
 .mycards #my-cards-has {
   display: grid;
   justify-items: start;
   gap: 12px;
 }
 
-.mycards #my-cards-has .mycards-list {
+.card-wall {
   justify-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.wall-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 8px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wall-card:hover,
+.wall-card:active {
+  background: var(--sunken);
+}
+
+.wall-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.wall-card .card-face--md {
+  width: 100%;
+  font-size: var(--fs-small);
+}
+
+.wall-name,
+.wall-hl {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  padding: 0 4px;
+}
+
+.wall-name {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.wall-hl {
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* 卡片面板（<dialog>）：< 768px 貼底的抽屜，≥ 768px 置中彈窗。內容區鋪滿 dialog，點到 dialog 本身＝點背景 */
+.card-panel {
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(780px, calc(100dvh - 64px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.card-panel::backdrop {
+  background: var(--scrim);
+}
+
+.panel-body {
+  display: grid;
+  gap: 12px;
+  padding: 16px 16px max(20px, env(safe-area-inset-bottom));
+}
+
+.panel-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-bar .icon-button {
+  margin-left: auto;
+}
+
+.panel-bar [hidden] {
+  display: none;
+}
+
+.panel-bar .btn-small:disabled {
+  color: var(--text-3);
+  opacity: 0.6;
+}
+
+.panel-face {
+  display: flex;
+  justify-content: center;
+}
+
+.panel-name,
+.panel-bank,
+.panel-highlight,
+.panel-source {
+  margin: 0;
+  text-align: center;
+}
+
+.panel-name {
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.panel-bank,
+.panel-highlight {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.panel-highlight {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.panel-source {
+  font-size: var(--fs-caption);
+}
+
+.panel-remove {
+  justify-self: center;
+  color: var(--error);
+}
+
+.panel-remove:focus-visible,
+.panel-bar .icon-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .card-panel {
+    width: 100%;
+    max-width: none;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+  }
 }
 
 /* 點數規則卡 */
@@ -111,7 +269,6 @@
   font-weight: 700;
 }
 
-.pr-for,
 .pr-pending,
 .pr-help,
 .pr-src {
@@ -267,20 +424,10 @@
   }
 }
 
-@media (min-width: 960px) {
-  /* 規則卡長短差很多，兩欄會留大洞：改單欄、限寬靠左（和段標題左緣對齊） */
-  .pr-grid {
-    max-width: 760px;
-  }
-
-  .mycards #my-cards-has .mycards-list {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 /* 手機點按不等雙擊縮放判定（ui-guidelines §3） */
 .mycards button,
 .my-cards-dialog button,
+.card-panel button,
 .pr-link {
   touch-action: manipulation;
 }

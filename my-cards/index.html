@@ -23,7 +23,7 @@
       </header>
 
       <h1 class="page-title">我的卡</h1>
-      <p class="lede">選好你有哪幾張卡，就看得到每種點數怎麼用最划算，不用輸入任何數字。</p>
+      <p class="lede">點卡看回饋重點與點數用法。</p>
       <p class="privacy">資料只存在你的瀏覽器，不用註冊、不上傳。</p>
 
       <p id="loading-hint" class="hint" aria-live="polite">載入中…</p>
@@ -34,23 +34,34 @@
         <section class="sec" aria-labelledby="h-cards">
           <h2 id="h-cards">我有哪些卡</h2>
           <div id="my-cards-empty" class="empty-box" hidden>
-            <p>還沒加卡。加了卡，這裡會列出每種點數的 1 點值、能怎麼用、能不能換哩程、什麼時候到期。找卡頁的「只看我的卡片」也會用這份清單。</p>
+            <p>還沒加卡。加了卡，點卡就看得到回饋重點與點數怎麼用。找卡頁的「只看我的卡片」也會用這份清單。</p>
             <button id="add-card-btn-empty" type="button" class="btn" aria-haspopup="dialog">加卡</button>
           </div>
           <div id="my-cards-has" hidden>
-            <ul id="my-cards-list" class="chip-list mycards-list"></ul>
+            <ul id="my-cards-list" class="card-wall"></ul>
             <button id="add-card-btn" type="button" class="btn-small add-more" aria-haspopup="dialog">＋ 加卡</button>
           </div>
         </section>
-
-        <section id="point-rules-section" class="sec" aria-labelledby="h-pts" hidden>
-          <h2 id="h-pts">點數怎麼用</h2>
-          <p class="cap">依你加的卡自動列出。標「未經官方確認」的是還沒在官方頁找到原文的說法。</p>
-          <div id="point-rules" class="pr-grid"></div>
-        </section>
       </div>
 
-      <p class="app-footer">回饋與點數規則以各銀行公告為準。</p>
+      <p class="app-footer">回饋與點數規則以各銀行公告為準。卡面圖取自各銀行官網。</p>
+
+      <dialog id="card-panel" class="card-panel" aria-labelledby="panel-name">
+        <div class="panel-body">
+          <div class="panel-bar">
+            <button id="panel-prev" type="button" class="btn-small">上一張</button>
+            <button id="panel-next" type="button" class="btn-small">下一張</button>
+            <button id="panel-close" type="button" class="icon-button" aria-label="關閉">×</button>
+          </div>
+          <div id="panel-face" class="panel-face"></div>
+          <h2 id="panel-name" class="panel-name"></h2>
+          <p id="panel-bank" class="panel-bank"></p>
+          <p id="panel-highlight" class="panel-highlight num"></p>
+          <p id="panel-source" class="panel-source" hidden></p>
+          <div id="panel-rules" class="pr-grid"></div>
+          <button id="panel-remove" type="button" class="btn-small panel-remove">移除這張卡</button>
+        </div>
+      </dialog>
 
       <dialog id="add-card-dialog" class="my-cards-dialog" aria-labelledby="add-card-title">
         <div class="dialog-header">

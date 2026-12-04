@@ -160,20 +160,26 @@ T12-2b（2026-10-15）：老闆改選**風格提案 D「錢包」**（`design-pr
 | 目前頁 | `a[aria-current="page"]` | 手機：白底（`--surface`）＋`--shadow-surface` 的膠囊；電腦：字色 `--text`＋底部 2px 底線。其他頁字色 `--text-2` |
 | 張數徽章 | `.badge`（`#toolbar-my-cards-count`） | 只在找卡頁（`live: true`）放在「我的卡」旁，`--text` 底小圓膠囊，沒有卡時隱藏 |
 
-### 我的卡頁（sprint 014 T03）
+### 我的卡頁（sprint 014 T03；sprint 016 T02 改成卡片牆）
 
-`/my-cards/`（`my-cards/index.html`、`src/mycards/page.mjs`），樣式 `mycards.css`（在 `styles.css`、`nav.css` 之後載入）；加卡對話框、卡片清單、按鈕沿用 `styles.css` 的 `.my-cards-dialog`、`.chip-item`、`.btn`、`.btn-small`。
+`/my-cards/`（`my-cards/index.html`、`src/mycards/page.mjs`），樣式 `mycards.css`（在 `styles.css`、`nav.css` 之後載入）；加卡對話框、按鈕沿用 `styles.css` 的 `.my-cards-dialog`、`.btn`、`.btn-small`、`.icon-button`；卡面用 `.card-face`（第 5 節「卡面圖」，`src/ui/card-face.mjs`）。「點數怎麼用」整區已拿掉，改成點卡看。
 
 | 元件 | class | 長相與用法 |
 |---|---|---|
-| 標題區 | `.page-title`、`.lede`、`.privacy` | h1「我的卡」`--fs-title`；一句說明；隱私一句放白底小膠囊 |
-| 區塊 | `.sec`（h2 `--fs-h3`） | 「我有哪些卡」「點數怎麼用」，區塊間距 28px |
-| 空狀態 | `.empty-box` | 白卡＋一段說明＋「加卡」`.btn`，沒加卡時顯示 |
-| 點數規則卡 | `.pr-grid`、`.pr-card` | 白卡（`--surface`＋`--shadow-surface`、16px 圓角、16px 內距），手機單欄、電腦兩欄；h3 卡名（`--fs-h3`） |
+| 標題區 | `.page-title`、`.lede`、`.privacy` | h1「我的卡」`--fs-title`；一句短說明「點卡看回饋重點與點數用法。」；隱私一句放白底小膠囊 |
+| 空狀態 | `.empty-box` | 白卡＋一段說明＋「加卡」`.btn`，0 張時顯示 |
+| 卡片牆 | `ul.card-wall` › `li` › `button.wall-card[data-card-id]` | `grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))`、間距 12px：390 寬 2 欄、768 寬 3 欄、1280 寬 6 欄。每張是白底按鈕（`--surface`＋`--shadow-surface`、14px 圓角、內距 8px）：小卡面（`.card-face--md` 撐滿格寬，比例 1.586:1）、卡名（`.wall-name`，`--fs-small` 粗體，最多 2 行）、回饋重點（`.wall-hl`，`--fs-caption`／`--text-2`，最多 2 行，如「海外 3.5%・一般 0.5%」）。hover／按下底色 `--sunken`；焦點環 2px `--focus`。`data-card-id` 是穩定的卡 id，焦點與動畫都靠它找回同一張卡。銀行色依「我的卡」清單裡銀行出現順序（`bankColorOrder`） |
+| 加卡 | `.btn-small.add-more` | 牆下方「＋ 加卡」，開加卡對話框 |
+| 卡片面板 | `dialog.card-panel` › `.panel-body` | `--bg` 底（內部規則卡維持白卡）。< 768px：貼底抽屜（全寬、上方 20px 圓角、最高 88dvh、內容可捲）；≥ 768px：置中彈窗（寬 min(520px, 100vw−32px)、20px 圓角、`--shadow-card`）。`.panel-body` 鋪滿 dialog，點到 dialog 本身＝點背景關閉。後面是 `--scrim` 遮罩 |
+| 面板內容 | `.panel-bar`、`.panel-face`、`.panel-name`、`.panel-bank`、`.panel-highlight`、`.panel-source`、`.panel-remove` | 由上到下：上一張／下一張（`.btn-small`，走到頭停用；只有 1 張整組不出現）與靠右的關閉 `.icon-button`；大卡面（`.card-face--lg`）；卡名（`--fs-h3`）、銀行全名（`--text-2`）、回饋重點（粗體 `--text`）全部置中；有圖才有的「卡面來源」連結（`.pr-link`，新分頁、`rel="noopener noreferrer"`）；這張卡的規則卡（沿用下列 `.pr-*`）；最下面「移除這張卡」（`.btn-small`，字色 `--error`）。Esc、關閉鈕、點背景都能關；← → 切換上一張／下一張（在輸入欄裡不攔） |
+| 焦點 | — | 開面板時焦點進面板第一個可按的鈕；關閉回牆上該張卡；移除後面板關閉、焦點落在原位置的下一張（最後一張就前一張），沒卡了回「加卡」鈕 |
+| 點數規則卡 | `.pr-grid`、`.pr-card` | 面板裡這張卡用到的每種點數一張白卡（`--surface`＋`--shadow-surface`、16px 圓角、16px 內距）；h3 點數名稱（`--fs-h3`）。不再列「用到的卡」（面板已是這張卡） |
 | 規則列 | `.pr-rows`、`.pr-row`、`.pr-label`、`.pr-value`、`.pr-note` | 每列上方 `--hairline` 分隔；label `--fs-caption`／`--text-3`，value 粗體 `--text`；≥ 768 label 與 value 並排（label 9em） |
 | 標籤與連結 | `.pr-tag`、`.pr-src`、`.pr-link` | `.pr-tag` 是 `--sunken` 小膠囊（「未經官方確認」等）；`.pr-link` 底線連結，44px 高 |
-| 還沒整理 | `.pr-pending` | 該種點數沒有資料時，一句話寫明是哪張卡的點數用法還沒整理 |
+| 還沒整理 | `.pr-pending` | 該種點數沒有資料時，一句話寫明還沒整理 |
 | 機票小算式 | `.pr-calc`、`.pr-calc-grid`、`.pr-result` | `--sunken` 底的區塊，「填機票價值自己算」：選哩程方案、填機票省下的錢與要用的哩數，結果一行粗體（`aria-live`），輸入即出結果 |
+
+欄數決定：卡面最小可讀寬度約 150px（銀行簡稱 `--fs-small` 白字、卡名兩行不擠），所以用 auto-fill 讓欄數跟著寬度長，不寫死斷點；390 寬剛好兩欄（錢包感、一眼看到 4～6 張），1056px 內容欄 6 欄、30 張約 5 列。面板選抽屜／彈窗：手機貼底抽屜拇指好按、離牆近；桌面彈窗不離開上下文。這期靜態版不含動畫（疊牌攤開、抽卡翻面、抽屜滑入由 T03 加）。
 
 ### 蝦皮省錢攻略頁（sprint 014 T04）
 
