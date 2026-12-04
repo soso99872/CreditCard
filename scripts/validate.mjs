@@ -3,6 +3,7 @@
 // 用法：node scripts/validate.mjs [資料目錄]（預設 data）
 // exit 0：資料完整；exit 1：至少一條規則有問題，並印出檔名、卡片 id、規則 id 與原因。
 
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { normalize } from "../src/engine/normalize.mjs";
@@ -603,6 +604,8 @@ export async function validate(dataDir) {
   if (guides !== null) errors.push(...validateGuides(guides, cardIds, merchantIds));
   const offers = await loadJsonIfExists(path.join(dataDir, "offers.json"));
   if (offers !== null) errors.push(...validateOffers(offers, cardIds, merchantIds));
+  const cardImages = await loadJsonIfExists(path.join(dataDir, "card-images.json"));
+  if (cardImages !== null) errors.push(...validateCardImages(cardImages, cardIds, (f) => existsSync(path.join(dataDir, "card-images", f))));
 
   return errors;
 }
@@ -657,6 +660,26 @@ export function validateOffers(offers, cardIds, merchantIds) {
       if (!Array.isArray(o?.[k])) errors.push(`${loc}：${k} 要是陣列`);
       else if (set) for (const x of o[k]) if (!set.has(x)) errors.push(`${loc}：${k} 的 id「${x}」不存在`);
     }
+  }
+  return errors;
+}
+
+/** 檢查 card-images.json（卡面圖清單，sprint 015 T15）；fileExists(檔名) 回傳 data/card-images/ 裡有沒有該檔。 */
+export function validateCardImages(doc, cardIds, fileExists) {
+  const errors = [];
+  if (doc?.schemaVersion !== 1) errors.push("[data/card-images.json] schemaVersion 要是 1");
+  if (!Array.isArray(doc?.items)) return [...errors, "[data/card-images.json] items 要是陣列"];
+  const seen = new Set();
+  for (const [i, it] of doc.items.entries()) {
+    const loc = `[data/card-images.json] 第 ${i + 1} 筆（${it?.cardId ?? "沒有 cardId"}）`;
+    if (!cardIds.has(it?.cardId)) errors.push(`${loc} cardId 在 data/banks/ 找不到`);
+    if (seen.has(it?.cardId)) errors.push(`${loc} cardId 重複`);
+    seen.add(it?.cardId);
+    if (typeof it?.file !== "string" || !/^[a-z0-9-]+.webp$/.test(it.file)) errors.push(`${loc} file 要是 <cardId>.webp 的檔名`);
+    else if (!fileExists(it.file)) errors.push(`${loc} 檔案不存在：data/card-images/${it.file}`);
+    if (!isHttps(it?.sourceUrl)) errors.push(`${loc} sourceUrl 要是 https 網址`);
+    if (!["bank", "competitor"].includes(it?.sourceType)) errors.push(`${loc} sourceType 要是 bank 或 competitor`);
+    if (!isValidDateString(it?.fetchedAt)) errors.push(`${loc} fetchedAt 要是 YYYY-MM-DD`);
   }
   return errors;
 }

@@ -285,3 +285,16 @@ data/
 
 - `guides`：`guides.json` 每篇的搜尋欄位；`offers`：`endDate >= builtFor` 的優惠（還沒開始的也收，畫面標「X 月 X 日開始」）。
 - 瀏覽器載入後在本機比對，不送伺服器；`schemaVersion` 不是 1 時畫面要顯示「資料更新中」。
+
+## 卡面圖 `card-images.json` 與 `card-images/`（sprint 015 T15）
+
+```json
+{ "schemaVersion": 1, "items": [{ "cardId": "cathay-cube", "file": "cathay-cube.webp", "sourceUrl": "https://www.cathay-cube.com.tw/…/cards", "sourceType": "bank", "fetchedAt": "2026-12-04", "imageUrl": "https://…/CUBE Card.png", "note": "（可選）取哪個配色、有無裁切" }] }
+```
+
+- 老闆 2026-12-02 核准用銀行卡面圖：先抓銀行官網，官網沒有才拿競品（Money101、卡優）。圖不自己畫、不連外站，存在 `data/card-images/<cardId>.webp`。
+- `cardId`：要在 `data/banks/` 存在，不重複；`file`：`<cardId>.webp`，檔案要在 `data/card-images/`。
+- `sourceUrl`：找到這張圖的頁面（https，必填，供人工比對）；`sourceType`：`bank`（銀行官網）或 `competitor`（競品）；`fetchedAt`：抓取日 YYYY-MM-DD。
+- `imageUrl`、`note`：可選，不驗；`imageUrl` 是原圖網址，`note` 記取了哪個配色或裁切。
+- 圖檔規格：寬 320、高 202（約 1.586:1）、WebP、每張約 20KB 內。直式卡面不轉向，置中放在透明底；轉檔用 `node scripts/make-card-image.mjs <來源檔> <cardId> [--crop 左,上,寬,高]`。
+- 檢查在 `scripts/validate.mjs` 的 `validateCardImages`。畫面還沒使用這些圖（之後由攻略文章與近期優惠用）；沒有圖的卡，畫面要用 `--sunken` 方塊加銀行簡稱代替。

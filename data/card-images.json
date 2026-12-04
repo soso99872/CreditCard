@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "cardId": "cathay-cube",
+      "file": "cathay-cube.webp",
+      "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/CUBE Card.png"
+    },
+    {
+      "cardId": "cathay-shopee",
+      "file": "cathay-shopee.webp",
+      "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/shopee.png"
+    },
+    {
+      "cardId": "chb-mygo",
+      "file": "chb-mygo.webp",
+      "sourceUrl": "https://www.bankchb.com/frontend/mashup.jsp?funcId=62aed72f16",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.bankchb.com/chb_2a_resource/leap_do/card_picture/1625017591032/彰銀My購卡面_559980.png"
+    },
+    {
+      "cardId": "dbs-eco",
+      "file": "dbs-eco.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/images/eco_cardface_kv.png"
+    },
+    {
+      "cardId": "esun-pi-wallet",
+      "file": "esun-pi-wallet.webp",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/pi-card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/co-branded-card/pi-card/pi-card.webp"
+    },
+    {
+      "cardId": "esun-unicard",
+      "file": "esun-unicard.webp",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/Unicard/460x288_vw__ll.jpg",
+      "note": "官網有白、黃、藍三色，取白色款"
+    },
+    {
+      "cardId": "fubon-jcard",
+      "file": "fubon-jcard.webp",
+      "sourceUrl": "https://www.fubon.com/banking/personal/credit_card/all_card/omiyage/omiyage.htm",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.fubon.com/banking/images/personal/credit_card/TW/J卡.gif",
+      "note": "直式"
+    },
+    {
+      "cardId": "hncb-ishopping",
+      "file": "hncb-ishopping.webp",
+      "sourceUrl": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/card_i_shopping",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.hncb.com.tw/wps/wcm/connect/8f502682-46ef-4c01-909f-f71b36264ae3/cc-card-i-shopping-color.jpg",
+      "note": "官網有多種卡面，取彩繪繽紛款"
+    },
+    {
+      "cardId": "hsbc-cashback-signature",
+      "file": "hsbc-cashback-signature.webp",
+      "sourceUrl": "https://www.hsbc.com.tw/credit-cards/products/cashback-signature/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.hsbc.com.tw/content/dam/hsbc/tw/images/credit-cards/signature.jpg",
+      "note": "原圖寬 296px，放大到 320，略軟"
+    },
+    {
+      "cardId": "hsbc-liveplus",
+      "file": "hsbc-liveplus.webp",
+      "sourceUrl": "https://www.hsbc.com.tw/credit-cards/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.hsbc.com.tw/content/dam/hsbc/en/images/16-9/14248-hsbc-live-plus-visa-signature-vertical-card-face-800x450.jpg",
+      "note": "官方卡面為直式，置中不轉向"
+    },
+    {
+      "cardId": "kgi-eslite",
+      "file": "kgi-eslite.webp",
+      "sourceUrl": "https://www.kgibank.com.tw/webpages/eslite-credit-card/index.html",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.kgibank.com.tw/webpages/eslite-credit-card/img/card/card.png",
+      "note": "官網圖有綠、紅兩張並排，取左邊綠色款；直式"
+    },
+    {
+      "cardId": "megabank-happy",
+      "file": "megabank-happy.webp",
+      "sourceUrl": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.megabank.com.tw/-/media/mega/images/bankv2/personal/credit-card/card/credit-card-detail/520x520/20_happy.png",
+      "note": "直式"
+    },
+    {
+      "cardId": "megabank-young",
+      "file": "megabank-young.webp",
+      "sourceUrl": "https://www.megabank.com.tw/personal/credit-card/card/overview/young",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.megabank.com.tw/-/media/mega/images/bankv2/personal/credit-card/card/credit-card-detail/520x520/01_eyoung.png",
+      "note": "官網圖有兩張並排，取左邊一張；直式"
+    },
+    {
+      "cardId": "sinopac-dawho",
+      "file": "sinopac-dawho.webp",
+      "sourceUrl": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://bank.sinopac.com/upload/sinopac/picture/1a031bf3e0700000aa0f.png"
+    },
+    {
+      "cardId": "taishin-jkopay",
+      "file": "taishin-jkopay.webp",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg038/card001/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2019/creditcard_intro/c-250x190-001JKO.gif",
+      "note": "原圖寬 250px，放大到 320，略軟"
+    },
+    {
+      "cardId": "taishin-richart",
+      "file": "taishin-richart.webp",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/creditcard/R111.gif",
+      "note": "直式"
+    },
+    {
+      "cardId": "ubot-linebank",
+      "file": "ubot-linebank.webp",
+      "sourceUrl": "https://card.ubot.com.tw/CardDetail/cardDetail601",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/VST89.png",
+      "note": "官網有 3 種配色，取綠色款；直式"
+    }
+  ]
+}
