@@ -11,6 +11,7 @@ import { cardFace, cardHighlight, cardFaceEl } from "../ui/card-face.mjs";
 import { bankColor, bankColorOrder } from "../ui/card-color.mjs";
 import { isDraftMode } from "../ui/query-params.mjs";
 import { pointRuleCards, costPerMile, mileWorth } from "./point-rules.mjs";
+import { playIntro, playDraw, playSwap, measure } from "./motion.mjs";
 
 export const INFERRED_TEXT = "未經官方確認";
 export const NO_SOURCE_TEXT = "各銀行規定不同，未經官方確認";
@@ -107,6 +108,17 @@ async function setIds(next) {
 const addCard = (id) => setIds(state.ids.includes(id) ? state.ids : [...state.ids, id]);
 const removeCard = (id) => setIds(state.ids.filter((x) => x !== id));
 
+// 對話框按「加入」：關對話框，新卡從畫面中央翻面飛進牆（動畫在 motion.mjs；減少動態效果時直接出現）
+function addFromDialog(id) {
+  const list = $("my-cards-list");
+  const before = measure(list);
+  addCard(id); // 同步畫好牆（存檔在背景做）
+  $("add-card-dialog").close();
+  const li = list.querySelector(`[data-card-id="${CSS.escape(id)}"]`)?.parentElement;
+  if (!li) return; // 草稿卡之類畫面看不到的 id
+  playDraw({ list, li, before, faceEl: cardFaceEl(faceOf(cardOf(id), colorOrder()), { size: "lg" }) });
+}
+
 const cardOf = (id) => state.data.cards.find((c) => c.id === id);
 // 銀行色依「我的卡」清單裡銀行出現的順序分配（同一家同色）
 const colorOrder = () => bankColorOrder(visibleIds().map((id) => ({ bankId: cardOf(id).bankId })));
@@ -166,6 +178,7 @@ function stepPanel(d) {
   const to = ids[ids.indexOf(state.openId) + d];
   if (!to) return;
   fillPanel(to);
+  playSwap(["panel-face", "panel-name", "panel-bank", "panel-highlight", "panel-source", "panel-rules"].map($), d);
   const b = $(d < 0 ? "panel-prev" : "panel-next");
   if (b.disabled) $(d < 0 ? "panel-next" : "panel-prev").focus(); // 走到頭，鈕停用了，焦點換到另一顆
 }
@@ -282,7 +295,7 @@ function renderSearch() {
     const btn = make("button", "btn-small", has ? "移除" : "加入");
     btn.type = "button";
     btn.setAttribute("aria-label", `${has ? "移除" : "加入"} ${card.name}`);
-    btn.addEventListener("click", () => (has ? removeCard(card.id) : addCard(card.id)));
+    btn.addEventListener("click", () => (has ? removeCard(card.id) : addFromDialog(card.id)));
     li.append(btn);
     list.append(li);
   }
@@ -323,7 +336,7 @@ async function main() {
   $("add-card-btn-empty").addEventListener("click", openAdd);
   $("close-add-card-btn").addEventListener("click", () => dlg.close());
   // 關對話框（按鈕、Esc 都算）：焦點回「加卡」鈕；沒卡時畫面上看得到的是空狀態那顆
-  dlg.addEventListener("close", () => (visibleIds().length ? $("add-card-btn") : $("add-card-btn-empty")).focus());
+  dlg.addEventListener("close", () => (visibleIds().length ? $("add-card-btn") : $("add-card-btn-empty")).focus({ preventScroll: true }));
 
   const panel = $("card-panel");
   $("panel-prev").addEventListener("click", () => stepPanel(-1));
@@ -348,6 +361,7 @@ async function main() {
     renderSearch();
   });
   render();
+  playIntro([...$("my-cards-list").children]); // 同分頁第一次進頁、有卡才播
 }
 
 if (typeof document !== "undefined") main();

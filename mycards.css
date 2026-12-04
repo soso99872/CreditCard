@@ -170,10 +170,17 @@
   padding: 16px 16px max(20px, env(safe-area-inset-bottom));
 }
 
+/* 操作列黏在面板上緣：內容再長，上一張／下一張／關閉都在手邊 */
 .panel-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 8px;
+  margin: -16px -16px 0;
+  padding: 12px 16px 8px;
+  background: var(--bg);
 }
 
 .panel-bar .icon-button {
@@ -430,4 +437,112 @@
 .card-panel button,
 .pr-link {
   touch-action: manipulation;
+}
+
+/* ---------- 動畫（sprint 016 T03）：只動 transform、opacity；「減少動態效果」時全部不播 ---------- */
+
+/* 面板開著時背景不能捲；留著捲軸位置，避免頁面跳動 */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* 抽卡：畫面中央的疊牌（背面 → 翻面 → 飛進牆），由 src/mycards/motion.mjs 建立；飛行、翻面用 WAAPI，亮光用下面的 keyframes */
+.draw {
+  --draw-w: min(220px, 60vw);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  margin: auto;
+  width: var(--draw-w);
+  height: calc(var(--draw-w) / 1.586);
+  perspective: 800px;
+  pointer-events: none;
+}
+
+.draw-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.draw-back,
+.draw-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.draw-back {
+  background: repeating-linear-gradient(45deg, var(--text) 0 6px, var(--text-2) 6px 7px);
+}
+
+.draw-front {
+  transform: rotateY(180deg);
+}
+
+.draw-front .card-face {
+  width: 100%;
+  height: 100%;
+}
+
+.draw-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.7) 50%, transparent 65%);
+  opacity: 0;
+  animation: draw-shine 420ms 560ms ease-out both;
+}
+
+@keyframes draw-shine {
+  from {
+    transform: translateX(-100%);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* 面板：手機抽屜從底部滑上、電腦彈窗淡入縮放（切換上一張／下一張的轉場在 motion.mjs） */
+@media (prefers-reduced-motion: no-preference) {
+  .card-panel[open] {
+    animation: panel-pop 220ms var(--ease-out) both;
+  }
+
+  .card-panel[open]::backdrop {
+    animation: panel-fade 220ms ease-out both;
+  }
+
+  @media (max-width: 767.98px) {
+    .card-panel[open] {
+      animation: panel-slide 300ms cubic-bezier(0.32, 0.72, 0, 1) both;
+    }
+  }
+}
+
+@keyframes panel-pop {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes panel-slide {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes panel-fade {
+  from {
+    opacity: 0;
+  }
 }
