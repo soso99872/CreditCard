@@ -147,6 +147,63 @@
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/VST89.png",
       "note": "官網有 3 種配色，取綠色款；直式"
+    },
+    {
+      "cardId": "esun-ubear",
+      "file": "esun-ubear.webp",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/u-bear/u-bear_460x288_2022.webp?h=288&w=460&hash=429B530C4240CB92E058001541D3B98C"
+    },
+    {
+      "cardId": "esun-kumamon",
+      "file": "esun-kumamon.webp",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/Copy-of-e-card/A023_eC_1144x720px.webp?h=720&w=1144&hash=49A9D9F5A421E13DA6DFD9A9796DB269"
+    },
+    {
+      "cardId": "esun-dualcurrency",
+      "file": "esun-dualcurrency.webp",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/dualcurrency-card/us.png?h=720&w=1144&hash=272EF5850BC0611584AA1E73F5A45348"
+    },
+    {
+      "cardId": "esun-ecard",
+      "file": "esun-ecard.webp",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/e-card/_460x288_G_e.webp?h=288&w=460&hash=E099AF5EFAC8CB000064A02B5B2C032F"
+    },
+    {
+      "cardId": "esun-icash",
+      "file": "esun-icash.webp",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/icash-card/icash-card_460x288_2022.webp?h=288&w=460&hash=E19B417122AE9525B8DD32D6C6A81B95"
+    },
+    {
+      "cardId": "esun-eztravel",
+      "file": "esun-eztravel.webp",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/co-branded-card/eztravel/ez-card_288x460_2204.png?h=288&w=460&hash=94858EC85A0AC5A71E8561118B00C5DF",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "esun-world",
+      "file": "esun-world.webp",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/world-card/world/world_460x288_2022.webp?h=288&w=460&hash=5903086B85B1C6CD0373B4CAAA6B74E1"
     }
   ]
 }

@@ -1,5 +1,5 @@
-// 卡面圖轉檔（sprint 015 T15）：原圖 → 去邊 → 放進 320×202 透明畫布（直式卡不轉向，置中）→ WebP，大小壓到 20KB 內。
-// 用法：node scripts/make-card-image.mjs <來源檔> <cardId> [--crop 左,上,寬,高]
+// 卡面圖轉檔（sprint 015 T15）：原圖 → 去邊 → 放進 320×202 透明畫布（直式卡加 --rotate 轉 90 度成橫式，sprint 017）→ WebP，大小壓到 20KB 內。
+// 用法：node scripts/make-card-image.mjs <來源檔> <cardId> [--crop 左,上,寬,高] [--rotate]
 // sharp 由 astro 帶入（本專案沒有另外列依賴）；只有做圖時要用，validate 與測試不需要。
 import sharp from "sharp";
 import { writeFile } from "node:fs/promises";
@@ -8,8 +8,10 @@ import { fileURLToPath } from "node:url";
 
 const W = 320, H = 202, MAX_BYTES = 20 * 1024;
 const [src, cardId, ...rest] = process.argv.slice(2);
-if (!src || !cardId) { console.error("用法：node scripts/make-card-image.mjs <來源檔> <cardId> [--crop l,t,w,h]"); process.exit(1); }
-const crop = rest[0] === "--crop" ? rest[1].split(",").map(Number) : null;
+if (!src || !cardId) { console.error("用法：node scripts/make-card-image.mjs <來源檔> <cardId> [--crop l,t,w,h] [--rotate]"); process.exit(1); }
+const ci = rest.indexOf("--crop");
+const crop = ci >= 0 ? rest[ci + 1].split(",").map(Number) : null;
+const rotate = rest.includes("--rotate");
 
 let img = sharp(src).ensureAlpha();
 if (crop) img = sharp(await img.extract({ left: crop[0], top: crop[1], width: crop[2], height: crop[3] }).png().toBuffer());
@@ -22,10 +24,12 @@ const isBg = (p) => (hasAlpha ? p[3] <= 200 : Math.abs(p[0] - corner[0]) + Math.
 let x0 = info.width, y0 = info.height, x1 = -1, y1 = -1;
 for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) if (!isBg(px(x, y))) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
 const box = { left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
-const face = await sharp(data, { raw: info }).extract(box).resize(W, H, { fit: "inside", withoutEnlargement: false }).png().toBuffer();
+let cut = sharp(data, { raw: info }).extract(box);
+if (rotate) cut = sharp(await cut.png().toBuffer()).rotate(90);
+const face = await cut.resize(W, H, { fit: "inside", withoutEnlargement: false }).png().toBuffer();
 const base = sharp({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: face, gravity: "center" }]);
 let out;
 for (let q = 90; q >= 30; q -= 5) { out = await base.clone().webp({ quality: q, alphaQuality: 80, effort: 6 }).toBuffer(); if (out.length <= MAX_BYTES) break; }
 const file = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "card-images", `${cardId}.webp`);
 await writeFile(file, out);
-console.log(`${cardId}: 原圖範圍 ${box.width}×${box.height} → ${W}×${H}，${out.length} bytes`);
+console.log(`${cardId}: 原圖範圍 ${box.width}×${box.height} ${rotate ? "（轉 90 度）" : ""} → ${W}×${H}，${out.length} bytes`);

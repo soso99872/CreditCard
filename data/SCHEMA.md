@@ -296,5 +296,5 @@ data/
 - `cardId`：要在 `data/banks/` 存在，不重複；`file`：`<cardId>.webp`，檔案要在 `data/card-images/`。
 - `sourceUrl`：找到這張圖的頁面（https，必填，供人工比對）；`sourceType`：`bank`（銀行官網）或 `competitor`（競品）；`fetchedAt`：抓取日 YYYY-MM-DD。
 - `imageUrl`、`note`：可選，不驗；`imageUrl` 是原圖網址，`note` 記取了哪個配色或裁切。
-- 圖檔規格：寬 320、高 202（約 1.586:1）、WebP、每張約 20KB 內。直式卡面不轉向，置中放在透明底；轉檔用 `node scripts/make-card-image.mjs <來源檔> <cardId> [--crop 左,上,寬,高]`。
+- 圖檔規格：寬 320、高 202（約 1.586:1）、WebP、每張約 20KB 內。直式卡面加 `--rotate` 轉 90 度成橫式；轉檔用 `node scripts/make-card-image.mjs <來源檔> <cardId> [--crop 左,上,寬,高] [--rotate]`。
 - 檢查在 `scripts/validate.mjs` 的 `validateCardImages`。畫面還沒使用這些圖（之後由攻略文章與近期優惠用）；沒有圖的卡，畫面要用 `--sunken` 方塊加銀行簡稱代替。
