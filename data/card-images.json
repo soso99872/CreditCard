@@ -204,6 +204,198 @@
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/world-card/world/world_460x288_2022.webp?h=288&w=460&hash=5903086B85B1C6CD0373B4CAAA6B74E1"
+    },
+    {
+      "cardId": "dbs-aov",
+      "file": "dbs-aov.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/AOV-Signature-684x630.gif"
+    },
+    {
+      "cardId": "dbs-pchomeprime",
+      "file": "dbs-pchomeprime.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/dbs_PChome_684x630.png"
+    },
+    {
+      "cardId": "dbs-yours-signature-business",
+      "file": "dbs-yours-signature-business.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/yours-signature-business-card-280-684x630.png"
+    },
+    {
+      "cardId": "dbs-everyday-signature",
+      "file": "dbs-everyday-signature.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/everyday-Signature-684x630.png"
+    },
+    {
+      "cardId": "dbs-everyday-platinum",
+      "file": "dbs-everyday-platinum.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/everyday-684x630.png"
+    },
+    {
+      "cardId": "dbs-everyday-titanium",
+      "file": "dbs-everyday-titanium.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/everyday_mc_684x630.png"
+    },
+    {
+      "cardId": "dbs-insignia",
+      "file": "dbs-insignia.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/insignia-684x630.png"
+    },
+    {
+      "cardId": "dbs-vantage",
+      "file": "dbs-vantage.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/dbs-Vantage-684x630.png"
+    },
+    {
+      "cardId": "dbs-funlife",
+      "file": "dbs-funlife.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/funlife_684x630.png?1"
+    },
+    {
+      "cardId": "dbs-cru",
+      "file": "dbs-cru.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/cru-684x630.png"
+    },
+    {
+      "cardId": "feib-hwcard",
+      "file": "feib-hwcard.webp",
+      "sourceUrl": "https://www.feib.com.tw/introduce/cardInfo?type=1",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.feib.com.tw/upload/WebSiteImages/creditcard/card/018HWC.jpg"
+    },
+    {
+      "cardId": "kgi-visa-infinite",
+      "file": "kgi-visa-infinite.webp",
+      "sourceUrl": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.kgibank.com.tw/zh-tw/-/media/images/kgib/personal/0004-credit-card-detail/01/card_list_195x195_.png?h=195&iar=0&w=195"
+    },
+    {
+      "cardId": "kgi-life-infinite",
+      "file": "kgi-life-infinite.webp",
+      "sourceUrl": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.kgibank.com.tw/zh-tw/-/media/images/kgib/personal/0004-credit-card-detail/09/credit-card-listing-09---desktop.png?h=195&iar=0&w=195"
+    },
+    {
+      "cardId": "kgi-life-signature",
+      "file": "kgi-life-signature.webp",
+      "sourceUrl": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.kgibank.com.tw/zh-tw/-/media/images/kgib/personal/0004-credit-card-detail/08/credit-card-listing-07---desktop.png?h=195&iar=0&w=195"
+    },
+    {
+      "cardId": "kgi-morerich",
+      "file": "kgi-morerich.webp",
+      "sourceUrl": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.kgibank.com.tw/zh-tw/-/media/images/kgib/personal/0004-credit-card-detail/more_richcard/more_rich195x195.png?h=195&iar=0&w=195"
+    },
+    {
+      "cardId": "megabank-mega-one",
+      "file": "megabank-mega-one.webp",
+      "sourceUrl": "https://www.megabank.com.tw/personal/credit-card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.megabank.com.tw/-/media/mega/images/bankv2/personal/credit-card/card/credit-card-detail/520x520/03_mega-one.png?h=520&iar=0&w=520"
+    },
+    {
+      "cardId": "megabank-cash-rebate-biz",
+      "file": "megabank-cash-rebate-biz.webp",
+      "sourceUrl": "https://www.megabank.com.tw/personal/credit-card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.megabank.com.tw/-/media/mega/images/bankv2/personal/credit-card/card/credit-card-detail/520x520/06_cash-rebate-biz.png?h=520&iar=0&w=520"
+    },
+    {
+      "cardId": "taishin-skm-infinite",
+      "file": "taishin-skm-infinite.webp",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2019/creditcard_intro/b-166x127-010.gif"
+    },
+    {
+      "cardId": "taishin-gogoro",
+      "file": "taishin-gogoro.webp",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2018/createCard/Gogoro_b-166x127.png"
+    },
+    {
+      "cardId": "yuanta-share-blackbear",
+      "file": "yuanta-share-blackbear.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/list.do",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6981d06a2d00000072e61d09ea212cf0.png"
+    },
+    {
+      "cardId": "yuanta-securities",
+      "file": "yuanta-securities.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/list.do",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845a2219e0000008f64247f219ae2b0.png"
+    },
+    {
+      "cardId": "yuanta-hellokitty-share",
+      "file": "yuanta-hellokitty-share.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/list.do",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845aa25f9000000296eb249e70344f8.png"
+    },
+    {
+      "cardId": "yuanta-diamond-icash-basic",
+      "file": "yuanta-diamond-icash-basic.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/list.do",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845ae4ffe000000a5f59dd2bd673c48.png"
+    },
+    {
+      "cardId": "yuanta-icash-aixian",
+      "file": "yuanta-icash-aixian.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/list.do",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_2ef21a9876000000a8cd40283564728c.jpg"
     }
   ]
 }
