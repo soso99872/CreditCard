@@ -2149,3 +2149,48 @@ input:focus-visible {
   display: inline-flex;
   margin: 0;
 }
+
+/* 搜尋結果下方「相關攻略與優惠」（sprint 015 T10）：沿用「其他選擇」標題線，列高 ≥44px */
+.related {
+  margin-top: 28px;
+}
+
+.related-title {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--text);
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+.related-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related-list li + li {
+  border-top: 1px solid var(--hairline);
+}
+
+.related-link {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--text);
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.related-link:hover {
+  text-decoration: underline;
+}
+
+.related-kind {
+  flex: none;
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}

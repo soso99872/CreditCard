@@ -7,7 +7,9 @@
 // （見 tasks.md T03、T12-2b）。
 
 import { normalize, recommend, CATEGORY_PICK_QUERY } from "../engine/index.mjs";
-import { configure, getCatalog } from "../data/source.mjs";
+import { configure, getCatalog, getSearchIndex } from "../data/source.mjs";
+import { searchHub } from "../guide/hub.mjs";
+import { GUIDE_TYPE } from "../guide/render.mjs";
 import { localToday } from "./date.mjs";
 import { resolveDataBaseUrl, isDraftMode, parseInitialQuery, parseInitialAmount, parseInitialScope } from "./query-params.mjs";
 import {
@@ -47,6 +49,7 @@ const els = {};
 
 const state = {
   data: null, // loadAllData() 的結果
+  hubIndex: null, // 攻略與優惠索引（相關攻略區用；載不到就維持 null）
   loadError: null,
   query: "",
   selectedCategoryId: null,
@@ -536,6 +539,48 @@ function renderMatchAndResults() {
   els.showAllBtn.hidden = !hasMore;
 }
 
+// 搜尋結果下方的「相關攻略與優惠」：最多 3 筆（攻略優先），沒有就整區不顯示；索引載不到也不報錯（sprint 015 T10）
+function renderRelated() {
+  const hits = state.hubIndex && searchHub(state.hubIndex, state.query, localToday());
+  const items = hits ? [...hits.guides, ...hits.offers].slice(0, 3) : [];
+  if (!els.related) {
+    if (!items.length) return;
+    els.related = document.createElement("section");
+    els.related.className = "related";
+    els.related.setAttribute("aria-labelledby", "related-title");
+    els.resultsEmptyHint.after(els.related);
+  }
+  els.related.hidden = items.length === 0;
+  const head = document.createElement("h3");
+  head.id = "related-title";
+  head.className = "related-title";
+  head.textContent = "相關攻略與優惠";
+  const list = document.createElement("ul");
+  list.className = "related-list";
+  for (const it of items) {
+    const a = document.createElement("a");
+    a.className = "related-link";
+    const kind = document.createElement("span");
+    kind.className = "related-kind";
+    const title = document.createElement("span");
+    title.textContent = it.title;
+    if (it.slug) {
+      a.href = `/guide/${it.slug}/`;
+      kind.textContent = GUIDE_TYPE[it.type];
+    } else {
+      a.href = it.sourceUrl;
+      a.target = "_blank";
+      a.rel = "noopener";
+      kind.textContent = "優惠";
+    }
+    a.append(kind, title);
+    const li = document.createElement("li");
+    li.append(a);
+    list.append(li);
+  }
+  els.related.replaceChildren(head, list);
+}
+
 function renderCardSearchResults() {
   els.cardSearchResults.replaceChildren();
   const term = state.cardSearch.trim();
@@ -685,6 +730,7 @@ function render() {
   // 有結果時手機上搜尋列固定在頂端（styles.css 的 .has-result .query）
   els.app.classList.toggle("has-result", !els.top.hidden);
   renderCheckedAt();
+  renderRelated();
 }
 
 function recompute() {
@@ -991,6 +1037,7 @@ async function loadData() {
       userStore.prefs.get("onlyDirect").then((v) => v ?? DEFAULT_ONLY_DIRECT),
     ]);
     render();
+    getSearchIndex().then((idx) => { state.hubIndex = idx; renderRelated(); }, () => {}); // 攻略索引晚到、失敗都不影響推薦
   }
   // ?q=<商家名>：帶進查詢框並走一般打字查詢的路徑
   const q = state.data && parseInitialQuery(window.location.search);
