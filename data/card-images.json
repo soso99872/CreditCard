@@ -601,6 +601,70 @@
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/MT45.png"
+    },
+    {
+      "cardId": "tbb-eldercaring",
+      "file": "tbb-eldercaring.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/eldercaring-creditcard.jpg?sc_lang=zh-tw&hash=1FEBC950126701830A8812A16D5D65B8"
+    },
+    {
+      "cardId": "tbb-titanium",
+      "file": "tbb-titanium.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/titanium-creditcard.png?sc_lang=zh-tw&hash=94B1952051800AE5AC5B25E01075FBF1"
+    },
+    {
+      "cardId": "tbb-greenlife-easy",
+      "file": "tbb-greenlife-easy.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/greenlife-easy-creditcard.png?sc_lang=zh-tw&hash=8064FC602AEEE6C4CDBFEDE099A95897"
+    },
+    {
+      "cardId": "tbb-greenlife-ipass",
+      "file": "tbb-greenlife-ipass.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/greenlife-ipass-creditcard.png?sc_lang=zh-tw&hash=A5CF7EE84A8294AD18BEDFF4DF222F57"
+    },
+    {
+      "cardId": "tbb-artfun-easy",
+      "file": "tbb-artfun-easy.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/artfun-easy-creditcard.png?sc_lang=zh-tw&hash=A89FC1680CFA00D6C4610799C2BD684C"
+    },
+    {
+      "cardId": "tbb-chaotiangong",
+      "file": "tbb-chaotiangong.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/chaotiangong-creditcard-ipass-standard.png?sc_lang=zh-tw&hash=A4EF2E5E27FEE401A17367DD0E0A0EAA"
+    },
+    {
+      "cardId": "tbb-yilan",
+      "file": "tbb-yilan.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/yilan-creditcard.png?sc_lang=zh-tw&hash=BC1FB18377AB696DF818E3A6C50A7CBB"
+    },
+    {
+      "cardId": "yuanta-diamond-wealth",
+      "file": "yuanta-diamond-wealth.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/list.do",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_68459771b9000000bda59120d7c0ea29.png"
     }
   ]
 }
