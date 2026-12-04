@@ -429,6 +429,104 @@
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.hncb.com.tw/wps/wcm/connect/a3901b24-5f9b-440c-bccb-7e9f6761368e/cc-card-cash-back-infinite.jpg?MOD=AJPERES&CACHEID=ROOTWORKSPACE-a3901b24-5f9b-440c-bccb-7e9f6761368e-oVGzKp8",
       "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "firstbank-ileo",
+      "file": "firstbank-ileo.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/medium_251020_i_LEO_2_0_e71bcc9772.webp",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "rakuten-tiger",
+      "file": "rakuten-tiger.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/medium_image_8_b07ada2603.webp"
+    },
+    {
+      "cardId": "sinopac-green",
+      "file": "sinopac-green.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/small_278178_600_X300_647114aa0a.webp",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "sinopac-mitsui",
+      "file": "sinopac-mitsui.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/xsmall_MITSUI_OUTLET_PARK_bb1904ad8f.webp"
+    },
+    {
+      "cardId": "sinopac-taxicard",
+      "file": "sinopac-taxicard.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/small_17ce889324200000b04b_80f1a04cd5.webp"
+    },
+    {
+      "cardId": "taishin-pxmart",
+      "file": "taishin-pxmart.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/medium_20250625_JS_WAVE_FS_1_M_a22fcbd2a3.webp"
+    },
+    {
+      "cardId": "taishin-dutyfree",
+      "file": "taishin-dutyfree.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/xsmall__070e6aeec9.webp"
+    },
+    {
+      "cardId": "taishin-skm",
+      "file": "taishin-skm.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/small__7b1e8b5e45.webp"
+    },
+    {
+      "cardId": "taishin-friday",
+      "file": "taishin-friday.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/xsmall_fri_Day_065709dff0.webp"
+    },
+    {
+      "cardId": "taishin-tsf",
+      "file": "taishin-tsf.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/xsmall_TAIS_0015_1_c0d66205a7.webp"
+    },
+    {
+      "cardId": "taishin-sun",
+      "file": "taishin-sun.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/xsmall_taishin_Apollo_1_afa891c1a0.webp"
+    },
+    {
+      "cardId": "tbb-visa-infinite",
+      "file": "tbb-visa-infinite.webp",
+      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/small_meeting_bg_1_12b0cbba2f.webp"
     }
   ]
 }
