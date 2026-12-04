@@ -761,9 +761,10 @@
       "cardId": "rakuten-panda-j",
       "file": "rakuten-panda-j.webp",
       "sourceUrl": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml",
-      "sourceType": "competitor",
+      "sourceType": "bank",
       "fetchedAt": "2026-12-04",
-      "imageUrl": "https://image.card.tw.r10s.com/images/common/landing/ad04/card.gif"
+      "imageUrl": "https://image.card.tw.r10s.com/images/common/landing/ad04/card.gif",
+      "note": "圖在樂天官方圖床 r10s.com"
     },
     {
       "cardId": "taishin-rose",
