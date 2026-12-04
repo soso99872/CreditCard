@@ -58,7 +58,7 @@ export function ruleCardView(entry, today) {
     cards,
     rows,
     calc: programs.length ? { programs: programs.map((p) => ({ label: `${p.airline}（每哩成本 ${fmtMoney(p.cost)} 元）`, cost: p.cost })) } : null,
-    source: { url: r.sourceUrl || null, checkedAt: r.checkedAt || "", noSourceText: r.sourceUrl ? "" : NO_SOURCE_TEXT },
+    source: { url: r.sourceUrl || null, label: r.sourceLabel ? `官方來源（${r.sourceLabel}）` : "官方來源", checkedAt: r.checkedAt || "", noSourceText: r.sourceUrl ? "" : NO_SOURCE_TEXT },
   };
 }
 
@@ -214,7 +214,7 @@ function ruleCardEl(entry, n) {
   art.append(ul);
   if (v.calc) art.append(calcEl(v.calc, n));
   const src = make("p", "pr-src");
-  src.append(v.source.url ? linkEl("官方來源", v.source.url) : v.source.noSourceText);
+  src.append(v.source.url ? linkEl(v.source.label, v.source.url) : v.source.noSourceText);
   if (v.source.checkedAt) src.append(`・查核 ${v.source.checkedAt}`);
   art.append(src);
   return art;

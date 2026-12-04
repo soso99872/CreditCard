@@ -110,7 +110,7 @@ describe("src/ui/query-params.mjs — isDraftMode（?draft=1 開啟草稿資料�
   });
 });
 
-import { parseInitialQuery, parseInitialAmount } from "../src/ui/query-params.mjs";
+import { parseInitialQuery, parseInitialAmount, parseInitialScope } from "../src/ui/query-params.mjs";
 
 describe("src/ui/query-params.mjs — parseInitialQuery（?q=）", () => {
   test("帶入商家名並 trim", () => {
@@ -136,5 +136,15 @@ describe("src/ui/query-params.mjs — parseInitialAmount（?amount=）", () => {
     for (const s of ["", undefined, "?amount=", "?amount=0", "?amount=-5", "?amount=1.5", "?amount=abc", "?amount=99999999"]) {
       assert.equal(parseInitialAmount(s), null, s);
     }
+  });
+});
+
+describe("src/ui/query-params.mjs — parseInitialScope（?scope=，T13 F1）", () => {
+  test("只收 all／my", () => {
+    assert.equal(parseInitialScope("?q=x&scope=all"), "all");
+    assert.equal(parseInitialScope("?scope=my"), "my");
+  });
+  test("沒有或其他值回 null", () => {
+    for (const s of ["", "?q=x", "?scope=", "?scope=ALL", "?scope=mine"]) assert.equal(parseInitialScope(s), null);
   });
 });

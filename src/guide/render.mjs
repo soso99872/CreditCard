@@ -51,7 +51,7 @@ function step2(coin) {
 
 function step3(m, name, today) {
   const top = m.direct[0] || m.all[0];
-  const more = btn(`/?q=${encodeURIComponent(name)}&amount=${m.amount}`, "看全部卡");
+  const more = btn(`/?q=${encodeURIComponent(name)}&amount=${m.amount}&scope=all`, "看全部卡");
   if (!top) {
     return step("剩下的刷這張卡", `<div class="pick"><p class="pick-text">目前沒有整理到${esc(name)}的刷卡回饋，到找卡頁用你的金額試算。</p>${more}</div>`);
   }

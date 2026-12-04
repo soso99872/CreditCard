@@ -230,6 +230,7 @@ data/
 
 - `unit`：必須等於某張卡的 `rewardUnit`（卡層或規則層）；不重複。
 - `sourceUrl`：https 網址；`null` 只給還沒有官網原句的規則（現金回饋），這種規則底下不能有 `official`。項目可有自己的 `sourceUrl` 蓋過規則層的。
+- `sourceLabel`：選填。官方來源只是某張卡的範例時寫明（例：`"玉山 U Bear 範例"`），我的卡頁連結顯示「官方來源（玉山 U Bear 範例）」；沒寫就顯示「官方來源」。
 - `evidence`：`official`（官方頁讀到）或 `inferred`（推測，畫面要寫「未經官方確認」）。每個 `pointValue`、`uses[]`、`miles.items[]`、`miles.programs[]`、`expiry.items[]` 都要有。
 - `miles.programs[]`：`points` 點換 `miles` 哩，`from`／`to` 是方案期間；`costPerMile` ＝ `pointValue.twd × points ÷ miles`（驗證會對），不知道或不顯示填 `null`。
 - `expiry.rule`（給第二期到期提醒用，可程式判斷）：`kind` 為 `per-batch`（每筆各自算，帶 `years`／`months`／`days`，`monthBased: true` 表示以月計、算到該月月底）、`all-at-once`（`days` 天、`from: "last-earn"` 從最後一次獲得起算，全部一起到期）或 `none`（不會到期）。

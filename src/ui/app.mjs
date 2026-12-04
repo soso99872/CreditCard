@@ -9,7 +9,7 @@
 import { normalize, recommend, CATEGORY_PICK_QUERY } from "../engine/index.mjs";
 import { configure, getCatalog } from "../data/source.mjs";
 import { localToday } from "./date.mjs";
-import { resolveDataBaseUrl, isDraftMode, parseInitialQuery, parseInitialAmount } from "./query-params.mjs";
+import { resolveDataBaseUrl, isDraftMode, parseInitialQuery, parseInitialAmount, parseInitialScope } from "./query-params.mjs";
 import {
   SCOPE,
   defaultScope,
@@ -996,6 +996,12 @@ async function loadData() {
   const q = state.data && parseInitialQuery(window.location.search);
   // ?amount=：攻略頁的試算金額一起帶過來，回首頁數字才對得上
   const amount = q && parseInitialAmount(window.location.search);
+  // ?scope=：攻略頁「看全部卡」要看全部卡，不是預設的我的卡
+  const scope = q && parseInitialScope(window.location.search);
+  if (scope) {
+    state.scope = scope;
+    for (const radio of els.scopeRadios) radio.checked = radio.value === scope;
+  }
   if (amount) {
     els.amountInput.value = fmtAmount.format(amount);
     state.amount = amount;

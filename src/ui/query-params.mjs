@@ -56,6 +56,12 @@ export function parseInitialQuery(search) {
   return q || null;
 }
 
+/** 首頁 `?scope=`（攻略頁「看全部卡」帶 all）：只收 "all"／"my"，其餘回 null。 */
+export function parseInitialScope(search) {
+  const s = new URLSearchParams(search || "").get("scope");
+  return s === "all" || s === "my" ? s : null;
+}
+
 /** 首頁 `?amount=<金額>`（攻略頁頁尾按鈕帶上頁面試算金額）：正整數且不超過 1,000 萬才收，其餘回 null。 */
 export function parseInitialAmount(search) {
   const n = Number(new URLSearchParams(search || "").get("amount"));

@@ -55,6 +55,9 @@ describe("規則卡畫面資料（AC-06a、16a、17）", () => {
     const v = views(allCashbackCard())[0];
     assert.match(v.source.url, /^https:\/\/www\.esunbank\.com\//);
     assert.equal(v.source.noSourceText, "");
+    assert.equal(v.source.label, "官方來源（玉山 U Bear 範例）", "T13 F2：範例來源寫明是哪張卡");
+    const [other] = views(["cathay-cube"]);
+    assert.equal(other.source.label, "官方來源", "沒有 sourceLabel 的照舊");
     const noUrl = { ...rules, rules: rules.rules.map((r) => (r.unit === "現金回饋" ? { ...r, sourceUrl: null } : r)) };
     const [w] = pointRuleCards(data.cards, allCashbackCard(), noUrl).map((e) => ruleCardView(e, "2026-12-01"));
     assert.equal(w.source.url, null);

@@ -127,6 +127,7 @@
       "name": "現金回饋",
       "checkedAt": "2026-12-02",
       "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
+      "sourceLabel": "玉山 U Bear 範例",
       "pointValue": { "twd": 1, "text": "1 元 = 1 元", "evidence": "official", "note": "玉山 U Bear 官網：回饋「計算至新臺幣元」，例：回饋 33 元直接折抵帳單" },
       "uses": [
         { "text": "以玉山 U Bear 為例：當期帳單直接折抵，不能領現金", "evidence": "official" },

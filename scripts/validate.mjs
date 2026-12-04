@@ -212,6 +212,7 @@ export function validatePointRules(pointRules, bankFiles) {
     if (r?.unit && !cardUnits.has(r.unit)) errors.push(loc + "：unit「" + r.unit + "」沒有任何卡片的 rewardUnit 對得上");
     if (!isValidDateString(r?.checkedAt)) errors.push(loc + "：缺少或格式錯誤的 checkedAt");
     if (r?.sourceUrl !== null && !(r?.sourceUrl || "").startsWith("https://")) errors.push(loc + "：sourceUrl 必須是 https 網址或 null");
+    if (r?.sourceLabel !== undefined && !(typeof r.sourceLabel === "string" && r.sourceLabel.trim())) errors.push(loc + "：sourceLabel 要是非空字串");
     const pv = r?.pointValue;
     if (!(pv?.twd > 0) || !EVIDENCE.includes(pv?.evidence)) errors.push(loc + "：pointValue 要有 twd（正數）與 evidence");
     const items = [...(r?.uses || []), ...(r?.miles?.items || []), ...(r?.expiry?.items || []), ...(r?.miles?.programs || [])];

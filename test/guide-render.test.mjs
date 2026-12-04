@@ -40,7 +40,7 @@ test("AC-02：第 3 步只有一張卡＝direct 第 1 名，按鈕帶 ?q=蝦皮&
   const html = page();
   assert.ok(html.includes("<b>甲卡</b>") && !html.includes("乙卡"));
   assert.ok(html.includes("NT$3,000") && html.includes("回饋約 <strong class=\"pick-gain-n num\">NT$146</strong> 等值現金積點"));
-  assert.ok(html.includes('href="/?q=%E8%9D%A6%E7%9A%AE&amp;amount=3000"'));
+  assert.ok(html.includes('href="/?q=%E8%9D%A6%E7%9A%AE&amp;amount=3000&amp;scope=all"'));
   assert.ok(html.includes("需設定自動扣繳") && !html.includes("不含外送"), "只列必須條件");
 });
 
