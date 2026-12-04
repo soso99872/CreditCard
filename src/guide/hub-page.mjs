@@ -119,7 +119,7 @@ function setupSearch(loadIndex) {
     }
     const words = suggestWords(index, today, currentType);
     if (words.length) {
-      p.append(currentType !== "all" && allHasHits ? " 或試試：" : "。試試：");
+      p.append(currentType === "all" ? "。試試：" : allHasHits ? " 或試試：" : "試試：");
       words.forEach((word, i) => {
         p.append(i ? "、" : "", button(word, () => {
           input.value = word;
