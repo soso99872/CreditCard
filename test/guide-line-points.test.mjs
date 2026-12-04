@@ -29,7 +29,7 @@ test("LINE Points 文章：點數換算、期限、回饋率與資料一致", ()
   assert.equal(rate(fubon, "fubon-jcard-general"), 1);
   // 富邦這條是第三方來源，數字旁要標未經官方確認（主管 12/04 T12 退件）
   assert.equal(fubon.rules.find((r) => r.id === "fubon-jcard-general").sourceType, "third-party");
-  assert.match(md, /富邦 J 卡 | 1%（未經官方確認） |/);
+  assert.match(md, /富邦 J 卡 \| 1%（未經官方確認） \|/);
 });
 
 test("LINE Points 文章：不出現內部用語", () => {
