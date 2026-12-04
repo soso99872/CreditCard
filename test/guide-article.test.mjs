@@ -54,7 +54,7 @@ describe("AC-04：即時區塊第一名＝找卡頁同條件第一名", () => {
       const find = buildResultList(recommend({ ...data, query: "蝦皮", cardIds: null, today: TODAY, amount: 3000 }).recommendations, onlyDirect)[0];
       const m = buildGuideModel(data, { merchantId: "shopee", today: TODAY });
       assert.equal((onlyDirect ? m.direct : m.all)[0].cardName, find.cardName);
-      if (onlyDirect) assert.ok(renderGuideMain(m, buildSavingsModel(days, TODAY), { name: shortName(data.merchants.find((x) => x.id === "shopee")), coin: "蝦幣" }).includes(`<b>${find.cardName}</b>`));
+      assert.ok(renderGuideMain(m, buildSavingsModel(days, TODAY), { name: shortName(data.merchants.find((x) => x.id === "shopee")), coin: "蝦幣", onlyDirect }).includes(`<b>${find.cardName}</b>`));
     });
   }
   test("Astro 產出的頁（dist）第 3 步的卡＝找卡頁同條件第一名", (t) => {

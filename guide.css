@@ -160,10 +160,12 @@
   flex: 1 1 200px;
 }
 
-/* 來源連結：可點高度 44px，靠右放，不會跟句子黏在一起 */
+/* 來源連結：可點範圍 44×44px（「來源」兩字只有 36px 寬，AC-11），靠右放，不會跟句子黏在一起 */
 .src {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   padding: 0 4px;
   color: var(--brand);

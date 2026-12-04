@@ -54,8 +54,9 @@ function step2(coin, merchantId) {
 <ul class="step-list">${li("單筆最多折訂單金額 25%")}${li(`每 24 小時最多 2,000 ${esc(coin)}，七日無上限`)}${li("3 個月到期、以月計，先扣最早拿到的")}<li><span>1 ${esc(coin)}折 1 元</span><em class="tag-unverified">未經官方確認</em></li></ul>`);
 }
 
-function step3(m, name, today) {
-  const top = m.direct[0] || m.all[0];
+// onlyDirect：使用者在找卡頁的「只看無腦刷」設定（沒存過＝開）；關掉時第一名跟找卡頁一樣從全部卡取（AC-04）
+function step3(m, name, today, onlyDirect) {
+  const top = onlyDirect === false ? m.all[0] : m.direct[0] || m.all[0];
   const more = btn(`/?q=${encodeURIComponent(name)}&amount=${m.amount}&scope=all`, "看全部卡");
   if (!top) {
     return step("剩下的刷這張卡", `<div class="pick"><p class="pick-text">目前沒有整理到${esc(name)}的刷卡回饋，到找卡頁用你的金額試算。</p>${more}</div>`);
@@ -83,10 +84,10 @@ function daysBlock(s, today) {
   return `<section class="guide-days" aria-labelledby="days-h"><h2 class="days-title" id="days-h">近期省錢日</h2>${body}${note}</section>`;
 }
 
-/** <main> 裡面的全部。meta：renderArticleMeta 的結果（文章種類與核對日，放在 h1 下面；沒有就不放）。m：buildGuideModel 的結果；s：buildSavingsModel 的結果；name：短名稱（shortName）；coin：平台幣名（coinName，沒有就 null、少「用幣折抵」那一步）。 */
+/** <main> 裡面的全部。meta：renderArticleMeta 的結果（文章種類與核對日，放在 h1 下面；沒有就不放）。m：buildGuideModel 的結果；s：buildSavingsModel 的結果；name：短名稱（shortName）；coin：平台幣名（coinName，沒有就 null、少「用幣折抵」那一步）；onlyDirect：只看無腦刷設定（建置時不傳＝開）。 */
 export function renderGuideMain(m, s, opts) {
-  const { name, coin = null, meta = "" } = opts ?? {};
-  const steps = [step1(s.coupon, m.today), ...(coin ? [step2(coin, m.merchantId)] : []), step3(m, name, m.today), step4()];
+  const { name, coin = null, meta = "", onlyDirect = null } = opts ?? {};
+  const steps = [step1(s.coupon, m.today), ...(coin ? [step2(coin, m.merchantId)] : []), step3(m, name, m.today, onlyDirect), step4()];
   return `<div class="guide-top">
 <div class="guide-intro">
 <h1 class="guide-title">在${esc(name)}怎麼省最多</h1>
