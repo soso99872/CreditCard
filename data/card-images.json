@@ -551,6 +551,56 @@
       "sourceType": "competitor",
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/small_medium__361d361789.webp"
+    },
+    {
+      "cardId": "ubot-infinite",
+      "file": "ubot-infinite.webp",
+      "sourceUrl": "https://card.ubot.com.tw/Card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/VI00.png"
+    },
+    {
+      "cardId": "ubot-wealth-platinum",
+      "file": "ubot-wealth-platinum.webp",
+      "sourceUrl": "https://card.ubot.com.tw/Card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/VP00.png"
+    },
+    {
+      "cardId": "ubot-happiness-guard",
+      "file": "ubot-happiness-guard.webp",
+      "sourceUrl": "https://card.ubot.com.tw/Card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/VS39.png",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "ubot-agribank-cobrand",
+      "file": "ubot-agribank-cobrand.webp",
+      "sourceUrl": "https://card.ubot.com.tw/Card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/JS94.png",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "ubot-amway",
+      "file": "ubot-amway.webp",
+      "sourceUrl": "https://card.ubot.com.tw/Card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/VS46.png"
+    },
+    {
+      "cardId": "ubot-taoyuan-citizen",
+      "file": "ubot-taoyuan-citizen.webp",
+      "sourceUrl": "https://card.ubot.com.tw/Card",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-04",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/MT45.png"
     }
   ]
 }
