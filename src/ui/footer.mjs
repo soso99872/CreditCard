@@ -6,13 +6,16 @@
  * 找出最新的 checkedAt（規則的 checkedAt 與點數換算的 checkedAt 都算）。
  * checkedAt 皆為 YYYY-MM-DD，可直接用字串比較大小。
  * 完全沒有任何 checkedAt 時回傳 null。
+ * 有給 today 時，還沒生效的規則（validFrom > today，例如 2027 新規則）不算，免得把舊資料標成剛核對（sprint 015 整期檢核）。
  * @param {Array} cards
+ * @param {string} [today] 本地今天 YYYY-MM-DD
  * @returns {string | null}
  */
-export function latestCheckedAt(cards) {
+export function latestCheckedAt(cards, today) {
   let latest = null;
   for (const card of cards || []) {
-    const candidates = [card.pointValue?.checkedAt, ...((card.rules || []).map((rule) => rule.checkedAt))];
+    const rules = (card.rules || []).filter((rule) => !(today && rule.validFrom && rule.validFrom > today));
+    const candidates = [card.pointValue?.checkedAt, ...rules.map((rule) => rule.checkedAt)];
     for (const checkedAt of candidates) {
       if (checkedAt && (!latest || checkedAt > latest)) {
         latest = checkedAt;

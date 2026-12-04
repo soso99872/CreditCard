@@ -19,6 +19,16 @@ describe("src/ui/footer.mjs — latestCheckedAt（AC-15：頁尾顯示資料最�
     assert.equal(latestCheckedAt(cards), "2026-05-01");
   });
 
+  test("有給 today 時，還沒生效的規則（validFrom > today）不算進核對日", () => {
+    const cards = [
+      { rules: [{ checkedAt: "2026-10-31" }, { checkedAt: "2026-12-04", validFrom: "2027-01-01" }] },
+      { rules: [{ checkedAt: "2026-10-25", validFrom: "2026-12-04" }] },
+    ];
+    assert.equal(latestCheckedAt(cards, "2026-12-04"), "2026-10-31");
+    assert.equal(latestCheckedAt(cards, "2027-01-01"), "2026-12-04");
+    assert.equal(latestCheckedAt(cards), "2026-12-04");
+  });
+
   test("沒有卡片或沒有任何 checkedAt 時回傳 null，不丟錯", () => {
     assert.equal(latestCheckedAt([]), null);
     assert.equal(latestCheckedAt(undefined), null);

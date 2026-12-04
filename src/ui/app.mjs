@@ -677,7 +677,7 @@ function emptyMyCardsText() {
 }
 
 function renderCheckedAt() {
-  const badge = checkedAtBadge(latestCheckedAt(state.data.cards), localToday());
+  const badge = checkedAtBadge(latestCheckedAt(state.data.cards, localToday()), localToday());
   els.checkedAt.hidden = !badge;
   els.checkedAt.textContent = badge ? badge.text : "";
   els.checkedAt.dataset.level = badge ? badge.level : "";

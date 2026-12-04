@@ -9,7 +9,7 @@ export async function updateNav(data, today) {
   badge.textContent = String(count);
   badge.hidden = count === 0;
   const checked = document.getElementById("checked-at");
-  const b = checkedAtBadge(latestCheckedAt(data.cards), today);
+  const b = checkedAtBadge(latestCheckedAt(data.cards, today), today);
   checked.hidden = !b;
   checked.textContent = b ? `卡片資料 ${b.text}` : "";
   checked.dataset.level = b ? b.level : "";

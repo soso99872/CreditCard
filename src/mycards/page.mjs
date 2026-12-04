@@ -277,7 +277,7 @@ async function main() {
   state.ids = await userStore.myCards.list();
   $("loading-hint").hidden = true;
   $("page-body").hidden = false;
-  const badge = checkedAtBadge(latestCheckedAt(state.data.cards), state.today);
+  const badge = checkedAtBadge(latestCheckedAt(state.data.cards, state.today), state.today);
   $("checked-at").hidden = !badge;
   $("checked-at").textContent = badge ? badge.text : "";
   $("checked-at").dataset.level = badge ? badge.level : "";
