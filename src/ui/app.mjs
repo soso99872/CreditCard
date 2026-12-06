@@ -32,7 +32,7 @@ import { bankColor, bankColorOrder } from "./card-color.mjs";
 import { cardFace, cardFaceEl } from "./card-face.mjs";
 import { shortBankName } from "./bank-name.mjs";
 import { createNearbyPanel } from "./nearby-panel.mjs";
-import { buildResultList, betterGatedCount, needText, planItem } from "./result-list.mjs";
+import { buildResultList, needText, planItem } from "./result-list.mjs";
 import { plainConditions } from "./condition-plain.mjs";
 
 const fmtAmount = new Intl.NumberFormat("zh-TW");
@@ -70,6 +70,7 @@ const state = {
   cardSearch: "",
   match: null,
   recommendations: [],
+  allRecommendations: [], // 全部卡的推薦（不分我的卡），算黃色提示條排除幾張用
   top: null, // 畫面上的第 1 名（CTA、條件彈窗用）
   images: { items: [] }, // 卡面圖清單（getCardImages）；讀不到就全是銀行色卡
   draftMode: false, // ?draft=1 時為 true：loadAllData／recommend 都帶 includeUnverified（tasks.md T17）
@@ -132,6 +133,8 @@ function cacheEls() {
   els.topNotice = $("top-notice");
   els.gatedHint = $("gated-hint");
   els.gatedHintBtn = $("gated-hint-btn");
+  els.gatedHintText = $("gated-hint-text");
+  els.filterChips = $("filter-chips");
   els.resultsMore = $("results-more");
   els.answerNotice = $("answer-notice");
   els.rest = $("rest");
@@ -152,9 +155,6 @@ function cacheEls() {
   els.amountSheet = $("amount-sheet");
   els.amountInput = $("amount-input");
   els.amountKeys = $("amount-keys");
-  els.scopeMy = $("scope-my");
-  els.scopeLabel = $("scope-label");
-  els.onlyDirect = $("only-direct");
   els.amountDone = $("amount-done");
 
   els.storesSheet = $("stores-sheet");
@@ -418,10 +418,7 @@ function renderMatchAndResults() {
   // 配色依據是「這次推薦結果」裡銀行第一次出現的順序，用完整清單，按「顯示全部」時已在畫面上的卡顏色不變
   const bankOrder = bankColorOrder(state.recommendations);
 
-  // 開關開、而且有要做事的卡比第 1 名高：提示一句，點了直接關掉開關
-  const better = state.onlyDirect ? betterGatedCount(state.recommendations, top) : 0;
-  els.gatedHint.hidden = better === 0;
-  els.gatedHintBtn.textContent = `還有 ${better} 張要先做點事、回饋更高的卡，點這裡一起看`;
+  renderFilters(list, top);
 
   els.results.hidden = false;
   els.top.hidden = false;
@@ -520,23 +517,54 @@ function renderAmountChips() {
   els.amountChips.replaceChildren(...chips, other);
 }
 
+/**
+ * 結果頁篩選（sprint 018 方向 2B）：兩顆膠囊「只看無腦刷」「只看我的卡」，開著的打勾變綠；
+ * 有卡被篩掉時下面一條黃色提示，寫出排除幾張、為什麼，按「一起看」兩個篩選一起關掉。
+ * @param {Array} list 目前畫面上的清單（已套篩選）
+ */
+function renderFilters(list, top) {
+  const n = currentVisibleMyCardIds().length;
+  const mine = n > 0 && state.scope === SCOPE.MY;
+  const chip = (label, on, onClick) => {
+    const b = makeButton("chip filter-chip", `${on ? "✓" : "＋"} ${label}`);
+    b.setAttribute("aria-pressed", String(on));
+    b.addEventListener("click", onClick);
+    return b;
+  };
+  const direct = chip("只看無腦刷", state.onlyDirect, () => setFilters({ onlyDirect: !state.onlyDirect }));
+  const my = chip(n ? `只看我的卡 ${n} 張` : "只看我的卡", mine, () => setFilters({ scope: mine ? SCOPE.ALL : SCOPE.MY }));
+  my.disabled = n === 0;
+  if (!n) my.title = "還沒加卡";
+  els.filterChips.replaceChildren(direct, my);
+
+  // 一張卡只算一列（取最高的那種回饋）；「比第 1 名高」也算畫面上有、但做事後回饋更高的卡
+  const all = buildResultList(state.allRecommendations, false);
+  const shown = new Set(list.map((r) => r.cardId));
+  const hidden = all.filter((r) => !shown.has(r.cardId)).length;
+  const better = top ? all.filter((r) => r.effectiveRate > top.effectiveRate).length : 0;
+  const why = [state.onlyDirect && "要做事才有回饋", mine && "不在我的卡"].filter(Boolean).join("、");
+  const parts = [hidden && `已先排除 ${hidden} 張卡（${why}）`, better && `一起看有 ${better} 張比第 1 名高`].filter(Boolean);
+  els.gatedHint.hidden = parts.length === 0;
+  els.gatedHintText.textContent = parts.join("，");
+}
+
+function setFilters({ onlyDirect = state.onlyDirect, scope = state.scope }) {
+  if (state.onlyDirect !== onlyDirect) {
+    state.onlyDirect = onlyDirect;
+    userStore.prefs.set("onlyDirect", onlyDirect);
+  }
+  state.scope = scope;
+  state.showAll = false;
+  recompute();
+}
+
 function openAmountSheet() {
   els.amountInput.value = state.amountUsed ? fmtAmount.format(state.amountUsed) : "";
-  const n = currentVisibleMyCardIds().length;
-  els.scopeMy.checked = n > 0 && state.scope === SCOPE.MY;
-  els.scopeMy.disabled = n === 0;
-  els.scopeLabel.textContent = n ? `只看我的卡 ${n} 張` : "只看我的卡（還沒加卡）";
-  els.onlyDirect.checked = state.onlyDirect;
   els.amountSheet.showModal();
 }
 
 function applyAmountSheet() {
   state.amount = parseAmount(els.amountInput.value);
-  if (!els.scopeMy.disabled) state.scope = els.scopeMy.checked ? SCOPE.MY : SCOPE.ALL;
-  if (state.onlyDirect !== els.onlyDirect.checked) {
-    state.onlyDirect = els.onlyDirect.checked;
-    userStore.prefs.set("onlyDirect", state.onlyDirect);
-  }
   state.showAll = false;
   els.amountSheet.close();
   recompute();
@@ -784,16 +812,17 @@ function render() {
 
   renderMatchAndResults();
   renderQuickAndRecent();
-  els.amountChips.hidden = !searching || els.top.hidden;
+  els.amountChips.hidden = els.filterChips.hidden = !searching || els.top.hidden;
+  if (els.amountChips.hidden) els.gatedHint.hidden = true;
   els.queryClearBtn.hidden = els.queryInput.value === "";
   els.app.classList.toggle("has-result", !els.top.hidden);
   renderRelated();
 }
 
 /** 呼叫推薦引擎：沒填金額時用類別預設金額再算一次，讓每張卡都有這筆回饋（排序不變，引擎排序本來就用這個金額）。 */
-function runRecommend({ query, selectedCategoryId, amount }) {
+function runRecommend({ query, selectedCategoryId, amount, scope = state.scope }) {
   const visibleIds = currentVisibleMyCardIds();
-  const useScope = effectiveScope(state.scope, visibleIds);
+  const useScope = effectiveScope(scope, visibleIds);
   const args = {
     query,
     selectedCategoryId,
@@ -819,14 +848,18 @@ function runRecommend({ query, selectedCategoryId, amount }) {
 function recompute() {
   if (!state.data) return;
   // 查無商家、也推測不出類別時，一律帶保底的「一般消費」類別，直接顯示一般消費排行（AC-04）
-  const { result, amountUsed } = runRecommend({
+  const args = {
     query: state.pickedCategory ? CATEGORY_PICK_QUERY : state.query,
     selectedCategoryId: resolveSelectedCategoryId(state.pickedCategory?.id ?? state.selectedCategoryId),
     amount: state.amount,
-  });
+  };
+  const { result, amountUsed } = runRecommend(args);
   state.amountUsed = amountUsed;
   state.match = result.match;
   state.recommendations = result.recommendations;
+  // 黃色提示條要數「全部卡」裡被篩掉幾張；只看我的卡時多算一次全部卡（同一個金額）
+  const mine = effectiveScope(state.scope, currentVisibleMyCardIds()) === SCOPE.MY;
+  state.allRecommendations = mine ? runRecommend({ ...args, amount: amountUsed, scope: SCOPE.ALL }).result.recommendations : result.recommendations;
   render();
 }
 
@@ -1052,10 +1085,7 @@ function wireEvents() {
 
   // 按鈕點完會被藏起來，焦點交給結果那行，鍵盤與螢幕閱讀器才知道清單換了（主管 T08 建議③）
   els.gatedHintBtn.addEventListener("click", () => {
-    state.onlyDirect = false;
-    userStore.prefs.set("onlyDirect", false);
-    state.showAll = false;
-    renderMatchAndResults();
+    setFilters({ onlyDirect: false, scope: SCOPE.ALL });
     document.getElementById("result-title")?.focus();
   });
 

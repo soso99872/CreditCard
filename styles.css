@@ -780,11 +780,6 @@ input:focus-visible {
   gap: 28px;
 }
 
-/* 開關開著、有有條件的卡比第 1 名高：一句提示，點了直接關掉開關 */
-.gated-hint {
-  margin: 4px 0 -12px;
-}
-
 .result-title {
   margin: 0;
   font-size: var(--fs-small);

@@ -48,6 +48,11 @@
         </form>
 
         <div id="amount-chips" class="amount-chips" role="group" aria-label="這筆刷多少" hidden></div>
+        <div id="filter-chips" class="filter-chips" role="group" aria-label="篩選" hidden></div>
+        <p id="gated-hint" class="gated-hint" hidden>
+          <span id="gated-hint-text"></span>
+          <button id="gated-hint-btn" type="button" class="gated-hint-btn">一起看 ›</button>
+        </p>
 
         <section id="query-tools" class="query-tools" aria-label="快速查詢" hidden>
           <div id="quick-section" class="quick-section">
@@ -95,9 +100,6 @@
           <section id="top" class="answer" aria-labelledby="result-title" hidden>
             <p id="top-notice" class="empty-hint" hidden>沒有無腦刷的卡，都要先達成條件</p>
             <div id="answer-body"></div>
-            <p id="gated-hint" class="gated-hint" hidden>
-              <button id="gated-hint-btn" type="button" class="link-button"></button>
-            </p>
           </section>
         </div>
       </div>
@@ -151,14 +153,6 @@
           </label>
           <p class="sheet-note">金額會影響上限，刷越多差越多</p>
           <div id="amount-keys" class="keypad" role="group" aria-label="數字鍵"></div>
-          <label class="switch-row">
-            <span id="scope-label">只看我的卡</span>
-            <span class="switch"><input id="scope-my" type="checkbox" role="switch" /><span class="switch-track" aria-hidden="true"></span></span>
-          </label>
-          <label class="switch-row">
-            <span>只看不用做事就拿得到的</span>
-            <span class="switch"><input id="only-direct" type="checkbox" role="switch" /><span class="switch-track" aria-hidden="true"></span></span>
-          </label>
         </div>
         <div class="sheet-actions">
           <button id="amount-done" type="button" class="btn btn-block">看結果</button>

@@ -112,6 +112,55 @@ body:has(.app.find) {
   gap: 8px;
 }
 
+/* 結果頁篩選（方向 2B）：開著的膠囊淡綠底＋打勾，跟金額膠囊（實心綠）分得開 */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip.filter-chip[aria-pressed="true"] {
+  background: var(--brand-soft);
+  border: 1.5px solid var(--brand);
+  color: var(--brand);
+}
+
+.chip.filter-chip:disabled {
+  color: var(--text-3);
+}
+
+/* 有卡被篩掉：黃色提示條寫排除幾張，「一起看」把篩選都關掉 */
+.gated-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 8px 8px 14px;
+  border-radius: 12px;
+  background: #fff6e0;
+  color: #6b4e00;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.gated-hint-btn {
+  flex: none;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+
+.gated-hint-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .chip {
   flex: none;
   min-height: 40px;
@@ -764,7 +813,9 @@ dialog.sheet::backdrop {
   }
 
   .find .query,
-  .amount-chips {
+  .amount-chips,
+  .filter-chips,
+  .gated-hint {
     max-width: 560px;
   }
 
