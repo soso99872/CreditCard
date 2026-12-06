@@ -55,9 +55,9 @@
       "file": "fubon-jcard.webp",
       "sourceUrl": "https://www.fubon.com/banking/personal/credit_card/all_card/omiyage/omiyage.htm",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
+      "fetchedAt": "2026-12-06",
       "imageUrl": "https://www.fubon.com/banking/images/personal/credit_card/TW/J卡.gif",
-      "note": "直式"
+      "note": "直式卡面，轉 90 度成橫式"
     },
     {
       "cardId": "hncb-ishopping",
@@ -82,36 +82,36 @@
       "file": "hsbc-liveplus.webp",
       "sourceUrl": "https://www.hsbc.com.tw/credit-cards/",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
+      "fetchedAt": "2026-12-06",
       "imageUrl": "https://www.hsbc.com.tw/content/dam/hsbc/en/images/16-9/14248-hsbc-live-plus-visa-signature-vertical-card-face-800x450.jpg",
-      "note": "官方卡面為直式，置中不轉向"
+      "note": "直式卡面，轉 90 度成橫式"
     },
     {
       "cardId": "kgi-eslite",
       "file": "kgi-eslite.webp",
       "sourceUrl": "https://www.kgibank.com.tw/webpages/eslite-credit-card/index.html",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
+      "fetchedAt": "2026-12-06",
       "imageUrl": "https://www.kgibank.com.tw/webpages/eslite-credit-card/img/card/card.png",
-      "note": "官網圖有綠、紅兩張並排，取左邊綠色款；直式"
+      "note": "官網圖有綠、紅兩張並排，取左邊綠色款；直式卡面，轉 90 度成橫式"
     },
     {
       "cardId": "megabank-happy",
       "file": "megabank-happy.webp",
       "sourceUrl": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
+      "fetchedAt": "2026-12-06",
       "imageUrl": "https://www.megabank.com.tw/-/media/mega/images/bankv2/personal/credit-card/card/credit-card-detail/520x520/20_happy.png",
-      "note": "直式"
+      "note": "直式卡面，轉 90 度成橫式"
     },
     {
       "cardId": "megabank-young",
       "file": "megabank-young.webp",
       "sourceUrl": "https://www.megabank.com.tw/personal/credit-card/card/overview/young",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
+      "fetchedAt": "2026-12-06",
       "imageUrl": "https://www.megabank.com.tw/-/media/mega/images/bankv2/personal/credit-card/card/credit-card-detail/520x520/01_eyoung.png",
-      "note": "官網圖有兩張並排，取左邊一張；直式"
+      "note": "官網圖有兩張並排，取左邊一張；直式卡面，轉 90 度成橫式"
     },
     {
       "cardId": "sinopac-dawho",
@@ -135,18 +135,18 @@
       "file": "taishin-richart.webp",
       "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
+      "fetchedAt": "2026-12-06",
       "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/creditcard/R111.gif",
-      "note": "直式"
+      "note": "直式卡面，轉 90 度成橫式"
     },
     {
       "cardId": "ubot-linebank",
       "file": "ubot-linebank.webp",
       "sourceUrl": "https://card.ubot.com.tw/CardDetail/cardDetail601",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
+      "fetchedAt": "2026-12-06",
       "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/VST89.png",
-      "note": "官網有 3 種配色，取綠色款；直式"
+      "note": "官網有 3 種配色，取綠色款；直式卡面，轉 90 度成橫式"
     },
     {
       "cardId": "esun-ubear",

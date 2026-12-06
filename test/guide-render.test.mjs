@@ -74,7 +74,7 @@ test("下一個省錢日與第 1 步：進行中寫「進行中・到」，還�
   const soon = page({ ...base, today: "2026-12-13" }, [day("下檔", "2026-12-20", "2026-12-25")]);
   assert.ok(soon.includes("還有 7 天") && !soon.includes("進行中"));
   const none = page({ ...base, today: "2026-12-15" });
-  assert.ok(!none.includes("下一個省錢日") && none.includes("近期沒有整理到的活動"));
+  assert.ok(!none.includes("下一個省錢日") && none.includes("最近沒有大型促銷，有新活動會放在這裡。"));
   assert.ok(!none.includes("活動資料") && !none.includes("官方部落格"), "018：內部資料來源說明不上畫面");
 });
 

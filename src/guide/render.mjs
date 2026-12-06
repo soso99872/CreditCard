@@ -91,7 +91,7 @@ function keyBlock(steps, keys) {
 
 function daysBlock(s, today) {
   const items = s.list.map((d) => `<li><span class="day-name">${esc(d.name)}</span><span class="day-range num">${range(d, today)}</span>${src(d.sourceUrl)}</li>`);
-  const body = items.length ? `<ul class="day-list">${items.join("")}</ul>` : `<p class="day-none">近期沒有整理到的活動。</p>`;
+  const body = items.length ? `<ul class="day-list">${items.join("")}</ul>` : `<p class="day-none">最近沒有大型促銷，有新活動會放在這裡。</p>`;
   return `<section class="guide-days" aria-labelledby="days-h"><h2 class="days-title" id="days-h">近期省錢日</h2>${body}</section>`;
 }
 
