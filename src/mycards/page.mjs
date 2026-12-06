@@ -129,6 +129,7 @@ function renderCards() {
   $("toolbar-my-cards-count").hidden = ids.length === 0;
   $("my-cards-empty").hidden = ids.length > 0;
   $("my-cards-has").hidden = ids.length === 0;
+  $("my-cards-sub").textContent = ids.length ? `${ids.length} 張・點一張，看它在哪裡最好用` : "加入你手上的卡，之後找卡就能只看自己的卡";
   const order = colorOrder();
   const list = $("my-cards-list");
   list.replaceChildren();
@@ -139,7 +140,10 @@ function renderCards() {
     btn.type = "button";
     btn.dataset.cardId = id; // 動畫（T03）與焦點都靠這個找回同一張卡
     btn.setAttribute("aria-haspopup", "dialog");
-    btn.append(cardFaceEl(faceOf(card, order), { size: "md" }), make("span", "wall-name", card.name), make("span", "wall-hl num", highlightOf(card)));
+    // 錢包疊卡：畫面只露卡面，卡名與重點留給讀屏（樣式在 mycards.css .wall-text）
+    const text = make("span", "wall-text");
+    text.append(make("span", "wall-name", card.name), make("span", "wall-hl num", highlightOf(card)));
+    btn.append(cardFaceEl(faceOf(card, order), { size: "lg" }), text);
     btn.addEventListener("click", () => openPanel(id));
     li.append(btn);
     list.append(li);
@@ -157,8 +161,6 @@ function fillPanel(id) {
   $("panel-name").textContent = card.name;
   $("panel-bank").textContent = bankName(card.bankId);
   $("panel-highlight").textContent = highlightOf(card);
-  $("panel-source").hidden = face.kind !== "img";
-  if (face.kind === "img") $("panel-source").replaceChildren(linkEl("卡面來源", face.sourceUrl));
   $("panel-rules").replaceChildren(...pointRuleCards(state.data.cards, [id], state.rules).map((e) => ruleCardEl(e, ++state.calcN)));
   for (const b of [$("panel-prev"), $("panel-next")]) b.hidden = ids.length < 2; // 只有 1 張不出現切換
   $("panel-prev").disabled = at <= 0;
@@ -176,7 +178,7 @@ function stepPanel(d) {
   const to = ids[ids.indexOf(state.openId) + d];
   if (!to) return;
   fillPanel(to);
-  playSwap(["panel-face", "panel-name", "panel-bank", "panel-highlight", "panel-source", "panel-rules"].map($), d);
+  playSwap(["panel-face", "panel-name", "panel-bank", "panel-highlight", "panel-rules"].map($), d);
   const b = $(d < 0 ? "panel-prev" : "panel-next");
   if (b.disabled) $(d < 0 ? "panel-next" : "panel-prev").focus(); // 走到頭，鈕停用了，焦點換到另一顆
 }
@@ -196,24 +198,11 @@ function rowEl(row) {
   const val = make("span", "pr-value num");
   val.append(row.value);
   li.append(val);
-  if (row.note || row.sourceUrl) {
-    const note = make("span", "pr-note", row.note);
-    if (row.sourceUrl) {
-      if (row.note) note.append("・");
-      note.append(linkEl("來源", row.sourceUrl));
-    }
-    li.append(note);
-  }
+  // 來源網址與查核日留在資料（ruleCardView），不上畫面（018：內部資訊）
+  if (row.note) li.append(make("span", "pr-note", row.note));
   return li;
 }
 
-function linkEl(text, url) {
-  const a = make("a", "pr-link", text);
-  a.href = url;
-  a.target = "_blank";
-  a.rel = "noopener noreferrer";
-  return a;
-}
 
 function calcEl(calc, n) {
   const box = make("div", "pr-calc");
@@ -268,10 +257,6 @@ function ruleCardEl(entry, n) {
   for (const row of v.rows) ul.append(rowEl(row));
   art.append(ul);
   if (v.calc) art.append(calcEl(v.calc, n));
-  const src = make("p", "pr-src");
-  src.append(v.source.url ? linkEl(v.source.label, v.source.url) : v.source.noSourceText);
-  if (v.source.checkedAt) src.append(`・查核 ${v.source.checkedAt}`);
-  art.append(src);
   return art;
 }
 
@@ -288,7 +273,7 @@ function renderSearch() {
   for (const card of matches) {
     const has = state.ids.includes(card.id);
     const li = make("li", "card-search-item");
-    li.append(make("span", null, cardLabel(card)));
+    li.append(cardFaceEl(faceOf(card, colorOrder()), { size: "sm" }), make("span", "card-search-name", cardLabel(card)));
     const btn = make("button", "btn-small", has ? "移除" : "加入");
     btn.type = "button";
     btn.setAttribute("aria-label", `${has ? "移除" : "加入"} ${card.name}`);
