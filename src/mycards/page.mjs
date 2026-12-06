@@ -5,7 +5,6 @@ import { normalize } from "../engine/index.mjs";
 import { configure, getCatalog, getPointRules, getCardImages } from "../data/source.mjs";
 import { userStore } from "../data/user-store.mjs";
 import { localToday } from "../ui/date.mjs";
-import { latestCheckedAt, checkedAtBadge } from "../ui/footer.mjs";
 import { shortBankName } from "../ui/bank-name.mjs";
 import { cardFace, cardHighlight, cardFaceEl } from "../ui/card-face.mjs";
 import { bankColor, bankColorOrder } from "../ui/card-color.mjs";
@@ -320,10 +319,6 @@ async function main() {
   state.ids = await userStore.myCards.list();
   $("loading-hint").hidden = true;
   $("page-body").hidden = false;
-  const badge = checkedAtBadge(latestCheckedAt(state.data.cards, state.today), state.today);
-  $("checked-at").hidden = !badge;
-  $("checked-at").textContent = badge ? badge.text : "";
-  $("checked-at").dataset.level = badge ? badge.level : "";
 
   const dlg = $("add-card-dialog");
   const openAdd = () => {

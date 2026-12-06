@@ -30,7 +30,7 @@ test("AC-01：四步依序出現，步驟標題含券、蝦幣、刷、點數；
   const titles = [...html.matchAll(/<h2 class="step-title">(.*?)<\/h2>/g)].map((m) => m[1]);
   assert.equal(titles.length, 4);
   ["券", "蝦幣", "刷", "點數"].forEach((k, i) => assert.ok(titles[i].includes(k), titles[i]));
-  assert.ok(html.includes('href="/guide/" aria-current="page"'));
+  assert.ok(html.includes('href="/guide/" data-tab="guide" aria-current="page"'));
   assert.match(html, /<title>蝦皮怎麼省最多？刷哪張卡、什麼時候刷，一頁看完｜刷哪張<\/title>/);
   assert.ok(html.includes(`<link rel="canonical" href="${SITE}/guide/shopee/">`));
   assert.doesNotMatch(html, /undefined|NaN|\[object /);
@@ -97,7 +97,7 @@ test("資料欄位會被跳脫", () => {
 
 test("T04-R1：頁首含我的卡徽章位置；第 3 步放該卡核對日；不再有「刷卡回饋資料更新」", () => {
   const html = page();
-  assert.ok(html.includes('id="toolbar-my-cards-count"') && html.includes('id="checked-at"'));
+  assert.ok(html.includes('id="toolbar-my-cards-count"') && !html.includes('id="checked-at"'));
   assert.ok(html.includes('<div class="app guide"'));
   assert.ok(!html.includes("刷卡回饋資料更新") && !html.includes("guide-updated"));
   assert.ok(!html.includes("資料核對"), "018：卡片核對日是內部資訊，不上畫面");

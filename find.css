@@ -1,0 +1,823 @@
+/* 刷哪張：首頁「熟門熟路」與找卡結果頁（sprint 018，照 design-proposals/018-v3/1-home.html、2-result.html 與 2a、2b、1a 彈窗搬過來）。
+   共用色票在 styles.css :root（暖白 --bg、墨綠 --brand、淺綠 --brand-soft、--line）。手機彈窗從底部拉上來，≥900 置中。 */
+
+/* ---------- 版面：漸層頂區滿版，內容置中 ---------- */
+.app.find {
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
+
+body:has(.app.find) {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+.find .stage {
+  background: linear-gradient(180deg, var(--brand-soft) 0%, var(--bg) 100%);
+  padding: 14px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.find .stage > *,
+.find .results-more,
+.find > .empty-hint,
+.find .app-footer {
+  width: min(100% - 36px, 1180px);
+  margin-inline: auto;
+}
+
+.find .app-header {
+  margin-bottom: 0;
+}
+
+/* ---------- 首頁標題 ---------- */
+.home-head {
+  margin-top: 6px;
+}
+
+.home-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.home-sub {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+.find:not(.is-home) .home-head {
+  display: none;
+}
+
+/* ---------- 搜尋框（框在 input 上，styles.css .search；這裡只調字級與「換一間」） ---------- */
+.find .query input[type="search"] {
+  height: 52px;
+  padding-right: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.find .query input[type="search"]:focus-visible {
+  border-color: var(--brand);
+  outline: none;
+}
+
+.find .query .search:has(.search-swap:not([hidden])) input {
+  padding-right: 82px;
+}
+
+.find .query input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-swap {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+/* 有結果時搜尋列固定在頂端（styles.css），這裡改成透明底、固定時才補暖白底，免得漸層上出現色帶 */
+.find.has-result .query {
+  margin: 0 auto;
+  padding: 6px 0;
+  background: transparent;
+}
+
+.find.has-result .query.is-stuck {
+  background: var(--bg);
+  box-shadow: -18px 0 0 var(--bg), 18px 0 0 var(--bg), 0 8px 12px -10px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- 金額膠囊 ---------- */
+.amount-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.amount-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-small);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 700;
+}
+
+.chip:focus-visible,
+.alt:focus-visible,
+.tile:focus-visible,
+.key:focus-visible,
+.nearby-card:focus-visible,
+.sheet-x:focus-visible,
+.search-swap:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 大卡結果 ---------- */
+.find .results {
+  margin-top: 6px;
+}
+
+.find .answer {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.hero {
+  display: grid;
+  gap: 18px;
+}
+
+.hero-face {
+  order: -1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-face .card-face--lg {
+  width: 88%;
+  max-width: 420px;
+  border-radius: 14px;
+  font-size: 22px;
+  transform: rotate(-2deg);
+  box-shadow: 0 26px 50px -22px rgba(14, 60, 45, 0.55);
+}
+
+.answer-q {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+.answer-big {
+  margin: 6px 0 0;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand);
+}
+
+.hero .answer-name {
+  display: block;
+  margin: 10px 0 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.answer-big small {
+  margin-left: 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.answer-sub {
+  margin: 2px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+.gain-cap {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.answer-need {
+  margin: 8px 0 0;
+  font-size: var(--fs-small);
+  color: var(--warn);
+}
+
+.mine {
+  margin: 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: var(--fs-small);
+}
+
+.mine b {
+  color: var(--brand);
+}
+
+.answer-body.is-fresh,
+#answer-body.is-fresh {
+  animation: find-in 260ms var(--ease-out, ease-out);
+}
+
+@keyframes find-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- 重點四段、其他選擇 ---------- */
+.results-more {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 96px;
+}
+
+.find .answer-notice {
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.sec-title {
+  margin: 18px 2px 10px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.kv {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.kv > div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 10px;
+  padding: 12px 14px;
+  border-top: 1px solid #f0ede6;
+  font-size: var(--fs-small);
+}
+
+.kv > div:first-child {
+  border-top: 0;
+}
+
+.kv dt {
+  color: var(--text-2);
+  font-size: 13px;
+  padding-top: 1px;
+}
+
+.kv dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.kv dd p {
+  margin: 0;
+}
+
+.kv dd p + p {
+  margin-top: 4px;
+}
+
+.kv .no dd {
+  color: var(--warn);
+}
+
+.rail {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 2px 2px 8px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail > li {
+  flex: 0 0 160px;
+  scroll-snap-align: start;
+}
+
+.alt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px;
+  color: var(--text);
+  font: inherit;
+}
+
+.alt .card-face {
+  width: 100%;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.alt-name {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.alt strong {
+  display: block;
+  font-size: 20px;
+  color: var(--brand);
+}
+
+/* ---------- 底部固定兩鈕（在分頁列上方） ---------- */
+.result-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(62px + env(safe-area-inset-bottom));
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 10px;
+  padding: 18px 18px 10px;
+  background: linear-gradient(transparent, var(--bg) 30%);
+}
+
+.result-cta[hidden] {
+  display: none;
+}
+
+.result-cta .btn,
+.sheet-actions .btn {
+  min-height: 48px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- 首頁：常去的店格子 ---------- */
+.home-stores {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sec-head .sec-title {
+  margin: 10px 2px 0;
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px;
+  color: var(--text);
+  font: inherit;
+}
+
+.tile > span:first-child,
+.tile-store {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tile-go {
+  float: right;
+  color: var(--text-3);
+}
+
+.tile .card-face {
+  width: 100%;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.tile-rate {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tile-rate b {
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--brand);
+}
+
+.tile-rate small {
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tile-empty {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.nearby-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: var(--brand-soft);
+  border: 0;
+  border-radius: 18px;
+  padding: 12px 14px;
+  color: var(--text);
+  font: inherit;
+}
+
+.nearby-card-map {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 50%, var(--brand) 0 4px, transparent 5px),
+    repeating-linear-gradient(0deg, transparent 0 12px, rgba(14, 107, 80, 0.12) 12px 13px),
+    repeating-linear-gradient(90deg, transparent 0 12px, rgba(14, 107, 80, 0.12) 12px 13px), var(--surface);
+}
+
+.nearby-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nearby-card-text small {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.nearby-card-go {
+  color: var(--brand);
+  font-size: 20px;
+}
+
+/* ---------- 彈窗：手機底部拉上、電腦置中 ---------- */
+dialog.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 88vh;
+  margin: 0;
+  padding: 10px 20px calc(20px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.16);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+dialog.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: sheet-up 240ms var(--ease-out, ease-out);
+}
+
+dialog.sheet::backdrop {
+  background: rgba(23, 24, 27, 0.42);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.sheet-grab {
+  flex: none;
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: #dcd8cf;
+  margin: 0 auto;
+}
+
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.sheet-head h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.sheet-x {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheet-body p {
+  margin: 0;
+}
+
+.sheet-note {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.sheet-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+}
+
+.sheet-actions .btn[hidden] {
+  display: none;
+}
+
+/* 2a 條件 */
+.cond-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--brand-soft);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.cond-card > div {
+  min-width: 0;
+}
+
+.cond-name {
+  font-weight: 700;
+}
+
+.cond-how {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.steps-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.steps li::before {
+  content: counter(step);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* 2b 金額 */
+.amount-big {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 800;
+}
+
+.amount-big span {
+  font-size: 18px;
+  color: var(--text-2);
+}
+
+.amount-big input {
+  width: 7ch;
+  border: 0;
+  border-bottom: 2px solid var(--brand);
+  background: none;
+  font: inherit;
+  font-size: 44px;
+  text-align: center;
+  color: var(--text);
+  outline: none;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.key {
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sunken);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.key:active {
+  background: #e0dbd0;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 15px;
+}
+
+/* 1a 常去的店 */
+.store-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- 動態偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #answer-body.is-fresh,
+  dialog.sheet[open] {
+    animation: none;
+  }
+}
+
+/* ---------- 電腦版 ---------- */
+@media (min-width: 900px) {
+  body:has(.app.find) {
+    padding-bottom: 0;
+  }
+
+  .find .stage {
+    padding-top: 22px;
+  }
+
+  .find .query,
+  .amount-chips {
+    max-width: 560px;
+  }
+
+  .hero {
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 56px;
+  }
+
+  .hero-face {
+    order: 1;
+  }
+
+  .answer-big {
+    font-size: 76px;
+  }
+
+  .results-more {
+    padding-bottom: 24px;
+  }
+
+  .rail {
+    overflow-x: auto;
+  }
+
+  .result-cta {
+    position: static;
+    width: min(100% - 36px, 1180px);
+    margin: 0 auto 16px;
+    padding: 0;
+    background: none;
+    grid-template-columns: 200px 260px;
+  }
+
+  .store-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  dialog.sheet {
+    inset: 0;
+    margin: auto;
+    width: 520px;
+    max-height: 86vh;
+    border-radius: 22px;
+    padding-bottom: 22px;
+  }
+
+  .sheet-grab {
+    display: none;
+  }
+}
