@@ -238,6 +238,12 @@
 }
 
 /* 推薦卡的小卡面：接在「用」後面、與卡名同一行 */
+/* 卡名整個一起換行，不讓最後一個字（例如「卡」）單獨掉到下一行 */
+.pick-text b {
+  display: inline-block;
+  text-wrap: balance;
+}
+
 .pick-text .card-face {
   margin: 0 8px 0 4px;
   vertical-align: middle;

@@ -105,16 +105,11 @@ body:has(.app.find) {
 }
 
 /* ---------- 金額膠囊 ---------- */
+/* 窄螢幕放不下 5 顆就換行（橫向捲動會把最右「其他金額」切一半） */
 .amount-chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 2px;
-}
-
-.amount-chips::-webkit-scrollbar {
-  display: none;
 }
 
 .chip {
