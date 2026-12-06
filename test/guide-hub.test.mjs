@@ -96,7 +96,7 @@ test("渲染：資料欄位跳脫、連結 rel、縮圖引用 cover.svg、第一
   const html = renderOffer(offer("x", "2026-01-01", "2026-12-12", { title: '<b>"x"</b>' }), "2026-12-04");
   assert.ok(html.includes("&lt;b&gt;") && html.includes('rel="noopener"') && html.includes("x=1&amp;y=2") && html.includes("到 12/12"));
   const a = renderArticle(GUIDE, "2026-12-04", { eager: true });
-  assert.ok(a.includes('src="/guide/shopee/cover.svg"') && !a.includes("lazy") && a.includes("通路攻略") && a.includes("本文 <time"));
+  assert.ok(a.includes('src="/guide/shopee/cover.svg"') && !a.includes("lazy") && a.includes("通路攻略") && a.includes("月</time>更新") && !a.includes("核對")); // 018：核對日是內部字
   assert.ok(renderArticle(GUIDE, "2026-12-04").includes('loading="lazy"'));
 });
 

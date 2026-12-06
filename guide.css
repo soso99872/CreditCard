@@ -1025,3 +1025,65 @@
 .crumb ~ * .guide-type {
   display: none;
 }
+
+/* ---------- 018 新版攻略列表（設計圖 4）：標題置左、墨綠膠囊單列橫滑、白底卡片 ---------- */
+.hub-top {
+  text-align: left;
+}
+
+.hub-title {
+  font-size: 32px;
+}
+
+.hub-lede {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.hub-search {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+.hub-chips {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -16px;
+  padding: 2px 16px;
+}
+
+.hub-chip {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.hub-chip[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.hub-panel {
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+
+.hub-kind {
+  color: var(--brand);
+}
+
+@media (min-width: 768px) {
+  .hub-chips {
+    margin: 0;
+    padding: 2px 0;
+  }
+}
+
+.hub-day[data-today] {
+  border-color: var(--brand);
+}

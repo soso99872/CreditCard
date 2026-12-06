@@ -65,7 +65,7 @@ export const titleHtml = (title) => esc(title).replaceAll("刷哪張卡", '<span
 export function renderArticle(g, today, { eager = false } = {}) {
   return `<li class="hub-article" data-type="${esc(g.type)}"><a class="hub-article-link" href="/guide/${esc(g.slug)}/">
 <img class="hub-thumb" src="/guide/${esc(g.slug)}/cover.svg" alt="" width="1200" height="300"${eager ? "" : ' loading="lazy"'}>
-<span class="hub-article-text"><span class="hub-kind">${esc(GUIDE_TYPE[g.type])}</span><span class="hub-article-title">${titleHtml(g.title)}</span><span class="hub-article-sum">${esc(g.summary)}</span><span class="hub-meta">本文 <time class="num" datetime="${esc(g.checkedAt)}">${mdText(g.checkedAt, today)}</time> 核對</span></span>
+<span class="hub-article-text"><span class="hub-kind">${esc(GUIDE_TYPE[g.type])}</span><span class="hub-article-title">${titleHtml(g.title)}</span><span class="hub-article-sum">${esc(g.summary)}</span><span class="hub-meta"><time class="num" datetime="${esc(g.checkedAt)}">${Number(g.checkedAt.slice(5, 7))} 月</time>更新</span></span>
 </a></li>`;
 }
 
