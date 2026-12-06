@@ -41,7 +41,7 @@ export function cardFlipEls(front, bank) {
 
   const bar = el("div", "flip-bar");
   const still = reducedMotion();
-  if (!still) bar.append(el("p", "flip-hint", "用手指拖著轉，放開會轉回來"));
+  if (!still) bar.append(el("p", "flip-hint", "拖著卡片轉，放開會轉回來"));
   const btn = el("button", "flip-btn", "翻到背面");
   btn.type = "button";
   bar.append(btn);
