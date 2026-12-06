@@ -36,7 +36,7 @@ function nextBlock(next, today) {
 
 // 步驟編號由 renderGuideMain 依實際有幾步補上（沒有平台幣的商家少一步）
 const step = (title, body) => ({ title, body });
-const stepHtml = ({ title, body }, n) => `<li class="step"><span class="step-n num" aria-hidden="true">${n}</span><h2 class="step-title">${title}</h2><div class="step-body">${body}</div></li>`;
+const stepHtml = ({ title, body }, n) => `<li class="step"><span class="step-n num" aria-hidden="true">${n}</span><h2 class="step-title" id="step-${n}">${title}</h2><div class="step-body">${body}</div></li>`;
 
 function step1(coupon, today) {
   const live = coupon ? `<li><span>現在有${esc(coupon.name)}（到 ${mdText(coupon.end, today)}）</span></li>` : "";
@@ -56,8 +56,10 @@ function step2(coin, merchantId) {
 }
 
 // onlyDirect：使用者在找卡頁的「只看無腦刷」設定（沒存過＝開）；關掉時第一名跟找卡頁一樣從全部卡取（AC-04）
+const pickTop = (m, onlyDirect) => (onlyDirect === false ? m.all[0] : m.direct[0] || m.all[0]);
+
 function step3(m, name, today, onlyDirect) {
-  const top = onlyDirect === false ? m.all[0] : m.direct[0] || m.all[0];
+  const top = pickTop(m, onlyDirect);
   const more = btn(`/?q=${encodeURIComponent(name)}&amount=${m.amount}&scope=all`, "看全部卡");
   if (!top) {
     return step("剩下的刷這張卡", `<div class="pick"><p class="pick-text">目前沒有整理到${esc(name)}的刷卡回饋，到找卡頁用你的金額試算。</p>${more}</div>`);
@@ -77,6 +79,16 @@ function step4() {
   return step("拿到的點數怎麼花", `<div class="pick"><p class="pick-text">每種點數怎麼折、能不能換哩程、何時到期都不一樣。</p>${btn("/my-cards/", "看我的卡的點數用法")}</div>`);
 }
 
+/** 麵包屑（018 設計圖 4a）：攻略 › 文章種類。 */
+export const renderCrumb = (type) => `<p class="crumb"><a href="/guide/">攻略</a><span aria-hidden="true"> › </span><span>${esc(GUIDE_TYPE[type] ?? "")}</span></p>`;
+
+// 先看重點＋本文目錄（018 設計圖 4a）：重點＝每一步的標題，刷卡那步換成實際第一名的卡名
+function keyBlock(steps, keys) {
+  const toc = steps.map((x, i) => `<li><a href="#step-${i + 1}">${x.title}</a></li>`).join("");
+  return `<section class="guide-key" aria-labelledby="key-h"><h2 class="key-title" id="key-h">先看重點</h2><ol class="key-list">${keys.map((k) => `<li>${k}</li>`).join("")}</ol></section>
+<details class="guide-toc"><summary>本文目錄・<span class="num">${steps.length}</span> 步<span class="toc-open" aria-hidden="true">展開</span></summary><ol class="toc-list">${toc}</ol></details>`;
+}
+
 function daysBlock(s, today) {
   const items = s.list.map((d) => `<li><span class="day-name">${esc(d.name)}</span><span class="day-range num">${range(d, today)}</span>${src(d.sourceUrl)}</li>`);
   const body = items.length ? `<ul class="day-list">${items.join("")}</ul>` : `<p class="day-none">近期沒有整理到的活動。</p>`;
@@ -87,13 +99,17 @@ function daysBlock(s, today) {
 export function renderGuideMain(m, s, opts) {
   const { name, coin = null, meta = "", onlyDirect = null } = opts ?? {};
   const steps = [step1(s.coupon, m.today), ...(coin ? [step2(coin, m.merchantId)] : []), step3(m, name, m.today, onlyDirect), step4()];
+  const top = pickTop(m, onlyDirect);
+  const keys = steps.map((x) => (x.title === "剩下的刷這張卡" && top ? `剩下的刷 ${esc(top.cardName)}` : x.title));
   return `<div class="guide-top">
 <div class="guide-intro">
+${renderCrumb("channel")}
 <h1 class="guide-title">在${esc(name)}怎麼省最多</h1>
 ${meta}<p class="guide-lead">照順序來：先領券、${coin ? `再用${esc(coin)}、` : ""}最後刷卡，拿到的點數再想怎麼花。</p>
 </div>
 ${nextBlock(s.next, m.today)}
 </div>
+${keyBlock(steps, keys)}
 <ol class="steps">${steps.map((x, i) => stepHtml(x, i + 1)).join("")}</ol>
 ${daysBlock(s, m.today)}
 <p class="guide-foot">疊加順序依${esc(name)}結帳頁實際顯示為準；刷卡回饋以銀行公告為準。卡面圖僅供參考</p>`;
@@ -131,7 +147,7 @@ export function renderArticleMeta(guide, today) {
 
 /** 文章固定區上半：沒有即時區塊的文章，h1 與種類、核對日在這裡；有即時區塊的文章，h1 在即時區塊裡，種類與核對日也跟著放在那裡（renderGuideMain 的 meta）。 */
 export function renderArticleHead(guide, { live, today }) {
-  return live ? "" : `<header class="guide-article-head"><h1 class="guide-title">${esc(guide.title)}</h1>
+  return live ? "" : `<header class="guide-article-head">${renderCrumb(guide.type)}<h1 class="guide-title">${esc(guide.title)}</h1>
 ${renderArticleMeta(guide, today)}</header>`;
 }
 

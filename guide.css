@@ -872,3 +872,156 @@
     transition: none;
   }
 }
+
+/* ---------- 018 新版文章（設計圖 4a）：麵包屑、先看重點、本文目錄、步驟平鋪 ---------- */
+.crumb {
+  margin: 0 0 4px;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.crumb a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.crumb a:hover {
+  text-decoration: underline;
+}
+
+.guide-key {
+  padding: 18px 16px;
+  border-radius: 18px;
+  background: var(--brand-soft);
+}
+
+.key-title {
+  margin: 0 0 10px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.key-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: key;
+}
+
+.key-list li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  align-items: start;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  counter-increment: key;
+}
+
+.key-list li::before {
+  content: counter(key);
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.guide-toc {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.guide-toc summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: var(--fs-body);
+  cursor: pointer;
+  list-style: none;
+}
+
+.guide-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-open {
+  margin-left: auto;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.toc-open::after {
+  content: " ▾";
+  font-size: 12px;
+}
+
+.guide-toc[open] .toc-open {
+  font-size: 0;
+}
+
+.guide-toc[open] .toc-open::after {
+  content: "收起 ▴";
+  font-size: var(--fs-body);
+}
+
+.guide-toc summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+
+.toc-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0 16px 12px 36px;
+}
+
+.toc-list a {
+  display: block;
+  padding: 8px 0;
+  color: var(--text);
+}
+
+.guide-main .steps {
+  gap: 28px;
+}
+
+.guide-main .step {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.step-title {
+  scroll-margin-top: 16px;
+}
+
+.guide-main .pick {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.guide-main .step-list li > span:not(.kind-tag) {
+  color: var(--text);
+}
+
+/* 種類已在麵包屑，h1 下面只留更新月份 */
+.crumb ~ .guide-meta .guide-type,
+.crumb ~ * .guide-type {
+  display: none;
+}

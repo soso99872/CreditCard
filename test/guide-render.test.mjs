@@ -27,8 +27,12 @@ test("mdText：同年省略年份，跨年補年份", () => {
 
 test("AC-01：四步依序出現，步驟標題含券、蝦幣、刷、點數；頁首導覽目前頁是攻略", () => {
   const html = page();
-  const titles = [...html.matchAll(/<h2 class="step-title">(.*?)<\/h2>/g)].map((m) => m[1]);
+  const titles = [...html.matchAll(/<h2 class="step-title" id="step-\d">(.*?)<\/h2>/g)].map((m) => m[1]);
   assert.equal(titles.length, 4);
+  // 018：先看重點 4 條、目錄連到每一步的錨點、麵包屑
+  assert.equal((html.match(/<ol class="key-list">(.*?)<\/ol>/)[1].match(/<li>/g) || []).length, 4);
+  [1, 2, 3, 4].forEach((n) => assert.ok(html.includes(`href="#step-${n}"`)));
+  assert.ok(html.includes('<p class="crumb"><a href="/guide/">攻略</a>'));
   ["券", "蝦幣", "刷", "點數"].forEach((k, i) => assert.ok(titles[i].includes(k), titles[i]));
   assert.ok(html.includes('href="/guide/" data-tab="guide" aria-current="page"'));
   assert.match(html, /<title>蝦皮怎麼省最多？刷哪張卡、什麼時候刷，一頁看完｜刷哪張<\/title>/);
