@@ -84,6 +84,13 @@
 
 .card-wall > li + li {
   margin-top: calc(54px - 63.05%);
+  transition: margin-top 240ms var(--ease-out, ease-out);
+}
+
+/* 就地展開（page.mjs expandCard）：展開那張整張露出，下一張往下讓位；
+   margin 轉場中途換卡會從目前位置接著走，不會跳；減少動態時檔尾全域規則關掉轉場 */
+.card-wall > li.is-open + li {
+  margin-top: 12px;
 }
 
 .card-wall > li {
@@ -99,7 +106,6 @@
   background: none;
   font: inherit;
   cursor: pointer;
-  transition: transform 160ms var(--ease-out, ease-out);
 }
 
 .wall-card .card-face--lg {
@@ -107,12 +113,6 @@
   width: 100%;
   border-radius: 14px;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12);
-}
-
-@media (hover: hover) {
-  .wall-card:hover {
-    transform: translateY(-6px);
-  }
 }
 
 .wall-card:focus-visible {

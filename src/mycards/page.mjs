@@ -81,7 +81,7 @@ export function parseAmount(text) {
 
 // ---------- 以下是 DOM 接線 ----------
 
-const state = { data: null, rules: null, images: null, openId: null, focusId: null, calcN: 0, ids: [], storageBlocked: false, search: "", today: localToday() };
+const state = { data: null, rules: null, images: null, openId: null, expandedId: null, focusId: null, calcN: 0, ids: [], storageBlocked: false, search: "", today: localToday() };
 const $ = (id) => document.getElementById(id);
 
 function make(tag, cls, text) {
@@ -144,10 +144,33 @@ function renderCards() {
     const text = make("span", "wall-text");
     text.append(make("span", "wall-name", card.name), make("span", "wall-hl num", highlightOf(card)));
     btn.append(cardFaceEl(faceOf(card, order), { size: "lg" }), text);
-    btn.addEventListener("click", () => openPanel(id));
+    btn.addEventListener("click", () => onWallClick(id));
     li.append(btn);
     list.append(li);
   }
+  expandCard(ids.includes(state.expandedId) ? state.expandedId : null); // 重畫（移除、加卡）後留住展開的那張
+}
+
+// 疊卡就地展開：一次只開一張（li.is-open，下一張讓位，樣式在 mycards.css）。
+// 滑鼠滑過、Tab 到就展開，點了開面板；手指點第一下只展開，再點同一張才開面板。
+let lastPointer = "";
+function expandCard(id) {
+  state.expandedId = id;
+  for (const li of $("my-cards-list").children) li.classList.toggle("is-open", li.firstChild.dataset.cardId === id);
+}
+function onWallClick(id) {
+  if (lastPointer !== "mouse" && lastPointer !== "" && state.expandedId !== id) expandCard(id);
+  else openPanel(id);
+  lastPointer = "";
+}
+function bindWall() {
+  const list = $("my-cards-list");
+  const btnOf = (e) => e.target.closest?.(".wall-card");
+  list.addEventListener("pointerdown", (e) => (lastPointer = e.pointerType));
+  list.addEventListener("pointerover", (e) => e.pointerType === "mouse" && btnOf(e) && expandCard(btnOf(e).dataset.cardId));
+  list.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !list.querySelector(":focus-visible") && expandCard(null));
+  list.addEventListener("focusin", (e) => btnOf(e)?.matches(":focus-visible") && expandCard(btnOf(e).dataset.cardId));
+  list.addEventListener("focusout", (e) => !list.contains(e.relatedTarget) && !$("card-panel").open && expandCard(null));
 }
 
 // ---------- 卡片面板（<dialog>：手機底部抽屜、電腦置中彈窗，樣式在 mycards.css） ----------
@@ -340,6 +363,7 @@ async function main() {
     state.search = e.target.value;
     renderSearch();
   });
+  bindWall();
   render();
   playIntro([...$("my-cards-list").children]); // 同分頁第一次進頁、有卡才播
 }
