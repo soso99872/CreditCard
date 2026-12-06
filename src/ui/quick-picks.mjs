@@ -37,3 +37,40 @@ export function resolveQuickPicks(data) {
   }
   return QUICK_PICKS.filter((p) => merchantNames.has(normalize(p.name)));
 }
+
+// 首頁「熟門熟路」（sprint 018）：常去的店預設 8 間＋編輯時可挑的店。name 是查詢用的名稱，label 是格子上的短名。
+export const HOME_STORES_MAX = 8;
+export const STORE_CHOICES = [
+  { name: "全聯", label: "全聯" },
+  { name: "蝦皮", label: "蝦皮" },
+  { name: "7-11", label: "7-ELEVEN" },
+  { name: "星巴克", label: "星巴克" },
+  { name: "Uber Eats", label: "Uber Eats" },
+  { name: "momo", label: "momo" },
+  { name: "家樂福", label: "家樂福" },
+  { name: "中油", label: "中油" },
+  { name: "全家", label: "全家" },
+  { name: "麥當勞", label: "麥當勞" },
+  { name: "foodpanda", label: "foodpanda" },
+  { name: "好市多", label: "好市多" },
+  { name: "寶雅", label: "寶雅" },
+  { name: "屈臣氏", label: "屈臣氏" },
+  { name: "康是美", label: "康是美" },
+  { name: "PChome", label: "PChome" },
+  { name: "酷澎", label: "酷澎" },
+  { name: "IKEA", label: "IKEA" },
+  { name: "Netflix", label: "Netflix" },
+  { name: "Agoda", label: "Agoda" },
+];
+export const DEFAULT_HOME_STORES = STORE_CHOICES.slice(0, HOME_STORES_MAX).map((s) => s.name);
+
+/** 存的常去店名單 → 資料裡查得到的店（順序照存的；沒存過用預設）。 */
+export function resolveHomeStores(data, saved) {
+  const names = new Set();
+  for (const m of data?.merchants || []) for (const n of [m.name, ...(m.aliases || [])]) names.add(normalize(n));
+  const byName = new Map(STORE_CHOICES.map((s) => [s.name, s]));
+  return (saved ?? DEFAULT_HOME_STORES)
+    .filter((n) => names.has(normalize(n)))
+    .slice(0, HOME_STORES_MAX)
+    .map((n) => byName.get(n) ?? { name: n, label: n });
+}

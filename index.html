@@ -2,207 +2,205 @@
 <html lang="zh-Hant" style="color-scheme: light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>刷哪張｜信用卡回饋推薦</title>
     <link rel="icon" href="data:," />
-    <meta name="theme-color" content="#f2f1ee" />
+    <meta name="theme-color" content="#e6f1ec" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="nav.css" />
+    <link rel="stylesheet" href="find.css" />
   </head>
   <body>
-    <main class="app">
-      <header class="app-header site-nav">
-        <a class="brand-name" href="/">刷哪張</a>
-        <nav class="site-nav-tabs" aria-label="主選單">
-          <a href="/" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>找卡</a>
-          <a href="/guide/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>攻略</a>
-          <a href="/my-cards/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>我的卡 <span id="toolbar-my-cards-count" class="badge num" hidden>0</span></a>
-        </nav>
-        <span id="checked-at" class="num" hidden></span>
-      </header>
+    <main class="app find">
+      <div class="stage">
+        <header class="app-header site-nav"><a class="brand-name" href="/"><i class="brand-mark" aria-hidden="true"></i>刷哪張</a><nav class="site-nav-tabs" aria-label="主選單"><a href="/" data-tab="home" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>熟門熟路</span></a><a href="/?find=1" data-tab="find"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span>找卡</span></a><a href="/my-cards/" data-tab="myCards"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span>我的卡</span> <span id="toolbar-my-cards-count" class="badge num" hidden>0</span></a><a href="/guide/" data-tab="guide"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg><span>攻略</span></a></nav><button id="nearby-btn" type="button" class="nav-round" aria-haspopup="dialog" aria-label="附近的店"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/></svg></button></header>
 
-      <h1 id="hero-title" class="hero-title">這筆刷哪張最划算？</h1>
+        <div id="home-head" class="home-head">
+          <h1 id="home-title" class="home-title">熟門熟路</h1>
+          <p id="home-sub" class="home-sub">你常去的店，最划算的卡先排好了</p>
+        </div>
 
-      <p id="loading-hint" class="hint" aria-live="polite">載入中…</p>
+        <p id="loading-hint" class="hint" aria-live="polite">載入中…</p>
+        <p id="load-error" class="banner banner-error" role="alert" hidden></p>
+        <p id="draft-banner" class="banner banner-neutral" hidden>草稿資料，僅供預覽</p>
+        <p id="checking-banner" class="banner banner-neutral" hidden aria-live="polite">卡片資料準備中，稍後再來看看。</p>
 
-      <p id="load-error" class="banner banner-error" role="alert" hidden></p>
-
-      <p id="draft-banner" class="banner banner-neutral" hidden>草稿資料（未核對），僅供預覽</p>
-
-      <p id="checking-banner" class="banner banner-neutral" hidden aria-live="polite">
-        卡片資料還在核對，核對完就會出現。
-      </p>
-
-      <form id="query-form" class="query" aria-label="搜尋" hidden>
-        <div class="search suggest-field">
-          <label for="query-input">在哪裡消費</label>
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
-          </svg>
-          <input
-            id="query-input"
-            type="search"
-            autocomplete="off"
-            enterkeyhint="search"
-            placeholder="例：全聯、蝦皮、星巴克"
-            aria-autocomplete="list"
-            aria-controls="merchant-suggestions"
-            aria-expanded="false"
-          />
-          <button id="query-clear-btn" type="button" class="search-clear" aria-label="清除輸入" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-              <path d="M7 7l10 10M17 7 7 17" stroke-linecap="round" />
+        <form id="query-form" class="query" aria-label="搜尋" hidden>
+          <div class="search suggest-field">
+            <label for="query-input" class="sr-only">在哪裡消費</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
             </svg>
-          </button>
-        </div>
-        <ul id="merchant-suggestions" class="suggestion-list" hidden></ul>
-        <button id="nearby-btn" type="button" class="nearby-link" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
-            <circle cx="12" cy="10" r="2.3" />
-          </svg>
-          或用地圖找附近的店
-        </button>
-      </form>
-
-      <section id="query-tools" class="query-tools" aria-label="查詢條件" hidden>
-        <div id="quick-section" class="quick-section">
-          <div id="scenario-list" class="scenario-row" role="group" aria-label="情境"></div>
-          <div id="recent-group" class="quick-group" role="group" aria-labelledby="recent-label" hidden>
-            <div class="quick-head">
-              <p id="recent-label" class="quick-label">最近查詢</p>
-              <button id="recent-clear-btn" type="button" class="link-button">清除</button>
-            </div>
-            <div id="recent-list" class="chip-row"></div>
-          </div>
-          <div class="quick-group" role="group" aria-labelledby="quick-label">
-            <p id="quick-label" class="quick-label">常用商家</p>
-            <div id="quick-list" class="chip-row">
-            </div>
-          </div>
-        </div>
-
-        <div id="query-controls" class="controls">
-          <label class="amount">
-            <span>NT$</span>
             <input
-              id="amount-input"
-              type="text"
-              inputmode="numeric"
-              class="num"
-              placeholder="例：1,000"
-              aria-label="金額（選填，試算回饋金額）"
+              id="query-input"
+              type="search"
+              autocomplete="off"
+              enterkeyhint="search"
+              placeholder="今天要在哪裡刷？例如：全聯、蝦皮"
+              aria-autocomplete="list"
+              aria-controls="merchant-suggestions"
+              aria-expanded="false"
             />
-          </label>
+            <button id="query-clear-btn" type="button" class="search-swap" hidden>換一間</button>
+          </div>
+          <ul id="merchant-suggestions" class="suggestion-list" hidden></ul>
+        </form>
 
-          <fieldset class="segmented">
-            <legend>查詢範圍</legend>
-            <input type="radio" name="scope" id="scope-my" value="my" checked />
-            <label for="scope-my">我的卡片</label>
-            <input type="radio" name="scope" id="scope-all" value="all" />
-            <label for="scope-all">全部卡別</label>
-          </fieldset>
+        <div id="amount-chips" class="amount-chips" role="group" aria-label="這筆刷多少" hidden></div>
 
-          <label class="switch">
-            <input id="only-direct" type="checkbox" role="switch" />
-            <span class="switch-track" aria-hidden="true"></span>
-            <span>只看無腦刷</span>
-          </label>
-        </div>
-
-        <p id="match-hint" class="hint" hidden aria-live="polite"></p>
-
-        <div id="category-quick-picker" class="category-quick-picker" hidden>
-          <p id="category-quick-picker-label">找不到這家店，先選類別：</p>
-          <div
-            id="category-quick-list"
-            class="category-quick-list"
-            role="group"
-            aria-labelledby="category-quick-picker-label"
-          ></div>
-        </div>
-      </section>
-
-      <section id="empty-my-cards" class="banner banner-inline" hidden aria-live="polite">
-        <p id="empty-my-cards-text"></p>
-        <button id="add-card-shortcut-btn" type="button" class="link-button">加入我的卡片</button>
-      </section>
-
-      <div id="results" class="results" hidden>
-        <section id="top" class="answer" aria-labelledby="result-title" hidden>
-          <div class="answer-lead">
-            <div class="answer-kicker">
-              <span id="best-tag" class="best-tag">最划算</span>
-              <h2 id="result-title" class="result-title" tabindex="-1"></h2>
+        <section id="query-tools" class="query-tools" aria-label="快速查詢" hidden>
+          <div id="quick-section" class="quick-section">
+            <div id="scenario-list" class="scenario-row" role="group" aria-label="情境"></div>
+            <div id="recent-group" class="quick-group" role="group" aria-labelledby="recent-label" hidden>
+              <div class="quick-head">
+                <p id="recent-label" class="quick-label">最近查詢</p>
+                <button id="recent-clear-btn" type="button" class="link-button">清除</button>
+              </div>
+              <div id="recent-list" class="chip-row"></div>
             </div>
+            <div class="quick-group" role="group" aria-labelledby="quick-label">
+              <p id="quick-label" class="quick-label">常用商家</p>
+              <div id="quick-list" class="chip-row"></div>
+            </div>
+          </div>
+
+          <p id="match-hint" class="hint" hidden aria-live="polite"></p>
+
+          <div id="category-quick-picker" class="category-quick-picker" hidden>
+            <p id="category-quick-picker-label">找不到這家店，先選類別：</p>
+            <div id="category-quick-list" class="category-quick-list" role="group" aria-labelledby="category-quick-picker-label"></div>
+          </div>
+        </section>
+
+        <section id="home-stores" class="home-stores" aria-labelledby="home-stores-title" hidden>
+          <div class="sec-head">
+            <h2 id="home-stores-title" class="sec-title">常去的店</h2>
+            <button id="home-stores-edit" type="button" class="link-button" aria-haspopup="dialog">編輯</button>
+          </div>
+          <ul id="home-store-grid" class="store-grid"></ul>
+          <button id="nearby-home-btn" type="button" class="nearby-card" aria-haspopup="dialog">
+            <span class="nearby-card-map" aria-hidden="true"></span>
+            <span class="nearby-card-text"><b>附近的店刷哪張</b><small>開地圖，身邊每間店一次看</small></span>
+            <span class="nearby-card-go" aria-hidden="true">›</span>
+          </button>
+        </section>
+
+        <section id="empty-my-cards" class="banner banner-inline" hidden aria-live="polite">
+          <p id="empty-my-cards-text"></p>
+          <button id="add-card-shortcut-btn" type="button" class="link-button">加入我的卡</button>
+        </section>
+
+        <div id="results" class="results" hidden>
+          <section id="top" class="answer" aria-labelledby="result-title" hidden>
             <p id="top-notice" class="empty-hint" hidden>沒有無腦刷的卡，都要先達成條件</p>
             <div id="answer-body"></div>
             <p id="gated-hint" class="gated-hint" hidden>
               <button id="gated-hint-btn" type="button" class="link-button"></button>
             </p>
-          </div>
-          <aside id="answer-notice" class="answer-notice" aria-labelledby="answer-notice-title" hidden>
-            <h3 id="answer-notice-title" class="notice-head">要注意</h3>
-          </aside>
+          </section>
+        </div>
+      </div>
+
+      <div id="results-more" class="results-more" hidden>
+        <section id="answer-notice" class="answer-notice" aria-labelledby="answer-notice-title" hidden>
+          <h3 id="answer-notice-title" class="sec-title">重點</h3>
         </section>
 
         <section id="rest" class="rest" aria-labelledby="rest-title" hidden>
-          <h3 id="rest-title" class="rest-title">其他選擇<span id="rest-count" class="num"></span></h3>
-          <div class="rest-cols" aria-hidden="true">
-            <span></span><span>卡片</span><span>回饋率</span><span id="rest-col-amount" class="num"></span><span>上限</span>
-          </div>
-          <ol id="stack" class="stack"></ol>
+          <h3 id="rest-title" class="sec-title">其他選擇 <span id="rest-count" class="num"></span></h3>
+          <ol id="stack" class="rail"></ol>
+          <button id="show-all-btn" type="button" class="link-button" hidden>顯示全部</button>
         </section>
       </div>
 
-      <div id="result-foot" class="result-foot" hidden>
-        <button id="show-all-btn" type="button" class="link-button" hidden>顯示全部</button>
-        <button id="nearby-result-btn" type="button" class="nearby-link" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
-            <circle cx="12" cy="10" r="2.3" />
-          </svg>
-          找附近的店
-        </button>
+      <div id="result-cta" class="result-cta" hidden>
+        <button id="cta-add-btn" type="button" class="btn btn-ghost">加到我的卡</button>
+        <button id="cta-how-btn" type="button" class="btn" aria-haspopup="dialog"></button>
       </div>
 
       <p id="results-empty-hint" class="empty-hint" hidden></p>
 
       <footer class="app-footer">
-        <details class="footer-more">
-          <summary>
-            <span>實際回饋以銀行公告為準。</span>
-            <svg class="footer-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 11v5M12 8h.01" />
-            </svg>
-            <span class="sr-only">完整說明</span>
-          </summary>
-          <p>回饋、活動期間與上限以各銀行官方公告為準。</p>
-        </details>
-        <p class="footer-credit">卡面圖僅供參考</p>
+        <p>實際回饋以銀行公告為準。卡面圖僅供參考。</p>
       </footer>
 
-      <dialog id="my-cards-dialog" class="my-cards-dialog" aria-labelledby="my-cards-dialog-title">
-        <div class="dialog-header">
-          <h2 id="my-cards-dialog-title">我的卡片管理</h2>
-          <button id="close-my-cards-btn" type="button" class="icon-button" aria-label="關閉">×</button>
+      <dialog id="cond-sheet" class="sheet" aria-labelledby="cond-title">
+        <div class="sheet-grab" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 id="cond-title"></h2>
+          <button type="button" class="sheet-x" data-close>關閉</button>
         </div>
-
-        <p>目前已加入 <strong id="my-cards-count" class="num">0</strong> 張。</p>
-        <ul id="my-cards-list" class="chip-list"></ul>
-
-        <div class="field">
-          <label for="card-search-input">搜尋銀行或卡名加入</label>
-          <input id="card-search-input" type="text" autocomplete="off" placeholder="例：國泰、CUBE" />
+        <div id="cond-body" class="sheet-body"></div>
+        <div class="sheet-actions">
+          <button id="cond-add-btn" type="button" class="btn btn-ghost">加到我的卡</button>
+          <a id="cond-guide-link" class="btn" href="/guide/" hidden></a>
         </div>
-        <ul id="card-search-results" class="search-results"></ul>
+      </dialog>
+
+      <dialog id="amount-sheet" class="sheet" aria-labelledby="amount-title">
+        <div class="sheet-grab" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 id="amount-title">這筆刷多少？</h2>
+          <button type="button" class="sheet-x" data-close>關閉</button>
+        </div>
+        <div class="sheet-body">
+          <label class="amount-big">
+            <span>NT$</span>
+            <input id="amount-input" type="text" inputmode="numeric" class="num" placeholder="1,000" aria-label="金額" />
+          </label>
+          <p class="sheet-note">金額會影響上限，刷越多差越多</p>
+          <div id="amount-keys" class="keypad" role="group" aria-label="數字鍵"></div>
+          <label class="switch-row">
+            <span id="scope-label">只看我的卡</span>
+            <span class="switch"><input id="scope-my" type="checkbox" role="switch" /><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="switch-row">
+            <span>只看不用做事就拿得到的</span>
+            <span class="switch"><input id="only-direct" type="checkbox" role="switch" /><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+        </div>
+        <div class="sheet-actions">
+          <button id="amount-done" type="button" class="btn btn-block">看結果</button>
+        </div>
+      </dialog>
+
+      <dialog id="stores-sheet" class="sheet" aria-labelledby="stores-title">
+        <div class="sheet-grab" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 id="stores-title">編輯常去的店</h2>
+          <button type="button" class="sheet-x" data-close>關閉</button>
+        </div>
+        <div class="sheet-body">
+          <p id="stores-note" class="sheet-note" aria-live="polite"></p>
+          <div id="stores-chips" class="store-chips" role="group" aria-labelledby="stores-title"></div>
+          <button id="stores-search" type="button" class="link-button">找不到？搜尋其他店</button>
+        </div>
+        <div class="sheet-actions">
+          <button id="stores-done" type="button" class="btn btn-block">完成</button>
+        </div>
+      </dialog>
+
+      <dialog id="my-cards-dialog" class="sheet my-cards-dialog" aria-labelledby="my-cards-dialog-title">
+        <div class="sheet-grab" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 id="my-cards-dialog-title">我的卡</h2>
+          <button id="close-my-cards-btn" type="button" class="sheet-x">關閉</button>
+        </div>
+        <div class="sheet-body">
+          <p>目前已加入 <strong id="my-cards-count" class="num">0</strong> 張。</p>
+          <ul id="my-cards-list" class="chip-list"></ul>
+          <div class="field">
+            <label for="card-search-input">搜尋銀行或卡名加入</label>
+            <input id="card-search-input" type="text" autocomplete="off" placeholder="例：國泰、CUBE" />
+          </div>
+          <ul id="card-search-results" class="search-results"></ul>
+        </div>
       </dialog>
 
       <dialog id="nearby-dialog" class="nearby-dialog" aria-labelledby="nearby-title">
         <header class="nearby-head">
-          <h2 id="nearby-title">地圖找商家</h2>
+          <h2 id="nearby-title">附近的店</h2>
           <button id="nearby-close-btn" type="button" class="nearby-close">關閉</button>
         </header>
         <div class="nearby-map-wrap">

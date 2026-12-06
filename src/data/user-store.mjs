@@ -4,6 +4,7 @@ import { getSafeLocalStorage, loadMyCardIds, saveMyCardIds, addMyCardId, removeM
 import { loadRecent, addRecent, clearRecent } from "./recent.mjs";
 
 const POINTS_KEY = "cardpick:points"; // 新鍵，這期只建介面、不接畫面
+const HOME_STORES_KEY = "cardpick:homeStores"; // 首頁常去的店（sprint 018），店名陣列
 
 /** @param {() => Storage | null} [getStorage] 測試時注入假的 storage */
 export function createUserStore(getStorage = getSafeLocalStorage) {
@@ -44,10 +45,25 @@ export function createUserStore(getStorage = getSafeLocalStorage) {
     push: async (entry) => (mem.recent = addRecent(getStorage(), getRecent(), entry)),
     clear: async () => (mem.recent = clearRecent(getStorage())),
   };
+  const getHomeStores = lazy("homeStores", () => {
+    try {
+      const v = JSON.parse(getStorage()?.getItem(HOME_STORES_KEY) || "null");
+      return Array.isArray(v) ? v.filter((x) => typeof x === "string") : null;
+    } catch {
+      return null;
+    }
+  });
   const prefs = {
-    /** 只有 "onlyDirect"（只看無腦刷）；沒存過回 null。 */
-    get: async (key) => (key === "onlyDirect" ? getOnlyDirect() : null),
+    /** "onlyDirect"（只看無腦刷）、"homeStores"（常去的店名陣列）；沒存過回 null。 */
+    get: async (key) => (key === "onlyDirect" ? getOnlyDirect() : key === "homeStores" ? getHomeStores() : null),
     set: async (key, v) => {
+      if (key === "homeStores") {
+        mem.homeStores = [...v];
+        try {
+          getStorage()?.setItem(HOME_STORES_KEY, JSON.stringify(v));
+        } catch {}
+        return;
+      }
       if (key !== "onlyDirect") return;
       mem.onlyDirect = !!v;
       saveOnlyDirect(getStorage(), v);
