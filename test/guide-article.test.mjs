@@ -29,12 +29,12 @@ describe("沒有 merchantId 的文章", () => {
   test("head：title 用文章標題、description 用摘要、canonical 用 slug", () => {
     assert.deepEqual(guideHead(FIXTURE, null), { title: "測試文章：沒有商家｜刷哪張", desc: "沒有商家的文章摘要", canonical: `${SITE}/guide/fixture-no-merchant/` });
   });
-  test("固定區：h1、種類、核對日、來源都有；沒有即時區塊的任何元素；不出現 undefined", () => {
+  test("固定區：h1、種類、核對日都有、官方來源不上畫面（018）；沒有即時區塊的任何元素；不出現 undefined", () => {
     const head = renderArticleHead(FIXTURE, { live: false, today: "2026-12-04" });
     const foot = renderArticleFoot(FIXTURE, { cards: [{ name: "測試卡" }], name: undefined });
     const html = head + foot;
     assert.match(head, /<h1 class="guide-title">測試文章：沒有商家<\/h1>/);
-    assert.ok(html.includes("換卡攻略") && html.includes("2026-12-04") && html.includes("cathaybk.com.tw") && html.includes("測試卡"));
+    assert.ok(html.includes("換卡攻略") && html.includes("2026-12-04") && !html.includes("cathaybk.com.tw") && html.includes("測試卡"));
     assert.ok(html.includes('href="/"') && html.includes('href="/my-cards/"'), "沒有商家：試算連到首頁");
     assert.doesNotMatch(html, /undefined|NaN|\[object |guide-days|class="steps"|pick-answer/);
   });
@@ -82,7 +82,7 @@ describe("AC-02：dist 的文章頁與 sitemap", () => {
       assert.match(html, /<meta name="description" content="[^"]+">/);
       assert.ok(html.includes(`<link rel="canonical" href="${SITE}/guide/${g.slug}/">`));
       assert.match(html, /<div class="guide-body">\s*\S[\s\S]*?<\/div>\s*<section class="guide-related"/); // .guide-body 非空
-      assert.ok(html.includes("guide-related") && html.includes("guide-sources") && html.includes(g.checkedAt));
+      assert.ok(html.includes("guide-related") && !html.includes("guide-sources") && !html.includes("官方來源"));
       assert.ok(sitemap.includes(`<loc>${SITE}/guide/${g.slug}/</loc>`));
     }
     // /guide/ 首頁（T09）有原始碼才該列，沒有就不能列

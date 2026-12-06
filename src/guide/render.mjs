@@ -65,12 +65,11 @@ function step3(m, name, today, onlyDirect) {
   const gated = top.group === "gated";
   const needs = gated ? [{ tag: "有條件", text: top.need }] : top.notes.filter((n) => n.tag === "必須");
   const list = needs.filter((n) => n.text).map((n) => `<li><span class="kind-tag" data-kind="required">${esc(n.tag)}</span><span>${esc(n.text)}</span></li>`).join("");
-  const checked = top.checkedAt ? `<p class="pick-checked">這張卡資料核對：<span class="num">${mdText(top.checkedAt, today)}</span></p>` : "";
   // 條件清單放在按鈕前面：手機直排時，要先看到「必須」條件才看到「看全部卡」
   return step("剩下的刷這張卡", `<div class="pick pick-answer">
 <div class="pick-main">
 <p class="pick-text">刷 <span class="num">NT$${fmt.format(m.amount)}</span> 用 ${cardFaceHtml(top.face, { size: "sm" })}<b>${esc(top.cardName)}</b></p>
-${top.gain ? `<p class="pick-gain">${esc(top.gain).replace(/NT\$[\d,]+/, (n) => `<strong class="pick-gain-n num">${n}</strong>`)}</p>` : ""}${checked}
+${top.gain ? `<p class="pick-gain">${esc(top.gain).replace(/NT\$[\d,]+/, (n) => `<strong class="pick-gain-n num">${n}</strong>`)}</p>` : ""}
 ${list ? `<ul class="step-list">${list}</ul>` : ""}</div>${more}</div>`);
 }
 
@@ -81,8 +80,7 @@ function step4() {
 function daysBlock(s, today) {
   const items = s.list.map((d) => `<li><span class="day-name">${esc(d.name)}</span><span class="day-range num">${range(d, today)}</span>${src(d.sourceUrl)}</li>`);
   const body = items.length ? `<ul class="day-list">${items.join("")}</ul>` : `<p class="day-none">近期沒有整理到的活動。</p>`;
-  const note = s.dataDate ? `<p class="day-note">活動資料：${esc(s.dataDate)} 查蝦皮官方部落格，過期自動拿掉</p>` : "";
-  return `<section class="guide-days" aria-labelledby="days-h"><h2 class="days-title" id="days-h">近期省錢日</h2>${body}${note}</section>`;
+  return `<section class="guide-days" aria-labelledby="days-h"><h2 class="days-title" id="days-h">近期省錢日</h2>${body}</section>`;
 }
 
 /** <main> 裡面的全部。meta：renderArticleMeta 的結果（文章種類與核對日，放在 h1 下面；沒有就不放）。m：buildGuideModel 的結果；s：buildSavingsModel 的結果；name：短名稱（shortName）；coin：平台幣名（coinName，沒有就 null、少「用幣折抵」那一步）；onlyDirect：只看無腦刷設定（建置時不傳＝開）。 */
@@ -127,7 +125,7 @@ export const GUIDE_TYPE = { points: "點數攻略", channel: "通路攻略", "ca
 
 /** 種類與核對日（h1 下面一行）。「本文」是這篇的核對日；頁首「卡片資料」是找卡頁用的卡片資料核對日，兩個不是同一天。today 只用來決定要不要寫年份。 */
 export function renderArticleMeta(guide, today) {
-  return `<p class="guide-meta"><span class="guide-type">${esc(GUIDE_TYPE[guide.type])}</span><span>本文 <time class="num" datetime="${esc(guide.checkedAt)}">${mdText(guide.checkedAt, today)}</time> 核對</span></p>
+  return `<p class="guide-meta"><span class="guide-type">${esc(GUIDE_TYPE[guide.type])}</span><span><time class="num" datetime="${esc(guide.checkedAt)}">${Number(guide.checkedAt.slice(5, 7))} 月</time>更新</span></p>
 `;
 }
 
@@ -137,14 +135,12 @@ export function renderArticleHead(guide, { live, today }) {
 ${renderArticleMeta(guide, today)}</header>`;
 }
 
-/** 文章固定區下半：相關卡（到找卡頁試算、到我的卡頁加入）與官方來源。cards：[{ name }]；name：商家短名稱（沒有商家文章不帶）。 */
+/** 文章固定區下半：相關卡（到找卡頁試算、到我的卡頁加入）。官方來源只留在資料（guides.json 的 sources），畫面不顯示。cards：[{ name }]；name：商家短名稱（沒有商家文章不帶）。 */
 export function renderArticleFoot(guide, { cards, name }) {
   const list = cards.map((c) => `<li>${esc(c.name)}</li>`).join("");
-  const sources = guide.sources.map((u) => `<li><a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a></li>`).join("");
   return `<section class="guide-related" aria-labelledby="related-h"><h2 class="days-title" id="related-h">相關卡</h2>
 ${list ? `<ul class="related-list">${list}</ul>` : ""}<p class="related-actions">${btn(name ? `/?q=${encodeURIComponent(name)}` : "/", "到找卡頁試算")}${btn("/my-cards/", "到我的卡頁加入")}</p>
-</section>
-<section class="guide-sources" aria-labelledby="sources-h"><h2 class="days-title" id="sources-h">官方來源</h2><ul class="source-list">${sources}</ul></section>`;
+</section>`;
 }
 
 /** 商家文章的整頁 HTML 文件（舊產生器 build-guides.mjs 用；正式頁由 Astro 的 [slug].astro 產生）。 */

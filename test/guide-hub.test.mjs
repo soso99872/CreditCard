@@ -100,8 +100,10 @@ test("渲染：資料欄位跳脫、連結 rel、縮圖引用 cover.svg、第一
   assert.ok(renderArticle(GUIDE, "2026-12-04").includes('loading="lazy"'));
 });
 
-test("文章頁種類與核對日：寫「本文 M/D 核對」，頁首是「卡片資料」，兩個不混", () => {
-  assert.match(renderArticleMeta(GUIDE, "2026-12-04"), /通路攻略<\/span><span>本文 <time class="num" datetime="2026-12-04">12\/4<\/time> 核對/);
+test("文章頁種類與更新月份：寫「M 月更新」，不寫「核對」（018 內部字不上畫面）", () => {
+  const meta = renderArticleMeta(GUIDE, "2026-12-04");
+  assert.match(meta, /通路攻略<\/span><span><time class="num" datetime="2026-12-04">12 月<\/time>更新/);
+  assert.ok(!meta.includes("核對"));
 });
 
 test("建置產物 dist/guide/index.html（沒有 dist 就略過：先跑 node scripts/build-public.mjs）", (t) => {

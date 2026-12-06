@@ -55,7 +55,7 @@ export function renderOffer(o, today) {
   const { state, text } = offerState(o, today);
   return `<li class="hub-offer" data-start="${esc(o.startDate)}" data-end="${esc(o.endDate)}">
 <p class="hub-offer-when"><span class="hub-state" data-state="${state}">${esc(text)}</span><span class="num hub-offer-end">到 ${mdText(o.endDate, today)}</span></p>
-<h3 class="hub-offer-title"><a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">${esc(o.title)}<span class="hub-src"> 官方來源</span></a></h3>
+<h3 class="hub-offer-title"><a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">${esc(o.title)}<span class="hub-src"> 看活動頁</span></a></h3>
 </li>`;
 }
 

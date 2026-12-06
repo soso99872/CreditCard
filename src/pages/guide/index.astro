@@ -15,7 +15,7 @@ const index = buildSearchIndex(await readJson("data/guides.json"), await readJso
 const offers = visibleOffers(index.offers, today);
 const articles = [...index.guides].sort((a, b) => b.checkedAt.localeCompare(a.checkedAt) || a.slug.localeCompare(b.slug));
 const title = "刷哪張攻略中心：年底換卡、點數、通路、活動快訊｜刷哪張";
-const desc = "年底前換卡、點數怎麼拿、通路怎麼省，每篇附官方來源與核對日；另整理近期信用卡優惠與活動。";
+const desc = "在哪裡刷、怎麼疊最划算，一篇講完：年底前換卡、點數怎麼拿、通路怎麼省，另整理近期信用卡優惠與活動。";
 const canonical = `${SITE}/guide/`;
 const chips = [["all", "全部"], ...TYPE_ORDER.map((t) => [t, GUIDE_TYPE[t]])];
 ---
@@ -43,7 +43,7 @@ const chips = [["all", "全部"], ...TYPE_ORDER.map((t) => [t, GUIDE_TYPE[t]])];
 <main class="hub-main" id="hub-main">
 <section class="hub-top">
 <h1 class="hub-title">刷哪張攻略中心</h1>
-<p class="hub-lede">年底前換卡、點數怎麼拿、通路怎麼省，每篇附官方來源與核對日</p>
+<p class="hub-lede">在哪裡刷、怎麼疊最划算，一篇講完</p>
 <form class="hub-search" id="hub-search" role="search" hidden>
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
 <label class="sr-only" for="hub-q">搜尋攻略或優惠</label>

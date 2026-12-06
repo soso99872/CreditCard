@@ -71,7 +71,7 @@ test("下一個省錢日與第 1 步：進行中寫「進行中・到」，還�
   assert.ok(soon.includes("還有 7 天") && !soon.includes("進行中"));
   const none = page({ ...base, today: "2026-12-15" });
   assert.ok(!none.includes("下一個省錢日") && none.includes("近期沒有整理到的活動"));
-  assert.ok(none.includes("活動資料：2026-12-01 查蝦皮官方部落格，過期自動拿掉"));
+  assert.ok(!none.includes("活動資料") && !none.includes("官方部落格"), "018：內部資料來源說明不上畫面");
 });
 
 test("近期清單每筆有名稱、起訖日、來源；頁尾與步驟 4 按鈕", () => {
@@ -100,7 +100,7 @@ test("T04-R1：頁首含我的卡徽章位置；第 3 步放該卡核對日；�
   assert.ok(html.includes('id="toolbar-my-cards-count"') && html.includes('id="checked-at"'));
   assert.ok(html.includes('<div class="app guide"'));
   assert.ok(!html.includes("刷卡回饋資料更新") && !html.includes("guide-updated"));
-  assert.match(html, /這張卡資料核對：<span class="num">\d+\/\d+<\/span>/);
+  assert.ok(!html.includes("資料核對"), "018：卡片核對日是內部資訊，不上畫面");
 });
 
 test("Astro 產出的 dist/guide/shopee 的 title／description／canonical 與 guideHead 相同，且確實是 Astro 產的（沒有 dist 就略過）", async (t) => {
