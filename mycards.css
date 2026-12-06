@@ -16,13 +16,8 @@
 }
 
 .mycards .privacy {
-  align-self: flex-start;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: var(--shadow-surface);
-  color: var(--text);
-  font-weight: 600;
+  font-size: var(--fs-caption);
+  text-align: center;
 }
 
 .mycards .page-body {
@@ -72,77 +67,114 @@
   color: var(--text-2);
 }
 
-/* 卡片牆（sprint 016 T02）：每張卡一顆按鈕＝小卡面＋卡名＋回饋重點。
-   欄數交給 auto-fill：每欄最小 150px，390 寬兩欄、768 三欄、1280 六欄 */
+/* 卡片牆（sprint 018）：錢包疊卡。每張卡只露頂端約 54px，最後一張完整；
+   卡面比例 1.586:1，高＝寬的 63.05%，margin-top 的 % 以清單寬度計 */
 .mycards #my-cards-has {
   display: grid;
-  justify-items: start;
-  gap: 12px;
+  gap: 20px;
 }
 
 .card-wall {
-  justify-self: stretch;
-  margin: 0;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 12px;
+}
+
+.card-wall > li + li {
+  margin-top: calc(54px - 63.05%);
+}
+
+.card-wall > li {
+  position: relative;
 }
 
 .wall-card {
-  display: grid;
-  align-content: start;
-  gap: 6px;
+  display: block;
   width: 100%;
-  height: 100%;
-  padding: 8px 8px 12px;
+  padding: 0;
   border: 0;
   border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-surface);
-  color: var(--text);
+  background: none;
   font: inherit;
-  text-align: left;
   cursor: pointer;
+  transition: transform 160ms var(--ease-out, ease-out);
 }
 
-.wall-card:hover,
-.wall-card:active {
-  background: var(--sunken);
+.wall-card .card-face--lg {
+  display: grid;
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12);
+}
+
+@media (hover: hover) {
+  .wall-card:hover {
+    transform: translateY(-6px);
+  }
 }
 
 .wall-card:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* 卡名與回饋重點只給讀屏 */
+.wall-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.add-wide {
+  width: 100%;
+  max-width: 480px;
+  min-height: 56px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-wide:hover {
+  filter: brightness(0.97);
+}
+
+.add-wide:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-.wall-card .card-face--md {
-  width: 100%;
+/* 加一張卡：搜尋結果每列＝小卡面｜卡名｜加入鈕 */
+.card-search-item {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-search-item .card-face--sm {
+  width: 48px;
+}
+
+.card-search-name {
+  min-width: 0;
   font-size: var(--fs-small);
-}
-
-.wall-name,
-.wall-hl {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  padding: 0 4px;
-}
-
-.wall-name {
-  font-size: var(--fs-small);
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.wall-hl {
-  font-size: var(--fs-caption);
+  font-weight: 600;
   line-height: 1.4;
-  color: var(--text-2);
+  overflow-wrap: anywhere;
 }
 
 /* 卡片面板（<dialog>）：< 768px 貼底的抽屜，≥ 768px 置中彈窗。內容區鋪滿 dialog，點到 dialog 本身＝點背景 */
@@ -170,30 +202,102 @@
   padding: 16px 16px max(20px, env(safe-area-inset-bottom));
 }
 
-/* 操作列黏在面板上緣：內容再長，上一張／下一張／關閉都在手邊 */
-.panel-bar {
-  position: sticky;
-  top: 0;
-  z-index: 2;
+/* 頂端：拉把置中、關閉鈕靠右 */
+.panel-top {
+  position: relative;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  min-height: 36px;
+}
+
+.panel-top .sheet-grab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: #dcd8cf;
+  transform: translateX(-50%);
+}
+
+.sheet-x {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+/* 操作列黏在面板底部：內容再長，上一張／移除／下一張都在手邊 */
+.panel-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: 8px;
-  margin: -16px -16px 0;
-  padding: 12px 16px 8px;
+  margin: 0 -16px calc(-1 * max(20px, env(safe-area-inset-bottom)));
+  padding: 10px 16px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
   background: var(--bg);
 }
 
-.panel-bar .icon-button {
-  margin-left: auto;
+.panel-step,
+.panel-remove {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel-step {
+  color: var(--brand);
+}
+
+#panel-prev {
+  justify-self: start;
+}
+
+#panel-next {
+  justify-self: end;
+}
+
+.panel-step:disabled {
+  color: var(--text-3);
+  opacity: 0.6;
+  cursor: default;
 }
 
 .panel-bar [hidden] {
-  display: none;
+  display: block;
+  visibility: hidden;
 }
 
-.panel-bar .btn-small:disabled {
-  color: var(--text-3);
-  opacity: 0.6;
+.panel-best {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.panel-label {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-2);
+  text-align: center;
 }
 
 .panel-face {
@@ -201,10 +305,14 @@
   justify-content: center;
 }
 
+.panel-face .card-face--lg {
+  width: min(320px, 100%);
+  border-radius: 14px;
+}
+
 .panel-name,
 .panel-bank,
-.panel-highlight,
-.panel-source {
+.panel-highlight {
   margin: 0;
   text-align: center;
 }
@@ -228,8 +336,9 @@
   font-weight: 600;
 }
 
-.panel-source {
-  font-size: var(--fs-caption);
+.panel-highlight {
+  color: var(--brand);
+  font-size: var(--fs-body);
 }
 
 .panel-remove {
@@ -238,7 +347,8 @@
 }
 
 .panel-remove:focus-visible,
-.panel-bar .icon-button:focus-visible {
+.panel-step:focus-visible,
+.sheet-x:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }

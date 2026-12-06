@@ -161,7 +161,9 @@ function fillPanel(id) {
   $("panel-name").textContent = card.name;
   $("panel-bank").textContent = bankName(card.bankId);
   $("panel-highlight").textContent = highlightOf(card);
-  $("panel-rules").replaceChildren(...pointRuleCards(state.data.cards, [id], state.rules).map((e) => ruleCardEl(e, ++state.calcN)));
+  // 點數用法還沒整理的不畫（內部狀態不給使用者看；資料與 ruleCardView 照舊）
+  const entries = pointRuleCards(state.data.cards, [id], state.rules).filter((e) => e.status === "known");
+  $("panel-rules").replaceChildren(...entries.map((e) => ruleCardEl(e, ++state.calcN)));
   for (const b of [$("panel-prev"), $("panel-next")]) b.hidden = ids.length < 2; // 只有 1 張不出現切換
   $("panel-prev").disabled = at <= 0;
   $("panel-next").disabled = at >= ids.length - 1;
