@@ -5,20 +5,21 @@
 
 :root {
   /* 介面本身是安靜的中性色，顏色只留給「卡」這個實體（照抄 d-wallet.html） */
-  --bg: #f2f1ee;
+  --bg: #f6f4ef;
   --surface: #ffffff;
-  --sunken: #e8e6e1;
-  --text: #1b1b1a;
-  --text-2: #57554f;
+  --sunken: #ece8df;
+  --text: #17181b;
+  --text-2: #5f5d57;
   --text-3: #6e6b62;
   --dot-muted: #a9a69e; /* 附近商家地圖「查無對應」淡灰小點（非文字，不受對比門檻；nearby-view.mjs DOT_STYLE 同值） */
   --hairline: rgba(27, 27, 26, 0.08);
   --focus: #1b1b1a;
-  --gain: #1d7a48;
+  --gain: #0e6b50;
+  --line: #e7e3da;
   /* 品牌主色（老闆 2026-11-25 參考 bubugrow 改：不再只用中性墨色）。只用在主要按鈕、第 1 名標示、搜尋框聚焦框；
      白字在 --brand 上 6.56、--brand 字在 --bg 5.81、在 --brand-soft 5.44。色相（藍 ~220）跟 --warn（橘）、--error（紅）、--gain（綠）都分得開。 */
-  --brand: #1f55c9;
-  --brand-soft: #e3eafa;
+  --brand: #0e6b50;
+  --brand-soft: #e6f1ec;
 
   /* 卡片顏色依銀行配色（bankColor()，色相表集中在 src/ui/card-color.mjs 的 CARD_HUES，
      依這次推薦結果裡銀行第一次出現的順序分配，同一家銀行同色；之後要換色或調色盤，
@@ -31,7 +32,7 @@
   --error-bg: #fdecea;
   --error-line: rgba(138, 31, 17, 0.28);
   /* 頁首新鮮度燈（健檢 2026-11 R4，老闆 11-25 核准）：資料超過 14 天沒核對變橘，45 天以上用 --error */
-  --warn: #8f4700;
+  --warn: #9a5b12;
   --scrim: rgba(27, 27, 26, 0.32); /* 對話框後面的遮罩 */
 
   --shadow-surface: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.06),

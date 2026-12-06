@@ -2,7 +2,7 @@
 // SVG 放在 <img> 裡讀不到 CSS 變數，所以色碼直接寫，對應 DESIGN.md 色彩 token（同值）。
 import { GUIDE_TYPE, SITE, esc } from "./render.mjs";
 
-const C = { bg: "#f2f1ee", surface: "#ffffff", sunken: "#e8e6e1", text: "#1b1b1a", text2: "#57554f", brand: "#1f55c9" };
+const C = { bg: "#f6f4ef", surface: "#ffffff", sunken: "#ece8df", text: "#17181b", text2: "#5f5d57", brand: "#0e6b50" };
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif";
 export const COVER_MIN_FONT = 96; // 以 1200 寬計；縮圖在文章卡 200px 寬時字約 16px
 
