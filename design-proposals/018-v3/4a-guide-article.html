@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#17181b;--mute:#6b6a64;--line:#e7e3da;--acc:#0e6b50;--acc-soft:#e6f1ec;--acc-ink:#0b5540;--warn:#9a5b12}
+body{font-family:-apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.5}
+ul,ol{list-style:none}
+.face{aspect-ratio:1.586;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.1),0 8px 22px -10px rgba(0,0,0,.3)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.fb{background:linear-gradient(135deg,var(--c),color-mix(in oklab,var(--c),#000 30%));color:#fff;padding:9% 8%;display:flex;flex-direction:column;justify-content:flex-end}
+.fb b{font-size:.8em;letter-spacing:.04em;position:absolute;top:9%;left:8%}.fb small{font-size:.62em;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{position:absolute;left:8%;top:38%;width:15%;aspect-ratio:1.3;border-radius:3px;background:linear-gradient(135deg,#e8d39a,#b8965a)}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 18px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;letter-spacing:.08em;font-size:17px;display:flex;align-items:center;gap:8px}.logo i{width:22px;height:15px;border-radius:4px;background:var(--acc);display:inline-block}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;color:var(--mute)}
+.tab{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 16px;font-size:11px;color:var(--mute)}
+.tab div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px}.tab i{font-style:normal;font-size:19px}.tab .on{color:var(--acc);font-weight:700}
+.dnav{display:none}
+.search{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;color:#8b887f;font-size:16px;display:flex;gap:10px;align-items:center}
+.scrim{position:fixed;inset:0;background:rgba(23,24,27,.42)}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 26px;max-height:88vh;overflow:hidden;box-shadow:0 -12px 40px rgba(0,0,0,.16)}
+.grab{width:40px;height:5px;border-radius:3px;background:#dcd8cf;margin:0 auto 14px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.sh h2{font-size:19px}.sh .x{flex:none;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.btn{display:block;text-align:center;background:var(--acc);color:#fff;border-radius:14px;padding:14px;font-weight:700;font-size:15px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:12px;color:var(--mute)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc-ink);font-size:12px;font-weight:700}
+.kv{display:grid;gap:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kv>div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:12px 14px;border-top:1px solid #f0ede6;font-size:14px}.kv>div:first-child{border-top:0}
+.kv dt{color:var(--mute);font-size:13px;padding-top:1px}.kv dd b{font-weight:700}
+.kv .no dd{color:var(--warn)}
+.chips{display:flex;gap:8px;overflow:hidden}.chips span{flex:none;padding:8px 14px;border-radius:999px;font-size:14px;background:#fff;border:1px solid var(--line)}.chips .on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.toggle{width:46px;height:28px;border-radius:999px;background:#d9d5cc;position:relative;flex:none}.toggle i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}.toggle.on{background:var(--acc)}.toggle.on i{left:21px}
+.ph{border:1.5px dashed #c9c3b6;border-radius:14px;background:repeating-linear-gradient(135deg,#f1eee7 0 10px,#ece8df 10px 20px);display:grid;place-items:center;text-align:center;color:#8b857a;font-size:12px;padding:12px}
+@media(min-width:900px){.tab{display:none}.wrap{padding:22px 40px 60px}
+ .dnav{display:flex;gap:28px;font-size:14px;color:var(--mute)}.dnav .on{color:var(--acc);font-weight:700}
+ .sheet{left:50%;top:50%;bottom:auto;right:auto;transform:translate(-50%,-50%);width:520px;border-radius:22px;max-height:86vh}.grab{display:none}}.hello{margin-top:20px;font-size:28px;font-weight:800}.hello span{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:4px}
+.g-search{margin:16px 0 12px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:14px}.feat .ph{border:0;border-radius:0;aspect-ratio:16/8}
+.feat .in{padding:14px 16px 16px}.feat h2{font-size:19px;line-height:1.35;margin:6px 0 4px}.feat p{font-size:14px;color:var(--mute)}
+.gl{display:grid;gap:10px;margin-top:12px}
+.gi{display:grid;grid-template-columns:92px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;align-items:center}.gi .ph{aspect-ratio:1;font-size:10px;padding:4px}
+.gi b{font-size:15px;line-height:1.35;display:block}.gi small{font-size:12px;color:var(--mute)}
+@media(min-width:900px){.hello{font-size:40px;margin-top:36px}.gwrap{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}.gl{margin-top:14px}}.art{max-width:720px;margin:0 auto}
+.crumb{font-size:13px;color:var(--mute);margin-top:16px}.art h1{font-size:25px;line-height:1.35;margin:8px 0 6px}
+.meta{font-size:13px;color:var(--mute)}
+.key{margin-top:14px;background:var(--acc-soft);border-radius:16px;padding:14px 16px}.key b{color:var(--acc-ink);font-size:14px}.key ol{margin-top:6px;display:grid;gap:4px;font-size:15px;counter-reset:k}.key li{counter-increment:k;display:flex;gap:8px}.key li::before{content:counter(k);flex:none;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;display:grid;place-items:center;margin-top:2px}
+.hero-ph{margin-top:14px;aspect-ratio:16/9}
+.toc{margin-top:12px;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}.toc span{color:var(--acc);font-weight:600}
+.st{margin-top:22px}.st h2{font-size:19px;display:flex;gap:10px;align-items:center}.st h2 i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
+.st .lead{margin-top:6px;font-size:16px;font-weight:600}.st ul{margin-top:8px;display:grid;gap:6px}.st li{font-size:15px;padding-left:16px;position:relative;color:#38383a}.st li::before{content:"";position:absolute;left:3px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.st .ph{margin-top:12px;aspect-ratio:16/10}
+.pickc{margin-top:12px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.pickc .face{font-size:9px}.pickc b{font-size:22px;color:var(--acc)}
+.faq{margin-top:26px}.faq h2{font-size:19px;margin-bottom:8px}.faq div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:15px;display:flex;justify-content:space-between}
+.end{margin-top:18px;font-size:12px;color:var(--mute)}</style><body><div class="wrap"><div class="top"><div class="logo"><i></i>刷哪張</div><div class="dnav"><span class="">熟門熟路</span><span class="">找卡</span><span class="">我的卡</span><span class="on">攻略</span></div><div class="ibtn">◎</div></div><div class="art">
+<div class="crumb">攻略 › 網購</div>
+<h1>蝦皮怎麼省最多？刷哪張卡、什麼時候刷</h1><div class="meta">12 月更新・3 分鐘看完</div>
+<div class="key"><b>先看重點</b><ol><li>先領券，再用蝦幣折（最多折 25%）</li><li>剩下的刷 滙豐Live+現金回饋卡，回饋 4.88%</li><li>直接刷卡，不要綁 LINE Pay、街口</li></ol></div>
+<div class="ph hero-ph">【待生圖 G-5】流程圖：領券 → 蝦幣折抵 → 刷卡 → 點數折帳單（四格圖示，墨綠色調）</div>
+<div class="toc">本文目錄・4 步＋常見問題<span>展開 ▾</span></div>
+<section class="st"><h2><i>1</i>先領平台券、免運券</h2><p class="lead">結帳前，先把能領的券領起來。</p><ul><li>券能不能一起用，以結帳頁顯示為準</li><li>哪幾天券最多，看文末的省錢日</li></ul><div class="ph">【待生圖 G-6】蝦皮 App「領券中心」位置示意（手機畫面，標出入口）</div></section><section class="st"><h2><i>2</i>再用蝦幣折抵</h2><p class="lead">蝦幣 1 個折 1 元，但有上限。</p><ul><li>一筆最多折訂單金額的 25%</li><li>每 24 小時最多用 2,000 蝦幣</li><li>3 個月到期，先拿到的先扣</li></ul><div class="ph">【待生圖 G-7】結帳頁「蝦幣折抵」開關示意</div></section><section class="st"><h2><i>3</i>剩下的刷 滙豐Live+現金回饋卡</h2><p class="lead">這張在蝦皮回饋 4.88%，刷 $1,000 約回 49 元。</p><div class="pickc"><div class="face"><img src="file:///C:/sideProject/products/cardpick/data/card-images/hsbc-liveplus.webp" alt=""></div><div><div class="note">蝦皮刷這張</div><b>4.88%</b><div class="note">第二名 LINE Bank聯名卡 4%</div></div></div><ul><li>卡費設定用滙豐帳戶自動扣繳</li><li>購物加碼每月最多 888 點，約刷 29,600 元就到頂</li><li>綁 LINE Pay、街口付款只有 0.88%，要直接刷卡</li></ul></section><section class="st"><h2><i>4</i>拿到的點數怎麼花</h2><p class="lead">每張卡的點數怎麼折、何時到期都不一樣。</p><ul><li>到「我的卡」點這張卡就看得到</li></ul></section>
+<section class="faq"><h2>常見問題</h2><div>蝦皮用哪張卡回饋最高？<span>＋</span></div><div>用蝦幣折抵後，刷卡還有回饋嗎？<span>＋</span></div><div>蝦皮店到店付款可以刷卡嗎？<span>＋</span></div></section>
+<p class="end">實際回饋以銀行公告為準。</p>
+</div></div><nav class="tab"><div class=""><i>⌂</i>熟門熟路</div><div class=""><i>⌕</i>找卡</div><div class=""><i>▭</i>我的卡</div><div class="on"><i>☰</i>攻略</div></nav><script>for(const i of document.querySelectorAll(".face img")){const f=()=>{const W=i.naturalWidth,H=i.naturalHeight,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(i,0,0);const d=x.getImageData(0,0,W,H).data;const bg=p=>d[p+3]<20||(d[p]>238&&d[p+1]>238&&d[p+2]>238);let l=0,r=W-1;const colBg=cx=>{for(let y=0;y<H;y+=2)if(!bg((y*W+cx)*4))return false;return true};while(l<W/2&&colBg(l))l++;while(r>W/2&&colBg(r))r--;const cw=r-l+1;if(cw<W*0.8&&cw<H){const o=document.createElement("canvas");o.width=H;o.height=cw;const y=o.getContext("2d");y.translate(H/2,cw/2);y.rotate(-Math.PI/2);y.drawImage(c,l,0,cw,H,-cw/2,-H/2,cw,H);i.onload=null;i.src=o.toDataURL()}};i.complete?f():i.onload=f}</script></body></html>

@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#17181b;--mute:#6b6a64;--line:#e7e3da;--acc:#0e6b50;--acc-soft:#e6f1ec;--acc-ink:#0b5540;--warn:#9a5b12}
+body{font-family:-apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.5}
+ul,ol{list-style:none}
+.face{aspect-ratio:1.586;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.1),0 8px 22px -10px rgba(0,0,0,.3)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.fb{background:linear-gradient(135deg,var(--c),color-mix(in oklab,var(--c),#000 30%));color:#fff;padding:9% 8%;display:flex;flex-direction:column;justify-content:flex-end}
+.fb b{font-size:.8em;letter-spacing:.04em;position:absolute;top:9%;left:8%}.fb small{font-size:.62em;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{position:absolute;left:8%;top:38%;width:15%;aspect-ratio:1.3;border-radius:3px;background:linear-gradient(135deg,#e8d39a,#b8965a)}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 18px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;letter-spacing:.08em;font-size:17px;display:flex;align-items:center;gap:8px}.logo i{width:22px;height:15px;border-radius:4px;background:var(--acc);display:inline-block}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;color:var(--mute)}
+.tab{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 16px;font-size:11px;color:var(--mute)}
+.tab div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px}.tab i{font-style:normal;font-size:19px}.tab .on{color:var(--acc);font-weight:700}
+.dnav{display:none}
+.search{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;color:#8b887f;font-size:16px;display:flex;gap:10px;align-items:center}
+.scrim{position:fixed;inset:0;background:rgba(23,24,27,.42)}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 26px;max-height:88vh;overflow:hidden;box-shadow:0 -12px 40px rgba(0,0,0,.16)}
+.grab{width:40px;height:5px;border-radius:3px;background:#dcd8cf;margin:0 auto 14px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.sh h2{font-size:19px}.sh .x{flex:none;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.btn{display:block;text-align:center;background:var(--acc);color:#fff;border-radius:14px;padding:14px;font-weight:700;font-size:15px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:12px;color:var(--mute)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc-ink);font-size:12px;font-weight:700}
+.kv{display:grid;gap:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kv>div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:12px 14px;border-top:1px solid #f0ede6;font-size:14px}.kv>div:first-child{border-top:0}
+.kv dt{color:var(--mute);font-size:13px;padding-top:1px}.kv dd b{font-weight:700}
+.kv .no dd{color:var(--warn)}
+.chips{display:flex;gap:8px;overflow:hidden}.chips span{flex:none;padding:8px 14px;border-radius:999px;font-size:14px;background:#fff;border:1px solid var(--line)}.chips .on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.toggle{width:46px;height:28px;border-radius:999px;background:#d9d5cc;position:relative;flex:none}.toggle i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}.toggle.on{background:var(--acc)}.toggle.on i{left:21px}
+.ph{border:1.5px dashed #c9c3b6;border-radius:14px;background:repeating-linear-gradient(135deg,#f1eee7 0 10px,#ece8df 10px 20px);display:grid;place-items:center;text-align:center;color:#8b857a;font-size:12px;padding:12px}
+@media(min-width:900px){.tab{display:none}.wrap{padding:22px 40px 60px}
+ .dnav{display:flex;gap:28px;font-size:14px;color:var(--mute)}.dnav .on{color:var(--acc);font-weight:700}
+ .sheet{left:50%;top:50%;bottom:auto;right:auto;transform:translate(-50%,-50%);width:520px;border-radius:22px;max-height:86vh}.grab{display:none}}.stage{background:linear-gradient(180deg,var(--acc-soft) 0%,var(--bg) 100%);padding-bottom:8px}
+.stage .wrap{padding-bottom:0}
+.stage .search{margin-top:14px}.stage .search b{color:var(--ink)}.stage .search span{margin-left:auto;font-size:14px;color:var(--acc);font-weight:600}
+.amt{margin-top:10px}
+.hero{display:grid;gap:18px;margin-top:20px}
+.q{color:var(--mute);font-size:14px}.big{font-size:54px;font-weight:800;line-height:1;margin-top:6px;color:var(--acc)}
+.nm{font-size:19px;font-weight:800;margin-top:10px}.sub{color:var(--mute);margin-top:2px;font-size:14px}
+.hero .face{font-size:22px;max-width:420px;margin:0 auto;width:88%;transform:rotate(-2deg);box-shadow:0 26px 50px -22px rgba(14,60,45,.55)}
+.mine{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.mine b{color:var(--acc)}
+.mob{order:-1}
+h3{margin:22px 2px 10px;font-size:15px;font-weight:800}
+.rail{display:flex;gap:12px;overflow:hidden}
+.alt{flex:0 0 160px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.alt .face{font-size:11px;border-radius:9px}.alt p{margin-top:8px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alt strong{display:block;font-size:20px;color:var(--acc)}
+.cta{position:fixed;left:0;right:0;bottom:66px;padding:10px 18px;background:linear-gradient(transparent,var(--bg) 30%);display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1.05fr;align-items:center;gap:56px}.mob{order:0}.big{font-size:76px}.rail{overflow:visible}.alt{flex:1}.cta{position:static;padding:0;background:none;margin-top:16px;max-width:420px}.amt{max-width:560px}}</style><body><div class="stage"><div class="wrap"><div class="top"><div class="logo"><i></i>刷哪張</div><div class="dnav"><span class="">熟門熟路</span><span class="on">找卡</span><span class="">我的卡</span><span class="">攻略</span></div><div class="ibtn">◎</div></div>
+<div class="search">⌕ <b>全聯</b><span>換一間</span></div>
+<div class="chips amt"><span class="">$300</span><span class="on">$1,000</span><span class="">$3,000</span><span class="">$10,000</span><span class="">其他金額</span></div>
+<div class="hero"><div class="mob"><div class="face"><img src="file:///C:/sideProject/products/cardpick/data/card-images/kgi-eslite.webp" alt=""></div></div><div><div class="q">在全聯刷 $1,000，最划算的是</div><div class="big">2.3%</div><div class="nm">誠品悠遊御璽卡</div><div class="sub">凱基・這筆約回饋 23 元</div>
+<div class="mine"><span>你的卡裡最好：誠品悠遊御璽卡</span><b>2.3%</b></div>
+<div class="cta"><span class="btn ghost">加到我的卡</span><span class="btn">怎麼拿到 2.3%</span></div></div></div></div></div>
+<div class="wrap" style="padding-top:0;padding-bottom:170px"><h3>重點</h3><dl class="kv"><div><dt>回饋怎麼來</dt><dd>基本 0.3% ＋ 自動扣繳加碼 2%</dd></div><div><dt>要做的事</dt><dd>卡費設定用凱基銀行帳戶自動扣繳</dd></div><div><dt>上限</dt><dd>加碼每月最多 400 點，約刷 20,000 元就到頂</dd></div><div class="no"><dt>不算回饋</dt><dd>繳保費</dd></div></dl>
+<h3>其他選擇</h3><div class="rail"><div class="alt"><div class="face"><img src="file:///C:/sideProject/products/cardpick/data/card-images/hsbc-liveplus.webp" alt=""></div><p>第 2 名・滙豐Live+現金回饋卡</p><strong>1.88%</strong></div><div class="alt"><div class="face fb" style="--c:hsl(212 30% 34%);"><span class="chip"></span><b>上海</b><small>小小兵回饋卡</small></div><p>第 3 名・小小兵回饋卡</p><strong>1.234%</strong></div><div class="alt"><div class="face"><img src="file:///C:/sideProject/products/cardpick/data/card-images/hsbc-cashback-signature.webp" alt=""></div><p>第 4 名・現金回饋御璽卡</p><strong>1.22%</strong></div><div class="alt"><div class="face fb" style="--c:hsl(335 30% 34%);"><span class="chip"></span><b>元大</b><small>Hello Kitty鑽金聯名卡</small></div><p>第 5 名・Hello Kitty鑽金聯名卡</p><strong>1.2%</strong></div><div class="alt"><div class="face fb" style="--c:hsl(150 30% 34%);"><span class="chip"></span><b>臺灣</b><small>一卡通鈦金商旅卡</small></div><p>第 6 名・一卡通鈦金商旅卡</p><strong>1.2%</strong></div></div></div><nav class="tab"><div class=""><i>⌂</i>熟門熟路</div><div class="on"><i>⌕</i>找卡</div><div class=""><i>▭</i>我的卡</div><div class=""><i>☰</i>攻略</div></nav><script>for(const i of document.querySelectorAll(".face img")){const f=()=>{const W=i.naturalWidth,H=i.naturalHeight,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(i,0,0);const d=x.getImageData(0,0,W,H).data;const bg=p=>d[p+3]<20||(d[p]>238&&d[p+1]>238&&d[p+2]>238);let l=0,r=W-1;const colBg=cx=>{for(let y=0;y<H;y+=2)if(!bg((y*W+cx)*4))return false;return true};while(l<W/2&&colBg(l))l++;while(r>W/2&&colBg(r))r--;const cw=r-l+1;if(cw<W*0.8&&cw<H){const o=document.createElement("canvas");o.width=H;o.height=cw;const y=o.getContext("2d");y.translate(H/2,cw/2);y.rotate(-Math.PI/2);y.drawImage(c,l,0,cw,H,-cw/2,-H/2,cw,H);i.onload=null;i.src=o.toDataURL()}};i.complete?f():i.onload=f}</script></body></html>
