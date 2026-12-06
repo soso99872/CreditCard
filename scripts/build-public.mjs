@@ -17,7 +17,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) throw new Error(`--today 要寫成 YYYY-
 const astroBin = join(root, "node_modules", "astro", "bin", "astro.mjs");
 if (!existsSync(astroBin)) throw new Error("找不到 Astro，請先 npm ci");
 
-const rootFiles = ["index.html", "styles.css", "guide.css", "nav.css", "mycards.css", "my-cards/index.html"];
+const rootFiles = ["index.html", "styles.css", "find.css", "guide.css", "nav.css", "mycards.css", "my-cards/index.html"];
 // 整個資料夾複製，但只收這些副檔名
 const dirs = {
   src: [".mjs"],
