@@ -1085,5 +1085,5 @@
 }
 
 .hub-day[data-today] {
-  border-color: var(--brand);
+  outline-color: var(--brand);
 }
