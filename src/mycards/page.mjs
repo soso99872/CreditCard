@@ -11,6 +11,7 @@ import { bankColor, bankColorOrder } from "../ui/card-color.mjs";
 import { isDraftMode } from "../ui/query-params.mjs";
 import { pointRuleCards, costPerMile, mileWorth } from "./point-rules.mjs";
 import { playIntro, playDraw, playSwap } from "./motion.mjs";
+import { cardFlipEls } from "./card-flip.mjs";
 
 // 推測與否（inferred）只留在資料，畫面不標（老闆 2026-12-04：內部資訊，使用者不需要知道）
 export const NO_SOURCE_TEXT = "以各銀行公告為準";
@@ -180,7 +181,7 @@ function fillPanel(id) {
   const card = cardOf(id);
   const face = faceOf(card, colorOrder());
   state.openId = id;
-  $("panel-face").replaceChildren(cardFaceEl(face, { size: "lg" }));
+  $("panel-face").replaceChildren(...cardFlipEls(cardFaceEl(face, { size: "lg" }), bankName(card.bankId)));
   $("panel-name").textContent = card.name;
   $("panel-bank").textContent = bankName(card.bankId);
   $("panel-highlight").textContent = highlightOf(card);
