@@ -917,3 +917,245 @@ dialog.sheet::backdrop {
     margin-right: auto;
   }
 }
+
+/* ---------- 結果頁方向 A（sprint 018 第 14 段，老闆 12/7 挑 A）：答案＋也可以刷 ----------
+   手機照 DOM 順序：答案 → 要先符合 → 這家店要注意 → 也可以刷前 3 名 → 為什麼 → 按鈕；
+   電腦 ≥960 兩欄：左答案與細節、右欄白卡列第 2～6 名，右欄從答案同一高度開始。 */
+.results-more {
+  display: grid;
+  gap: 14px;
+}
+
+.res-main,
+.res-detail,
+.notes {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.notes[hidden],
+.res-detail > [hidden] {
+  display: none;
+}
+
+.note {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-surface);
+}
+
+.note-title {
+  margin: 0 0 4px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.note-body p {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.note-body p + p {
+  margin-top: 4px;
+}
+
+.note.is-warn {
+  background: #fdf3e1;
+  box-shadow: none;
+  border: 1px solid #f0d9a8;
+}
+
+.note.is-warn .note-title {
+  color: var(--warn);
+}
+
+.rest {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-surface);
+  padding: 16px 14px 6px;
+  min-width: 0;
+}
+
+.rest-title {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 800;
+}
+
+.rest-sub {
+  margin: 2px 0 8px;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+
+.alts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.alts > li {
+  border-top: 1px solid var(--line);
+}
+
+.alts .alt {
+  display: grid;
+  grid-template-columns: 14px 56px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.alts .alt .card-face {
+  width: 56px;
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+.alt-rank {
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.alt-mid {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.alts .alt-name {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text);
+  white-space: normal;
+}
+
+.alt-need {
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  color: var(--warn);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.alt-need.is-easy {
+  color: var(--brand);
+}
+
+.alt-rate {
+  display: grid;
+  justify-items: end;
+}
+
+.alt-rate strong {
+  font-size: 20px;
+  color: var(--brand);
+}
+
+.alt-rate small {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.rest-all {
+  display: block;
+  width: 100%;
+  padding: 12px 0 8px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-weight: 700;
+}
+
+.rest-all[hidden] {
+  display: none;
+}
+
+/* 手機右欄只露前 3 名，「看全部」才展開 */
+@media (max-width: 959.98px) {
+  .rest:not(.is-all) .alts > li:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .alts .alt:hover .alt-name {
+    color: var(--brand);
+  }
+}
+
+@media (min-width: 960px) {
+  .results-more {
+    grid-template-columns: minmax(0, 1fr) 420px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "main rest"
+      "detail rest";
+    column-gap: 48px;
+    row-gap: 10px;
+    align-items: start;
+    padding-top: 6px;
+  }
+
+  .res-main {
+    grid-area: main;
+  }
+
+  .res-detail {
+    grid-area: detail;
+  }
+
+  .rest {
+    grid-area: rest;
+    padding: 18px 18px 8px;
+  }
+
+  .res-main .hero {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 28px;
+  }
+
+  .res-main .hero-face .card-face--lg {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .res-main .answer-big {
+    font-size: 64px;
+    white-space: nowrap;
+  }
+
+  .alts .alt {
+    grid-template-columns: 16px 64px minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .alts .alt .card-face {
+    width: 64px;
+  }
+
+  .rest-all.is-desk-hidden {
+    display: none;
+  }
+
+  .res-detail .result-cta {
+    width: auto;
+    margin: 6px 0 0;
+  }
+}

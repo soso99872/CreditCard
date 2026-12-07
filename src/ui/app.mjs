@@ -17,7 +17,6 @@ import {
   defaultScope,
   shouldPromptEmptyMyCards,
   effectiveScope,
-  truncateTop,
   parseAmount,
   GENERAL_CATEGORY_ID,
   resolveSelectedCategoryId,
@@ -36,6 +35,7 @@ import { createNearbyPanel } from "./nearby-panel.mjs";
 import { distanceText } from "./nearby-view.mjs";
 import { buildResultList, needText, planItem } from "./result-list.mjs";
 import { plainConditions } from "./condition-plain.mjs";
+import { storeContext, splitNotes, needLine } from "./result-notes.mjs";
 
 const fmtAmount = new Intl.NumberFormat("zh-TW");
 
@@ -62,6 +62,7 @@ const state = {
   amountUsed: undefined, // 這次畫面實際用的：使用者填的，沒填用類別預設
   scope: defaultScope(),
   showAll: false,
+  chosen: null, // 右欄點了哪張當主卡：{ key, cardId }；key 跟這次查詢不同就不算（換店自動回到第 1 名）
   onlyDirect: true, // 「只看不用做事就拿得到的」開關；預設開，使用者切換後記在 localStorage（loadData 讀出）
   // 「我的卡片」存在 storage 的完整清單，含目前看不到的 id（例如未開 ?draft=1 時的
   // 草稿卡）；畫面顯示與查詢範圍一律用 currentVisibleMyCardIds() 篩出的子集，
@@ -143,6 +144,8 @@ function cacheEls() {
   els.filterChips = $("filter-chips");
   els.resultsMore = $("results-more");
   els.answerNotice = $("answer-notice");
+  els.answerWhy = $("answer-why");
+  els.restSub = $("rest-sub");
   els.rest = $("rest");
   els.restCount = $("rest-count");
   els.stack = $("stack");
@@ -340,35 +343,81 @@ function buildMine(list, top) {
 }
 
 /** 第 1 名：大卡面＋「在全聯刷 NT$1,000，最划算的是」＋大字回饋率＋卡名＋銀行・這筆回饋＋你的卡裡最好。 */
-function buildAnswer(rec, color, list) {
+function buildAnswer(rec, color, list, rank = 0) {
   const box = make("div", "hero");
   const faceWrap = make("div", "hero-face");
   faceWrap.append(buildFace(rec, color, "lg"));
 
   const text = make("div", "hero-text");
-  const q = make("p", "answer-q", `${whereText(state.match)}刷 ${money(state.amountUsed)}，最划算的是`);
+  const q = make("p", "answer-q", `${whereText(state.match)}刷 ${money(state.amountUsed)}，${rank ? `你選的第 ${rank + 1} 名` : "最划算的是"}`);
   q.id = "result-title";
   q.tabIndex = -1;
   const big = make("p", "answer-big num", rec.rateText);
   const unit = rateUnitText(unitOf(rec));
   if (unit) big.append(make("small", null, unit));
   text.append(q, big, make("h2", "answer-name", rec.cardName), subLine(rec));
-  if (rec.group === "gated") text.append(make("p", "answer-need", needText(rec)));
   const mine = buildMine(list, rec);
   if (mine) text.append(mine);
   box.append(faceWrap, text);
   return box;
 }
 
-/** 其他選擇：橫滑一張張小卡（第 N 名・卡名、回饋率），點了開條件彈窗。 */
-function buildStackItem(rec, rank, color) {
+/** 這次店家的脈絡（認範圍句、挑「這家店要注意」用，見 result-notes.mjs）。 */
+function storeCtx() {
+  const { categories, categoryKeywords, merchants } = state.data;
+  return storeContext({ match: state.match, categories, categoryKeywords, merchants });
+}
+
+/** 一個白底小框：小標＋一行一句；沒有句子回傳 null。 */
+function buildNote(title, lines, className) {
+  if (!lines.length) return null;
+  const box = make("div", ["note", className].filter(Boolean).join(" "));
+  const body = make("div", "note-body");
+  for (const line of lines) body.append(make("p", null, line));
+  box.append(make("p", "note-title", title), body);
+  return box;
+}
+
+/** 主卡下面：要先符合（門檻或設定）、這家店要注意；右下：為什麼是 X%（回饋怎麼組成＋上限）。 */
+function renderNotes(rec, ctx) {
+  const plain = conditionsOf(rec);
+  const { need, store } = splitNotes(plain, ctx);
+  const gated = rec.group === "gated";
+  const needLines = need.length ? need : gated ? [needText(rec)].filter(Boolean) : [];
+  const notes = [buildNote(gated ? "要先符合" : "不用門檻，設好這些就有", needLines), buildNote("這家店要注意", store, "is-warn")].filter(Boolean);
+  els.answerNotice.replaceChildren(...notes);
+  els.answerNotice.hidden = notes.length === 0;
+  const why = buildNote(`為什麼是 ${rec.rateText}`, [[plain.how, ...plain.cap].filter(Boolean).join("；")].filter(Boolean));
+  els.answerWhy.replaceChildren(...(why ? [why] : []));
+  els.answerWhy.hidden = !why;
+}
+
+/** 右欄一列：名次、卡面、卡名＋一行門檻、回饋率＋這筆約拿多少；點了換成主卡。 */
+function buildStackItem(rec, rank, color, ctx) {
   const li = document.createElement("li");
   const button = makeButton("alt");
-  button.setAttribute("aria-haspopup", "dialog");
-  button.append(buildFace(rec, color, "md"), make("span", "alt-name", `第 ${rank + 1} 名・${rec.cardName}`), make("strong", "num", rec.rateText));
-  button.addEventListener("click", () => openCondSheet(rec, color));
+  const { need } = splitNotes(conditionsOf(rec), ctx);
+  const line = needLine(need, rec.group === "gated", needText(rec));
+  const mid = make("span", "alt-mid");
+  mid.append(make("b", "alt-name", `${shortBankName(bankNameById(rec.bankId))} ${rec.cardName}`), make("small", `alt-need${line.kind === "easy" ? " is-easy" : ""}`, line.text));
+  const rate = make("span", "alt-rate");
+  rate.append(make("strong", "num", rec.rateText));
+  if (typeof rec.estimatedAmount === "number") rate.append(make("small", "num", `約 ${money(rec.estimatedAmount)}`));
+  button.append(make("span", "alt-rank num", String(rank + 1)), buildFace(rec, color, "sm"), mid, rate);
+  button.setAttribute("aria-label", `第 ${rank + 1} 名 ${rec.cardName} ${rec.rateText}，改看這張`);
+  button.addEventListener("click", () => {
+    state.chosen = { key: queryKey(), cardId: rec.cardId };
+    renderMatchAndResults();
+    document.getElementById("result-title")?.focus();
+  });
   li.append(button);
   return li;
+}
+
+/** 這次查詢是哪家店（換店時右欄選的主卡作廢）。 */
+function queryKey() {
+  const m = state.match;
+  return m ? [m.type, m.merchantName || m.categoryId].join("|") : "";
 }
 
 function hideTopAndRest() {
@@ -408,7 +457,9 @@ function renderMatchAndResults() {
 
   // 一條清單：開關決定只留不用做事的，或每張卡取實拿最高那列；前 10 名，「顯示全部」展開
   const list = buildResultList(state.recommendations, state.onlyDirect);
-  const { visible, hasMore } = truncateTop(list, state.showAll, 10);
+  // 方向 A：右欄預設列 5 張（手機 CSS 只露 3 張），「看全部」展開
+  const chosenIdx = state.chosen?.key === queryKey() ? list.findIndex((r) => r.cardId === state.chosen.cardId) : -1;
+  const topIdx = chosenIdx > 0 ? chosenIdx : 0;
 
   if (state.recommendations.length === 0) {
     hideTopAndRest();
@@ -419,7 +470,7 @@ function renderMatchAndResults() {
   hideEmptyHint();
   renderAmountChips();
 
-  const top = visible[0] ?? null;
+  const top = list[topIdx] ?? null;
   state.top = top;
   // 配色依據是「這次推薦結果」裡銀行第一次出現的順序，用完整清單，按「顯示全部」時已在畫面上的卡顏色不變
   const bankOrder = bankColorOrder(state.recommendations);
@@ -431,14 +482,13 @@ function renderMatchAndResults() {
   els.resultsMore.hidden = false;
   els.topNotice.hidden = !!top;
 
-  els.answerNotice.querySelector(".kv")?.remove();
-  const kv = top && buildKv(conditionsOf(top));
-  els.answerNotice.hidden = !kv;
-  if (kv) els.answerNotice.append(kv);
+  const ctx = storeCtx();
+  if (top) renderNotes(top, ctx);
+  else els.answerNotice.hidden = els.answerWhy.hidden = true;
 
   if (top) {
-    const answer = buildAnswer(top, bankColor(top.bankId, bankOrder), list);
-    // 換了查詢或第 1 名才播進場（說明「答案換了」），換金額重算同一張卡不重播
+    const answer = buildAnswer(top, bankColor(top.bankId, bankOrder), list, topIdx);
+    // 換了查詢或主卡才播進場（說明「答案換了」），換金額重算同一張卡不重播
     const topKey = [match.type, match.merchantName || match.categoryId, top.bankId, top.cardName].join("|");
     if (topKey !== lastTopKey) answer.classList.add("is-fresh");
     lastTopKey = topKey;
@@ -451,14 +501,15 @@ function renderMatchAndResults() {
   }
   els.resultCta.hidden = !top;
 
-  const rest = visible.slice(1);
+  const others = list.map((rec, rank) => ({ rec, rank })).filter(({ rank }) => rank !== topIdx);
+  const rest = state.showAll ? others : others.slice(0, 5);
   els.rest.hidden = rest.length === 0;
-  els.stack.replaceChildren();
-  if (rest.length) {
-    els.restCount.textContent = `${list.length - 1} 張`;
-    rest.forEach((rec, i) => els.stack.appendChild(buildStackItem(rec, i + 1, bankColor(rec.bankId, bankOrder))));
-  }
-  els.showAllBtn.hidden = !hasMore;
+  els.rest.classList.toggle("is-all", state.showAll);
+  els.restSub.textContent = `由高到低，金額是這筆 ${money(state.amountUsed)} 約拿多少`;
+  els.stack.replaceChildren(...rest.map(({ rec, rank }) => buildStackItem(rec, rank, bankColor(rec.bankId, bankOrder), ctx)));
+  els.restCount.textContent = `${list.length} 張`;
+  els.showAllBtn.hidden = state.showAll || others.length <= 3;
+  els.showAllBtn.classList.toggle("is-desk-hidden", others.length <= 5);
 }
 
 /** 「加到我的卡」：第 1 名已經在我的卡就改成不能按的「已在我的卡」。 */
@@ -515,7 +566,7 @@ function renderAmountChips() {
     return b;
   });
   const custom = typeof used === "number" && !AMOUNT_CHIPS.includes(used);
-  const other = makeButton("chip", custom ? `$${fmtAmount.format(used)}` : "其他金額");
+  const other = makeButton("chip", custom ? `自訂 $${fmtAmount.format(used)}` : "其他金額");
   other.setAttribute("aria-pressed", String(custom));
   other.setAttribute("aria-haspopup", "dialog");
   other.setAttribute("aria-label", custom ? `這筆 ${money(used)}，改金額` : "其他金額");

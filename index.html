@@ -95,30 +95,35 @@
           <p id="empty-my-cards-text"></p>
           <button id="add-card-shortcut-btn" type="button" class="link-button">加入我的卡</button>
         </section>
-
-        <div id="results" class="results" hidden>
-          <section id="top" class="answer" aria-labelledby="result-title" hidden>
-            <p id="top-notice" class="empty-hint" hidden>沒有無腦刷的卡，都要先達成條件</p>
-            <div id="answer-body"></div>
-          </section>
-        </div>
       </div>
 
+      <!-- 結果頁方向 A（sprint 018 第 14 段）：電腦左邊答案＋要先符合＋這家店要注意＋為什麼，右欄也可以刷第 2～6 名；
+           手機照 DOM 順序：答案 → 要先符合 → 注意 → 也可以刷前 3 名 → 為什麼 → 按鈕 -->
       <div id="results-more" class="results-more" hidden>
-        <section id="answer-notice" class="answer-notice" aria-labelledby="answer-notice-title" hidden>
-          <h3 id="answer-notice-title" class="sec-title">重點</h3>
-        </section>
+        <div class="res-main">
+          <div id="results" class="results" hidden>
+            <section id="top" class="answer" aria-labelledby="result-title" hidden>
+              <p id="top-notice" class="empty-hint" hidden>沒有無腦刷的卡，都要先達成條件</p>
+              <div id="answer-body"></div>
+            </section>
+          </div>
+          <div id="answer-notice" class="answer-notice notes" hidden></div>
+        </div>
 
         <section id="rest" class="rest" aria-labelledby="rest-title" hidden>
-          <h3 id="rest-title" class="sec-title">其他選擇 <span id="rest-count" class="num"></span></h3>
-          <ol id="stack" class="rail"></ol>
-          <button id="show-all-btn" type="button" class="link-button" hidden>顯示全部</button>
+          <h3 id="rest-title" class="rest-title">也可以刷這幾張</h3>
+          <p id="rest-sub" class="rest-sub"></p>
+          <ol id="stack" class="alts"></ol>
+          <button id="show-all-btn" type="button" class="link-button rest-all" hidden>看全部 <span id="rest-count" class="num"></span></button>
         </section>
-      </div>
 
-      <div id="result-cta" class="result-cta" hidden>
-        <button id="cta-add-btn" type="button" class="btn btn-ghost">加到我的卡</button>
-        <button id="cta-how-btn" type="button" class="btn" aria-haspopup="dialog"></button>
+        <div class="res-detail">
+          <div id="answer-why" class="notes" hidden></div>
+          <div id="result-cta" class="result-cta" hidden>
+            <button id="cta-add-btn" type="button" class="btn btn-ghost">加到我的卡</button>
+            <button id="cta-how-btn" type="button" class="btn" aria-haspopup="dialog"></button>
+          </div>
+        </div>
       </div>
 
       <p id="results-empty-hint" class="empty-hint" hidden></p>
