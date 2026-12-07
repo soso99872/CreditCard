@@ -2,7 +2,7 @@
 // 見 PRD「任意商家都能查詢」「推薦清單」「金額試算」與 tasks.md T02。
 
 import { buildMerchantIndex, matchMerchant } from "./merchant-match.mjs";
-import { collectCandidates, pickBest, REGION_CATEGORY_IDS } from "./rules.mjs";
+import { collectCandidates, pickBest, REGION_CATEGORY_IDS, withNetwork } from "./rules.mjs";
 import { formatRate, formatCap, formatReason, estimateReward, calcReward } from "./format.mjs";
 
 // 介面直接點類別（沒有打字）時傳進來的 query 佔位字元：只用來走「已選類別」分支，不能出現在理由句裡。
@@ -51,6 +51,7 @@ export const CATEGORY_PICK_QUERY = "◎";
  *   today: string, // YYYY-MM-DD，用於排除過期規則
  *   categoryDefaults?: {default: number, categories: Record<string, number>}, // 沒填金額時，排序用的類別預設金額
  *   amount?: number, // 選填，提供時會附上每張卡的金額試算
+ *   networkChoice?: Record<string, string> | null, // 使用者選的卡組織 {卡 id: "jcb"}；有選才排除限其他卡組織的規則
  *   includeUnverified?: boolean, // T14：預設 false，只計算 verified === true 的卡；
  *                                 // 草稿卡（verified 不是 true）須明確傳 true 才會納入計算，
  *                                 // 供預覽或測試查看未核對的資料
@@ -77,6 +78,7 @@ export function recommend({
   today,
   amount,
   includeUnverified = false,
+  networkChoice = null,
 }) {
   const merchantIndex = buildMerchantIndex(merchants);
   const categoryNameById = new Map((categories || []).map((c) => [c.id, c.name]));
@@ -148,7 +150,9 @@ export function recommend({
   const sortAmount = typeof amount === "number" && amount > 0 ? amount : defaultAmount(categoryId, parentIds, categoryDefaults);
 
   const recommendations = [];
-  for (const card of pool) {
+  for (const rawCard of pool) {
+    // 使用者選了卡組織（例如 JCB）就不算限其他卡組織的規則；沒選照全部算（＝改版前）
+    const card = withNetwork(rawCard, networkChoice?.[rawCard.id]);
     // 每張卡在 direct、gated 各取 effectiveRate 最高的一條；gated 要比 direct 高才另外出現
     const best = { direct: null, gated: null };
     for (const candidate of collectCandidates(card, ctx)) {

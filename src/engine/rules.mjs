@@ -138,3 +138,14 @@ export function pickBest(candidates) {
 
   return best;
 }
+
+/**
+ * 依使用者選的卡組織挑規則：規則有 network（限某卡組織）且跟選的不同就拿掉。
+ * 沒選（network 空）或這張卡沒有限卡組織的規則時，原樣回傳同一個物件。
+ * @param {object} card
+ * @param {string | null | undefined} network visa／mastercard／jcb／amex／unionpay
+ */
+export function withNetwork(card, network) {
+  if (!network || !card.rules?.some((r) => r.network && r.network !== network)) return card;
+  return { ...card, rules: card.rules.filter((r) => !r.network || r.network === network) };
+}

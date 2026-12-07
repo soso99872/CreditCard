@@ -98,3 +98,44 @@ export function saveOnlyDirect(storage, value) {
     // 同 saveMyCardIds
   }
 }
+
+// 使用者對自己那張卡選的卡面與卡組織：{ 卡 id: { face?: 卡面 id, network?: "visa" 等 } }。
+// 另存一個 key，不動 cardpick:my-cards，舊存檔照常讀得進來。
+const CHOICE_KEY = "cardpick:card-choice";
+
+/** 讀出每張卡的選擇；壞資料或讀不到時回傳 {}。 */
+export function loadCardChoices(storage) {
+  try {
+    const parsed = JSON.parse(storage?.getItem(CHOICE_KEY) || "{}");
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const out = {};
+    for (const [id, c] of Object.entries(parsed)) {
+      if (!c || typeof c !== "object") continue;
+      const pick = {};
+      if (typeof c.face === "string") pick.face = c.face;
+      if (typeof c.network === "string") pick.network = c.network;
+      if (pick.face || pick.network) out[id] = pick;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+/** 改一張卡的選擇（patch 只帶要改的欄位，值給 null 表示清掉），回傳新的全部選擇；存失敗靜默。 */
+export function saveCardChoice(storage, choices, cardId, patch) {
+  const next = { ...choices, [cardId]: { ...choices[cardId], ...patch } };
+  for (const k of Object.keys(next[cardId])) if (next[cardId][k] == null) delete next[cardId][k];
+  if (!Object.keys(next[cardId]).length) delete next[cardId];
+  try {
+    storage?.setItem(CHOICE_KEY, JSON.stringify(next));
+  } catch {
+    // 同 saveMyCardIds
+  }
+  return next;
+}
+
+/** 把選擇轉成引擎要的 { 卡 id: 卡組織 }。 */
+export function networkChoiceOf(choices) {
+  return Object.fromEntries(Object.entries(choices).filter(([, c]) => c.network).map(([id, c]) => [id, c.network]));
+}
