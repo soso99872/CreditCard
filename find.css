@@ -1126,6 +1126,11 @@ dialog.sheet::backdrop {
     padding: 18px 18px 8px;
   }
 
+  /* styles.css 舊規則讓 .answer 兩欄（notice 在裡面時），方向 A 的 notice 已搬出去 */
+  .res-main .answer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .res-main .hero {
     grid-template-columns: minmax(0, 1fr) 200px;
     gap: 28px;

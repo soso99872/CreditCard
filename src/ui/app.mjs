@@ -399,7 +399,9 @@ function buildStackItem(rec, rank, color, ctx) {
   const { need } = splitNotes(conditionsOf(rec), ctx);
   const line = needLine(need, rec.group === "gated", needText(rec));
   const mid = make("span", "alt-mid");
-  mid.append(make("b", "alt-name", `${shortBankName(bankNameById(rec.bankId))} ${rec.cardName}`), make("small", `alt-need${line.kind === "easy" ? " is-easy" : ""}`, line.text));
+  const bank = shortBankName(bankNameById(rec.bankId));
+  // 卡名已含銀行名（中國信託 uniopen、滙豐Live+）就不重複
+  mid.append(make("b", "alt-name", rec.cardName.startsWith(bank) ? rec.cardName : `${bank} ${rec.cardName}`), make("small", `alt-need${line.kind === "easy" ? " is-easy" : ""}`, line.text));
   const rate = make("span", "alt-rate");
   rate.append(make("strong", "num", rec.rateText));
   if (typeof rec.estimatedAmount === "number") rate.append(make("small", "num", `約 ${money(rec.estimatedAmount)}`));
