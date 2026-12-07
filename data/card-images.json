@@ -1121,7 +1121,7 @@
       "cardId": "bot-greengo",
       "file": "bot-greengo.webp",
       "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3766&cc_group_id=1531",
-      "sourceType": "bank",
+      "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://imgcloud.cardu.com.tw/201910/20250828/Cardu_68b0091680eaf.png"
     },
@@ -1129,7 +1129,7 @@
       "cardId": "bot-ikatong",
       "file": "bot-ikatong.webp",
       "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3019&cc_group_id=1088",
-      "sourceType": "bank",
+      "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://imgcloud.cardu.com.tw/201910/20200207/credit/30/Cardu20200207114566.JPG"
     },
@@ -1137,7 +1137,7 @@
       "cardId": "cotabank-general",
       "file": "cotabank-general.webp",
       "sourceUrl": "https://www.cardu.com.tw/card/card_list_cc.php?gid=439",
-      "sourceType": "bank",
+      "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://imgcloud.cardu.com.tw/image_upload/credit/20130111173859.jpg"
     },
@@ -1145,7 +1145,7 @@
       "cardId": "cotabank-lohas",
       "file": "cotabank-lohas.webp",
       "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=2611&cc_group_id=929",
-      "sourceType": "bank",
+      "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://imgcloud.cardu.com.tw/image_upload/credit/20130111173931.jpg",
       "note": "直式卡面，轉 90 度成橫式"
@@ -1154,7 +1154,7 @@
       "cardId": "firstbank-easycard",
       "file": "firstbank-easycard.webp",
       "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3139&cc_group_id=1145",
-      "sourceType": "bank",
+      "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://imgcloud.cardu.com.tw/201910/20250923/Cardu_68d21c2791739.png"
     },
@@ -1162,7 +1162,7 @@
       "cardId": "sunnybank-fcu-ipass",
       "file": "sunnybank-fcu-ipass.webp",
       "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3401&cc_group_id=1288",
-      "sourceType": "bank",
+      "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://imgcloud.cardu.com.tw/image_upload/credit/20170313163030.png"
     },
@@ -1170,7 +1170,7 @@
       "cardId": "sunnybank-xworld-business",
       "file": "sunnybank-xworld-business.webp",
       "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3746&cc_group_id=1515",
-      "sourceType": "bank",
+      "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://imgcloud.cardu.com.tw/201910/20241101/Cardu_6724a98944909.png"
     },
@@ -1178,7 +1178,7 @@
       "cardId": "ubot-lohas-signature",
       "file": "ubot-lohas-signature.webp",
       "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=2776&cc_group_id=1000",
-      "sourceType": "bank",
+      "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://imgcloud.cardu.com.tw/image_upload/credit/20170309180825.png"
     },
@@ -1186,7 +1186,7 @@
       "cardId": "yuanta-securities-invite",
       "file": "yuanta-securities-invite.webp",
       "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3652&cc_group_id=1445",
-      "sourceType": "bank",
+      "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://imgcloud.cardu.com.tw/201910/20210923/credit/17/Cardu20210923104972.png"
     },
@@ -1194,7 +1194,7 @@
       "cardId": "sc-visa-infinite",
       "file": "sc-visa-infinite.webp",
       "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=2624&cc_group_id=931",
-      "sourceType": "bank",
+      "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://imgcloud.cardu.com.tw/image_upload/credit/20170315164315.png"
     },
@@ -1293,6 +1293,14 @@
       "sourceType": "bank",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_2ef21a9876000000a8cd40283564728c.jpg"
+    },
+    {
+      "cardId": "ubot-travel",
+      "file": "ubot-travel.webp",
+      "sourceUrl": "https://card.ubot.com.tw/CardDetail/cardDetail210",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/MP55.png"
     }
   ]
 }
