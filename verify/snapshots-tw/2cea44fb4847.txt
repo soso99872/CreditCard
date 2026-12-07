@@ -1,5 +1,5 @@
 
 Access Denied
 You don't have permission to access "http://card.firstbank.com.tw/sites/card/zh_TW/1565690685937" on this server.
-Reference #18.e930d417.1796265063.7c405426
-https://errors.edgesuite.net/18.e930d417.1796265063.7c405426
+Reference #18.72a32217.1796610649.2c2203b4
+https://errors.edgesuite.net/18.72a32217.1796610649.2c2203b4
