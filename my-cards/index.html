@@ -45,6 +45,7 @@
           <div id="panel-face" class="panel-face"></div>
           <h2 id="panel-name" class="panel-name"></h2>
           <p id="panel-bank" class="panel-bank"></p>
+          <p id="panel-choice" class="panel-choice" hidden><button id="panel-face-btn" type="button" class="link-button">換卡面</button><button id="panel-net-btn" type="button" class="link-button">換卡組織</button></p>
           <div class="panel-best"><p class="panel-label">這張卡在哪裡最好用</p><p id="panel-highlight" class="panel-highlight num"></p></div>
           <div id="panel-rules" class="pr-grid"></div>
           <div class="panel-bar">
@@ -65,6 +66,16 @@
           <input id="card-search-input" type="text" autocomplete="off" placeholder="例：國泰、CUBE" />
         </div>
         <ul id="card-search-results" class="search-results"></ul>
+      </dialog>
+      <dialog id="choice-dialog" class="my-cards-dialog choice-dialog" aria-labelledby="choice-title">
+        <div class="dialog-header">
+          <h2 id="choice-title"></h2>
+          <button id="close-choice-btn" type="button" class="icon-button" aria-label="關閉">×</button>
+        </div>
+        <p id="choice-sub" class="choice-sub"></p>
+        <div id="choice-options" class="choice-grid"></div>
+        <p class="choice-foot"><button id="choice-skip" type="button" class="link-button"></button></p>
+        <p id="choice-note" class="choice-note">之後在卡片裡按「換卡面」可以改</p>
       </dialog>
     </main>
   </body>

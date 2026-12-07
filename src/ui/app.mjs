@@ -30,6 +30,8 @@ import { resolveQuickPicks, resolveScenarios, resolveHomeStores, STORE_CHOICES, 
 import { showsCategoryFallback, typedQueryEntry } from "./entry.mjs";
 import { bankColor, bankColorOrder } from "./card-color.mjs";
 import { cardFace, cardFaceEl } from "./card-face.mjs";
+import { heldNetworkChoice } from "./card-choice.mjs";
+import { loadCardChoices } from "../data/storage.mjs";
 import { shortBankName } from "./bank-name.mjs";
 import { createNearbyPanel } from "./nearby-panel.mjs";
 import { distanceText } from "./nearby-view.mjs";
@@ -278,9 +280,15 @@ function cardById(id) {
   return state.data.cards.find((c) => c.id === id);
 }
 
-/** 卡面：有官方卡面圖用圖，沒圖是銀行色卡。 */
+// 使用者在「我的卡」選的卡面、卡組織（cardpick:card-choice）；每次用時現讀，跟我的卡頁同步。存取被擋就當沒選
+function cardChoices() {
+  try { return loadCardChoices(globalThis.localStorage); } catch { return {}; }
+}
+
+/** 卡面：有官方卡面圖用圖，沒圖是銀行色卡；我的卡裡的卡照使用者選的卡面。 */
 function buildFace(rec, color, size = "sm") {
-  return cardFaceEl(cardFace({ id: rec.cardId, name: rec.cardName }, { bankName: bankNameById(rec.bankId), images: state.images, color }), { size });
+  const faceId = state.myCardIds.includes(rec.cardId) ? cardChoices()[rec.cardId]?.face : undefined;
+  return cardFaceEl(cardFace({ id: rec.cardId, name: rec.cardName }, { bankName: bankNameById(rec.bankId), images: state.images, color, faceId }), { size });
 }
 
 /**
@@ -894,6 +902,7 @@ function runRecommend({ query, selectedCategoryId, amount, scope = state.scope }
     today: localToday(),
     amount,
     includeUnverified: state.draftMode, // ?draft=1 時納入草稿卡（tasks.md T17）
+    networkChoice: heldNetworkChoice(cardChoices(), state.myCardIds), // 我的卡裡選了卡組織的，限其他卡組織的規則不算；沒選照現狀
   };
   let result = recommend(args);
   let amountUsed = amount;

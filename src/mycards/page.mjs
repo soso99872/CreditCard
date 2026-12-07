@@ -12,6 +12,8 @@ import { isDraftMode } from "../ui/query-params.mjs";
 import { pointRuleCards, costPerMile, mileWorth } from "./point-rules.mjs";
 import { playIntro, playDraw, playSwap } from "./motion.mjs";
 import { cardFlipEls } from "./card-flip.mjs";
+import { choiceOptions, facePatch, NETWORK_NAMES } from "../ui/card-choice.mjs";
+import { loadCardChoices, saveCardChoice } from "../data/storage.mjs";
 
 // 推測與否（inferred）只留在資料，畫面不標（老闆 2026-12-04：內部資訊，使用者不需要知道）
 export const NO_SOURCE_TEXT = "以各銀行公告為準";
@@ -82,7 +84,7 @@ export function parseAmount(text) {
 
 // ---------- 以下是 DOM 接線 ----------
 
-const state = { data: null, rules: null, images: null, openId: null, expandedId: null, focusId: null, calcN: 0, ids: [], storageBlocked: false, search: "", today: localToday() };
+const state = { data: null, rules: null, images: null, openId: null, expandedId: null, focusId: null, calcN: 0, ids: [], storageBlocked: false, search: "", today: localToday(), choices: {}, pick: null };
 const $ = (id) => document.getElementById(id);
 
 function make(tag, cls, text) {
@@ -110,6 +112,11 @@ const removeCard = (id) => setIds(state.ids.filter((x) => x !== id));
 
 // 對話框按「加入」：關對話框，新卡從畫面中央翻面飛進牆（動畫在 motion.mjs；減少動態效果時直接出現）
 function addFromDialog(id) {
+  const opts = choiceOptions(cardOf(id), state.images);
+  if (opts.faces || opts.networks) return openChoice(id, "add");
+  finishAdd(id);
+}
+function finishAdd(id) {
   const list = $("my-cards-list");
   addCard(id); // 同步畫好牆（存檔在背景做）
   $("add-card-dialog").close();
@@ -121,7 +128,7 @@ function addFromDialog(id) {
 const cardOf = (id) => state.data.cards.find((c) => c.id === id);
 // 銀行色依「我的卡」清單裡銀行出現的順序分配（同一家同色）
 const colorOrder = () => bankColorOrder(visibleIds().map((id) => ({ bankId: cardOf(id).bankId })));
-const faceOf = (card, order) => cardFace(card, { bankName: bankName(card.bankId), images: state.images, color: bankColor(card.bankId, order) });
+const faceOf = (card, order) => cardFace(card, { bankName: bankName(card.bankId), images: state.images, color: bankColor(card.bankId, order), faceId: state.choices[card.id]?.face });
 const highlightOf = (card) => cardHighlight(card, { today: state.today, categories: state.data.categories });
 
 function renderCards() {
@@ -183,7 +190,12 @@ function fillPanel(id) {
   state.openId = id;
   $("panel-face").replaceChildren(...cardFlipEls(cardFaceEl(face, { size: "lg" }), bankName(card.bankId)));
   $("panel-name").textContent = card.name;
-  $("panel-bank").textContent = bankName(card.bankId);
+  const net = state.choices[id]?.network;
+  $("panel-bank").textContent = bankName(card.bankId) + (net ? `・${NETWORK_NAMES[net] ?? net}` : "");
+  const opts = choiceOptions(card, state.images);
+  $("panel-choice").hidden = !opts.faces && !opts.networks;
+  $("panel-face-btn").hidden = !opts.faces;
+  $("panel-net-btn").hidden = !opts.networks;
   $("panel-highlight").textContent = highlightOf(card);
   // 點數用法還沒整理的不畫（內部狀態不給使用者看；資料與 ruleCardView 照舊）
   const entries = pointRuleCards(state.data.cards, [id], state.rules).filter((e) => e.status === "known");
@@ -286,6 +298,86 @@ function ruleCardEl(entry, n) {
   return art;
 }
 
+// ---------- 選卡面／卡組織（方向 B：大圖挑卡面；卡面綁卡組織就只問一次） ----------
+// mode：add＝加卡時（選完才加進牆）、face／network＝面板裡換
+function openChoice(id, mode) {
+  const opts = choiceOptions(cardOf(id), state.images);
+  const steps = mode === "add" ? ["faces", "networks"].filter((k) => opts[k]) : [mode === "face" ? "faces" : "networks"];
+  state.pick = { id, mode, steps, at: 0, patch: {} };
+  renderChoice();
+  const dlg = $("choice-dialog");
+  if (!dlg.open) dlg.showModal();
+  dlg.querySelector(".choice-option")?.focus();
+}
+
+function renderChoice() {
+  const { id, mode, steps, at } = state.pick;
+  const card = cardOf(id);
+  const opts = choiceOptions(card, state.images);
+  const step = steps[at];
+  const cur = { ...state.choices[id], ...state.pick.patch };
+  const list = $("choice-options");
+  list.replaceChildren();
+  list.classList.toggle("choice-grid--net", step === "networks");
+  if (step === "faces") {
+    const bound = opts.faces.every((f) => f.network);
+    $("choice-title").textContent = `你的 ${card.name}是哪一張？`;
+    $("choice-sub").textContent = `${shortBankName(bankName(card.bankId))} ${card.name}有 ${opts.faces.length} 種卡面。選你手上那張，各頁就顯示它${bound ? "，有限卡組織的回饋也照它算" : ""}。`;
+    for (const face of opts.faces) {
+      const btn = choiceBtn(cur.face === face.id, () => pickNext(facePatch(face)));
+      btn.append(cardFaceEl(cardFace(card, { bankName: bankName(card.bankId), images: state.images, faceId: face.id }), { size: "lg" }), make("span", "choice-name", face.name));
+      list.append(btn);
+    }
+  } else {
+    $("choice-title").textContent = `你的 ${card.name}是哪個卡組織？`;
+    $("choice-sub").textContent = "看卡片右下角的標誌。有些活動只限某個卡組織，選了回饋就照它算。";
+    for (const n of opts.networks) {
+      const btn = choiceBtn(cur.network === n, () => pickNext({ network: n }));
+      btn.append(make("span", "choice-name", NETWORK_NAMES[n] ?? n));
+      list.append(btn);
+    }
+  }
+  $("choice-skip").textContent = mode === "add" ? (step === "faces" ? "不確定，先用預設卡面" : "不確定，先不選") : step === "faces" ? "改回預設卡面" : "不確定，不分卡組織";
+  $("choice-note").hidden = mode !== "add";
+  $("choice-note").textContent = `之後在卡片裡按「${step === "faces" ? "換卡面" : "換卡組織"}」可以改`;
+}
+
+function choiceBtn(selected, onPick) {
+  const btn = make("button", "choice-option");
+  btn.type = "button";
+  btn.setAttribute("aria-pressed", String(selected));
+  btn.addEventListener("click", onPick);
+  return btn;
+}
+
+function pickNext(patch) {
+  Object.assign(state.pick.patch, patch);
+  if (++state.pick.at < state.pick.steps.length) {
+    renderChoice();
+    $("choice-options").querySelector(".choice-option")?.focus();
+  } else endChoice(true);
+}
+
+// 跳過：加卡時照樣加（不存這一步）；面板裡換時清掉這一項（卡面綁卡組織的連卡組織一起清）
+function skipChoice() {
+  const { id, mode } = state.pick;
+  if (mode === "face") state.pick.patch = choiceOptions(cardOf(id), state.images).faces.some((f) => f.network) ? { face: null, network: null } : { face: null };
+  if (mode === "network") state.pick.patch = { network: null };
+  if (mode === "add" && ++state.pick.at < state.pick.steps.length) return renderChoice();
+  endChoice(true);
+}
+
+function endChoice(apply) {
+  const { id, mode, patch } = state.pick;
+  state.pick = null;
+  $("choice-dialog").close();
+  if (!apply) return;
+  if (Object.keys(patch).length) state.choices = saveCardChoice(globalThis.localStorage, state.choices, id, patch);
+  if (mode === "add") return finishAdd(id);
+  render();
+  fillPanel(id);
+}
+
 function renderSearch() {
   const list = $("card-search-results");
   list.replaceChildren();
@@ -328,6 +420,7 @@ async function main() {
   }
   state.storageBlocked = !(await userStore.available());
   state.ids = await userStore.myCards.list();
+  try { state.choices = loadCardChoices(globalThis.localStorage); } catch { state.choices = {}; } // 存取被擋時當沒選
   $("loading-hint").hidden = true;
   $("page-body").hidden = false;
 
@@ -347,6 +440,11 @@ async function main() {
   $("panel-next").addEventListener("click", () => stepPanel(1));
   $("panel-close").addEventListener("click", () => panel.close());
   $("panel-remove").addEventListener("click", removeFromPanel);
+  $("panel-face-btn").addEventListener("click", () => openChoice(state.openId, "face"));
+  $("panel-net-btn").addEventListener("click", () => openChoice(state.openId, "network"));
+  $("choice-skip").addEventListener("click", skipChoice);
+  $("close-choice-btn").addEventListener("click", () => endChoice(false));
+  $("choice-dialog").addEventListener("cancel", (e) => (e.preventDefault(), endChoice(false)));
   panel.addEventListener("click", (e) => e.target === panel && panel.close()); // 點背景（內容區鋪滿，只有背景會點到 dialog 本身）
   panel.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input, select, textarea")) return;

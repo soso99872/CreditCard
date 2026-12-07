@@ -10,14 +10,15 @@ const IMG_H = 202;
 
 /**
  * @param {{id: string, name: string}} card
- * @param {{bankName: string, images?: {items?: Array<{cardId: string, file: string, sourceUrl: string}>}, color?: string}} opts bankName 為銀行全名或簡稱皆可
+ * @param {{bankName: string, images?: {items?: Array<{cardId: string, file: string, sourceUrl: string}>}, color?: string}} opts bankName 為銀行全名或簡稱皆可；faceId＝使用者選的卡面（有多款卡面的卡，見 card-choice.mjs），沒選或找不到用預設款
  * @returns {{kind: "img", src: string, width: number, height: number, alt: string, sourceUrl: string} | {kind: "color", color?: string, label: string, alt: string}}
  */
-export function cardFace(card, { bankName, images, color }) {
+export function cardFace(card, { bankName, images, color, faceId }) {
   const label = shortBankName(bankName);
   const alt = `${label} ${card.name} 卡面`;
   const item = (images?.items || []).find((i) => i.cardId === card.id);
-  if (item) return { kind: "img", src: `/data/card-images/${item.file}`, width: IMG_W, height: IMG_H, alt, sourceUrl: item.sourceUrl };
+  const file = (faceId && item?.faces?.find((f) => f.id === faceId)?.file) || item?.file;
+  if (item) return { kind: "img", src: `/data/card-images/${file}`, width: IMG_W, height: IMG_H, alt, sourceUrl: item.sourceUrl };
   return { kind: "color", color, label, alt };
 }
 
