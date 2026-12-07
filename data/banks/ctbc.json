@@ -330,6 +330,7 @@
       "id": "ctbc-linepay-visa",
       "name": "中國信託 LINE Pay 卡（Visa）",
       "rewardUnit": "LINE POINTS",
+      "networks": ["visa"],
       "verified": true,
       "sourceUrl": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html",
       "rules": [
@@ -1043,6 +1044,7 @@
       "id": "ctbc-linepay-jcb",
       "name": "中國信託 LINE Pay 卡（JCB）",
       "rewardUnit": "LINE POINTS",
+      "networks": ["jcb"],
       "verified": true,
       "sourceUrl": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html",
       "rules": [

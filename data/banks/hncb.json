@@ -91,6 +91,7 @@
         {
           "id": "hncb-bearq-jk",
           "plan": "JCB晶緻卡",
+          "network": "jcb",
           "scope": { "type": "category", "categories": ["japan", "korea"], "basis": "mcc" },
           "rate": 2,
           "rawReward": "JCB晶緻卡日韓地區消費基礎回饋2%現金點數回饋無上限",
@@ -105,6 +106,7 @@
         {
           "id": "hncb-bearq-jk-bonus",
           "plan": "JCB晶緻卡",
+          "network": "jcb",
           "scope": { "type": "category", "categories": ["japan", "korea"], "basis": "mcc" },
           "rate": 2.4,
           "rawReward": "JCB晶緻卡日韓消費基礎2%＋符合1項資格條件加碼0.4%（合計2.4%），每期帳單回饋上限300點",

@@ -25,6 +25,7 @@
       "id": "taishin-richart",
       "name": "台新Richart卡",
       "rewardUnit": "台新Point",
+      "networks": ["mastercard", "visa", "jcb"],
       "verified": true,
       "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/",
       "rules": [
@@ -1738,6 +1739,7 @@
         {
           "id": "taishin-richart-travel-transport-l1",
           "plan": "玩旅刷 LEVEL 1",
+          "network": ["mastercard", "visa"],
           "scope": { "type": "merchant", "merchants": [
             "Uber",
             "Grab",
@@ -1768,6 +1770,7 @@
         {
           "id": "taishin-richart-travel-transport-l2",
           "plan": "玩旅刷 LEVEL 2",
+          "network": ["mastercard", "visa"],
           "scope": { "type": "merchant", "merchants": [
             "Uber",
             "Grab",

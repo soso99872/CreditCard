@@ -429,7 +429,15 @@ export async function validate(dataDir) {
       if (card.rewardUnit && card.pointValue?.unit && card.rewardUnit !== card.pointValue.unit) {
         errors.push(`${cardLoc}：rewardUnit（${card.rewardUnit}）與 pointValue.unit（${card.pointValue.unit}）不一致`);
       }
+      const NETWORKS = ["visa", "mastercard", "jcb", "amex", "unionpay"];
+      if (card.networks !== undefined && (!Array.isArray(card.networks) || !card.networks.length || card.networks.some((n) => !NETWORKS.includes(n)))) {
+        errors.push(`${cardLoc}：networks 必須是非空陣列，值只能是 ${NETWORKS.join("／")}`);
+      }
       for (const rule of card.rules || []) {
+        const rn = rule.network === undefined ? [] : [].concat(rule.network);
+        if (rule.network !== undefined && (!rn.length || rn.some((n) => !NETWORKS.includes(n)))) {
+          errors.push(`${cardLoc}：規則 ${rule.id} 的 network 只能是 ${NETWORKS.join("／")}（或它們的陣列）`);
+        }
         if (rule.rewardUnit !== undefined && (typeof rule.rewardUnit !== "string" || !rule.rewardUnit.trim())) {
           errors.push(`${cardLoc}：規則 ${rule.id} 的 rewardUnit 必須是非空字串`);
         }
