@@ -977,6 +977,322 @@
       "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://static.roo.cash/cards/scb-cash.png"
+    },
+    {
+      "cardId": "coop-kanahei",
+      "file": "coop-kanahei.webp",
+      "sourceUrl": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/kanahei",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.tcb-bank.com.tw/-/media/images/bank/personal-banking/credit-card/intro/kanahei/card01.jpg"
+    },
+    {
+      "cardId": "coop-isport",
+      "file": "coop-isport.webp",
+      "sourceUrl": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/i-sport",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.tcb-bank.com.tw/-/media/images/bank/personal-banking/credit-card/intro/i-sport/isport.jpg?iar=0&sc_lang=zh-tw&hash=77AA1E988341366730AF7F735009E8F3"
+    },
+    {
+      "cardId": "coop-cooperative18",
+      "file": "coop-cooperative18.webp",
+      "sourceUrl": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/cooperative18",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.tcb-bank.com.tw/-/media/images/bank/personal-banking/credit-card/intro/cooperative18/113-0208-card.png?iar=0&sc_lang=zh-tw&hash=007CC79CDD6DB9ABA58E71249E5F2264"
+    },
+    {
+      "cardId": "coop-cooperative19",
+      "file": "coop-cooperative19.webp",
+      "sourceUrl": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/cooperative19",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.tcb-bank.com.tw/-/media/images/bank/personal-banking/credit-card/intro/cooperative19/113-0316-card.png?iar=0&sc_lang=zh-tw&hash=3D30AD7436B4CFA19DE534A9064C3762"
+    },
+    {
+      "cardId": "coop-house-loan",
+      "file": "coop-house-loan.webp",
+      "sourceUrl": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/house-loan",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.tcb-bank.com.tw/-/media/images/bank/personal-banking/credit-card/intro/house-loan/sweethometitaniom-202509.png?iar=0&sc_lang=zh-tw&hash=2082294663E47C8DF13B4A1B55477C7A"
+    },
+    {
+      "cardId": "dbs-livefresh",
+      "file": "dbs-livefresh.webp",
+      "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/livefresh",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/livefresh-280x187.png"
+    },
+    {
+      "cardId": "entie-easycard-titanium",
+      "file": "entie-easycard-titanium.webp",
+      "sourceUrl": "https://www.entiebank.com.tw/EntieWebMigrateFiles/1090280/1090280.htm",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.entiebank.com.tw/EntieWebMigrateFiles/1090280/images/card3.png",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "fubon-fortune",
+      "file": "fubon-fortune.webp",
+      "sourceUrl": "https://www.fubon.com/banking/personal/credit_card/all_card/fortune/fortune.htm",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.fubon.com/banking/images/personal/credit_card/TW/fortune.jpg",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "fubon-lifestyle",
+      "file": "fubon-lifestyle.webp",
+      "sourceUrl": "https://www.fubon.com/banking/personal/credit_card/all_card/lifestyle/lifestyle.htm",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.fubon.com/banking/images/personal/credit_card/TW/Lifestyle.jpg"
+    },
+    {
+      "cardId": "hncb-rich-plus",
+      "file": "hncb-rich-plus.webp",
+      "sourceUrl": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/card_rich_plus",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.hncb.com.tw/wps/wcm/connect/8f238e00-1dd5-498f-b4ac-de420870e598/Rich%2B%E5%AF%8C%E5%AE%B6%E5%8D%A1_Final-S.jpeg?MOD=AJPERES&CACHEID=ROOTWORKSPACE-8f238e00-1dd5-498f-b4ac-de420870e598-oVGmpvs"
+    },
+    {
+      "cardId": "hncb-gourmet",
+      "file": "hncb-gourmet.webp",
+      "sourceUrl": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/bonus_feedback_card/card_gourmet_bonus",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.hncb.com.tw/wps/wcm/connect/34e728f1-3788-456d-a3f2-741c43017519/cc-card-gourmet-signature.jpeg?MOD=AJPERES&CACHEID=ROOTWORKSPACE-34e728f1-3788-456d-a3f2-741c43017519-oVGqh.s"
+    },
+    {
+      "cardId": "tbb-smeg-business",
+      "file": "tbb-smeg-business.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/smeg-business-creditcard",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/smeg-business-creditcard.png?sc_lang=zh-tw&hash=DC56E4692C597DC01B2D174B5E01F99E"
+    },
+    {
+      "cardId": "tbb-smeg",
+      "file": "tbb-smeg.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/smeg-creditcard",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/smeg-creditcard.png?sc_lang=zh-tw&hash=7AEE5C9BF105B49C37D238119A1E7632"
+    },
+    {
+      "cardId": "tbb-temple",
+      "file": "tbb-temple.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/temple-creditcard",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/temple-creditcard-cishanmazu.png?sc_lang=zh-tw&hash=098BA746E4E3079D61D1FBB4040396B4",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "tbb-lionsclub",
+      "file": "tbb-lionsclub.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/lionsclub-creditcard",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/lionsclub-creditcard-1.png?sc_lang=zh-tw&hash=015B08E3CFADDC5A76E7D41154D92378"
+    },
+    {
+      "cardId": "tbb-visa-platinum",
+      "file": "tbb-visa-platinum.webp",
+      "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/visa-creditcard",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.tbb.com.tw/zh-tw/-/media/tbb/images/zh-tw/personal/cards/products/overview/visa-creditcard.png?sc_lang=zh-tw&hash=46869EEEF819B6A595C8F660CBE5C532"
+    },
+    {
+      "cardId": "yuanta-diamond-ipass",
+      "file": "yuanta-diamond-ipass.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=47bfb5ba85000006ef03",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845972a5c000000ac0b906ae16a10b7.png"
+    },
+    {
+      "cardId": "bot-greengo",
+      "file": "bot-greengo.webp",
+      "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3766&cc_group_id=1531",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://imgcloud.cardu.com.tw/201910/20250828/Cardu_68b0091680eaf.png"
+    },
+    {
+      "cardId": "bot-ikatong",
+      "file": "bot-ikatong.webp",
+      "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3019&cc_group_id=1088",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://imgcloud.cardu.com.tw/201910/20200207/credit/30/Cardu20200207114566.JPG"
+    },
+    {
+      "cardId": "cotabank-general",
+      "file": "cotabank-general.webp",
+      "sourceUrl": "https://www.cardu.com.tw/card/card_list_cc.php?gid=439",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://imgcloud.cardu.com.tw/image_upload/credit/20130111173859.jpg"
+    },
+    {
+      "cardId": "cotabank-lohas",
+      "file": "cotabank-lohas.webp",
+      "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=2611&cc_group_id=929",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://imgcloud.cardu.com.tw/image_upload/credit/20130111173931.jpg",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "firstbank-easycard",
+      "file": "firstbank-easycard.webp",
+      "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3139&cc_group_id=1145",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://imgcloud.cardu.com.tw/201910/20250923/Cardu_68d21c2791739.png"
+    },
+    {
+      "cardId": "sunnybank-fcu-ipass",
+      "file": "sunnybank-fcu-ipass.webp",
+      "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3401&cc_group_id=1288",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://imgcloud.cardu.com.tw/image_upload/credit/20170313163030.png"
+    },
+    {
+      "cardId": "sunnybank-xworld-business",
+      "file": "sunnybank-xworld-business.webp",
+      "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3746&cc_group_id=1515",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://imgcloud.cardu.com.tw/201910/20241101/Cardu_6724a98944909.png"
+    },
+    {
+      "cardId": "ubot-lohas-signature",
+      "file": "ubot-lohas-signature.webp",
+      "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=2776&cc_group_id=1000",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://imgcloud.cardu.com.tw/image_upload/credit/20170309180825.png"
+    },
+    {
+      "cardId": "yuanta-securities-invite",
+      "file": "yuanta-securities-invite.webp",
+      "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=3652&cc_group_id=1445",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://imgcloud.cardu.com.tw/201910/20210923/credit/17/Cardu20210923104972.png"
+    },
+    {
+      "cardId": "sc-visa-infinite",
+      "file": "sc-visa-infinite.webp",
+      "sourceUrl": "https://www.cardu.com.tw/card/card_info.php?cc_pk=2624&cc_group_id=931",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://imgcloud.cardu.com.tw/image_upload/credit/20170315164315.png"
+    },
+    {
+      "cardId": "sinopac-vogue",
+      "file": "sinopac-vogue.webp",
+      "sourceUrl": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/vogue-card.html",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://bank.sinopac.com/upload/sinopac/picture/19b45bd126e00000283d.png"
+    },
+    {
+      "cardId": "sinopac-melaleuca",
+      "file": "sinopac-melaleuca.webp",
+      "sourceUrl": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/melaleuca-card.html",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://bank.sinopac.com/upload/sinopac/picture/19b45bce7db0000013e0.png"
+    },
+    {
+      "cardId": "ubot-classic-signature",
+      "file": "ubot-classic-signature.webp",
+      "sourceUrl": "https://card.ubot.com.tw/CardDetail/cardDetail212",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/VS00.png"
+    },
+    {
+      "cardId": "ubot-f1-gas",
+      "file": "ubot-f1-gas.webp",
+      "sourceUrl": "https://card.ubot.com.tw/CardDetail/cardDetail214",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/VP36.png"
+    },
+    {
+      "cardId": "ubot-personal-business-platinum",
+      "file": "ubot-personal-business-platinum.webp",
+      "sourceUrl": "https://card.ubot.com.tw/CardDetail/cardDetail215",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/MTB00.png"
+    },
+    {
+      "cardId": "ubot-national-travel",
+      "file": "ubot-national-travel.webp",
+      "sourceUrl": "https://card.ubot.com.tw/CardDetail/cardDetail207",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/MT55.png"
+    },
+    {
+      "cardId": "ubot-tamsui-credit",
+      "file": "ubot-tamsui-credit.webp",
+      "sourceUrl": "https://card.ubot.com.tw/CardDetail/cardDetail405",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/MT34.png"
+    },
+    {
+      "cardId": "ubot-sunfar",
+      "file": "ubot-sunfar.webp",
+      "sourceUrl": "https://card.ubot.com.tw/CardDetail/cardDetail407",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://activity.ubot.com.tw/eCardWeb/images/cardInfo/VP78.png"
+    },
+    {
+      "cardId": "yuanta-diamond-easycard",
+      "file": "yuanta-diamond-easycard.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=68a7acff90000000d16c",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_68b81d5be5000000545ec0b5a9864618.png"
+    },
+    {
+      "cardId": "yuanta-diamond-easycard-basic",
+      "file": "yuanta-diamond-easycard-basic.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=6851bfce6700000373e2",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6981d0fcf700000055be81c08cc7a7ee.png"
+    },
+    {
+      "cardId": "yuanta-diamond-wealth-invite",
+      "file": "yuanta-diamond-wealth-invite.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=473f33ce38000002e0e9",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_693efcf2f100000078985c2658f71552.png"
+    },
+    {
+      "cardId": "yuanta-lexiang",
+      "file": "yuanta-lexiang.webp",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=2c1670b98f000005d1e2",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_2ef21a9876000000a8cd40283564728c.jpg"
     }
   ]
 }
