@@ -1,7 +1,7 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 
-import { findMerchantSuggestions } from "../src/ui/suggest.mjs";
+import { findMerchantSuggestions, withNearby } from "../src/ui/suggest.mjs";
 
 const merchants = [
   { id: "pxmart", name: "全聯", aliases: ["全聯福利中心", "PX Mart"] },
@@ -75,5 +75,49 @@ describe("src/ui/suggest.mjs — findSuggestions（T19：建議清單同時列�
   test("空白輸入回傳空陣列；總數不超過 limit", () => {
     assert.deepEqual(findSuggestions("  ", shops, categories), []);
     assert.equal(findSuggestions("咖啡", shops, categories, 1).length, 1);
+  });
+});
+
+describe("src/ui/suggest.mjs — withNearby（已開定位時搜尋框下方帶出附近店家）", () => {
+  const px = { id: "pxmart", name: "全聯", aliases: ["全聯福利中心"] };
+  const seven = { id: "seven", name: "統一超商", aliases: ["7-11"] };
+  const star = { id: "starbucks", name: "星巴克", aliases: ["Starbucks"] };
+  const near = [
+    { name: "7-11 站前門市", distanceM: 40, match: { type: "merchant", merchant: seven } },
+    { name: "全聯 忠孝店", distanceM: 120, match: { type: "merchant", merchant: px } },
+    { name: "7-11 館前門市", distanceM: 150, match: { type: "merchant", merchant: seven } },
+    { name: "星巴克 重慶店", distanceM: 260, match: { type: "merchant", merchant: star } },
+  ];
+
+  test("沒打字：照距離列附近商家，同商家只留最近一家", () => {
+    const r = withNearby("", [], near);
+    assert.deepEqual(r.map((s) => [s.id, s.distanceM]), [["seven", 40], ["pxmart", 120], ["starbucks", 260]]);
+    assert.ok(r.every((s) => s.kind === "merchant"));
+  });
+
+  test("有打字：附近且相符的排前面，原本的建議接在後面、不重複", () => {
+    const original = [
+      { kind: "category", id: "supermarket", name: "超市" },
+      { kind: "merchant", id: "pxmart", name: "全聯" },
+      { kind: "merchant", id: "carrefour", name: "家樂福" },
+    ];
+    const r = withNearby("全", original, near);
+    assert.deepEqual(r.map((s) => s.id), ["pxmart", "supermarket", "carrefour"]);
+    assert.equal(r[0].distanceM, 120);
+  });
+
+  test("別名、分店名也算相符", () => {
+    assert.deepEqual(withNearby("starbucks", [], near).map((s) => s.id), ["starbucks"]);
+    assert.deepEqual(withNearby("站前", [], near).map((s) => s.id), ["seven"]);
+  });
+
+  test("沒有附近資料（沒開定位）：跟原本建議一模一樣", () => {
+    const original = [{ kind: "merchant", id: "pxmart", name: "全聯" }];
+    assert.deepEqual(withNearby("全", original, null), original);
+    assert.deepEqual(withNearby("", [], null), []);
+  });
+
+  test("最多 limit 筆", () => {
+    assert.equal(withNearby("", [], near, 2).length, 2);
   });
 });

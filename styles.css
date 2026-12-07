@@ -557,6 +557,13 @@ input:focus-visible {
   }
 }
 
+/* 附近店家（已開定位）：店名右邊標距離 */
+.suggestion-dist {
+  margin-left: auto;
+  color: var(--text-2);
+  font-weight: 400;
+}
+
 .suggestion-kind {
   flex: none;
   padding: 2px 8px;
@@ -1946,6 +1953,44 @@ input:focus-visible {
 .nearby-dialog .nearby-map .leaflet-control-attribution a {
   color: var(--text);
   text-decoration: underline;
+}
+
+/* 「定位我」：浮在地圖右下（圖例在右上、縮放在左上），每按一次重新要位置 */
+.nearby-locate-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 26px;
+  z-index: 450;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-surface);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.nearby-locate-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.nearby-locate-btn:disabled {
+  opacity: 0.5;
+}
+
+.nearby-locate-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .nearby-bar {

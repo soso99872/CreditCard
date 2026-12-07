@@ -4,11 +4,11 @@
 
 import { buildMerchantIndex, parseNearby, decodeGeo, nearbyFromGeo, inTaiwan, MAX_RESULTS } from "../engine/index.mjs";
 import { getGeo, getOsmCategories, getNearbyPlaces, MAP_TILES } from "../data/source.mjs";
+import { GEO_DENIED_TITLE, GEO_DENIED_HELP, locate, onGranted } from "./geo.mjs";
 import { DEFAULT_CENTER, SEARCH_RADIUS_M, distanceText, matchLabel, entryForItem, nearbyStatusText, noCoverageNote, dotStyle, BUSY_TEXT, ALL_FAILED_TEXT } from "./nearby-view.mjs";
 
 const LEAFLET_JS = "vendor/leaflet/leaflet.js";
 const LEAFLET_CSS = "vendor/leaflet/leaflet.css";
-const GEO_TIMEOUT_MS = 8000;
 const STALE_DISTANCE_M = 60; // 地圖中心離上次查詢超過這個距離，「查這裡」就變成建議動作
 
 let leafletPromise = null;
@@ -45,6 +45,8 @@ export function createNearbyPanel({ getData, generalId, onPick, onSearchByName }
   const statusEl = $("nearby-status");
   const searchBtn = $("nearby-search-btn");
   const listEl = $("nearby-list");
+  const locateBtn = $("nearby-locate-btn");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let map = null;
   let markers = null; // L.layerGroup：搜尋範圍圈＋各店圓點
@@ -55,6 +57,8 @@ export function createNearbyPanel({ getData, generalId, onPick, onSearchByName }
   let lastViaOverpass = false; // 重試時沿用：按過「查更多」就再問 Overpass
   let retryMode = false;
   let token = 0; // 只接受最新一次查詢的結果
+  let picked = false; // 使用者自己點了地圖或按「查這裡」：晚到的位置不再把地圖拉走
+  let waiting = false; // 背景還在等位置（使用者還沒按同意）
 
   const categoryName = (id) => getData().categories.find((c) => c.id === id)?.name ?? id;
 
@@ -215,15 +219,45 @@ export function createNearbyPanel({ getData, generalId, onPick, onSearchByName }
     }
   }
 
-  function locate() {
-    return new Promise((resolve) => {
-      if (!navigator.geolocation) return resolve(null);
-      navigator.geolocation.getCurrentPosition(
-        (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-        () => resolve(null),
-        { timeout: GEO_TIMEOUT_MS, maximumAge: 60000 }
-      );
-    });
+  function goTo(here) {
+    map.setView([here.lat, here.lng], 16, { animate: !still });
+    search(here);
+  }
+
+  // 沒拿到位置：被拒絕就教使用者去設定打開；還沒按同意（或逾時）就先停在台北車站，背景繼續等，同意了自動移過去
+  function showNoPosition(reason) {
+    if (reason === "denied") {
+      setStatus("沒有位置權限，先從台北車站開始。可以拖地圖、點一個位置，或按「查這裡」。");
+      renderEmpty(GEO_DENIED_TITLE, GEO_DENIED_HELP);
+    } else {
+      setStatus("還在等你的位置，同意後地圖會自動移過去。也可以先拖地圖、點一個位置，或按「查這裡」。");
+      renderEmpty("還沒查附近商家", "點地圖上的任一處，或拖動地圖後按「查這裡」，附近的商家會列在這裡。");
+      waitLate();
+    }
+    searchBtn.disabled = false;
+    searchBtn.classList.add("is-stale");
+  }
+
+  async function waitLate() {
+    if (waiting) return;
+    waiting = true;
+    const r = await locate({ timeout: Infinity });
+    waiting = false;
+    if (picked) return;
+    if (r.here) goTo(r.here);
+    else if (r.error === "denied") showNoPosition("denied");
+  }
+
+  // 「定位我」：每按一次都重新要位置
+  async function locateMe() {
+    if (!map) return init();
+    picked = false;
+    locateBtn.disabled = true;
+    setStatus("定位中…");
+    const r = await locate();
+    locateBtn.disabled = false;
+    if (r.here) goTo(r.here);
+    else showNoPosition(r.error);
   }
 
   async function init() {
@@ -239,14 +273,14 @@ export function createNearbyPanel({ getData, generalId, onPick, onSearchByName }
       searchBtn.disabled = false;
       return;
     }
-    const here = await locate();
+    const { here, error } = await locate();
     const center = here ?? DEFAULT_CENTER;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     map = L.map("nearby-map", { zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still }).setView([center.lat, center.lng], 16);
     L.tileLayer(MAP_TILES.url, { maxZoom: 19, attribution: MAP_TILES.attribution }).addTo(map);
     markers = L.layerGroup().addTo(map);
     // 點地圖：把那個位置移到中心並查附近；拖動後中心離上次查詢太遠，就把「查這裡」標成建議動作
     map.on("click", (e) => {
+      picked = true;
       map.panTo(e.latlng, { animate: !still });
       search({ lat: e.latlng.lat, lng: e.latlng.lng });
     });
@@ -255,17 +289,20 @@ export function createNearbyPanel({ getData, generalId, onPick, onSearchByName }
       searchBtn.classList.toggle("is-stale", map.distance(map.getCenter(), [lastOrigin.lat, lastOrigin.lng]) > STALE_DISTANCE_M);
     });
     if (here) return search(center);
-    setStatus("沒拿到你的位置，先從台北車站開始。可以拖地圖、點一個位置，或按「查這裡」。");
-    renderEmpty("還沒查附近商家", "點地圖上的任一處，或拖動地圖後按「查這裡」，附近的商家會列在這裡。");
-    searchBtn.disabled = false;
-    searchBtn.classList.add("is-stale");
+    showNoPosition(error);
   }
 
   searchBtn.addEventListener("click", () => {
     if (!map) return init();
     if (retryMode) return search(lastOrigin ?? DEFAULT_CENTER, { viaOverpass: lastViaOverpass });
+    picked = true;
     const c = map.getCenter();
     search({ lat: c.lat, lng: c.lng });
+  });
+  locateBtn.addEventListener("click", locateMe);
+  // 使用者到設定打開位置、或晚按同意：面板開著且還沒自己選位置，就自動移過去
+  onGranted(() => {
+    if (map && dialog.open && !picked && !waiting) locateMe();
   });
   $("nearby-close-btn").addEventListener("click", () => dialog.close());
   // 點對話框外（backdrop）也關閉：dialog 全螢幕時點不到外面，桌機置中時才有用

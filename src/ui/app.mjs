@@ -5,8 +5,9 @@
 // 可測的純邏輯已抽到同目錄的 date.mjs、storage.mjs、query-params.mjs、view-state.mjs、condition-plain.mjs、
 // suggest.mjs、card-color.mjs、bank-name.mjs、result-list.mjs、quick-picks.mjs，本檔只處理 DOM，不另外寫測試。
 
-import { normalize, recommend, CATEGORY_PICK_QUERY } from "../engine/index.mjs";
-import { configure, getCardImages, getCatalog, getSearchIndex } from "../data/source.mjs";
+import { normalize, recommend, CATEGORY_PICK_QUERY, decodeGeo, nearbyFromGeo } from "../engine/index.mjs";
+import { configure, getCardImages, getCatalog, getGeo, getSearchIndex } from "../data/source.mjs";
+import { knownPosition, locate, permissionState } from "./geo.mjs";
 import { searchHub } from "../guide/hub.mjs";
 import { GUIDE_TYPE } from "../guide/render.mjs";
 import { localToday } from "./date.mjs";
@@ -24,7 +25,7 @@ import {
   hasHiddenMyCards,
 } from "./view-state.mjs";
 import { rewardUnitOf, rateUnitText, gainText } from "./reward-text.mjs";
-import { findSuggestions } from "./suggest.mjs";
+import { findSuggestions, withNearby } from "./suggest.mjs";
 import { userStore } from "../data/user-store.mjs";
 import { resolveQuickPicks, resolveScenarios, resolveHomeStores, STORE_CHOICES, HOME_STORES_MAX } from "./quick-picks.mjs";
 import { showsCategoryFallback, typedQueryEntry } from "./entry.mjs";
@@ -32,6 +33,7 @@ import { bankColor, bankColorOrder } from "./card-color.mjs";
 import { cardFace, cardFaceEl } from "./card-face.mjs";
 import { shortBankName } from "./bank-name.mjs";
 import { createNearbyPanel } from "./nearby-panel.mjs";
+import { distanceText } from "./nearby-view.mjs";
 import { buildResultList, needText, planItem } from "./result-list.mjs";
 import { plainConditions } from "./condition-plain.mjs";
 
@@ -78,6 +80,10 @@ const state = {
 };
 
 let nearbyPanel = null;
+/** 搜尋框下方的附近店家（nearbyFromGeo 的結果）；沒開定位就是 null，建議清單維持原樣。 */
+let nearbyForSuggest = null;
+let geoPlacesPromise = null;
+const SUGGEST_NEARBY_M = 500;
 /** 上一次畫面上第 1 名是哪張（含查詢對象）；換了才播進場動畫，換金額重算時不重播。 */
 let lastTopKey = null;
 
@@ -953,7 +959,7 @@ function renderQuickAndRecent() {
 
 /** 輸入時即時建議：商家與類別一起列（類別有「類別」標籤），點選就直接查詢（AC-17）。 */
 function renderSuggestions() {
-  const suggestions = findSuggestions(state.query, state.data.merchants, state.data.categories, 8);
+  const suggestions = withNearby(state.query, findSuggestions(state.query, state.data.merchants, state.data.categories, 8), nearbyForSuggest, 8);
   els.merchantSuggestions.replaceChildren();
   const show = suggestions.length > 0;
   els.merchantSuggestions.hidden = !show;
@@ -965,10 +971,29 @@ function renderSuggestions() {
     const button = makeButton("suggestion-item");
     if (item.kind === "category") button.appendChild(make("span", "suggestion-kind", "類別"));
     button.appendChild(make("span", null, item.name));
+    if (item.distanceM != null) button.appendChild(make("span", "suggestion-dist num", distanceText(item.distanceM)));
     button.addEventListener("click", () => runEntry(item));
     li.appendChild(button);
     els.merchantSuggestions.appendChild(li);
   }
+}
+
+/**
+ * 點搜尋框時帶出附近店家：只用已經開過的定位（這次拿過位置，或權限已是「允許」），
+ * 不會為了這個主動跳權限詢問；拿不到就什麼都不做，建議清單維持原樣。
+ */
+async function refreshNearbySuggestions() {
+  let here = knownPosition();
+  if (!here) {
+    if ((await permissionState()) !== "granted") return;
+    here = (await locate()).here;
+    if (!here) return;
+  }
+  geoPlacesPromise ??= getGeo().then(decodeGeo).catch(() => (geoPlacesPromise = null));
+  const places = await geoPlacesPromise;
+  if (!places) return;
+  nearbyForSuggest = nearbyFromGeo(places, here, SUGGEST_NEARBY_M, new Map(state.data.merchants.map((m) => [m.id, m])));
+  if (document.activeElement === els.queryInput) renderSuggestions();
 }
 
 function clearQuery() {
@@ -994,6 +1019,8 @@ function wireEvents() {
     renderSuggestions();
     recompute();
   });
+
+  els.queryInput.addEventListener("focus", refreshNearbySuggestions);
 
   // 點輸入框或建議清單以外的地方，收起建議清單（不綁在 input 的 blur，避免點建議項目時清單先被收起來）
   document.addEventListener("click", (event) => {

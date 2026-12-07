@@ -53,3 +53,28 @@ export function findSuggestions(query, merchants, categories, limit = 8) {
   }));
   return [...cats, ...merchantHits];
 }
+
+/**
+ * 搜尋框下方帶出附近店家（使用者已開定位，讓人少打字）：同一商家只留最近的一家。
+ * 沒打字：列最近的 limit 家；有打字：附近且名稱（含別名、分店名）相符的排最前面，再接原本的建議（去掉重複商家）。
+ * @param {string} query
+ * @param {Array<{kind: string, id: string, name: string}>} suggestions findSuggestions 的結果
+ * @param {Array<{name: string, distanceM: number, match: {merchant: object}}>} nearby nearbyFromGeo 的結果（已照距離排）
+ * @returns {Array<{kind: string, id: string, name: string, distanceM?: number}>}
+ */
+export function withNearby(query, suggestions, nearby, limit = 8) {
+  const trimmed = typeof query === "string" ? query.trim() : "";
+  const target = trimmed === "" ? "" : normalize(trimmed);
+  const seen = new Set();
+  const near = [];
+  for (const item of nearby || []) {
+    const m = item.match?.merchant;
+    if (!m || seen.has(m.id)) continue;
+    if (target && ![m.name, item.name, ...(m.aliases || [])].some((n) => n && normalize(n).includes(target))) continue;
+    seen.add(m.id);
+    near.push({ kind: "merchant", id: m.id, name: m.name, distanceM: item.distanceM });
+  }
+  if (!target) return near.slice(0, limit);
+  const rest = (suggestions || []).filter((s) => !(s.kind === "merchant" && seen.has(s.id)));
+  return [...near, ...rest].slice(0, limit);
+}
