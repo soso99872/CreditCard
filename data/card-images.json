@@ -789,6 +789,194 @@
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.kgibank.com.tw/zh-tw/-/media/images/kgib/personal/0004-credit-card-detail/02/credit-card-listing-02---desktop/0004-02_hero_banner_desktop_pad.png?h=1160&iar=0&w=1146"
+    },
+    {
+      "cardId": "ctbc-allme",
+      "file": "ctbc-allme.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/ctbc-allme",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/ctbc-allme.png"
+    },
+    {
+      "cardId": "ctbc-uniopen",
+      "file": "ctbc-uniopen.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/ctbc-uniopen",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/ctbc-uniopen.png"
+    },
+    {
+      "cardId": "scsb-minions",
+      "file": "scsb-minions.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/scsb-minion-cash",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/scsb-minion-cash.png"
+    },
+    {
+      "cardId": "scsb-visa-simple",
+      "file": "scsb-visa-simple.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/scsb-simple",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/scsb-simple.png"
+    },
+    {
+      "cardId": "sunnybank-visa-yaojing",
+      "file": "sunnybank-visa-yaojing.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/sunny-yaoching",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/sunny-yaoching.png"
+    },
+    {
+      "cardId": "sunnybank-sunnylife",
+      "file": "sunnybank-sunnylife.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/sunny-life",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/sunny-life.png"
+    },
+    {
+      "cardId": "sunnybank-pondafamily",
+      "file": "sunnybank-pondafamily.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/sunny-pdfamily",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/sunny-pdfamily.png"
+    },
+    {
+      "cardId": "sunnybank-jcb-premium",
+      "file": "sunnybank-jcb-premium.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/sunny-doraemon",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/sunny-doraemon.png"
+    },
+    {
+      "cardId": "sunnybank-ipass-titanium",
+      "file": "sunnybank-ipass-titanium.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/sunny-ipass",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/sunny-ipass.png",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "yuanta-diamond-icash-wealth",
+      "file": "yuanta-diamond-icash-wealth.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/yuanta-smart",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/yuanta-smart.png"
+    },
+    {
+      "cardId": "yuanta-hellokitty-diamond",
+      "file": "yuanta-hellokitty-diamond.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/yuanta-diamond-kitty",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/yuanta-diamond-kitty.png"
+    },
+    {
+      "cardId": "landbank-icash",
+      "file": "landbank-icash.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/land-icash",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/land-icash.png"
+    },
+    {
+      "cardId": "coop-ipass",
+      "file": "coop-ipass.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/tcb-high",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/tcb-high.png",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "firstbank-wonderful",
+      "file": "firstbank-wonderful.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/first-wonderful",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/first-wonderful.png"
+    },
+    {
+      "cardId": "fubon-costco",
+      "file": "fubon-costco.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/fubon-costco",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/fubon-costco.png"
+    },
+    {
+      "cardId": "fubon-op",
+      "file": "fubon-op.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/fubon-op",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/fubon-op.png",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "megabank-bt21",
+      "file": "megabank-bt21.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/mega-bt21",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/mega-bt21.png"
+    },
+    {
+      "cardId": "megabank-dual-currency",
+      "file": "megabank-dual-currency.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/mega-dualcurrency",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/mega-dualcurrency.png"
+    },
+    {
+      "cardId": "kgi-crypto",
+      "file": "kgi-crypto.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/kgi-cryptocurrency",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/kgi-cryptocurrency.png",
+      "note": "直式卡面，轉 90 度成橫式"
+    },
+    {
+      "cardId": "taishin-dual-currency",
+      "file": "taishin-dual-currency.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/taishin-dualcurrency",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/taishin-dualcurrency.png"
+    },
+    {
+      "cardId": "cathay-dual-currency",
+      "file": "cathay-dual-currency.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/cub-dualcurrency",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/cub-dualcurrency.png"
+    },
+    {
+      "cardId": "cathay-cash-rebate-signature",
+      "file": "cathay-cash-rebate-signature.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/cub-cash",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/cub-cash.png"
+    },
+    {
+      "cardId": "sc-signature",
+      "file": "sc-signature.webp",
+      "sourceUrl": "https://roo.cash/creditcard/info/scb-cash",
+      "sourceType": "competitor",
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://static.roo.cash/cards/scb-cash.png"
     }
   ]
 }
