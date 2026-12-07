@@ -1,32 +1,35 @@
 {
- "fetchedAt": "2026-12-03T03:37:50.603823Z",
+ "fetchedAt": "2026-12-07T03:59:53.736869Z",
  "pages": {
   "https://bank.sinopac.com/sinopacBT/personal/credit-card.html": {
    "file": "8e2fae6a9d1a.txt",
    "status": 200,
    "title": "信用卡-永豐銀行",
    "final": "https://bank.sinopac.com/sinopacBT/personal/credit-card.html",
-   "chars": 2111,
-   "sha": "dea3a7fa60c65d16",
-   "fp": "a256203284e498e5"
+   "chars": 2120,
+   "sha": "85f030b62ea75829",
+   "fp": "a256203284e498e5",
+   "fp2": "a31bc0bbe73fa5b7"
   },
   "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html": {
    "file": "a86c15bb5f1b.txt",
    "status": 200,
    "title": "DAWHO現金回饋信用卡-永豐銀行",
    "final": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html",
-   "chars": 8510,
-   "sha": "e5b58dbbdeb2276b",
-   "fp": "d4965f17c6596979"
+   "chars": 8519,
+   "sha": "ec8f8cd71e6805c2",
+   "fp": "d4965f17c6596979",
+   "fp2": "8a871fd88b8609fd"
   },
   "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/cashcard.html": {
    "file": "4bce7b3999b8.txt",
    "status": 200,
    "title": "Green卡享精選綠色通路最高5%現金回饋",
    "final": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/cashcard.html",
-   "chars": 26311,
-   "sha": "ea01abc3fed9d983",
-   "fp": "4876dc65aaba5dea"
+   "chars": 26320,
+   "sha": "717f223d71da7e12",
+   "fp": "4876dc65aaba5dea",
+   "fp2": "5762cf3b359eb6fa"
   },
   "https://card.firstbank.com.tw/sites/card/CardIndex": {
    "file": "9c8a0e9aa111.txt",
@@ -34,8 +37,9 @@
    "title": "Access Denied",
    "final": "https://card.firstbank.com.tw/sites/card/CardIndex",
    "chars": 223,
-   "sha": "a9df90f671474b7f",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "a35ed8f7cd057ac4",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://card.firstbank.com.tw/sites/card/zh_TW/1565690685937": {
    "file": "2cea44fb4847.txt",
@@ -43,8 +47,9 @@
    "title": "Access Denied",
    "final": "https://card.firstbank.com.tw/sites/card/zh_TW/1565690685937",
    "chars": 233,
-   "sha": "1fa34d1282e99acb",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "3c280a30a59b81bc",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://card.firstbank.com.tw/sites/card/zh_TW/1565690688542": {
    "file": "a2e2d55b5bca.txt",
@@ -52,26 +57,17 @@
    "title": "Access Denied",
    "final": "https://card.firstbank.com.tw/sites/card/zh_TW/1565690688542",
    "chars": 233,
-   "sha": "cc7029556bfdf228",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "a07512c4f5b18aca",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://card.ubot.com.tw/Card": {
    "file": "5e400eb5b694.txt",
-   "status": 200,
-   "title": "聯邦銀行信用卡",
-   "final": "https://card.ubot.com.tw/Card",
-   "chars": 3448,
-   "sha": "b4e033aaec62d70f",
-   "fp": "6479c3d0f35931c7"
+   "error": "Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/Card\nCall log:\n  - navigating to \"https://card.ubot.com.tw/Card\", waiting until \"domcontentloaded\"\n"
   },
   "https://card.ubot.com.tw/CardDetail/cardDetail601": {
    "file": "f619ac9d9dbe.txt",
-   "status": 200,
-   "title": "聯邦銀行信用卡",
-   "final": "https://card.ubot.com.tw/CardDetail/cardDetail601",
-   "chars": 3481,
-   "sha": "50914e94874f8a6a",
-   "fp": "fd9a46d176a0c77c"
+   "error": "Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/cardDetail601\nCall log:\n  - navigating to \"https://card.ubot.com.tw/CardDetail/cardDetail601\", waiting until \"domcontentlo"
   },
   "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/": {
    "file": "c3caed70ffbd.txt",
@@ -80,7 +76,8 @@
    "final": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/": {
    "file": "43faa6b01075.txt",
@@ -89,7 +86,8 @@
    "final": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/dbs-credit-card-recommend/": {
    "file": "60a75d5b9f54.txt",
@@ -98,7 +96,8 @@
    "final": "https://creditcards.com.tw/creditcard/dbs-credit-card-recommend/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/dbs-eco-credit-card/": {
    "file": "72abd8cfc311.txt",
@@ -107,7 +106,8 @@
    "final": "https://creditcards.com.tw/creditcard/dbs-eco-credit-card/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/dbs-pchome-prime/": {
    "file": "c5461cad30fb.txt",
@@ -116,7 +116,8 @@
    "final": "https://creditcards.com.tw/creditcard/dbs-pchome-prime/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/": {
    "file": "70eefe05df3c.txt",
@@ -125,7 +126,8 @@
    "final": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/hsbc-cashback-signature-credit-card/": {
    "file": "e79784953fda.txt",
@@ -134,7 +136,8 @@
    "final": "https://creditcards.com.tw/creditcard/hsbc-cashback-signature-credit-card/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/hsbc-diamond-credit-card/": {
    "file": "a6340c052f4a.txt",
@@ -143,7 +146,8 @@
    "final": "https://creditcards.com.tw/creditcard/hsbc-diamond-credit-card/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/hsbc-live-plus/": {
    "file": "2391f4537527.txt",
@@ -152,7 +156,8 @@
    "final": "https://creditcards.com.tw/creditcard/hsbc-live-plus/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/ileo-credit-card-cashback-firstbank-digital-account/": {
    "file": "94a3b414212d.txt",
@@ -161,7 +166,8 @@
    "final": "https://creditcards.com.tw/creditcard/ileo-credit-card-cashback-firstbank-digital-account/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/": {
    "file": "4937de4b96e0.txt",
@@ -170,7 +176,8 @@
    "final": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/": {
    "file": "9728ad4147c0.txt",
@@ -179,7 +186,8 @@
    "final": "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/": {
    "file": "c415f84335e4.txt",
@@ -188,7 +196,8 @@
    "final": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/megabank-ehappy-credit-card/": {
    "file": "58d21e55a4e0.txt",
@@ -197,7 +206,8 @@
    "final": "https://creditcards.com.tw/creditcard/megabank-ehappy-credit-card/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/momo-cobranding-credit-card/": {
    "file": "8cace8fbfe18.txt",
@@ -206,7 +216,8 @@
    "final": "https://creditcards.com.tw/creditcard/momo-cobranding-credit-card/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/pi-wallet-credit-card-cashback/": {
    "file": "e3a373e6ebdd.txt",
@@ -215,7 +226,8 @@
    "final": "https://creditcards.com.tw/creditcard/pi-wallet-credit-card-cashback/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/": {
    "file": "2845346ffaef.txt",
@@ -224,7 +236,8 @@
    "final": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/scsb-minionscard/": {
    "file": "e09d779e2577.txt",
@@ -233,7 +246,8 @@
    "final": "https://creditcards.com.tw/creditcard/scsb-minionscard/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/": {
    "file": "204bb10b8aba.txt",
@@ -242,7 +256,8 @@
    "final": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/": {
    "file": "f7a43537c57a.txt",
@@ -251,7 +266,8 @@
    "final": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/sunnybank-credit-card-recommended/": {
    "file": "7b35b4d43fef.txt",
@@ -260,7 +276,8 @@
    "final": "https://creditcards.com.tw/creditcard/sunnybank-credit-card-recommended/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/taishin-credit-card-recommend/": {
    "file": "14945b856cc1.txt",
@@ -269,7 +286,8 @@
    "final": "https://creditcards.com.tw/creditcard/taishin-credit-card-recommend/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/": {
    "file": "f177e76d07c0.txt",
@@ -278,7 +296,8 @@
    "final": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/ubot-credit-card-recommended/": {
    "file": "89b3a1099a16.txt",
@@ -287,7 +306,8 @@
    "final": "https://creditcards.com.tw/creditcard/ubot-credit-card-recommended/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/yuantabank-credit-card-recommend/": {
    "file": "d730d35290ee.txt",
@@ -296,7 +316,8 @@
    "final": "https://creditcards.com.tw/creditcard/yuantabank-credit-card-recommend/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://creditcards.com.tw/creditcard/yuantabank-icash-credit-card/": {
    "file": "283584b89bc0.txt",
@@ -305,7 +326,8 @@
    "final": "https://creditcards.com.tw/creditcard/yuantabank-icash-credit-card/",
    "chars": 57,
    "sha": "e4e5478c15c40670",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://ecard.bot.com.tw/Pages/Cards/P10.html": {
    "file": "d9771da55e7d.txt",
@@ -314,7 +336,8 @@
    "final": "https://ecard.bot.com.tw/Pages/Cards/P10.html",
    "chars": 3965,
    "sha": "0752c075dca9a636",
-   "fp": "fd168f3904e85fa3"
+   "fp": "fd168f3904e85fa3",
+   "fp2": "31fd8a0041eb0432"
   },
   "https://icard.ai/card/detail/5e15aec35c386d001d389822": {
    "file": "f0c0a6003add.txt",
@@ -323,7 +346,8 @@
    "final": "https://icard.ai/card/detail/5e15aec35c386d001d389822",
    "chars": 5344,
    "sha": "840ae82d5f9a2ef9",
-   "fp": "b76211dc49f92599"
+   "fp": "b76211dc49f92599",
+   "fp2": "c730c0a820e98fc4"
   },
   "https://icard.ai/card/detail/5e15aed55c386d001d389a96": {
    "file": "4ff3144dfc77.txt",
@@ -332,7 +356,8 @@
    "final": "https://icard.ai/card/detail/5e15aed55c386d001d389a96",
    "chars": 2139,
    "sha": "a3111fa1506a2db2",
-   "fp": "f87d9387a3732082"
+   "fp": "f87d9387a3732082",
+   "fp2": "9efbf7b954cf7e8e"
   },
   "https://icard.ai/card/detail/64d1ea1071fefcfdc17c9915": {
    "file": "526850a52884.txt",
@@ -341,7 +366,8 @@
    "final": "https://icard.ai/card/detail/64d1ea1071fefcfdc17c9915",
    "chars": 4690,
    "sha": "8ae5a83931ede117",
-   "fp": "a2e9acac15ad070c"
+   "fp": "a2e9acac15ad070c",
+   "fp2": "c730c0a820e98fc4"
   },
   "https://icard.ai/card/detail/658e384cc7f1146c85570aca": {
    "file": "e77dc5c6bd4c.txt",
@@ -349,8 +375,9 @@
    "title": "永豐現金回饋Green卡好嗎? 優缺點? 2026年12月回饋優惠整理、評比｜iCard.AI",
    "final": "https://icard.ai/card/detail/658e384cc7f1146c85570aca",
    "chars": 7320,
-   "sha": "b49ef455d5f3cf07",
-   "fp": "ec7aaa535d5ebc6e"
+   "sha": "f8215e7f87fd2aac",
+   "fp": "f3d58713711c8d7d",
+   "fp2": "58a4ae0d95f3c5ff"
   },
   "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html": {
    "file": "ad182a4ddcbd.txt",
@@ -358,17 +385,19 @@
    "title": "中國信託 uniopen 聯名卡｜免領券、最高雙享 11% 回饋｜日常國內外消費信用卡首選",
    "final": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html",
    "chars": 51059,
-   "sha": "f0b4e89730d7e36f",
-   "fp": "4eb5058a5011984a"
+   "sha": "3be6390344964937",
+   "fp": "4eb5058a5011984a",
+   "fp2": "aee155b01c612c4f"
   },
   "https://pokem.tw/esun-kumamoncard/": {
    "file": "e1154e5576ce.txt",
    "status": 200,
    "title": "【玉山熊本熊卡】2026年下半年權益公告：日本指定通路8.5%怎麼拿最划算？「悠遊卡JCB自動加值10%」接力組合技大公開！(~2026/12/31) – 寶可孟的理財記事本",
    "final": "https://pokem.tw/esun-kumamoncard/",
-   "chars": 17571,
-   "sha": "82313f8e57cf18a3",
-   "fp": "fdb1c080a2158ff3"
+   "chars": 17594,
+   "sha": "825918acb598e27d",
+   "fp": "8564eba8ecb2b7bd",
+   "fp2": "0363b8149cca20ef"
   },
   "https://rich01.com/apple-pay-credit-card/": {
    "file": "0dcbfce8bca3.txt",
@@ -376,8 +405,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/apple-pay-credit-card/",
    "chars": 147,
-   "sha": "0b72c61f674e936a",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "d795bbed148999f4",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/dbs-eco-card-review/": {
    "file": "17ac565ec067.txt",
@@ -385,8 +415,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/dbs-eco-card-review/",
    "chars": 147,
-   "sha": "7331c2ccab3a29d9",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "1d94dd12eacf0719",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/e-commerce-credit-card/": {
    "file": "607c043129a4.txt",
@@ -394,8 +425,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/e-commerce-credit-card/",
    "chars": 147,
-   "sha": "91ca0f4e7d1da14c",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "596c4745385823c4",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/esunbank-unicard-review/": {
    "file": "bd10d627be2c.txt",
@@ -403,8 +435,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/esunbank-unicard-review/",
    "chars": 147,
-   "sha": "dfcfe0805321a896",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "5804aeecf5912566",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/fcb-ileocard-review/": {
    "file": "276ffcd4801c.txt",
@@ -412,8 +445,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/fcb-ileocard-review/",
    "chars": 147,
-   "sha": "cc6e553976b38041",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "5cb3e22e75179a83",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/fubon-j-card-review/": {
    "file": "70d58d746e66.txt",
@@ -421,8 +455,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/fubon-j-card-review/",
    "chars": 147,
-   "sha": "0427bbc54dfd7e27",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "85dd0705a63d3b27",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/fubon-momo-card-review/": {
    "file": "dbf364dfcedf.txt",
@@ -430,8 +465,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/fubon-momo-card-review/",
    "chars": 147,
-   "sha": "22c1f4fc9f25668e",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "a0399feb1d923085",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/hsbc-cashback-creditcards/": {
    "file": "671f312795f9.txt",
@@ -439,8 +475,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/hsbc-cashback-creditcards/",
    "chars": 147,
-   "sha": "936aac48c45b5f24",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "e17cfe59adc27735",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/hsbc-cashback-titanium-review/": {
    "file": "c219ee8c96d5.txt",
@@ -448,8 +485,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/hsbc-cashback-titanium-review/",
    "chars": 147,
-   "sha": "9e37653eea9cfc55",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "2515c2ab6e60221f",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/hsbc-live-cash-card-review/": {
    "file": "c6e1002bf378.txt",
@@ -457,8 +495,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/hsbc-live-cash-card-review/",
    "chars": 147,
-   "sha": "716e599dadfd800c",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "b988182657cf75e0",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/sinopac-dawho-credit-card/": {
    "file": "a901e6a7cf07.txt",
@@ -466,8 +505,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/sinopac-dawho-credit-card/",
    "chars": 147,
-   "sha": "6246e0cd3283aea3",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "fa55a7e6e4198678",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://rich01.com/taishin-jkos-card-review/": {
    "file": "58168f923e69.txt",
@@ -475,8 +515,9 @@
    "title": "請稍候...",
    "final": "https://rich01.com/taishin-jkos-card-review/",
    "chars": 147,
-   "sha": "38317d43f697c5bc",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "9cbb15ffbc458d66",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.bankchb.com/frontend/mashup.jsp?funcId=62aed72f16": {
    "file": "fbf3f5db262d.txt",
@@ -485,7 +526,8 @@
    "final": "https://www.bankchb.com/frontend/mashup.jsp?funcId=62aed72f16",
    "chars": 324369,
    "sha": "3240df20e9b0b572",
-   "fp": "939d2be1ae9597a6"
+   "fp": "939d2be1ae9597a6",
+   "fp2": "562a3fda1dbfefe1"
   },
   "https://www.bankchb.com/frontend/mashup.jsp?funcId=cdf27f7215": {
    "file": "bd2299f9235b.txt",
@@ -494,7 +536,8 @@
    "final": "https://www.bankchb.com/frontend/mashup.jsp?funcId=cdf27f7215",
    "chars": 325687,
    "sha": "0ca0f186ba053702",
-   "fp": "0650a2ec7f04fd0e"
+   "fp": "0650a2ec7f04fd0e",
+   "fp2": "f286a93ac5f5852e"
   },
   "https://www.bankchb.com/frontend/subarea.jsp?funcId=f1f12f6d15": {
    "file": "5687684b6afd.txt",
@@ -503,7 +546,8 @@
    "final": "https://www.bankchb.com/frontend/subarea.jsp?funcId=f1f12f6d15",
    "chars": 320558,
    "sha": "138f84aa1e5e6c58",
-   "fp": "0b7605c015a89bae"
+   "fp": "0b7605c015a89bae",
+   "fp2": "1e620d9c0b027b98"
   },
   "https://www.bok.com.tw/card-rights-and-benefits-1": {
    "file": "1b2eed6c8b2d.txt",
@@ -512,7 +556,8 @@
    "final": "https://www.bok.com.tw/card-rights-and-benefits-1",
    "chars": 2265,
    "sha": "5a00f6f2cb26c545",
-   "fp": "b306cf33dde6314c"
+   "fp": "b306cf33dde6314c",
+   "fp2": "1c201e742c8205fe"
   },
   "https://www.bok.com.tw/credit-card": {
    "file": "7fe7d1cbf1ef.txt",
@@ -521,7 +566,8 @@
    "final": "https://www.bok.com.tw/credit-card",
    "chars": 2125,
    "sha": "693f1f60bd8908f8",
-   "fp": "f7f0379088cfafe9"
+   "fp": "f7f0379088cfafe9",
+   "fp2": "fd1626c1d149b1e9"
   },
   "https://www.bot.com.tw/tw/personal-banking/credit-card": {
    "file": "6df1eed8792e.txt",
@@ -530,7 +576,8 @@
    "final": "https://www.bot.com.tw/tw/personal-banking/credit-card",
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.bot.com.tw/tw/personal-banking/credit-card/card-friends-benefits/cash-bonus": {
    "file": "6a7b13b01c47.txt",
@@ -539,16 +586,18 @@
    "final": "https://www.bot.com.tw/tw/personal-banking/credit-card/card-friends-benefits/cash-bonus",
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.card.rakuten.com.tw/": {
    "file": "f806feb111ee.txt",
    "status": 200,
    "title": "樂天信用卡－線上即可申辦",
    "final": "https://www.card.rakuten.com.tw/",
-   "chars": 5695,
-   "sha": "152dabc4a35b17e6",
-   "fp": "b3ba68c8c3fb69ca"
+   "chars": 5664,
+   "sha": "1a200a46c52da440",
+   "fp": "b3ba68c8c3fb69ca",
+   "fp2": "6f1b0c10e7e7b567"
   },
   "https://www.card.rakuten.com.tw/corp/ads/04.xhtml": {
    "file": "27aa66e26a27.txt",
@@ -557,7 +606,8 @@
    "final": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml",
    "chars": 6172,
    "sha": "4b139f7be1558b5f",
-   "fp": "2e7845d915e531ab"
+   "fp": "2e7845d915e531ab",
+   "fp2": "b1c8f2f44e38fb59"
   },
   "https://www.card.rakuten.com.tw/corp/ads/16.xhtml": {
    "file": "1117550d16ac.txt",
@@ -566,7 +616,8 @@
    "final": "https://www.card.rakuten.com.tw/corp/ads/16.xhtml",
    "chars": 11056,
    "sha": "840c05de5cff65fc",
-   "fp": "70f3c27111c9d4a9"
+   "fp": "70f3c27111c9d4a9",
+   "fp2": "32f663be85c13ad3"
   },
   "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards": {
    "file": "ee4dd40cc809.txt",
@@ -575,7 +626,8 @@
    "final": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards",
    "chars": 2672,
    "sha": "b133b259be3cfde7",
-   "fp": "47b74d515872c9b7"
+   "fp": "47b74d515872c9b7",
+   "fp2": "8ac1f5e6c7789218"
   },
   "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cash-rebate-signature": {
    "file": "a65df34d3262.txt",
@@ -584,16 +636,18 @@
    "final": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cash-rebate-signature",
    "chars": 1968,
    "sha": "3552e513264cf301",
-   "fp": "75bf0df655ac607e"
+   "fp": "75bf0df655ac607e",
+   "fp2": "40077e630c541248"
   },
   "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/": {
    "file": "1efff7680a32.txt",
    "status": 200,
    "title": "CUBE卡權益方案",
    "final": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
-   "chars": 15651,
-   "sha": "def2f6c6efc3a6d2",
-   "fp": "303c5a4530f448b1"
+   "chars": 15939,
+   "sha": "fe3409416919b3a5",
+   "fp": "303c5a4530f448b1",
+   "fp2": "b03ed2f3532b807b"
   },
   "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube/": {
    "file": "fc2fa565bfac.txt",
@@ -602,7 +656,8 @@
    "final": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube",
    "chars": 8826,
    "sha": "9ae1b0a556467dff",
-   "fp": "bf6eacf13fd58125"
+   "fp": "bf6eacf13fd58125",
+   "fp2": "1150b45dcd32b290"
   },
   "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/": {
    "file": "1ba57195707a.txt",
@@ -611,7 +666,8 @@
    "final": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee",
    "chars": 3633,
    "sha": "fb95a0f52b456363",
-   "fp": "4bd944e59a1f5a36"
+   "fp": "4bd944e59a1f5a36",
+   "fp2": "bfd57b696f87ce6e"
   },
   "https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cash-rebate-signature": {
    "file": "cf83c30d681e.txt",
@@ -620,7 +676,8 @@
    "final": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cash-rebate-signature",
    "chars": 1968,
    "sha": "3552e513264cf301",
-   "fp": "75bf0df655ac607e"
+   "fp": "75bf0df655ac607e",
+   "fp2": "40077e630c541248"
   },
   "https://www.cotabank.com.tw/card/": {
    "file": "5cbc19ae3c77.txt",
@@ -629,14 +686,16 @@
    "final": "https://www.cotabank.com.tw/card/",
    "chars": 1827,
    "sha": "7db55397b26f15d2",
-   "fp": "eab20b61632599f4"
+   "fp": "eab20b61632599f4",
+   "fp2": "39f1c62d3aa78cbb"
   },
   "https://www.cotabank.com.tw/card/doc/card_pdf_feedback.pdf": {
    "file": "fb165ac5ab21.txt",
    "status": 200,
    "chars": 901,
    "sha": "aba2eb31b670c143",
-   "fp": "ca635a6ac7da8318"
+   "fp": "ca635a6ac7da8318",
+   "fp2": "a72d8dd0c886f207"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/ALLME/index.html": {
    "file": "9542e133fd28.txt",
@@ -645,7 +704,8 @@
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/ALLME/index.html",
    "chars": 2850,
    "sha": "5d8c19b7c57b3570",
-   "fp": "d2ee68caed82ca17"
+   "fp": "d2ee68caed82ca17",
+   "fp2": "7b356af9b96bf5f6"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/ALLME/promotions.html": {
    "file": "f1acda750c97.txt",
@@ -653,8 +713,9 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/ALLME/promotions.html",
    "chars": 63,
-   "sha": "9d3e182d423649b0",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "200229865eeeb37b",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html": {
    "file": "d31814d0bac5.txt",
@@ -662,8 +723,9 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html",
    "chars": 63,
-   "sha": "9d3e182d423649b0",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "200229865eeeb37b",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html": {
    "file": "0a968d2561a2.txt",
@@ -671,8 +733,9 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html",
    "chars": 63,
-   "sha": "9d3e182d423649b0",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "200229865eeeb37b",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_fashion.html": {
    "file": "1f68eb0387c3.txt",
@@ -680,8 +743,9 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_fashion.html",
    "chars": 63,
-   "sha": "9d3e182d423649b0",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "200229865eeeb37b",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_life.html": {
    "file": "66dd599351e2.txt",
@@ -689,8 +753,9 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_life.html",
    "chars": 63,
-   "sha": "9d3e182d423649b0",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "200229865eeeb37b",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_pet.html": {
    "file": "2df6c5ee467f.txt",
@@ -698,8 +763,9 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_pet.html",
    "chars": 63,
-   "sha": "9d3e182d423649b0",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "200229865eeeb37b",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_shopping.html": {
    "file": "6859454f3886.txt",
@@ -707,8 +773,9 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_shopping.html",
    "chars": 63,
-   "sha": "9d3e182d423649b0",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "200229865eeeb37b",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_travel.html": {
    "file": "6a9eb5649cd6.txt",
@@ -716,8 +783,9 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_travel.html",
    "chars": 63,
-   "sha": "9d3e182d423649b0",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "200229865eeeb37b",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.ctbcbank.com/twrbo/zh_tw/personal/creditcard.html": {
    "file": "bbb2f848462e.txt",
@@ -725,8 +793,9 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/twrbo/zh_tw/personal/creditcard.html",
    "chars": 63,
-   "sha": "9d3e182d423649b0",
-   "fp": "e3b0c44298fc1c14"
+   "sha": "200229865eeeb37b",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.dbs.com.tw/personal-zh/cards/credit-cards/overview.page": {
    "file": "2a5d6187fc7b.txt",
@@ -735,7 +804,8 @@
    "final": "https://www.dbs.com.tw/personal-zh/cards/default.page",
    "chars": 1966,
    "sha": "62a1060f2a3f44c7",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "fda0cfb6ff4d4738"
   },
   "https://www.dbs.com.tw/personal-zh/cards/dbs-funlife/index.html": {
    "file": "d9733375b9a7.txt",
@@ -744,7 +814,8 @@
    "final": "https://www.dbs.com.tw/personal-zh/cards/dbs-funlife/index.html",
    "chars": 21332,
    "sha": "c0d867e45f253991",
-   "fp": "39f76c76448f4b71"
+   "fp": "39f76c76448f4b71",
+   "fp2": "e575db5e32be5411"
   },
   "https://www.dbs.com.tw/personal-zh/cards/dbs-pchomeprime/index.html": {
    "file": "d7b82c97379c.txt",
@@ -753,7 +824,8 @@
    "final": "https://www.dbs.com.tw/personal-zh/cards/dbs-pchomeprime/index.html",
    "chars": 21532,
    "sha": "94b3e3a92ab2c750",
-   "fp": "08fe70e41f0e2f8f"
+   "fp": "08fe70e41f0e2f8f",
+   "fp2": "014c8c3b2b0f07ad"
   },
   "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html": {
    "file": "7f38d6655d08.txt",
@@ -761,8 +833,9 @@
    "title": "星展eco永續卡 | 國內外一般消費最高1%回饋 | 日韓泰、新美歐最高5%回饋 | 星展銀行（台灣）",
    "final": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html",
    "chars": 15695,
-   "sha": "9fc07688d5e13e5e",
-   "fp": "5819b3181c45feb6"
+   "sha": "8de56f3344092a6d",
+   "fp": "5819b3181c45feb6",
+   "fp2": "b5e5556f897e9584"
   },
   "https://www.dbs.com.tw/personal-zh/cards/rewards/bonus_redeem_creditcard_cash_back": {
    "file": "ee86f5424031.txt",
@@ -771,7 +844,8 @@
    "final": "https://www.dbs.com.tw/personal-zh/cards/rewards/bonus_redeem_creditcard_cash_back",
    "chars": 2940,
    "sha": "8dd1677dba383397",
-   "fp": "3713665892115293"
+   "fp": "3713665892115293",
+   "fp2": "de101b5abf6a87aa"
   },
   "https://www.entiebank.com.tw/EntieWebMigrateFiles/1090280/1090280.htm": {
    "file": "7da3e25cde36.txt",
@@ -780,7 +854,8 @@
    "final": "https://www.entiebank.com.tw/EntieWebMigrateFiles/1090280/1090280.htm",
    "chars": 837,
    "sha": "d71d703fe5fbdc3f",
-   "fp": "7c5690b80cf47f21"
+   "fp": "7c5690b80cf47f21",
+   "fp2": "e69eaa98d47d8860"
   },
   "https://www.entiebank.com.tw/EntieWebMigrateFiles/1120813/1120813.htm": {
    "file": "86842dc75671.txt",
@@ -789,7 +864,8 @@
    "final": "https://www.entiebank.com.tw/EntieWebMigrateFiles/1120813/1120813.htm",
    "chars": 826,
    "sha": "38575924d0ec79ca",
-   "fp": "d6301a88dc0e47a5"
+   "fp": "d6301a88dc0e47a5",
+   "fp2": "2346d0c8b9a203cf"
   },
   "https://www.entiebank.com.tw/entie/1_3_1_2": {
    "file": "b819e022d98a.txt",
@@ -798,7 +874,8 @@
    "final": "https://www.entiebank.com.tw/entie/1_3_1_2",
    "chars": 4781,
    "sha": "3127f5eadbb1d360",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.esunbank.com/zh-tw/personal/credit-card/intro": {
    "file": "28c648ac593c.txt",
@@ -807,25 +884,28 @@
    "final": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
    "chars": 5154,
    "sha": "272fd5fa9c8c72ec",
-   "fp": "626554f012098f83"
+   "fp": "626554f012098f83",
+   "fp2": "639d60128cb3ab34"
   },
   "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card": {
    "file": "92fbb70db0c8.txt",
    "status": 200,
    "title": "玉山熊本熊卡|2026年一起去日本旅遊吧! - 玉山銀行",
    "final": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
-   "chars": 32408,
-   "sha": "c321b17953a8ccfa",
-   "fp": "e0b202010203bdf7"
+   "chars": 32534,
+   "sha": "9350fd90e5c03b3d",
+   "fp": "7b489f4fdca62855",
+   "fp2": "394f8df171b11933"
   },
   "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard": {
    "file": "9d02de258ef7.txt",
    "status": 200,
    "title": "玉山Unicard - 玉山銀行",
    "final": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
-   "chars": 43631,
-   "sha": "ba3f4172c2aebf4c",
-   "fp": "b59d30c192799abd"
+   "chars": 43311,
+   "sha": "d32bb186cef8b963",
+   "fp": "a30085020b58c14e",
+   "fp2": "45c318ab962e00dc"
   },
   "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/pi-card": {
    "file": "7f581040bb7e.txt",
@@ -834,7 +914,8 @@
    "final": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/pi-card",
    "chars": 25604,
    "sha": "ee0b9173ac0980fe",
-   "fp": "5008584b0ef3329b"
+   "fp": "5008584b0ef3329b",
+   "fp2": "3be29ac8d7c9b341"
   },
   "https://www.feib.com.tw/introduce/cardInfo?type=1": {
    "file": "e6b56991383c.txt",
@@ -843,7 +924,8 @@
    "final": "https://www.feib.com.tw/introduce/cardInfo?type=1",
    "chars": 3935,
    "sha": "e44311f5223c63c1",
-   "fp": "0b77aa92a28d0441"
+   "fp": "0b77aa92a28d0441",
+   "fp2": "20251e144db797b9"
   },
   "https://www.feib.com.tw/upload/creditcard/HWCard/index.html": {
    "file": "690a09d007d6.txt",
@@ -852,70 +934,54 @@
    "final": "https://www.feib.com.tw/upload/creditcard/HWCard/index.html",
    "chars": 10516,
    "sha": "480263f22fc26838",
-   "fp": "ce4f2d38ace758e2"
+   "fp": "ce4f2d38ace758e2",
+   "fp2": "8383f4dfac54967c"
   },
   "https://www.fubon.com/banking/personal/credit_card/": {
    "file": "d540a7e31313.txt",
    "status": 200,
    "title": "信用卡－台北富邦銀行",
    "final": "https://www.fubon.com/banking/personal/credit_card/",
-   "chars": 5256,
-   "sha": "2a1b9063590e9371",
-   "fp": "f96928ea95271b7d"
+   "chars": 5268,
+   "sha": "f76dac84019f92d4",
+   "fp": "f96928ea95271b7d",
+   "fp2": "62e3157cbbd13be6"
   },
   "https://www.fubon.com/banking/personal/credit_card/all_card/momo/momo.htm": {
    "file": "2138570260c1.txt",
    "status": 200,
    "title": "信用卡-momo卡－台北富邦銀行",
    "final": "https://www.fubon.com/banking/personal/credit_card/all_card/momo/momo.htm",
-   "chars": 26744,
-   "sha": "7ff4f30c37bab3d5",
-   "fp": "09597493c7d671cd"
+   "chars": 26756,
+   "sha": "da062f1eb4de0286",
+   "fp": "09597493c7d671cd",
+   "fp2": "7a0e40d4f901204c"
   },
   "https://www.fubon.com/banking/personal/credit_card/all_card/omiyage/omiyage.htm": {
    "file": "f1de98490556.txt",
    "status": 200,
    "title": "日韓泰旅遊信用卡推薦，最高6%回饋＋日本交通卡10%—富邦J卡",
    "final": "https://www.fubon.com/banking/personal/credit_card/all_card/omiyage/omiyage.htm",
-   "chars": 43072,
-   "sha": "5e0c69e309bad9f9",
-   "fp": "1d25d83d1a9e4920"
+   "chars": 43084,
+   "sha": "15f3943a0b8f5786",
+   "fp": "1d25d83d1a9e4920",
+   "fp2": "a10c177926a19af6"
   },
   "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/bonus_feedback_card/card_gourmet_bonus": {
    "file": "fe8db90af883.txt",
-   "status": 200,
-   "title": "美饌紅利卡",
-   "final": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/bonus_feedback_card/card_gourmet_bonus",
-   "chars": 16493,
-   "sha": "44fe9889e0121e99",
-   "fp": "72385995f10f47ca"
+   "error": "Page.goto: Timeout 90000ms exceeded.\nCall log:\n  - navigating to \"https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/bonus_feedback_card/card_gourmet_bonus\", waiting until \"domcontentloaded\"\n"
   },
   "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026": {
    "file": "4b3c28284aa9.txt",
-   "status": 200,
-   "title": "熊Q卡",
-   "final": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026",
-   "chars": 15880,
-   "sha": "156e6af0a05ddb5e",
-   "fp": "40aae0597a6df1c2"
+   "error": "Page.goto: Timeout 90000ms exceeded.\nCall log:\n  - navigating to \"https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026\", waiting until \"domcontentloaded\"\n"
   },
   "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/card_i_shopping": {
    "file": "c5e2bb0fcb0b.txt",
-   "status": 200,
-   "title": "I網購生活卡",
-   "final": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/card_i_shopping",
-   "chars": 21366,
-   "sha": "e1f803f4685655b8",
-   "fp": "da6b13a6e1986c63"
+   "error": "Page.goto: Timeout 90000ms exceeded.\nCall log:\n  - navigating to \"https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/card_i_shopping\", waiting until \"domcontentloaded\"\n"
   },
   "https://www.hncb.com.tw/wps/portal/HNCB/personal/creditcard": {
    "file": "3d749daf8c52.txt",
-   "status": 200,
-   "title": "個人金融：華南銀行",
-   "final": "https://www.hncb.com.tw/wps/portal/HNCB/personal/creditcard",
-   "chars": 7163,
-   "sha": "28b61074d1811b99",
-   "fp": "b9cdd7665208c755"
+   "error": "Page.goto: Timeout 90000ms exceeded.\nCall log:\n  - navigating to \"https://www.hncb.com.tw/wps/portal/HNCB/personal/creditcard\", waiting until \"domcontentloaded\"\n"
   },
   "https://www.hsbc.com.tw/credit-cards/": {
    "file": "72435ea7a089.txt",
@@ -924,7 +990,8 @@
    "final": "https://www.hsbc.com.tw/credit-cards/",
    "chars": 6520,
    "sha": "e7ee3c3473f74a74",
-   "fp": "a1fe55e2b5607442"
+   "fp": "a1fe55e2b5607442",
+   "fp2": "1f920f881e10742d"
   },
   "https://www.hsbc.com.tw/credit-cards/products/cashback-signature/": {
    "file": "141009c54edf.txt",
@@ -933,7 +1000,8 @@
    "final": "https://www.hsbc.com.tw/credit-cards/products/cashback-signature/",
    "chars": 12345,
    "sha": "e971f1ba8b7da25d",
-   "fp": "574d85fb427c20be"
+   "fp": "574d85fb427c20be",
+   "fp2": "00691d124e8cc70a"
   },
   "https://www.hsbc.com.tw/credit-cards/products/cashback-titanium/": {
    "file": "5ee666d81392.txt",
@@ -942,7 +1010,8 @@
    "final": "https://www.hsbc.com.tw/credit-cards/products/cashback-titanium/",
    "chars": 18754,
    "sha": "e5b895c809ae0104",
-   "fp": "2abac06cb4d1ec1f"
+   "fp": "2abac06cb4d1ec1f",
+   "fp2": "b385a5c3236329e1"
   },
   "https://www.hsbc.com.tw/credit-cards/products/liveplus/": {
    "file": "627c16419fcd.txt",
@@ -951,7 +1020,8 @@
    "final": "https://www.hsbc.com.tw/credit-cards/products/liveplus/",
    "chars": 11559,
    "sha": "721cdfb7dc059e33",
-   "fp": "50a194fb51170e04"
+   "fp": "50a194fb51170e04",
+   "fp2": "e876c716e88cd04d"
   },
   "https://www.hwataibank.com.tw/personal/card01-01-01/": {
    "file": "d2d0af6e761b.txt",
@@ -960,25 +1030,16 @@
    "final": "https://www.hwataibank.com.tw/personal/card01-01-01/",
    "chars": 3403,
    "sha": "8ccbec43e77cf474",
-   "fp": "23044cb001c1db08"
+   "fp": "23044cb001c1db08",
+   "fp2": "555c3b354649b011"
   },
   "https://www.hwataibank.com.tw/personal/card01-01-02/": {
    "file": "5747448a0133.txt",
-   "status": 200,
-   "title": "點數兌換 – 華泰銀行",
-   "final": "https://www.hwataibank.com.tw/personal/card01-01-02/",
-   "chars": 2986,
-   "sha": "354eaf173bf3e51f",
-   "fp": "1d0939f221a8bfc6"
+   "error": "Page.goto: Timeout 90000ms exceeded.\nCall log:\n  - navigating to \"https://www.hwataibank.com.tw/personal/card01-01-02/\", waiting until \"domcontentloaded\"\n"
   },
   "https://www.hwataibank.com.tw/personal/card01-02-01/": {
    "file": "1beac30fb194.txt",
-   "status": 200,
-   "title": "申請條件 – 華泰銀行",
-   "final": "https://www.hwataibank.com.tw/personal/card01-02-01/",
-   "chars": 3031,
-   "sha": "9fe42d3dd39e3695",
-   "fp": "9c5f3288fbd4e1c8"
+   "error": "Page.goto: Timeout 90000ms exceeded.\nCall log:\n  - navigating to \"https://www.hwataibank.com.tw/personal/card01-02-01/\", waiting until \"domcontentloaded\"\n"
   },
   "https://www.kgibank.com.tw/webpages/eslite-credit-card/index.html": {
    "file": "a29fce725165.txt",
@@ -987,7 +1048,8 @@
    "final": "https://www.kgibank.com.tw/webpages/eslite-credit-card/index.html",
    "chars": 13350,
    "sha": "84d429205e05033f",
-   "fp": "e32cfb6a46900bc1"
+   "fp": "e32cfb6a46900bc1",
+   "fp2": "11cfade361dd2feb"
   },
   "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list": {
    "file": "14a0618815aa.txt",
@@ -996,7 +1058,8 @@
    "final": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list",
    "chars": 6298,
    "sha": "34c253cdd24306cf",
-   "fp": "0e62f069dc36c399"
+   "fp": "0e62f069dc36c399",
+   "fp2": "15bc02afa9e26df8"
   },
   "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/cash-back-card": {
    "file": "7a0cca5af751.txt",
@@ -1005,7 +1068,8 @@
    "final": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/cash-back-card",
    "chars": 5042,
    "sha": "7728e586d9fad18b",
-   "fp": "67e82a0bf558fda4"
+   "fp": "67e82a0bf558fda4",
+   "fp2": "fbef71d178e8997f"
   },
   "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/more-buy-credit-card": {
    "file": "cf97236ba185.txt",
@@ -1014,25 +1078,28 @@
    "final": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/more-buy-credit-card",
    "chars": 5973,
    "sha": "4160ab081721cf81",
-   "fp": "6e79c6d3191a22db"
+   "fp": "6e79c6d3191a22db",
+   "fp2": "3beb90c37137e667"
   },
   "https://www.landbank.com.tw/Bulletin/Detail/3c01a21b-e857-481a-afa5-adf800984a6f?code=C100": {
    "file": "eb444509eda2.txt",
    "status": 200,
    "title": "【土銀icash2.0聯名鈦金卡】115年度刷卡優惠",
    "final": "https://www.landbank.com.tw/Bulletin/Detail/3c01a21b-e857-481a-afa5-adf800984a6f?code=C100",
-   "chars": 6206,
-   "sha": "08cae9a3a299cc9d",
-   "fp": "042a4facc96725b9"
+   "chars": 6209,
+   "sha": "f24dffa4c523bbe5",
+   "fp": "042a4facc96725b9",
+   "fp2": "08aec8c053bc23ad"
   },
   "https://www.landbank.com.tw/Category/Items/信用卡專區": {
    "file": "c18c680fc45b.txt",
    "status": 200,
    "title": "信用卡-信用卡宣導及常見問題-信用卡專區",
    "final": "https://www.landbank.com.tw/Category/Items/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%B0%88%E5%8D%80",
-   "chars": 5258,
-   "sha": "90d4ad5e1a43c893",
-   "fp": "e3b0c44298fc1c14"
+   "chars": 5261,
+   "sha": "50272f1d9e9cd770",
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.megabank.com.tw/personal/credit-card": {
    "file": "f8f2908bc3b1.txt",
@@ -1041,7 +1108,8 @@
    "final": "https://www.megabank.com.tw/personal/credit-card",
    "chars": 5428,
    "sha": "6e1a149e8bfbbcb1",
-   "fp": "e018b140bf66224f"
+   "fp": "e018b140bf66224f",
+   "fp2": "a5da2bc6041dee2f"
   },
   "https://www.megabank.com.tw/personal/credit-card/card/overview/happy": {
    "file": "67832c5f9532.txt",
@@ -1050,7 +1118,8 @@
    "final": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy",
    "chars": 8097,
    "sha": "d452cd3110f528d9",
-   "fp": "6da9b9e05a5b93f8"
+   "fp": "6da9b9e05a5b93f8",
+   "fp2": "657bdc557e4ea9fe"
   },
   "https://www.megabank.com.tw/personal/credit-card/card/overview/young": {
    "file": "921ff282f944.txt",
@@ -1059,16 +1128,18 @@
    "final": "https://www.megabank.com.tw/personal/credit-card/card/overview/young",
    "chars": 9243,
    "sha": "3e20710e15f50d0a",
-   "fp": "00cd6a1e67f9e10d"
+   "fp": "00cd6a1e67f9e10d",
+   "fp2": "b65e363a2e9ec1fa"
   },
   "https://www.money101.com.tw/blog/%E5%AF%8C%E9%82%A6j%E5%8D%A1": {
    "file": "5773a5611d2a.txt",
    "status": 200,
    "title": "2026 富邦J卡值得辦嗎？日本最高10%、日韓泰6%回饋與首刷禮",
    "final": "https://www.money101.com.tw/blog/%E5%AF%8C%E9%82%A6j%E5%8D%A1",
-   "chars": 10613,
-   "sha": "c5394631b42019db",
-   "fp": "d47dc90efc14d0b3"
+   "chars": 10881,
+   "sha": "505edb30aad7ca08",
+   "fp": "d47dc90efc14d0b3",
+   "fp2": "fbf47e2f9a99019f"
   },
   "https://www.money101.com.tw/blog/%E7%8E%89%E5%B1%B1unicard%E5%85%A8%E8%A7%A3%E6%9E%90": {
    "file": "076ddc3489b9.txt",
@@ -1076,8 +1147,9 @@
    "title": "玉山Unicard回饋最高4.5%！2026任意選、UP選、年費與首刷禮",
    "final": "https://www.money101.com.tw/blog/%E7%8E%89%E5%B1%B1unicard%E5%85%A8%E8%A7%A3%E6%9E%90",
    "chars": 11964,
-   "sha": "3a644c687e9e6e98",
-   "fp": "44a2e6f0d5b8813f"
+   "sha": "3b84575acccd738d",
+   "fp": "44a2e6f0d5b8813f",
+   "fp2": "8dfe55426630d43d"
   },
   "https://www.o-bank.com/zh-tw/retail/credit-card": {
    "file": "fc43826af013.txt",
@@ -1086,7 +1158,8 @@
    "final": "https://www.o-bank.com/zh-tw/retail/credit-card",
    "chars": 84,
    "sha": "d4f6665030cd0502",
-   "fp": "81cbe6255c69c8b4"
+   "fp": "81cbe6255c69c8b4",
+   "fp2": "ab1f29869c3a2ec9"
   },
   "https://www.sc.com/tw/credit-cards/": {
    "file": "f8edb136c865.txt",
@@ -1095,7 +1168,8 @@
    "final": "https://www.sc.com/tw/credit-cards/",
    "chars": 4680,
    "sha": "2ad1ae685f0ca7e4",
-   "fp": "c5b97ecdf61fd95c"
+   "fp": "c5b97ecdf61fd95c",
+   "fp2": "ac7f302dad485703"
   },
   "https://www.sc.com/tw/credit-cards/signature-card/": {
    "file": "c255c29243f3.txt",
@@ -1104,7 +1178,8 @@
    "final": "https://www.sc.com/tw/credit-cards/signature-card/",
    "chars": 9835,
    "sha": "765f08d79f36a3c8",
-   "fp": "f631303d4512e713"
+   "fp": "f631303d4512e713",
+   "fp2": "3e53fe17f94bb080"
   },
   "https://www.scsb.com.tw/content/card/card03_h1.html": {
    "file": "33080acb7df7.txt",
@@ -1113,7 +1188,8 @@
    "final": "https://www.scsb.com.tw/content/card/card03_h1.html",
    "chars": 5500,
    "sha": "9b9e8e138b55f04a",
-   "fp": "676d664bc3751761"
+   "fp": "676d664bc3751761",
+   "fp2": "515469d186957e17"
   },
   "https://www.scsb.com.tw/content/card/card_1110222.html": {
    "file": "bf34c64f3ddb.txt",
@@ -1122,7 +1198,8 @@
    "final": "https://www.scsb.com.tw/content/card/card_1110222.html",
    "chars": 5000,
    "sha": "169313104d7bde47",
-   "fp": "2a6d429854b651b2"
+   "fp": "2a6d429854b651b2",
+   "fp2": "f6fdb052ceedaea2"
   },
   "https://www.scsb.com.tw/content/detailList/creditcard": {
    "file": "a101a3402f4f.txt",
@@ -1131,7 +1208,8 @@
    "final": "https://www.scsb.com.tw/content/detailList/creditcard",
    "chars": 4125,
    "sha": "e0370fbdfe8dc320",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "1f6cdf798e06e66c"
   },
   "https://www.skbank.com.tw/CC-CreditcardHome": {
    "file": "96588f50b251.txt",
@@ -1140,7 +1218,8 @@
    "final": "https://www.skbank.com.tw/CC-CreditcardHome",
    "chars": 2558,
    "sha": "b393910870e0ba6c",
-   "fp": "e3b0c44298fc1c14"
+   "fp": "e3b0c44298fc1c14",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://www.sunnybank.com.tw/net/Main/Page/6": {
    "file": "437a6346f54d.txt",
@@ -1149,7 +1228,8 @@
    "final": "https://www.sunnybank.com.tw/net/Main/Page/6",
    "chars": 6164,
    "sha": "f10558df39893df6",
-   "fp": "3eda9903feba8afd"
+   "fp": "3eda9903feba8afd",
+   "fp2": "82d3e44df4a1cf10"
   },
   "https://www.sunnybank.com.tw/net/Page/Tmenu/503": {
    "file": "211d3fbd4720.txt",
@@ -1158,7 +1238,8 @@
    "final": "https://www.sunnybank.com.tw/net/Page/Tmenu/503",
    "chars": 5363,
    "sha": "cfb6fabd75334987",
-   "fp": "0dd21d438db4e00b"
+   "fp": "0dd21d438db4e00b",
+   "fp2": "d85a4072f9523fc0"
   },
   "https://www.sunnybank.com.tw/net/Page/Tmenu/541": {
    "file": "b07d335d50ba.txt",
@@ -1167,7 +1248,8 @@
    "final": "https://www.sunnybank.com.tw/net/Page/Tmenu/541",
    "chars": 4925,
    "sha": "d190a5224d903e93",
-   "fp": "533f3d33f40cacf1"
+   "fp": "533f3d33f40cacf1",
+   "fp2": "7631cc4adae61c1d"
   },
   "https://www.sunnybank.com.tw/net/Page/Tmenu/543": {
    "file": "26ded779cad7.txt",
@@ -1176,7 +1258,8 @@
    "final": "https://www.sunnybank.com.tw/net/Page/Tmenu/543",
    "chars": 5170,
    "sha": "c39ffa27a0e2c688",
-   "fp": "0708485b2d51cca9"
+   "fp": "0708485b2d51cca9",
+   "fp2": "1431b14b737b5044"
   },
   "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/": {
    "file": "4b024e72d596.txt",
@@ -1185,7 +1268,8 @@
    "final": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/",
    "chars": 4382,
    "sha": "0143a8293ceb2410",
-   "fp": "1494bcf2d4de8c03"
+   "fp": "1494bcf2d4de8c03",
+   "fp2": "75cecd0e686c3405"
   },
   "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg013/card0001/": {
    "file": "9ae2efc41b9c.txt",
@@ -1194,7 +1278,8 @@
    "final": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg013/card0001/",
    "chars": 13896,
    "sha": "44a755b546ca6d83",
-   "fp": "851eb2dff23b80a9"
+   "fp": "851eb2dff23b80a9",
+   "fp2": "60a5343cc6b66bfb"
   },
   "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg038/card001/": {
    "file": "d5ac7500e550.txt",
@@ -1203,7 +1288,8 @@
    "final": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg038/card001/",
    "chars": 33232,
    "sha": "478a491f4a96d5b6",
-   "fp": "3a88e9f4794984b2"
+   "fp": "3a88e9f4794984b2",
+   "fp2": "33837d0213697de8"
   },
   "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/": {
    "file": "27be9049ff04.txt",
@@ -1212,7 +1298,8 @@
    "final": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/",
    "chars": 38014,
    "sha": "1ae078392bd4f139",
-   "fp": "1ed1e2a3b4880aba"
+   "fp": "1ed1e2a3b4880aba",
+   "fp2": "fff53dc5a16b6fa0"
   },
   "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview": {
    "file": "fc2ebc0d6cef.txt",
@@ -1220,8 +1307,9 @@
    "title": "卡片一覽 : 臺灣企銀",
    "final": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview",
    "chars": 6159,
-   "sha": "c5db54c7d7661c3e",
-   "fp": "963dc7dae02315cc"
+   "sha": "5197db08cb01b3ab",
+   "fp": "963dc7dae02315cc",
+   "fp2": "b91336406a2190ad"
   },
   "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/greenlife-easy-creditcard": {
    "file": "88331648db8d.txt",
@@ -1229,8 +1317,9 @@
    "title": "永續生活悠遊卡 : 臺灣企銀",
    "final": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/greenlife-easy-creditcard",
    "chars": 13462,
-   "sha": "83a821770ce83f34",
-   "fp": "314797d25a5153c6"
+   "sha": "80d7907810723b56",
+   "fp": "314797d25a5153c6",
+   "fp2": "3357842f0e3fa56d"
   },
   "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/titanium-creditcard": {
    "file": "ce2eb59c8b1a.txt",
@@ -1238,8 +1327,9 @@
    "title": "鈦金商旅卡 : 臺灣企銀",
    "final": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/titanium-creditcard",
    "chars": 14495,
-   "sha": "8c0884194d7add78",
-   "fp": "9f2970b8553d1de6"
+   "sha": "c6253c78fc725f57",
+   "fp": "9f2970b8553d1de6",
+   "fp2": "85c14b194582ea7c"
   },
   "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview": {
    "file": "05f213813b9d.txt",
@@ -1248,7 +1338,8 @@
    "final": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview",
    "chars": 3702,
    "sha": "995337a1fc5b4f57",
-   "fp": "caebb64d39386d84"
+   "fp": "caebb64d39386d84",
+   "fp2": "d74e9828ac3714bd"
   },
   "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/infinite": {
    "file": "740472bed959.txt",
@@ -1257,7 +1348,8 @@
    "final": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/infinite",
    "chars": 4816,
    "sha": "cb9bc2ee51856d1d",
-   "fp": "d4531206060a308d"
+   "fp": "d4531206060a308d",
+   "fp2": "b4b451af3a91613a"
   },
   "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro": {
    "file": "a712316569fb.txt",
@@ -1266,16 +1358,18 @@
    "final": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro",
    "chars": 4288,
    "sha": "068cf04d3b9f94c5",
-   "fp": "3de3cde8d9b66184"
+   "fp": "3de3cde8d9b66184",
+   "fp2": "75ad6a89027d59eb"
   },
   "https://www.tcbbank.com.tw/": {
    "file": "4e16b2c2d951.txt",
    "status": 200,
    "title": "台中銀行",
    "final": "https://www.tcbbank.com.tw/",
-   "chars": 9777,
-   "sha": "a2e3e077133eb4c3",
-   "fp": "3aba87b38e696615"
+   "chars": 9487,
+   "sha": "004ceae248fce3c6",
+   "fp": "4a3f2735827c1a10",
+   "fp2": "999088674a36da0f"
   },
   "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b4611f000004dd12": {
    "file": "dbc1a5d51d65.txt",
@@ -1284,7 +1378,8 @@
    "final": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b4611f000004dd12",
    "chars": 8218,
    "sha": "c319636c24320d96",
-   "fp": "34635b167aa33688"
+   "fp": "34635b167aa33688",
+   "fp2": "657c86e66f557c62"
   },
   "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=470c0634cd0000059efa": {
    "file": "f1e05ed00507.txt",
@@ -1293,7 +1388,8 @@
    "final": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=470c0634cd0000059efa",
    "chars": 16367,
    "sha": "13df9f88dbf31dc7",
-   "fp": "beea090b9bf19ba8"
+   "fp": "beea090b9bf19ba8",
+   "fp2": "529027704b8d5aae"
   },
   "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=5bedd3fe1d000000cadf": {
    "file": "52e2d5939c37.txt",
@@ -1302,7 +1398,8 @@
    "final": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=5bedd3fe1d000000cadf",
    "chars": 16352,
    "sha": "12ae63f2f8ac8036",
-   "fp": "beea090b9bf19ba8"
+   "fp": "beea090b9bf19ba8",
+   "fp2": "529027704b8d5aae"
   },
   "https://www.yuantabank.com.tw/bank/creditCard/creditCard/list.do": {
    "file": "e8d9a295b283.txt",
@@ -1311,7 +1408,8 @@
    "final": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/list.do",
    "chars": 5986,
    "sha": "a7993e38549b09b9",
-   "fp": "c5c7bbb66c58973a"
+   "fp": "c5c7bbb66c58973a",
+   "fp2": "e3b0c44298fc1c14"
   },
   "https://wwwap.bot.com.tw/greengocard/": {
    "file": "d413d5d0bbe5.txt",
@@ -1320,7 +1418,8 @@
    "final": "https://wwwap.bot.com.tw/greengocard/",
    "chars": 12940,
    "sha": "f729df74056f2e79",
-   "fp": "60a7055ea6b940d9"
+   "fp": "60a7055ea6b940d9",
+   "fp2": "08c7b6a466e73380"
   }
  }
 }

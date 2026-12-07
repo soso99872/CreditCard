@@ -1,6 +1,872 @@
 {
- "date": "2026-12-03",
- "compared": "verify/snapshots/history\\2026-12-01T033646.json",
+ "date": "2026-12-07",
+ "renewalLikely": [
+  {
+   "rule": "sinopac-dawho-base-domestic",
+   "card": "sinopac-dawho",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
+  },
+  {
+   "rule": "sinopac-dawho-base-overseas",
+   "card": "sinopac-dawho",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
+  },
+  {
+   "rule": "sinopac-dawho-dahu-domestic",
+   "card": "sinopac-dawho",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
+  },
+  {
+   "rule": "sinopac-dawho-dahu-overseas",
+   "card": "sinopac-dawho",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
+  },
+  {
+   "rule": "sinopac-dawho-plus-domestic",
+   "card": "sinopac-dawho",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
+  },
+  {
+   "rule": "sinopac-dawho-plus-overseas",
+   "card": "sinopac-dawho",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
+  },
+  {
+   "rule": "sinopac-dawho-dahu-easycard",
+   "card": "sinopac-dawho",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
+  },
+  {
+   "rule": "sinopac-dawho-plus-easycard",
+   "card": "sinopac-dawho",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
+  },
+  {
+   "rule": "sinopac-green-general",
+   "card": "sinopac-green",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
+  },
+  {
+   "rule": "sinopac-green-overseas",
+   "card": "sinopac-green",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
+  },
+  {
+   "rule": "sinopac-green-green-channels",
+   "card": "sinopac-green",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
+  },
+  {
+   "rule": "sinopac-green-green-no-base",
+   "card": "sinopac-green",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
+  },
+  {
+   "rule": "sinopac-green-easycard-autoload",
+   "card": "sinopac-green",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
+  },
+  {
+   "rule": "ctbc-uniopen-general-domestic",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-7-eleven",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-overseas-general",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-overseas-store",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-overseas-store-bonus",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-group-bonus",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-group-stamp-2",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-group-stamp-3",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-group-stamp-4",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-group-stamp-5",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-group-icash",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-blackcat-freight",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "ctbc-uniopen-unisoku-freight",
+   "card": "ctbc-uniopen",
+   "validTo": "2026-12-31",
+   "url": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html"
+  },
+  {
+   "rule": "feib-hwcard-general",
+   "card": "feib-hwcard",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+  },
+  {
+   "rule": "feib-hwcard-overseas",
+   "card": "feib-hwcard",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+  },
+  {
+   "rule": "feib-hwcard-gas",
+   "card": "feib-hwcard",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+  },
+  {
+   "rule": "feib-hwcard-transport",
+   "card": "feib-hwcard",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+  },
+  {
+   "rule": "feib-hwcard-travel",
+   "card": "feib-hwcard",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+  },
+  {
+   "rule": "chb-mygo-general",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-mygo-online-shopping",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-mygo-weekend-domestic-ec",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-mygo-overseas-ec-travel",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-mygo-video",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-mygo-game",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-myle-overseas",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "chb-myle-supermarket",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "chb-myle-dining",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "chb-myle-department-store",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "chb-myle-telecom",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "chb-myle-wallet",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "sunnybank-visa-yaojing-general",
+   "card": "sunnybank-visa-yaojing",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sunnybank-credit-card-recommended/"
+  },
+  {
+   "rule": "sunnybank-visa-yaojing-overseas",
+   "card": "sunnybank-visa-yaojing",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sunnybank-credit-card-recommended/"
+  },
+  {
+   "rule": "hsbc-liveplus-general",
+   "card": "hsbc-liveplus",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
+  },
+  {
+   "rule": "hsbc-liveplus-general-autopay",
+   "card": "hsbc-liveplus",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
+  },
+  {
+   "rule": "hsbc-liveplus-triple-channels",
+   "card": "hsbc-liveplus",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
+  },
+  {
+   "rule": "hsbc-liveplus-triple-channels-autopay",
+   "card": "hsbc-liveplus",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
+  },
+  {
+   "rule": "esun-unicard-general-ebill",
+   "card": "esun-unicard",
+   "validTo": "2026-12-31",
+   "url": "https://www.money101.com.tw/blog/%E7%8E%89%E5%B1%B1unicard%E5%85%A8%E8%A7%A3%E6%9E%90"
+  },
+  {
+   "rule": "esun-unicard-general-full",
+   "card": "esun-unicard",
+   "validTo": "2026-12-31",
+   "url": "https://www.money101.com.tw/blog/%E7%8E%89%E5%B1%B1unicard%E5%85%A8%E8%A7%A3%E6%9E%90"
+  },
+  {
+   "rule": "esun-unicard-easy-merchants",
+   "card": "esun-unicard",
+   "validTo": "2026-12-31",
+   "url": "https://www.money101.com.tw/blog/%E7%8E%89%E5%B1%B1unicard%E5%85%A8%E8%A7%A3%E6%9E%90"
+  },
+  {
+   "rule": "esun-unicard-easy-overseas",
+   "card": "esun-unicard",
+   "validTo": "2026-12-31",
+   "url": "https://www.money101.com.tw/blog/%E7%8E%89%E5%B1%B1unicard%E5%85%A8%E8%A7%A3%E6%9E%90"
+  },
+  {
+   "rule": "esun-unicard-free-merchants",
+   "card": "esun-unicard",
+   "validTo": "2026-12-31",
+   "url": "https://www.money101.com.tw/blog/%E7%8E%89%E5%B1%B1unicard%E5%85%A8%E8%A7%A3%E6%9E%90"
+  },
+  {
+   "rule": "esun-unicard-free-overseas",
+   "card": "esun-unicard",
+   "validTo": "2026-12-31",
+   "url": "https://www.money101.com.tw/blog/%E7%8E%89%E5%B1%B1unicard%E5%85%A8%E8%A7%A3%E6%9E%90"
+  },
+  {
+   "rule": "esun-unicard-up-merchants",
+   "card": "esun-unicard",
+   "validTo": "2026-12-31",
+   "url": "https://www.money101.com.tw/blog/%E7%8E%89%E5%B1%B1unicard%E5%85%A8%E8%A7%A3%E6%9E%90"
+  },
+  {
+   "rule": "esun-unicard-up-overseas",
+   "card": "esun-unicard",
+   "validTo": "2026-12-31",
+   "url": "https://www.money101.com.tw/blog/%E7%8E%89%E5%B1%B1unicard%E5%85%A8%E8%A7%A3%E6%9E%90"
+  },
+  {
+   "rule": "esun-kumamon-domestic-general",
+   "card": "esun-kumamon",
+   "validTo": "2026-12-30",
+   "url": "https://pokem.tw/esun-kumamoncard/"
+  },
+  {
+   "rule": "esun-kumamon-japan-general",
+   "card": "esun-kumamon",
+   "validTo": "2026-12-31",
+   "url": "https://pokem.tw/esun-kumamoncard/"
+  },
+  {
+   "rule": "esun-kumamon-japan-designated",
+   "card": "esun-kumamon",
+   "validTo": "2026-12-31",
+   "url": "https://pokem.tw/esun-kumamoncard/"
+  },
+  {
+   "rule": "esun-kumamon-japan-paypay",
+   "card": "esun-kumamon",
+   "validTo": "2026-12-31",
+   "url": "https://pokem.tw/esun-kumamoncard/"
+  },
+  {
+   "rule": "tbb-titanium-general",
+   "card": "tbb-titanium",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-titanium-travel-base",
+   "card": "tbb-titanium",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-titanium-overseas",
+   "card": "tbb-titanium",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-titanium-department",
+   "card": "tbb-titanium",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-titanium-gas-promo",
+   "card": "tbb-titanium",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-titanium-hsr",
+   "card": "tbb-titanium",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-titanium-gomaji",
+   "card": "tbb-titanium",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-greenlife-easy-general",
+   "card": "tbb-greenlife-easy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-greenlife-easy-overseas",
+   "card": "tbb-greenlife-easy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-greenlife-easy-health-outdoor",
+   "card": "tbb-greenlife-easy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-greenlife-easy-green-restaurant",
+   "card": "tbb-greenlife-easy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-greenlife-easy-hsr",
+   "card": "tbb-greenlife-easy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "tbb-greenlife-easy-gomaji",
+   "card": "tbb-greenlife-easy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
+  },
+  {
+   "rule": "cathay-cube-digital-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-digital-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-digital-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-merchant-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-category-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-merchant-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-category-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-merchant-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-category-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-merchant-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-hotel-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-overseas-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-merchant-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-hotel-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-overseas-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-merchant-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-hotel-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-overseas-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-select",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-formosa",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-fixed-general",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-fixed-overseas",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-allpay",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-birthday-10",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-birthday-5",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-birthday-3-5",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-kids-school",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-kids-5",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-kids-10",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "dbs-pchomeprime-general",
+   "card": "dbs-pchomeprime",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/dbs-pchome-prime/"
+  },
+  {
+   "rule": "dbs-pchomeprime-pchome",
+   "card": "dbs-pchomeprime",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/dbs-pchome-prime/"
+  },
+  {
+   "rule": "dbs-pchomeprime-thursday",
+   "card": "dbs-pchomeprime",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/dbs-credit-card-recommend/"
+  },
+  {
+   "rule": "dbs-pchomeprime-overseas-3",
+   "card": "dbs-pchomeprime",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/dbs-pchome-prime/"
+  },
+  {
+   "rule": "megabank-young-general",
+   "card": "megabank-young",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
+  },
+  {
+   "rule": "megabank-young-online-shopping",
+   "card": "megabank-young",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
+  },
+  {
+   "rule": "megabank-young-online-shopping-ebill",
+   "card": "megabank-young",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
+  },
+  {
+   "rule": "megabank-young-mobile-payment-new",
+   "card": "megabank-young",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
+  },
+  {
+   "rule": "megabank-happy-online-shopping",
+   "card": "megabank-happy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ehappy-credit-card/"
+  },
+  {
+   "rule": "megabank-happy-travel-platform",
+   "card": "megabank-happy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ehappy-credit-card/"
+  },
+  {
+   "rule": "scsb-minions-usj",
+   "card": "scsb-minions",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
+  },
+  {
+   "rule": "scsb-minions-cinema",
+   "card": "scsb-minions",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
+  },
+  {
+   "rule": "scsb-minions-applepay-japan-korea",
+   "card": "scsb-minions",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
+  },
+  {
+   "rule": "scsb-minions-applepay-transport",
+   "card": "scsb-minions",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
+  },
+  {
+   "rule": "scsb-minions-cvs-pay",
+   "card": "scsb-minions",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-general",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-overseas",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-japan-korea",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-applepay-japan-korea",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-applepay-transport",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-cvs-pay",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "kgi-eslite-general",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-eslite-autodebit",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-eslite-store-gold",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-eslite-store-black",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-eslite-store-gold-autodebit",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-eslite-store-black-autodebit",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-more-buy-general",
+   "card": "kgi-more-buy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/"
+  },
+  {
+   "rule": "kgi-more-buy-overseas",
+   "card": "kgi-more-buy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/"
+  },
+  {
+   "rule": "kgi-more-buy-mobile-payment",
+   "card": "kgi-more-buy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/"
+  },
+  {
+   "rule": "fubon-jcard-jp-kr-th",
+   "card": "fubon-jcard",
+   "validTo": "2026-12-31",
+   "url": "https://www.money101.com.tw/blog/%E5%AF%8C%E9%82%A6j%E5%8D%A1"
+  },
+  {
+   "rule": "yuanta-diamond-wealth-general",
+   "card": "yuanta-diamond-wealth",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/yuantabank-credit-card-recommend/"
+  },
+  {
+   "rule": "yuanta-diamond-wealth-overseas",
+   "card": "yuanta-diamond-wealth",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/yuantabank-credit-card-recommend/"
+  },
+  {
+   "rule": "yuanta-diamond-wealth-travel-dining-diamond",
+   "card": "yuanta-diamond-wealth",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/yuantabank-credit-card-recommend/"
+  },
+  {
+   "rule": "yuanta-diamond-wealth-travel-dining-emerald",
+   "card": "yuanta-diamond-wealth",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/yuantabank-credit-card-recommend/"
+  },
+  {
+   "rule": "yuanta-diamond-wealth-travel-dining-titanium",
+   "card": "yuanta-diamond-wealth",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/yuantabank-credit-card-recommend/"
+  },
+  {
+   "rule": "yuanta-diamond-icash-wealth-general",
+   "card": "yuanta-diamond-icash-wealth",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/yuantabank-icash-credit-card/"
+  },
+  {
+   "rule": "yuanta-diamond-icash-wealth-overseas",
+   "card": "yuanta-diamond-icash-wealth",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/yuantabank-icash-credit-card/"
+  },
+  {
+   "rule": "yuanta-diamond-icash-wealth-travel-dining-diamond",
+   "card": "yuanta-diamond-icash-wealth",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/yuantabank-icash-credit-card/"
+  },
+  {
+   "rule": "yuanta-diamond-icash-wealth-travel-dining-emerald",
+   "card": "yuanta-diamond-icash-wealth",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/yuantabank-icash-credit-card/"
+  },
+  {
+   "rule": "yuanta-diamond-icash-wealth-travel-dining-titanium",
+   "card": "yuanta-diamond-icash-wealth",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/yuantabank-icash-credit-card/"
+  }
+ ],
+ "compared": "verify/snapshots/history/2026-12-03T033750.json",
  "changed": [
   {
    "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/",
@@ -363,6 +1229,18 @@
    "kind": "回饋相關句子變了"
   },
   {
+   "url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+   "file": "verify/snapshots/92fbb70db0c8.txt",
+   "uses": [],
+   "kind": "回饋相關句子變了"
+  },
+  {
+   "url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+   "file": "verify/snapshots/9d02de258ef7.txt",
+   "uses": [],
+   "kind": "回饋相關句子變了"
+  },
+  {
    "url": "https://www.fubon.com/banking/personal/credit_card/",
    "file": "verify/snapshots/d540a7e31313.txt",
    "uses": [
@@ -374,14 +1252,6 @@
    "url": "https://www.fubon.com/banking/personal/credit_card/all_card/momo/momo.htm",
    "file": "verify/snapshots/2138570260c1.txt",
    "uses": [],
-   "kind": "回饋相關句子變了"
-  },
-  {
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/personal/creditcard",
-   "file": "verify/snapshots/3d749daf8c52.txt",
-   "uses": [
-    "hncb:卡片列表"
-   ],
    "kind": "回饋相關句子變了"
   },
   {
@@ -460,6 +1330,18 @@
    "rules": 4
   },
   {
+   "url": "https://card.ubot.com.tw/Card",
+   "status": null,
+   "chars": null,
+   "rules": 1
+  },
+  {
+   "url": "https://card.ubot.com.tw/CardDetail/cardDetail601",
+   "status": null,
+   "chars": null,
+   "rules": 0
+  },
+  {
    "url": "https://www.bot.com.tw/tw/personal-banking/credit-card",
    "status": 200,
    "chars": 0,
@@ -520,6 +1402,42 @@
    "rules": 1
   },
   {
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/bonus_feedback_card/card_gourmet_bonus",
+   "status": null,
+   "chars": null,
+   "rules": 0
+  },
+  {
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026",
+   "status": null,
+   "chars": null,
+   "rules": 12
+  },
+  {
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/card_i_shopping",
+   "status": null,
+   "chars": null,
+   "rules": 2
+  },
+  {
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/personal/creditcard",
+   "status": null,
+   "chars": null,
+   "rules": 1
+  },
+  {
+   "url": "https://www.hwataibank.com.tw/personal/card01-01-02/",
+   "status": null,
+   "chars": null,
+   "rules": 0
+  },
+  {
+   "url": "https://www.hwataibank.com.tw/personal/card01-02-01/",
+   "status": null,
+   "chars": null,
+   "rules": 0
+  },
+  {
    "url": "https://www.o-bank.com/zh-tw/retail/credit-card",
    "status": 301,
    "chars": 84,
@@ -528,76 +1446,82 @@
  ],
  "expiring": [
   {
-   "rule": "chb-mygo-general",
-   "card": "chb-mygo",
+   "rule": "sinopac-dawho-base-domestic",
+   "card": "sinopac-dawho",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
   },
   {
-   "rule": "chb-mygo-online-shopping",
-   "card": "chb-mygo",
+   "rule": "sinopac-dawho-base-overseas",
+   "card": "sinopac-dawho",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
   },
   {
-   "rule": "chb-mygo-weekend-domestic-ec",
-   "card": "chb-mygo",
+   "rule": "sinopac-dawho-dahu-domestic",
+   "card": "sinopac-dawho",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
   },
   {
-   "rule": "chb-mygo-overseas-ec-travel",
-   "card": "chb-mygo",
+   "rule": "sinopac-dawho-dahu-overseas",
+   "card": "sinopac-dawho",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
   },
   {
-   "rule": "chb-mygo-video",
-   "card": "chb-mygo",
+   "rule": "sinopac-dawho-plus-domestic",
+   "card": "sinopac-dawho",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
   },
   {
-   "rule": "chb-mygo-game",
-   "card": "chb-mygo",
+   "rule": "sinopac-dawho-plus-overseas",
+   "card": "sinopac-dawho",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
   },
   {
-   "rule": "chb-myle-overseas",
-   "card": "chb-myle",
+   "rule": "sinopac-dawho-dahu-easycard",
+   "card": "sinopac-dawho",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
   },
   {
-   "rule": "chb-myle-supermarket",
-   "card": "chb-myle",
+   "rule": "sinopac-dawho-plus-easycard",
+   "card": "sinopac-dawho",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
   },
   {
-   "rule": "chb-myle-dining",
-   "card": "chb-myle",
+   "rule": "sinopac-green-general",
+   "card": "sinopac-green",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
   },
   {
-   "rule": "chb-myle-department-store",
-   "card": "chb-myle",
+   "rule": "sinopac-green-overseas",
+   "card": "sinopac-green",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
   },
   {
-   "rule": "chb-myle-telecom",
-   "card": "chb-myle",
+   "rule": "sinopac-green-green-channels",
+   "card": "sinopac-green",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
   },
   {
-   "rule": "chb-myle-wallet",
-   "card": "chb-myle",
+   "rule": "sinopac-green-green-no-base",
+   "card": "sinopac-green",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
+  },
+  {
+   "rule": "sinopac-green-easycard-autoload",
+   "card": "sinopac-green",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
   },
   {
    "rule": "bok-gold-general",
@@ -616,294 +1540,6 @@
    "card": "bok-titanium",
    "validTo": "2026-12-31",
    "url": "https://www.bok.com.tw/card-rights-and-benefits-1"
-  },
-  {
-   "rule": "bot-greengo-general",
-   "card": "bot-greengo",
-   "validTo": "2026-12-31",
-   "url": "https://wwwap.bot.com.tw/greengocard/"
-  },
-  {
-   "rule": "bot-greengo-overseas",
-   "card": "bot-greengo",
-   "validTo": "2026-12-31",
-   "url": "https://wwwap.bot.com.tw/greengocard/"
-  },
-  {
-   "rule": "bot-greengo-green-merchants",
-   "card": "bot-greengo",
-   "validTo": "2026-12-31",
-   "url": "https://wwwap.bot.com.tw/greengocard/"
-  },
-  {
-   "rule": "bot-greengo-low-carbon",
-   "card": "bot-greengo",
-   "validTo": "2026-12-31",
-   "url": "https://wwwap.bot.com.tw/greengocard/"
-  },
-  {
-   "rule": "bot-greengo-ipass-topup",
-   "card": "bot-greengo",
-   "validTo": "2026-12-31",
-   "url": "https://wwwap.bot.com.tw/greengocard/"
-  },
-  {
-   "rule": "bot-greengo-mobile-pay",
-   "card": "bot-greengo",
-   "validTo": "2026-12-31",
-   "url": "https://wwwap.bot.com.tw/greengocard/"
-  },
-  {
-   "rule": "bot-greengo-mission",
-   "card": "bot-greengo",
-   "validTo": "2026-12-31",
-   "url": "https://wwwap.bot.com.tw/greengocard/"
-  },
-  {
-   "rule": "bot-ikatong-general",
-   "card": "bot-ikatong",
-   "validTo": "2026-12-31",
-   "url": "https://www.bot.com.tw/tw/personal-banking/credit-card/card-friends-benefits/cash-bonus"
-  },
-  {
-   "rule": "bot-ikatong-overseas",
-   "card": "bot-ikatong",
-   "validTo": "2026-12-31",
-   "url": "https://www.bot.com.tw/tw/personal-banking/credit-card/card-friends-benefits/cash-bonus"
-  },
-  {
-   "rule": "cathay-cube-digital-l1",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-digital-l2",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-digital-l3",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-dining-merchant-l1",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-dining-category-l1",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-dining-merchant-l2",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-dining-category-l2",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-dining-merchant-l3",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-dining-category-l3",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-travel-merchant-l1",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-travel-hotel-l1",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-travel-overseas-l1",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-travel-merchant-l2",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-travel-hotel-l2",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-travel-overseas-l2",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-travel-merchant-l3",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-travel-hotel-l3",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-travel-overseas-l3",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-select",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-formosa",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-fixed-general",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-fixed-overseas",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-allpay",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-birthday-10",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-birthday-5",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-birthday-3-5",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-kids-school",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-kids-5",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cube-kids-10",
-   "card": "cathay-cube",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
-  },
-  {
-   "rule": "cathay-cash-rebate-signature-domestic",
-   "card": "cathay-cash-rebate-signature",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cash-rebate-signature"
-  },
-  {
-   "rule": "cathay-cash-rebate-signature-overseas",
-   "card": "cathay-cash-rebate-signature",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cash-rebate-signature"
-  },
-  {
-   "rule": "cathay-shopee-general",
-   "card": "cathay-shopee",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
-  },
-  {
-   "rule": "cathay-shopee-shopee-low",
-   "card": "cathay-shopee",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
-  },
-  {
-   "rule": "cathay-shopee-shopee-high",
-   "card": "cathay-shopee",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
-  },
-  {
-   "rule": "cathay-shopee-shopee-own-all",
-   "card": "cathay-shopee",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
-  },
-  {
-   "rule": "cathay-shopee-shopee-own-mall",
-   "card": "cathay-shopee",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
-  },
-  {
-   "rule": "cathay-shopee-shopee-direct-bonus",
-   "card": "cathay-shopee",
-   "validTo": "2026-12-31",
-   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
-  },
-  {
-   "rule": "coop-ipass-japan",
-   "card": "coop-ipass",
-   "validTo": "2026-12-31",
-   "url": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro"
-  },
-  {
-   "rule": "coop-ipass-overseas-bonus",
-   "card": "coop-ipass",
-   "validTo": "2026-12-31",
-   "url": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro"
   },
   {
    "rule": "ctbc-allme-general",
@@ -1464,76 +2100,256 @@
    "url": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_travel.html"
   },
   {
-   "rule": "dbs-eco-general",
-   "card": "dbs-eco",
+   "rule": "rakuten-panda-j-general",
+   "card": "rakuten-panda-j",
    "validTo": "2026-12-31",
-   "url": "https://rich01.com/dbs-eco-card-review/"
+   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
   },
   {
-   "rule": "dbs-eco-overseas-5",
-   "card": "dbs-eco",
+   "rule": "rakuten-panda-j-overseas",
+   "card": "rakuten-panda-j",
    "validTo": "2026-12-31",
-   "url": "https://rich01.com/dbs-eco-card-review/"
+   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
   },
   {
-   "rule": "dbs-eco-green",
-   "card": "dbs-eco",
+   "rule": "rakuten-panda-j-mobilepay",
+   "card": "rakuten-panda-j",
    "validTo": "2026-12-31",
-   "url": "https://rich01.com/dbs-eco-card-review/"
+   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
   },
   {
-   "rule": "dbs-eco-multi-purchase",
-   "card": "dbs-eco",
+   "rule": "rakuten-panda-j-airline",
+   "card": "rakuten-panda-j",
    "validTo": "2026-12-31",
-   "url": "https://rich01.com/dbs-eco-card-review/"
+   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
   },
   {
-   "rule": "dbs-pchomeprime-general",
-   "card": "dbs-pchomeprime",
+   "rule": "rakuten-panda-j-gas",
+   "card": "rakuten-panda-j",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/dbs-pchome-prime/"
+   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
   },
   {
-   "rule": "dbs-pchomeprime-pchome",
-   "card": "dbs-pchomeprime",
+   "rule": "rakuten-panda-j-travel-agency",
+   "card": "rakuten-panda-j",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/dbs-pchome-prime/"
+   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
   },
   {
-   "rule": "dbs-pchomeprime-thursday",
-   "card": "dbs-pchomeprime",
+   "rule": "rakuten-panda-j-jkt",
+   "card": "rakuten-panda-j",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/dbs-credit-card-recommend/"
+   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
   },
   {
-   "rule": "dbs-pchomeprime-overseas-3",
-   "card": "dbs-pchomeprime",
+   "rule": "rakuten-tiger-general",
+   "card": "rakuten-tiger",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/dbs-pchome-prime/"
+   "url": "https://www.card.rakuten.com.tw/corp/ads/16.xhtml"
   },
   {
-   "rule": "dbs-funlife-general",
-   "card": "dbs-funlife",
+   "rule": "rakuten-tiger-designated",
+   "card": "rakuten-tiger",
    "validTo": "2026-12-31",
-   "url": "https://www.dbs.com.tw/personal-zh/cards/dbs-funlife/index.html"
+   "url": "https://www.card.rakuten.com.tw/corp/ads/16.xhtml"
   },
   {
-   "rule": "dbs-funlife-dining-cinema",
-   "card": "dbs-funlife",
+   "rule": "rakuten-tiger-jk",
+   "card": "rakuten-tiger",
    "validTo": "2026-12-31",
-   "url": "https://www.dbs.com.tw/personal-zh/cards/dbs-funlife/index.html"
+   "url": "https://www.card.rakuten.com.tw/corp/ads/16.xhtml"
   },
   {
-   "rule": "entie-visa-general",
-   "card": "entie-visa",
+   "rule": "feib-hwcard-general",
+   "card": "feib-hwcard",
    "validTo": "2026-12-31",
-   "url": "https://www.entiebank.com.tw/EntieWebMigrateFiles/1120813/1120813.htm"
+   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
   },
   {
-   "rule": "entie-visa-overseas",
-   "card": "entie-visa",
+   "rule": "feib-hwcard-overseas",
+   "card": "feib-hwcard",
    "validTo": "2026-12-31",
-   "url": "https://www.entiebank.com.tw/EntieWebMigrateFiles/1120813/1120813.htm"
+   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+  },
+  {
+   "rule": "feib-hwcard-gas",
+   "card": "feib-hwcard",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+  },
+  {
+   "rule": "feib-hwcard-transport",
+   "card": "feib-hwcard",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+  },
+  {
+   "rule": "feib-hwcard-travel",
+   "card": "feib-hwcard",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+  },
+  {
+   "rule": "chb-mygo-general",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-mygo-online-shopping",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-mygo-weekend-domestic-ec",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-mygo-overseas-ec-travel",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-mygo-video",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-mygo-game",
+   "card": "chb-mygo",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/chbbank-mygo-credit-card/"
+  },
+  {
+   "rule": "chb-myle-overseas",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "chb-myle-supermarket",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "chb-myle-dining",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "chb-myle-department-store",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "chb-myle-telecom",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "chb-myle-wallet",
+   "card": "chb-myle",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/"
+  },
+  {
+   "rule": "sc-signature-general",
+   "card": "sc-signature",
+   "validTo": "2026-12-31",
+   "url": "https://icard.ai/card/detail/5e15aed55c386d001d389a96"
+  },
+  {
+   "rule": "sc-signature-overseas",
+   "card": "sc-signature",
+   "validTo": "2026-12-31",
+   "url": "https://icard.ai/card/detail/5e15aed55c386d001d389a96"
+  },
+  {
+   "rule": "sunnybank-visa-yaojing-general",
+   "card": "sunnybank-visa-yaojing",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sunnybank-credit-card-recommended/"
+  },
+  {
+   "rule": "sunnybank-visa-yaojing-overseas",
+   "card": "sunnybank-visa-yaojing",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/sunnybank-credit-card-recommended/"
+  },
+  {
+   "rule": "sunnybank-sunnylife-general",
+   "card": "sunnybank-sunnylife",
+   "validTo": "2026-12-31",
+   "url": "https://www.sunnybank.com.tw/net/Page/Tmenu/543"
+  },
+  {
+   "rule": "sunnybank-sunnylife-overseas",
+   "card": "sunnybank-sunnylife",
+   "validTo": "2026-12-31",
+   "url": "https://www.sunnybank.com.tw/net/Page/Tmenu/543"
+  },
+  {
+   "rule": "sunnybank-sunnylife-mall",
+   "card": "sunnybank-sunnylife",
+   "validTo": "2026-12-31",
+   "url": "https://www.sunnybank.com.tw/net/Page/Tmenu/543"
+  },
+  {
+   "rule": "hwatai-visa-gold-general",
+   "card": "hwatai-visa-gold",
+   "validTo": "2026-12-31",
+   "url": "https://www.hwataibank.com.tw/personal/card01-01-01/"
+  },
+  {
+   "rule": "hwatai-jcb-general",
+   "card": "hwatai-jcb",
+   "validTo": "2026-12-31",
+   "url": "https://www.hwataibank.com.tw/personal/card01-01-01/"
+  },
+  {
+   "rule": "hsbc-cashback-signature-general",
+   "card": "hsbc-cashback-signature",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/hsbc-cashback-creditcards/"
+  },
+  {
+   "rule": "hsbc-cashback-signature-overseas",
+   "card": "hsbc-cashback-signature",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/hsbc-cashback-creditcards/"
+  },
+  {
+   "rule": "hsbc-liveplus-general",
+   "card": "hsbc-liveplus",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
+  },
+  {
+   "rule": "hsbc-liveplus-general-autopay",
+   "card": "hsbc-liveplus",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
+  },
+  {
+   "rule": "hsbc-liveplus-triple-channels",
+   "card": "hsbc-liveplus",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
+  },
+  {
+   "rule": "hsbc-liveplus-triple-channels-autopay",
+   "card": "hsbc-liveplus",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
   },
   {
    "rule": "esun-unicard-general-ebill",
@@ -1608,652 +2424,70 @@
    "url": "https://pokem.tw/esun-kumamoncard/"
   },
   {
-   "rule": "feib-hwcard-general",
-   "card": "feib-hwcard",
+   "rule": "bot-greengo-general",
+   "card": "bot-greengo",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+   "url": "https://wwwap.bot.com.tw/greengocard/"
   },
   {
-   "rule": "feib-hwcard-overseas",
-   "card": "feib-hwcard",
+   "rule": "bot-greengo-overseas",
+   "card": "bot-greengo",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+   "url": "https://wwwap.bot.com.tw/greengocard/"
   },
   {
-   "rule": "feib-hwcard-gas",
-   "card": "feib-hwcard",
+   "rule": "bot-greengo-green-merchants",
+   "card": "bot-greengo",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+   "url": "https://wwwap.bot.com.tw/greengocard/"
   },
   {
-   "rule": "feib-hwcard-transport",
-   "card": "feib-hwcard",
+   "rule": "bot-greengo-low-carbon",
+   "card": "bot-greengo",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+   "url": "https://wwwap.bot.com.tw/greengocard/"
   },
   {
-   "rule": "feib-hwcard-travel",
-   "card": "feib-hwcard",
+   "rule": "bot-greengo-ipass-topup",
+   "card": "bot-greengo",
    "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/feib-credit-card-recommended/"
+   "url": "https://wwwap.bot.com.tw/greengocard/"
   },
   {
-   "rule": "firstbank-ileo-designated-merchants",
-   "card": "firstbank-ileo",
+   "rule": "bot-greengo-mobile-pay",
+   "card": "bot-greengo",
    "validTo": "2026-12-31",
-   "url": "https://rich01.com/fcb-ileocard-review/"
+   "url": "https://wwwap.bot.com.tw/greengocard/"
   },
   {
-   "rule": "firstbank-ileo-pay-1000",
-   "card": "firstbank-ileo",
+   "rule": "bot-greengo-mission",
+   "card": "bot-greengo",
    "validTo": "2026-12-31",
-   "url": "https://rich01.com/fcb-ileocard-review/"
+   "url": "https://wwwap.bot.com.tw/greengocard/"
   },
   {
-   "rule": "firstbank-ileo-taiwanpay",
-   "card": "firstbank-ileo",
+   "rule": "bot-ikatong-general",
+   "card": "bot-ikatong",
    "validTo": "2026-12-31",
-   "url": "https://rich01.com/fcb-ileocard-review/"
+   "url": "https://www.bot.com.tw/tw/personal-banking/credit-card/card-friends-benefits/cash-bonus"
   },
   {
-   "rule": "firstbank-ileo-overseas",
-   "card": "firstbank-ileo",
+   "rule": "bot-ikatong-overseas",
+   "card": "bot-ikatong",
    "validTo": "2026-12-31",
-   "url": "https://rich01.com/fcb-ileocard-review/"
+   "url": "https://www.bot.com.tw/tw/personal-banking/credit-card/card-friends-benefits/cash-bonus"
   },
   {
-   "rule": "fubon-jcard-jp-kr-th",
-   "card": "fubon-jcard",
+   "rule": "coop-ipass-japan",
+   "card": "coop-ipass",
    "validTo": "2026-12-31",
-   "url": "https://www.money101.com.tw/blog/%E5%AF%8C%E9%82%A6j%E5%8D%A1"
+   "url": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro"
   },
   {
-   "rule": "fubon-momo-general",
-   "card": "fubon-momo",
+   "rule": "coop-ipass-overseas-bonus",
+   "card": "coop-ipass",
    "validTo": "2026-12-31",
-   "url": "https://rich01.com/fubon-momo-card-review/"
-  },
-  {
-   "rule": "fubon-momo-overseas",
-   "card": "fubon-momo",
-   "validTo": "2026-12-31",
-   "url": "https://rich01.com/fubon-momo-card-review/"
-  },
-  {
-   "rule": "fubon-momo-store",
-   "card": "fubon-momo",
-   "validTo": "2026-12-31",
-   "url": "https://rich01.com/fubon-momo-card-review/"
-  },
-  {
-   "rule": "fubon-momo-ipass",
-   "card": "fubon-momo",
-   "validTo": "2026-12-31",
-   "url": "https://rich01.com/fubon-momo-card-review/"
-  },
-  {
-   "rule": "hncb-bearq-general",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-general-bonus",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-overseas",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-overseas-bonus",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-jk",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-jk-bonus",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-dept",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-dining",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-travel",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-gas",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-shopping",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-bearq-twpay",
-   "card": "hncb-bearq",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
-  },
-  {
-   "rule": "hncb-ishopping-general",
-   "card": "hncb-ishopping",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/card_i_shopping"
-  },
-  {
-   "rule": "hncb-ishopping-online",
-   "card": "hncb-ishopping",
-   "validTo": "2026-12-31",
-   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/card_i_shopping"
-  },
-  {
-   "rule": "hsbc-cashback-signature-general",
-   "card": "hsbc-cashback-signature",
-   "validTo": "2026-12-31",
-   "url": "https://rich01.com/hsbc-cashback-creditcards/"
-  },
-  {
-   "rule": "hsbc-cashback-signature-overseas",
-   "card": "hsbc-cashback-signature",
-   "validTo": "2026-12-31",
-   "url": "https://rich01.com/hsbc-cashback-creditcards/"
-  },
-  {
-   "rule": "hsbc-liveplus-general",
-   "card": "hsbc-liveplus",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
-  },
-  {
-   "rule": "hsbc-liveplus-general-autopay",
-   "card": "hsbc-liveplus",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
-  },
-  {
-   "rule": "hsbc-liveplus-triple-channels",
-   "card": "hsbc-liveplus",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
-  },
-  {
-   "rule": "hsbc-liveplus-triple-channels-autopay",
-   "card": "hsbc-liveplus",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/hsbc-live-plus/"
-  },
-  {
-   "rule": "hwatai-visa-gold-general",
-   "card": "hwatai-visa-gold",
-   "validTo": "2026-12-31",
-   "url": "https://www.hwataibank.com.tw/personal/card01-01-01/"
-  },
-  {
-   "rule": "hwatai-jcb-general",
-   "card": "hwatai-jcb",
-   "validTo": "2026-12-31",
-   "url": "https://www.hwataibank.com.tw/personal/card01-01-01/"
-  },
-  {
-   "rule": "kgi-eslite-general",
-   "card": "kgi-eslite",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
-  },
-  {
-   "rule": "kgi-eslite-autodebit",
-   "card": "kgi-eslite",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
-  },
-  {
-   "rule": "kgi-eslite-store-gold",
-   "card": "kgi-eslite",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
-  },
-  {
-   "rule": "kgi-eslite-store-black",
-   "card": "kgi-eslite",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
-  },
-  {
-   "rule": "kgi-eslite-store-gold-autodebit",
-   "card": "kgi-eslite",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
-  },
-  {
-   "rule": "kgi-eslite-store-black-autodebit",
-   "card": "kgi-eslite",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
-  },
-  {
-   "rule": "kgi-more-buy-general",
-   "card": "kgi-more-buy",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/"
-  },
-  {
-   "rule": "kgi-more-buy-overseas",
-   "card": "kgi-more-buy",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/"
-  },
-  {
-   "rule": "kgi-more-buy-mobile-payment",
-   "card": "kgi-more-buy",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/"
-  },
-  {
-   "rule": "kgi-cash-back-general",
-   "card": "kgi-cash-back",
-   "validTo": "2026-12-31",
-   "url": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/cash-back-card"
-  },
-  {
-   "rule": "kgi-cash-back-overseas",
-   "card": "kgi-cash-back",
-   "validTo": "2026-12-31",
-   "url": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/cash-back-card"
-  },
-  {
-   "rule": "megabank-young-general",
-   "card": "megabank-young",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
-  },
-  {
-   "rule": "megabank-young-online-shopping",
-   "card": "megabank-young",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
-  },
-  {
-   "rule": "megabank-young-online-shopping-ebill",
-   "card": "megabank-young",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
-  },
-  {
-   "rule": "megabank-young-mobile-payment-new",
-   "card": "megabank-young",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
-  },
-  {
-   "rule": "megabank-happy-general",
-   "card": "megabank-happy",
-   "validTo": "2026-12-31",
-   "url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy"
-  },
-  {
-   "rule": "megabank-happy-overseas",
-   "card": "megabank-happy",
-   "validTo": "2026-12-31",
-   "url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy"
-  },
-  {
-   "rule": "megabank-happy-online-shopping",
-   "card": "megabank-happy",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/megabank-ehappy-credit-card/"
-  },
-  {
-   "rule": "megabank-happy-travel-platform",
-   "card": "megabank-happy",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/megabank-ehappy-credit-card/"
-  },
-  {
-   "rule": "rakuten-panda-j-general",
-   "card": "rakuten-panda-j",
-   "validTo": "2026-12-31",
-   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
-  },
-  {
-   "rule": "rakuten-panda-j-overseas",
-   "card": "rakuten-panda-j",
-   "validTo": "2026-12-31",
-   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
-  },
-  {
-   "rule": "rakuten-panda-j-mobilepay",
-   "card": "rakuten-panda-j",
-   "validTo": "2026-12-31",
-   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
-  },
-  {
-   "rule": "rakuten-panda-j-airline",
-   "card": "rakuten-panda-j",
-   "validTo": "2026-12-31",
-   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
-  },
-  {
-   "rule": "rakuten-panda-j-gas",
-   "card": "rakuten-panda-j",
-   "validTo": "2026-12-31",
-   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
-  },
-  {
-   "rule": "rakuten-panda-j-travel-agency",
-   "card": "rakuten-panda-j",
-   "validTo": "2026-12-31",
-   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
-  },
-  {
-   "rule": "rakuten-panda-j-jkt",
-   "card": "rakuten-panda-j",
-   "validTo": "2026-12-31",
-   "url": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml"
-  },
-  {
-   "rule": "rakuten-tiger-general",
-   "card": "rakuten-tiger",
-   "validTo": "2026-12-31",
-   "url": "https://www.card.rakuten.com.tw/corp/ads/16.xhtml"
-  },
-  {
-   "rule": "rakuten-tiger-designated",
-   "card": "rakuten-tiger",
-   "validTo": "2026-12-31",
-   "url": "https://www.card.rakuten.com.tw/corp/ads/16.xhtml"
-  },
-  {
-   "rule": "rakuten-tiger-jk",
-   "card": "rakuten-tiger",
-   "validTo": "2026-12-31",
-   "url": "https://www.card.rakuten.com.tw/corp/ads/16.xhtml"
-  },
-  {
-   "rule": "sc-signature-general",
-   "card": "sc-signature",
-   "validTo": "2026-12-31",
-   "url": "https://icard.ai/card/detail/5e15aed55c386d001d389a96"
-  },
-  {
-   "rule": "sc-signature-overseas",
-   "card": "sc-signature",
-   "validTo": "2026-12-31",
-   "url": "https://icard.ai/card/detail/5e15aed55c386d001d389a96"
-  },
-  {
-   "rule": "scsb-minions-usj",
-   "card": "scsb-minions",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
-  },
-  {
-   "rule": "scsb-minions-cinema",
-   "card": "scsb-minions",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
-  },
-  {
-   "rule": "scsb-minions-applepay-japan-korea",
-   "card": "scsb-minions",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
-  },
-  {
-   "rule": "scsb-minions-applepay-transport",
-   "card": "scsb-minions",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
-  },
-  {
-   "rule": "scsb-minions-cvs-pay",
-   "card": "scsb-minions",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
-  },
-  {
-   "rule": "scsb-visa-simple-general",
-   "card": "scsb-visa-simple",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
-  },
-  {
-   "rule": "scsb-visa-simple-overseas",
-   "card": "scsb-visa-simple",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
-  },
-  {
-   "rule": "scsb-visa-simple-japan-korea",
-   "card": "scsb-visa-simple",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
-  },
-  {
-   "rule": "scsb-visa-simple-applepay-japan-korea",
-   "card": "scsb-visa-simple",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
-  },
-  {
-   "rule": "scsb-visa-simple-applepay-transport",
-   "card": "scsb-visa-simple",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
-  },
-  {
-   "rule": "scsb-visa-simple-cvs-pay",
-   "card": "scsb-visa-simple",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
-  },
-  {
-   "rule": "sinopac-dawho-base-domestic",
-   "card": "sinopac-dawho",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
-  },
-  {
-   "rule": "sinopac-dawho-base-overseas",
-   "card": "sinopac-dawho",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
-  },
-  {
-   "rule": "sinopac-dawho-dahu-domestic",
-   "card": "sinopac-dawho",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
-  },
-  {
-   "rule": "sinopac-dawho-dahu-overseas",
-   "card": "sinopac-dawho",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
-  },
-  {
-   "rule": "sinopac-dawho-plus-domestic",
-   "card": "sinopac-dawho",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
-  },
-  {
-   "rule": "sinopac-dawho-plus-overseas",
-   "card": "sinopac-dawho",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
-  },
-  {
-   "rule": "sinopac-dawho-dahu-easycard",
-   "card": "sinopac-dawho",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
-  },
-  {
-   "rule": "sinopac-dawho-plus-easycard",
-   "card": "sinopac-dawho",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-dawho-credit-card-cashback/"
-  },
-  {
-   "rule": "sinopac-green-general",
-   "card": "sinopac-green",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
-  },
-  {
-   "rule": "sinopac-green-overseas",
-   "card": "sinopac-green",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
-  },
-  {
-   "rule": "sinopac-green-green-channels",
-   "card": "sinopac-green",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
-  },
-  {
-   "rule": "sinopac-green-green-no-base",
-   "card": "sinopac-green",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
-  },
-  {
-   "rule": "sinopac-green-easycard-autoload",
-   "card": "sinopac-green",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sinopac-cashback-green-card/"
-  },
-  {
-   "rule": "sunnybank-visa-yaojing-general",
-   "card": "sunnybank-visa-yaojing",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sunnybank-credit-card-recommended/"
-  },
-  {
-   "rule": "sunnybank-visa-yaojing-overseas",
-   "card": "sunnybank-visa-yaojing",
-   "validTo": "2026-12-31",
-   "url": "https://creditcards.com.tw/creditcard/sunnybank-credit-card-recommended/"
-  },
-  {
-   "rule": "sunnybank-sunnylife-general",
-   "card": "sunnybank-sunnylife",
-   "validTo": "2026-12-31",
-   "url": "https://www.sunnybank.com.tw/net/Page/Tmenu/543"
-  },
-  {
-   "rule": "sunnybank-sunnylife-overseas",
-   "card": "sunnybank-sunnylife",
-   "validTo": "2026-12-31",
-   "url": "https://www.sunnybank.com.tw/net/Page/Tmenu/543"
-  },
-  {
-   "rule": "sunnybank-sunnylife-mall",
-   "card": "sunnybank-sunnylife",
-   "validTo": "2026-12-31",
-   "url": "https://www.sunnybank.com.tw/net/Page/Tmenu/543"
-  },
-  {
-   "rule": "taishin-richart-chill-10-l1",
-   "card": "taishin-richart",
-   "validTo": "2026-12-31",
-   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
-  },
-  {
-   "rule": "taishin-richart-chill-10-l2",
-   "card": "taishin-richart",
-   "validTo": "2026-12-31",
-   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
-  },
-  {
-   "rule": "taishin-richart-chill-10-new-l1",
-   "card": "taishin-richart",
-   "validTo": "2026-12-31",
-   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
-  },
-  {
-   "rule": "taishin-richart-chill-10-new-l2",
-   "card": "taishin-richart",
-   "validTo": "2026-12-31",
-   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
-  },
-  {
-   "rule": "taishin-richart-chill-5-l1",
-   "card": "taishin-richart",
-   "validTo": "2026-12-31",
-   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
-  },
-  {
-   "rule": "taishin-richart-chill-5-l2",
-   "card": "taishin-richart",
-   "validTo": "2026-12-31",
-   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
-  },
-  {
-   "rule": "taishin-richart-chill-5-new-l1",
-   "card": "taishin-richart",
-   "validTo": "2026-12-31",
-   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
-  },
-  {
-   "rule": "taishin-richart-chill-5-new-l2",
-   "card": "taishin-richart",
-   "validTo": "2026-12-31",
-   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
-  },
-  {
-   "rule": "taishin-richart-chill-33-l1",
-   "card": "taishin-richart",
-   "validTo": "2026-12-31",
-   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
-  },
-  {
-   "rule": "taishin-richart-chill-33-l2",
-   "card": "taishin-richart",
-   "validTo": "2026-12-31",
-   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
-  },
-  {
-   "rule": "taishin-jkopay-general",
-   "card": "taishin-jkopay",
-   "validTo": "2026-12-31",
-   "url": "https://rich01.com/taishin-jkos-card-review/"
-  },
-  {
-   "rule": "taishin-jkopay-select",
-   "card": "taishin-jkopay",
-   "validTo": "2026-12-31",
-   "url": "https://rich01.com/taishin-jkos-card-review/"
+   "url": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/ipass-intro"
   },
   {
    "rule": "tbb-titanium-general",
@@ -2340,6 +2574,690 @@
    "url": "https://creditcards.com.tw/creditcard/tbb-bank-credit-card/"
   },
   {
+   "rule": "hncb-bearq-general",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-general-bonus",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-overseas",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-overseas-bonus",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-jk",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-jk-bonus",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-dept",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-dining",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-travel",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-gas",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-shopping",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-bearq-twpay",
+   "card": "hncb-bearq",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/BearQcard2026"
+  },
+  {
+   "rule": "hncb-ishopping-general",
+   "card": "hncb-ishopping",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/card_i_shopping"
+  },
+  {
+   "rule": "hncb-ishopping-online",
+   "card": "hncb-ishopping",
+   "validTo": "2026-12-31",
+   "url": "https://www.hncb.com.tw/wps/portal/HNCB/card/introduce/cash_feedback_card/card_i_shopping"
+  },
+  {
+   "rule": "entie-visa-general",
+   "card": "entie-visa",
+   "validTo": "2026-12-31",
+   "url": "https://www.entiebank.com.tw/EntieWebMigrateFiles/1120813/1120813.htm"
+  },
+  {
+   "rule": "entie-visa-overseas",
+   "card": "entie-visa",
+   "validTo": "2026-12-31",
+   "url": "https://www.entiebank.com.tw/EntieWebMigrateFiles/1120813/1120813.htm"
+  },
+  {
+   "rule": "cathay-cube-digital-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-digital-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-digital-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-merchant-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-category-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-merchant-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-category-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-merchant-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-dining-category-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-merchant-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-hotel-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-overseas-l1",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-merchant-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-hotel-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-overseas-l2",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-merchant-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-hotel-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-travel-overseas-l3",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-select",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-formosa",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-fixed-general",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-fixed-overseas",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-allpay",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-birthday-10",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-birthday-5",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-birthday-3-5",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-kids-school",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-kids-5",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cube-kids-10",
+   "card": "cathay-cube",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/"
+  },
+  {
+   "rule": "cathay-cash-rebate-signature-domestic",
+   "card": "cathay-cash-rebate-signature",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cash-rebate-signature"
+  },
+  {
+   "rule": "cathay-cash-rebate-signature-overseas",
+   "card": "cathay-cash-rebate-signature",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cash-rebate-signature"
+  },
+  {
+   "rule": "cathay-shopee-general",
+   "card": "cathay-shopee",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
+  },
+  {
+   "rule": "cathay-shopee-shopee-low",
+   "card": "cathay-shopee",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
+  },
+  {
+   "rule": "cathay-shopee-shopee-high",
+   "card": "cathay-shopee",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
+  },
+  {
+   "rule": "cathay-shopee-shopee-own-all",
+   "card": "cathay-shopee",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
+  },
+  {
+   "rule": "cathay-shopee-shopee-own-mall",
+   "card": "cathay-shopee",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
+  },
+  {
+   "rule": "cathay-shopee-shopee-direct-bonus",
+   "card": "cathay-shopee",
+   "validTo": "2026-12-31",
+   "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/"
+  },
+  {
+   "rule": "dbs-eco-general",
+   "card": "dbs-eco",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/dbs-eco-card-review/"
+  },
+  {
+   "rule": "dbs-eco-overseas-5",
+   "card": "dbs-eco",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/dbs-eco-card-review/"
+  },
+  {
+   "rule": "dbs-eco-green",
+   "card": "dbs-eco",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/dbs-eco-card-review/"
+  },
+  {
+   "rule": "dbs-eco-multi-purchase",
+   "card": "dbs-eco",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/dbs-eco-card-review/"
+  },
+  {
+   "rule": "dbs-pchomeprime-general",
+   "card": "dbs-pchomeprime",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/dbs-pchome-prime/"
+  },
+  {
+   "rule": "dbs-pchomeprime-pchome",
+   "card": "dbs-pchomeprime",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/dbs-pchome-prime/"
+  },
+  {
+   "rule": "dbs-pchomeprime-thursday",
+   "card": "dbs-pchomeprime",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/dbs-credit-card-recommend/"
+  },
+  {
+   "rule": "dbs-pchomeprime-overseas-3",
+   "card": "dbs-pchomeprime",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/dbs-pchome-prime/"
+  },
+  {
+   "rule": "dbs-funlife-general",
+   "card": "dbs-funlife",
+   "validTo": "2026-12-31",
+   "url": "https://www.dbs.com.tw/personal-zh/cards/dbs-funlife/index.html"
+  },
+  {
+   "rule": "dbs-funlife-dining-cinema",
+   "card": "dbs-funlife",
+   "validTo": "2026-12-31",
+   "url": "https://www.dbs.com.tw/personal-zh/cards/dbs-funlife/index.html"
+  },
+  {
+   "rule": "megabank-young-general",
+   "card": "megabank-young",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
+  },
+  {
+   "rule": "megabank-young-online-shopping",
+   "card": "megabank-young",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
+  },
+  {
+   "rule": "megabank-young-online-shopping-ebill",
+   "card": "megabank-young",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
+  },
+  {
+   "rule": "megabank-young-mobile-payment-new",
+   "card": "megabank-young",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ecard-online-shopping-credit-card-cashback/"
+  },
+  {
+   "rule": "megabank-happy-general",
+   "card": "megabank-happy",
+   "validTo": "2026-12-31",
+   "url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy"
+  },
+  {
+   "rule": "megabank-happy-overseas",
+   "card": "megabank-happy",
+   "validTo": "2026-12-31",
+   "url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy"
+  },
+  {
+   "rule": "megabank-happy-online-shopping",
+   "card": "megabank-happy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ehappy-credit-card/"
+  },
+  {
+   "rule": "megabank-happy-travel-platform",
+   "card": "megabank-happy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/megabank-ehappy-credit-card/"
+  },
+  {
+   "rule": "scsb-minions-usj",
+   "card": "scsb-minions",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
+  },
+  {
+   "rule": "scsb-minions-cinema",
+   "card": "scsb-minions",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
+  },
+  {
+   "rule": "scsb-minions-applepay-japan-korea",
+   "card": "scsb-minions",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
+  },
+  {
+   "rule": "scsb-minions-applepay-transport",
+   "card": "scsb-minions",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-minionscard/"
+  },
+  {
+   "rule": "scsb-minions-cvs-pay",
+   "card": "scsb-minions",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-general",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-overseas",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-japan-korea",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-applepay-japan-korea",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-applepay-transport",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "scsb-visa-simple-cvs-pay",
+   "card": "scsb-visa-simple",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/scsb-credit-card-recommend/"
+  },
+  {
+   "rule": "taishin-richart-chill-10-l1",
+   "card": "taishin-richart",
+   "validTo": "2026-12-31",
+   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
+  },
+  {
+   "rule": "taishin-richart-chill-10-l2",
+   "card": "taishin-richart",
+   "validTo": "2026-12-31",
+   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
+  },
+  {
+   "rule": "taishin-richart-chill-10-new-l1",
+   "card": "taishin-richart",
+   "validTo": "2026-12-31",
+   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
+  },
+  {
+   "rule": "taishin-richart-chill-10-new-l2",
+   "card": "taishin-richart",
+   "validTo": "2026-12-31",
+   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
+  },
+  {
+   "rule": "taishin-richart-chill-5-l1",
+   "card": "taishin-richart",
+   "validTo": "2026-12-31",
+   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
+  },
+  {
+   "rule": "taishin-richart-chill-5-l2",
+   "card": "taishin-richart",
+   "validTo": "2026-12-31",
+   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
+  },
+  {
+   "rule": "taishin-richart-chill-5-new-l1",
+   "card": "taishin-richart",
+   "validTo": "2026-12-31",
+   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
+  },
+  {
+   "rule": "taishin-richart-chill-5-new-l2",
+   "card": "taishin-richart",
+   "validTo": "2026-12-31",
+   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
+  },
+  {
+   "rule": "taishin-richart-chill-33-l1",
+   "card": "taishin-richart",
+   "validTo": "2026-12-31",
+   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
+  },
+  {
+   "rule": "taishin-richart-chill-33-l2",
+   "card": "taishin-richart",
+   "validTo": "2026-12-31",
+   "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/"
+  },
+  {
+   "rule": "taishin-jkopay-general",
+   "card": "taishin-jkopay",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/taishin-jkos-card-review/"
+  },
+  {
+   "rule": "taishin-jkopay-select",
+   "card": "taishin-jkopay",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/taishin-jkos-card-review/"
+  },
+  {
+   "rule": "firstbank-ileo-designated-merchants",
+   "card": "firstbank-ileo",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/fcb-ileocard-review/"
+  },
+  {
+   "rule": "firstbank-ileo-pay-1000",
+   "card": "firstbank-ileo",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/fcb-ileocard-review/"
+  },
+  {
+   "rule": "firstbank-ileo-taiwanpay",
+   "card": "firstbank-ileo",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/fcb-ileocard-review/"
+  },
+  {
+   "rule": "firstbank-ileo-overseas",
+   "card": "firstbank-ileo",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/fcb-ileocard-review/"
+  },
+  {
+   "rule": "kgi-eslite-general",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-eslite-autodebit",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-eslite-store-gold",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-eslite-store-black",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-eslite-store-gold-autodebit",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-eslite-store-black-autodebit",
+   "card": "kgi-eslite",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-eslite-credit-card/"
+  },
+  {
+   "rule": "kgi-more-buy-general",
+   "card": "kgi-more-buy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/"
+  },
+  {
+   "rule": "kgi-more-buy-overseas",
+   "card": "kgi-more-buy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/"
+  },
+  {
+   "rule": "kgi-more-buy-mobile-payment",
+   "card": "kgi-more-buy",
+   "validTo": "2026-12-31",
+   "url": "https://creditcards.com.tw/creditcard/kgibank-mobile-payment/"
+  },
+  {
+   "rule": "kgi-cash-back-general",
+   "card": "kgi-cash-back",
+   "validTo": "2026-12-31",
+   "url": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/cash-back-card"
+  },
+  {
+   "rule": "kgi-cash-back-overseas",
+   "card": "kgi-cash-back",
+   "validTo": "2026-12-31",
+   "url": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/cash-back-card"
+  },
+  {
+   "rule": "fubon-jcard-jp-kr-th",
+   "card": "fubon-jcard",
+   "validTo": "2026-12-31",
+   "url": "https://www.money101.com.tw/blog/%E5%AF%8C%E9%82%A6j%E5%8D%A1"
+  },
+  {
+   "rule": "fubon-momo-general",
+   "card": "fubon-momo",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/fubon-momo-card-review/"
+  },
+  {
+   "rule": "fubon-momo-overseas",
+   "card": "fubon-momo",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/fubon-momo-card-review/"
+  },
+  {
+   "rule": "fubon-momo-store",
+   "card": "fubon-momo",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/fubon-momo-card-review/"
+  },
+  {
+   "rule": "fubon-momo-ipass",
+   "card": "fubon-momo",
+   "validTo": "2026-12-31",
+   "url": "https://rich01.com/fubon-momo-card-review/"
+  },
+  {
    "rule": "yuanta-diamond-wealth-general",
    "card": "yuanta-diamond-wealth",
    "validTo": "2026-12-31",
@@ -2413,6 +3331,10 @@
   }
  ],
  "minor": [
+  {
+   "url": "https://bank.sinopac.com/sinopacBT/personal/credit-card.html",
+   "uses": 1
+  },
   {
    "url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html",
    "uses": 0
@@ -2490,28 +3412,24 @@
    "uses": 1
   },
   {
-   "url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
-   "uses": 1
+   "url": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html",
+   "uses": 0
   },
   {
-   "url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
-   "uses": 0
+   "url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
+   "uses": 1
   },
   {
    "url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/pi-card",
    "uses": 0
   },
   {
+   "url": "https://www.fubon.com/banking/personal/credit_card/all_card/omiyage/omiyage.htm",
+   "uses": 0
+  },
+  {
    "url": "https://www.hwataibank.com.tw/personal/card01-01-01/",
    "uses": 3
-  },
-  {
-   "url": "https://www.hwataibank.com.tw/personal/card01-01-02/",
-   "uses": 0
-  },
-  {
-   "url": "https://www.hwataibank.com.tw/personal/card01-02-01/",
-   "uses": 0
   },
   {
    "url": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list",
@@ -2532,27 +3450,16 @@
   {
    "url": "https://www.landbank.com.tw/Category/Items/信用卡專區",
    "uses": 1
-  },
-  {
-   "url": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview",
-   "uses": 1
-  },
-  {
-   "url": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/greenlife-easy-creditcard",
-   "uses": 3
-  },
-  {
-   "url": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/titanium-creditcard",
-   "uses": 1
   }
  ],
  "shrunk": [],
  "summary": {
   "pages": 147,
-  "changed": 40,
-  "blocked": 14,
+  "changed": 41,
+  "blocked": 22,
   "expiringRules": 314,
-  "minor": 33,
-  "shrunk": 0
+  "minor": 30,
+  "shrunk": 0,
+  "renewalLikely": 144
  }
 }
