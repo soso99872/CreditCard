@@ -4,10 +4,16 @@
     {
       "cardId": "cathay-cube",
       "file": "cathay-cube.webp",
-      "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards",
+      "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube/",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/CUBE Card.png"
+      "fetchedAt": "2026-12-07",
+      "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/cube/V_signature.png",
+      "note": "官網申辦區三款卡面，卡面上印 VISA、mastercard、JCB 標誌，選卡面就是選卡組織",
+      "faces": [
+        { "id": "visa", "name": "Visa 御璽", "file": "cathay-cube.webp", "network": "visa" },
+        { "id": "mastercard", "name": "Mastercard 鈦金", "file": "cathay-cube--mastercard.webp", "network": "mastercard", "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/cube/M_Titanium.png", "fetchedAt": "2026-12-07" },
+        { "id": "jcb", "name": "JCB 晶緻", "file": "cathay-cube--jcb.webp", "network": "jcb", "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/cube/JCB_precious.png", "fetchedAt": "2026-12-07" }
+      ]
     },
     {
       "cardId": "cathay-shopee",

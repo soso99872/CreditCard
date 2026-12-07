@@ -27,10 +27,10 @@ describe("card-images.json（T15）", () => {
   });
 
   test("每張圖寬 320、約 20KB 內，且 data/card-images/ 沒有清單以外的檔", async () => {
-    for (const it of doc.items) {
-      const buf = await readFile(path.join(ROOT, "data/card-images", it.file));
-      assert.equal(webpSize(buf).w, 320, it.file);
-      assert.ok(buf.length <= 20 * 1024, `${it.file} ${buf.length} bytes`);
+    for (const file of new Set(doc.items.flatMap((i) => [i.file, ...(i.faces || []).map((fc) => fc.file)]))) {
+      const buf = await readFile(path.join(ROOT, "data/card-images", file));
+      assert.equal(webpSize(buf).w, 320, file);
+      assert.ok(buf.length <= 20 * 1024, `${file} ${buf.length} bytes`);
     }
     const files = (await readdir(path.join(ROOT, "data/card-images"))).sort();
     const listed = new Set(doc.items.flatMap((i) => [i.file, ...(i.faces || []).map((fc) => fc.file)]));

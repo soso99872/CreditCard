@@ -39,6 +39,7 @@
       "id": "cathay-cube",
       "name": "CUBE信用卡",
       "rewardUnit": "小樹點",
+      "networks": ["visa", "mastercard", "jcb"],
       "verified": true,
       "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube/",
       "rules": [
