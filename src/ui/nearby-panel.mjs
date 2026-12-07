@@ -219,7 +219,9 @@ export function createNearbyPanel({ getData, generalId, onPick, onSearchByName }
     }
   }
 
+  // 先把地圖縮回有清單的高度再移動：移動中才縮，動畫會停在舊高度算的位置，中心偏掉
   function goTo(here) {
+    setRoomy(false);
     map.setView([here.lat, here.lng], 16, { animate: !still });
     search(here);
   }
@@ -228,7 +230,9 @@ export function createNearbyPanel({ getData, generalId, onPick, onSearchByName }
   function showNoPosition(reason) {
     if (reason === "denied") {
       setStatus("沒有位置權限，先從台北車站開始。可以拖地圖、點一個位置，或按「查這裡」。");
-      renderEmpty(GEO_DENIED_TITLE, GEO_DENIED_HELP);
+      // 設定教學要看得到：手機上不縮掉清單那一列（is-roomy 會把清單高度收成 0）
+      renderEmpty(GEO_DENIED_TITLE, GEO_DENIED_HELP, false);
+      setRoomy(false);
     } else {
       setStatus("還在等你的位置，同意後地圖會自動移過去。也可以先拖地圖、點一個位置，或按「查這裡」。");
       renderEmpty("還沒查附近商家", "點地圖上的任一處，或拖動地圖後按「查這裡」，附近的商家會列在這裡。");
@@ -254,7 +258,7 @@ export function createNearbyPanel({ getData, generalId, onPick, onSearchByName }
     picked = false;
     locateBtn.disabled = true;
     setStatus("定位中…");
-    const r = await locate();
+    const r = await locate({ maximumAge: 0 }); // 使用者可能走動過，不用快取的舊位置
     locateBtn.disabled = false;
     if (r.here) goTo(r.here);
     else showNoPosition(r.error);
@@ -281,6 +285,7 @@ export function createNearbyPanel({ getData, generalId, onPick, onSearchByName }
     // 點地圖：把那個位置移到中心並查附近；拖動後中心離上次查詢太遠，就把「查這裡」標成建議動作
     map.on("click", (e) => {
       picked = true;
+      setRoomy(false);
       map.panTo(e.latlng, { animate: !still });
       search({ lat: e.latlng.lat, lng: e.latlng.lng });
     });

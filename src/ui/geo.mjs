@@ -44,10 +44,10 @@ export async function onGranted(cb) {
 export const geoErrorReason = (code) => (code === 1 ? "denied" : code === 3 ? "timeout" : "unavailable");
 
 /**
- * 要一次位置。timeout 傳 Infinity 就一直等（使用者晚按同意也接得上）。
+ * 要一次位置。timeout 傳 Infinity 就一直等（使用者晚按同意也接得上）；maximumAge 傳 0 就不用瀏覽器快取的舊位置。
  * @returns {Promise<{here: {lat: number, lng: number}} | {error: "denied"|"timeout"|"unavailable"}>}
  */
-export function locate({ timeout = GEO_TIMEOUT_MS } = {}) {
+export function locate({ timeout = GEO_TIMEOUT_MS, maximumAge = 60000 } = {}) {
   return new Promise((resolve) => {
     if (!navigator.geolocation) return resolve({ error: "unavailable" });
     navigator.geolocation.getCurrentPosition(
@@ -57,7 +57,7 @@ export function locate({ timeout = GEO_TIMEOUT_MS } = {}) {
         resolve({ here });
       },
       (err) => resolve({ error: geoErrorReason(err.code) }),
-      { timeout, maximumAge: 60000 }
+      { timeout, maximumAge }
     );
   });
 }
