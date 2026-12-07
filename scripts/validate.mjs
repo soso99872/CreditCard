@@ -688,6 +688,24 @@ export function validateCardImages(doc, cardIds, fileExists) {
     if (!isHttps(it?.sourceUrl)) errors.push(`${loc} sourceUrl 要是 https 網址`);
     if (!["bank", "competitor"].includes(it?.sourceType)) errors.push(`${loc} sourceType 要是 bank 或 competitor`);
     if (!isValidDateString(it?.fetchedAt)) errors.push(`${loc} fetchedAt 要是 YYYY-MM-DD`);
+    // 多款卡面（sprint 018）：faces 第一款就是 file（預設卡面），每款 id 不重複、有名稱與官網來源
+    if (it?.faces !== undefined) {
+      if (!Array.isArray(it.faces) || it.faces.length < 2) errors.push(`${loc} faces 要是至少 2 款的陣列（只有一款就不要寫）`);
+      else {
+        if (it.faces[0]?.file !== it.file) errors.push(`${loc} faces 第一款的 file 要跟 file 一樣（預設卡面）`);
+        const ids = new Set();
+        for (const fc of it.faces) {
+          const fl = `${loc} 卡面 ${fc?.id ?? "沒有 id"}`;
+          if (typeof fc?.id !== "string" || !/^[a-z0-9-]+$/.test(fc.id) || ids.has(fc.id)) errors.push(`${fl} id 要是不重複的英數字`);
+          ids.add(fc?.id);
+          if (typeof fc?.name !== "string" || !fc.name.trim()) errors.push(`${fl} 要有 name`);
+          if (typeof fc?.file !== "string" || !/^[a-z0-9-]+.webp$/.test(fc.file)) errors.push(`${fl} file 格式不對`);
+          else if (!fileExists(fc.file)) errors.push(`${fl} 檔案不存在：data/card-images/${fc.file}`);
+          if (!isHttps(fc?.sourceUrl ?? it.sourceUrl)) errors.push(`${fl} sourceUrl 要是 https 網址`);
+          if (fc?.network !== undefined && !["visa", "mastercard", "jcb", "amex", "unionpay"].includes(fc.network)) errors.push(`${fl} network 不對`);
+        }
+      }
+    }
   }
   return errors;
 }

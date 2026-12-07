@@ -33,7 +33,8 @@ describe("card-images.json（T15）", () => {
       assert.ok(buf.length <= 20 * 1024, `${it.file} ${buf.length} bytes`);
     }
     const files = (await readdir(path.join(ROOT, "data/card-images"))).sort();
-    assert.deepEqual(files, doc.items.map((i) => i.file).sort());
+    const listed = new Set(doc.items.flatMap((i) => [i.file, ...(i.faces || []).map((fc) => fc.file)]));
+    assert.deepEqual(files, [...listed].sort());
   });
 
   test("壞資料各自被擋下並指出那一筆", () => {

@@ -48,7 +48,12 @@
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/Unicard/460x288_vw__ll.jpg",
-      "note": "官網有白、黃、藍三色，取白色款"
+      "note": "官網有白、黃、藍三色，預設白色款",
+      "faces": [
+        { "id": "white", "name": "白色（悠遊卡）", "file": "esun-unicard.webp" },
+        { "id": "yellow", "name": "黃色（愛金卡）", "file": "esun-unicard--yellow.webp", "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard", "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/Unicard/1144x720_vy_A026CH.png", "fetchedAt": "2026-12-07" },
+        { "id": "blue", "name": "藍色（沒有儲值功能）", "file": "esun-unicard--blue.webp", "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard", "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/Unicard/1144x720_vb_A027CH.png", "fetchedAt": "2026-12-07" }
+      ]
     },
     {
       "cardId": "fubon-jcard",
