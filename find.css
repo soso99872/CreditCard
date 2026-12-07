@@ -867,3 +867,53 @@ dialog.sheet::backdrop {
     display: none;
   }
 }
+
+/* ---------- 電腦版 ≥960：跟我的卡、攻略同一個外框（sprint 018，老闆 12/7「前兩頁跟後兩頁看起來不一樣」）
+   後兩頁是 .app 1120 容器、左右 32px 內距 → 內容寬 1056、頁首離頂 28px、暖白平底、品牌靠左分頁靠右、大標 700 粗。
+   這裡把熟門熟路與找卡結果對齊同一套；手機不動。 ---------- */
+@media (min-width: 960px) {
+  .find .stage {
+    background: none;
+    padding-top: 28px;
+  }
+
+  .find .stage > *,
+  .find .results-more,
+  .find > .empty-hint,
+  .find .app-footer,
+  .result-cta {
+    width: min(100% - 64px, 1056px);
+  }
+
+  /* styles.css 舊首頁把 .app.is-home 的子區塊收成 720 一欄，這裡解掉 */
+  .app.find.is-home > .stage,
+  .app.find.is-home > .app-footer {
+    max-width: none;
+  }
+
+  /* 分頁連結固定靠右、跟後兩頁同位置；「附近的店」圓鈕放在分頁左邊 */
+  .find .site-nav-tabs {
+    order: 2;
+  }
+
+  .find .nav-round {
+    order: 1;
+  }
+
+  .home-head {
+    margin-top: -2px;
+  }
+
+  .home-title {
+    font-weight: 700;
+  }
+
+  /* 搜尋框、金額、篩選、提示條跟大標、答案同一條左邊線（後兩頁內容也從這條線開始） */
+  .find .stage > .query,
+  .find .stage > .amount-chips,
+  .find .stage > .filter-chips,
+  .find .stage > .gated-hint {
+    margin-left: max(32px, (100% - 1056px) / 2);
+    margin-right: auto;
+  }
+}
