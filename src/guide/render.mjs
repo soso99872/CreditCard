@@ -23,6 +23,9 @@ export function mdText(date, today) {
 const range = (d, today) => (d.start === d.end ? mdText(d.start, today) : `${mdText(d.start, today)}～${mdText(d.end, today)}`);
 const src = (url, label = "來源") => `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`;
 const btn = (href, text) => `<a class="btn" href="${esc(href)}">${text}</a>`;
+/** 點了開看卡彈窗的卡（guide.mjs 綁 data-card-id）；沒有卡 id 就照原樣只放內容。html 須已跳脫。 */
+const cardButton = (id, html, className, label) =>
+  id ? `<button type="button" class="${className}" data-card-id="${esc(id)}"${label ? ` aria-label="${esc(label)}"` : ""}>${html}</button>` : html;
 
 function nextBlock(next, today) {
   if (!next) return "";
@@ -70,7 +73,7 @@ function step3(m, name, today, onlyDirect) {
   // 條件清單放在按鈕前面：手機直排時，要先看到「必須」條件才看到「看全部卡」
   return step("剩下的刷這張卡", `<div class="pick pick-answer">
 <div class="pick-main">
-<p class="pick-text">刷 <span class="num">NT$${fmt.format(m.amount)}</span> 用 ${cardFaceHtml(top.face, { size: "sm" })}<b>${esc(top.cardName)}</b></p>
+<p class="pick-text">刷 <span class="num">NT$${fmt.format(m.amount)}</span> 用 ${cardButton(top.cardId, `${cardFaceHtml(top.face, { size: "sm" })}<b>${esc(top.cardName)}</b>`, "pick-card", `看 ${top.cardName} 的回饋與方案`)}</p>
 ${top.gain ? `<p class="pick-gain">${esc(top.gain).replace(/NT\$[\d,]+/, (n) => `<strong class="pick-gain-n num">${n}</strong>`)}</p>` : ""}
 ${list ? `<ul class="step-list">${list}</ul>` : ""}</div>${more}</div>`);
 }
@@ -153,7 +156,8 @@ ${renderArticleMeta(guide, today)}</header>`;
 
 /** 文章固定區下半：相關卡（到找卡頁試算、到我的卡頁加入）。官方來源只留在資料（guides.json 的 sources），畫面不顯示。cards：[{ name }]；name：商家短名稱（沒有商家文章不帶）。 */
 export function renderArticleFoot(guide, { cards, name }) {
-  const list = cards.map((c) => `<li>${esc(c.name)}</li>`).join("");
+  // 點卡名開看卡彈窗（guide.mjs 綁 data-card-id）
+  const list = cards.map((c) => `<li>${cardButton(c.id, esc(c.name), "related-card")}</li>`).join("");
   return `<section class="guide-related" aria-labelledby="related-h"><h2 class="days-title" id="related-h">相關卡</h2>
 ${list ? `<ul class="related-list">${list}</ul>` : ""}<p class="related-actions">${btn(name ? `/?q=${encodeURIComponent(name)}` : "/", "到找卡頁試算")}${btn("/my-cards/", "到我的卡頁加入")}</p>
 </section>`;

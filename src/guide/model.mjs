@@ -34,6 +34,7 @@ export function buildGuideModel(data, { merchantId, today, amount = 3000, images
         .map((text) => ({ kind: conditionKind(text), text })).filter((x) => x.kind !== "info" && x.kind !== "source"),
     ].map(({ kind, text }) => ({ tag: KIND[kind] || "必須", text }));
     return {
+      cardId: rec.cardId,
       cardName: rec.cardName,
       bank: shortBankName(bankName.get(rec.bankId) || rec.bankId),
       face: cardFace({ id: rec.cardId, name: rec.cardName }, { bankName: bankName.get(rec.bankId) || rec.bankId, images, color: bankColor(rec.bankId, order) }),

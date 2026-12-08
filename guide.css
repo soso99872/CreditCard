@@ -244,6 +244,38 @@
   text-wrap: balance;
 }
 
+/* 推薦卡、相關卡點了開看卡彈窗（card-sheet.css） */
+.pick-card,
+.related-card {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.related-card {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .pick-card:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.pick-card:focus-visible,
+.related-card:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 .pick-text .card-face {
   margin: 0 8px 0 4px;
   vertical-align: middle;
