@@ -37,3 +37,8 @@ test("沒有辦卡網址可以（不放辦卡鈕）", () => {
   const { applyUrl, ...noUrl } = ok.cards[0];
   assert.deepEqual(validateCardBasics({ ...ok, cards: [noUrl] }, domains), []);
 });
+
+test("planCosts 格式不對要擋", () => {
+  assert.deepEqual(validateCardBasics(withCard({ planCosts: [{ plan: "UP選", points: 149, period: "month" }] }), domains), []);
+  assert.ok(validateCardBasics(withCard({ planCosts: [{ plan: "UP選", points: 0, period: "month" }] }), domains).some((e) => /planCosts/.test(e)));
+});

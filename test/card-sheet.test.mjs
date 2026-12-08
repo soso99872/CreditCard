@@ -2,7 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { rewardTiers, firstPage, howLine, rateRange, shopList } from "../src/ui/card-sheet.mjs";
+import { rewardTiers, firstPage, howLine, rateRange, shopList, planWorth } from "../src/ui/card-sheet.mjs";
+import { spendFor } from "../src/ui/condition-plain.mjs";
 
 const TODAY = "2026-12-08";
 const dir = new URL("../data/banks/", import.meta.url);
@@ -91,4 +92,20 @@ test("長店家清單：CUBE 慶生月列出全部店、依回饋率分段、常
   assert.equal(list.summary.reduce((n, g) => n + g.n, 0), list.total);
   const odd = shopList(new Map([["沒登記的店", 5], ["屋馬燒肉", 5]]), merchants, catNames, []);
   assert.deepEqual(odd.summary.at(-1), { cat: "其他", n: 1 });
+});
+
+test("刷多少划算、到頂：無條件進位到百元，全站同一種寫法", () => {
+  assert.equal(spendFor(5000, 3.5), 142900); // 142,857.1
+  assert.equal(spendFor(149, 1.5), 10000); // 9,933.3，寫低了刷到門檻還虧
+  assert.equal(spendFor(149, 1), 14900); // 剛好整除不多進一百
+});
+
+test("Unicard UP選：免費開的條件＋扣 149 點時比任意選、簡單選划算的門檻；沒有訂閱成本的卡不出現", () => {
+  const uni = cards.find((c) => c.id === "esun-unicard");
+  const w = planWorth(rewardTiers(uni, TODAY), basics.find((b) => b.cardId === "esun-unicard"));
+  assert.deepEqual([...w.keys()], ["UP選"]);
+  assert.match(w.get("UP選").free, /3 萬元.*30 萬元/);
+  assert.deepEqual(w.get("UP選").lines, ["每月刷約 14,900 元以上，比「任意選」划算", "每月刷約 10,000 元以上，比「簡單選（預設）」划算"]);
+  const cube = cards.find((c) => c.id === "cathay-cube");
+  assert.equal(planWorth(rewardTiers(cube, TODAY), basics.find((b) => b.cardId === "cathay-cube")).size, 0);
 });

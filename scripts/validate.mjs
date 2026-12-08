@@ -745,6 +745,10 @@ export function validateCardBasics(doc, cardDomains) {
       const v = c?.[key];
       if (v !== undefined && (!Array.isArray(v) || v.length === 0 || v.some((t) => typeof t !== "string" || !t.trim()))) errors.push(`${loc} ${key} 要是非空的字串陣列（沒有就不要寫）`);
     }
+    // 方案成本（訂閱扣點）：看卡彈窗用它算「每月刷多少划算」
+    for (const pc of c?.planCosts ?? []) {
+      if (typeof pc?.plan !== "string" || !pc.plan.trim() || !(pc.points > 0) || pc.period !== "month") errors.push(`${loc} planCosts 每筆要有 plan、points（大於 0）、period: "month"`);
+    }
   }
   return errors;
 }

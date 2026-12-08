@@ -16,6 +16,12 @@ const NOT_COUNTED = /不適用$|不列入|不列於|不計點數|不計回饋|�
 const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const pct = (n) => `${Math.round(n * 1000) / 1000}%`;
 
+/**
+ * 要刷多少元，回饋差額才到 twd 元（到頂、划算門檻共用）：無條件進位到百元，全站同一種寫法（142,857.1 → 142,900）。
+ * 進位而不四捨五入：划算門檻寫低了會讓人刷到門檻還虧。
+ */
+export const spendFor = (twd, ratePct) => Math.ceil(twd / (ratePct / 100) / 100 - 1e-9) * 100;
+
 const HAND = {
   "kgi-eslite-autodebit": {
     how: "基本 0.3% ＋ 自動扣繳加碼 2%",
@@ -58,8 +64,7 @@ function capLine(cap, bonusRate, twdPerPoint, prefix) {
   const head = `${prefix}${period}最多 ${num(cap.amount)} ${unit}`;
   if (!(bonusRate > 0)) return head;
   const twd = cap.unit === "point" ? cap.amount * twdPerPoint : cap.amount;
-  const spend = Math.round(twd / (bonusRate / 100) / 100) * 100;
-  return `${head}，約刷 ${num(spend)} 元就到頂`;
+  return `${head}，約刷 ${num(spendFor(twd, bonusRate))} 元就到頂`;
 }
 
 function capLines(rule, twdPerPoint) {

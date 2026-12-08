@@ -3,7 +3,7 @@
 // 資料只取規則結構欄位與 plainConditions 濾過的句子；算不出、拿不準的段落整段不出現，不猜。
 
 import { isRuleActive, normalize, recommend } from "../engine/index.mjs";
-import { plainConditions } from "./condition-plain.mjs";
+import { plainConditions, spendFor } from "./condition-plain.mjs";
 import { TAG_TEXT, needText } from "./result-list.mjs";
 import { cardFlipEls } from "../mycards/card-flip.mjs";
 
@@ -153,6 +153,24 @@ export function howLine(tier) {
   const plan = tier.need.includes(TAG_TEXT.plan) && !tier.general ? [`切換「${tier.label}」方案`] : [];
   const need = [...plan, ...tier.need.filter((t) => t !== TAG_TEXT.plan)];
   return need.length ? `要：${need.join("、")}` : "";
+}
+
+/**
+ * 有訂閱扣點的方案（card-basics.json planCosts）：每月刷多少以上比不用付費的方案划算＝成本 ÷（這方案率 − 那方案率）。
+ * 只跟同卡其他「方案」比（一般消費不算方案）；資料沒有成本就不出現，不猜。
+ * @returns {Map<string, {free:string, points:number, lines:string[]}>} 方案名 → 要顯示的內容
+ */
+export function planWorth(tiers, basics, twdPerPoint = 1) {
+  const out = new Map();
+  for (const pc of basics?.planCosts || []) {
+    const t = tiers.find((x) => x.label === pc.plan);
+    if (!t) continue;
+    const others = tiers.filter((x) => x !== t && !x.general && x.label !== x.where && x.max < t.max && !(basics.planCosts || []).some((o) => o.plan === x.label));
+    const twd = pc.points * twdPerPoint;
+    const lines = others.map((o) => `每月刷約 ${spendFor(twd, t.max - o.max).toLocaleString("en-US")} 元以上，比「${o.label}」划算`);
+    out.set(pc.plan, { free: pc.free || "", points: pc.points, lines });
+  }
+  return out;
 }
 
 // ---------- 常去的店、值多少（跑推薦引擎，每間店以每月 NT$2,000 算） ----------
@@ -419,11 +437,17 @@ function listSection(title, lines) {
 function planPane(tiers, view) {
   const out = [];
   if (tiers.length) {
+    const worth = planWorth(tiers, view.basics, view.card?.pointValue?.twdPerPoint);
     out.push(make("h3", "cs-sub", "各方案回饋"));
     for (const t of tiers) {
       const box = make("div", "cs-tier");
       box.append(rowEl(t, view));
       const lines = [...t.todo, ...t.cap.map((c) => `上限：${c}`)];
+      const w = worth.get(t.label);
+      if (w) {
+        if (w.free) lines.push(`免費開：${w.free}；沒達到每月扣 ${w.points} 點`);
+        for (const l of w.lines) lines.push(`扣 ${w.points} 點時，${l}`);
+      }
       if (t.exclude.length) lines.push(`不含：${t.exclude.slice(0, 3).join("、")}${t.exclude.length > 3 ? " 等" : ""}`);
       if (t.validTo) lines.push(`回饋到 ${t.validTo.replaceAll("-", "/")}`);
       if (lines.length) {
