@@ -2,7 +2,7 @@
 // 全站點卡都開這一個：我的卡、找卡結果、攻略。純函式在上（測試用），DOM 在下。
 // 資料只取規則結構欄位與 plainConditions 濾過的句子；算不出、拿不準的段落整段不出現，不猜。
 
-import { isRuleActive, recommend } from "../engine/index.mjs";
+import { isRuleActive, normalize, recommend } from "../engine/index.mjs";
 import { plainConditions } from "./condition-plain.mjs";
 import { TAG_TEXT, needText } from "./result-list.mjs";
 import { cardFlipEls } from "../mycards/card-flip.mjs";
@@ -30,7 +30,51 @@ function whereText(rules, categoryNames) {
   if (rules.every((r) => r.scope?.type === "general")) return "一般消費";
   const names = scopeNames(rules, categoryNames);
   if (!names.length) return "";
-  return names.length > 2 ? `${names.slice(0, 2).join("、")} 等 ${names.length} 處` : names.join("、");
+  const unit = rules.some((r) => r.scope?.type === "merchant") ? "家" : "處"; // 類別不是店，不寫「家」
+  return names.length > 2 ? `${names.slice(0, 2).join("、")} 等 ${names.length} ${unit}` : names.join("、");
+}
+
+/** 指定店家規則裡每家店的最高回饋率（店名 → rate），依規則順序。 */
+function shopRates(rules) {
+  const m = new Map();
+  for (const r of rules) {
+    if (r.scope?.type !== "merchant") continue;
+    for (const n of r.scope.merchants || []) m.set(n, Math.max(m.get(n) ?? 0, r.rate));
+  }
+  return m;
+}
+
+/**
+ * 長店家清單（老闆 2026-12-08：不要只寫「等 49 處」）：先講常去的店有哪些在裡面，
+ * 再依回饋率、商家分類（merchants.json 的 category，對不到的放「其他」，不猜）分組。
+ * @param {Map<string,number>} shops 店名 → 回饋率
+ * @param {Array} merchants data.merchants
+ * @param {Record<string,string>} [categoryNames]
+ * @param {string[]} [homeNames] 常去的店名
+ * @returns {{total:number, mine:string[], summary:Array<{cat:string,n:number}>, sections:Array<{rate:number, n:number, groups:Array<{cat:string,names:string[]}>}>}}
+ */
+export function shopList(shops, merchants, categoryNames, homeNames) {
+  const byName = new Map();
+  for (const m of merchants || []) for (const n of [m.name, ...(m.aliases || [])]) if (!byName.has(normalize(n))) byName.set(normalize(n), m);
+  const catOf = (n) => categoryNames?.[byName.get(normalize(n))?.category] || "其他";
+  const homeIds = new Set((homeNames || []).map((n) => byName.get(normalize(n))?.id ?? normalize(n)));
+  const mine = [...shops.keys()].filter((n) => homeIds.has(byName.get(normalize(n))?.id ?? normalize(n)));
+  const count = (names) => {
+    const g = new Map();
+    for (const n of names) {
+      const c = catOf(n);
+      if (!g.has(c)) g.set(c, []);
+      g.get(c).push(n);
+    }
+    // 多的在前，「其他」最後
+    return [...g].map(([cat, list]) => ({ cat, names: list })).sort((a, b) => (a.cat === "其他") - (b.cat === "其他") || b.names.length - a.names.length);
+  };
+  const rates = [...new Set(shops.values())].sort((a, b) => b - a);
+  const sections = rates.map((rate) => {
+    const names = [...shops].filter(([, r]) => r === rate).map(([n]) => n);
+    return { rate, n: names.length, groups: count(names) };
+  });
+  return { total: shops.size, mine, summary: count([...shops.keys()]).map((g) => ({ cat: g.cat, n: g.names.length })), sections };
 }
 
 function groupKey(rule) {
@@ -64,6 +108,7 @@ export function rewardTiers(card, today, categoryNames) {
     tiers.push({
       label: general ? "一般消費" : planBase(top.plan) || whereText(rules, categoryNames) || "指定通路",
       where: general ? "" : whereText(rules, categoryNames),
+      shops: shopRates(rules),
       min: Math.min(...rules.map((r) => r.rate)),
       max: top.rate,
       need: (top.conditionTags || []).map((t) => TAG_TEXT[t]).filter(Boolean),
@@ -275,16 +320,65 @@ function showTab(key) {
   sheet.panels.scrollTop = 0;
 }
 
-function rowEl(t) {
+/** 「看全部 N 家」就地展開：分類摘要、搜尋框、依回饋率與分類列出全部店名（不跳頁、不另開視窗）。 */
+function shopsBlock(list, multiRate) {
+  const box = make("div", "cs-shops");
+  box.hidden = true;
+  box.append(make("p", "cs-shops-sum", list.summary.map((g) => `${g.cat} ${g.n}`).join("・")));
+  const label = make("label", "cs-shops-find");
+  const input = make("input");
+  input.type = "search";
+  input.placeholder = "查你的店有沒有在裡面";
+  input.setAttribute("aria-label", "查你的店有沒有在裡面");
+  label.append(input);
+  const body = make("div", "cs-shops-body");
+  const draw = () => {
+    const q = normalize(input.value.trim());
+    const out = [];
+    for (const sec of list.sections) {
+      const groups = sec.groups.map((g) => ({ cat: g.cat, names: q ? g.names.filter((n) => normalize(n).includes(q)) : g.names })).filter((g) => g.names.length);
+      if (!groups.length) continue;
+      if (multiRate) out.push(make("h4", "cs-shops-rate num", `${pct(sec.rate)}（${sec.n} 家）`));
+      for (const g of groups) {
+        const p = make("p", "cs-shops-group");
+        p.append(make("b", null, `${g.cat} ${g.names.length}`), make("span", null, g.names.join("、")));
+        out.push(p);
+      }
+    }
+    body.replaceChildren(...(out.length ? out : [make("p", "cs-shops-none", `沒有「${input.value.trim()}」，這個方案不含這家店。`)]));
+  };
+  input.addEventListener("input", draw);
+  draw();
+  box.append(label, body);
+  return box;
+}
+
+function rowEl(t, view) {
   const row = make("div", "cs-row");
   const text = make("div", "cs-row-text");
   const name = make("p", "cs-row-name", t.label);
   if (t.birthday) name.append(make("span", "cs-tag", "只限生日當月"));
   text.append(name);
-  if (t.where && t.where !== t.label) text.append(make("p", "cs-where", t.where));
+  let block = null;
+  if (t.shops?.size > 2) {
+    // 長清單：先講常去的店在不在裡面（回饋率不只一種時寫出那家拿幾 %），再給「看全部 N 家」
+    const list = shopList(t.shops, view?.merchants, view?.categoryNames, view?.homeNames);
+    const where = make("p", "cs-where cs-where--shops");
+    const lead = make("span", "cs-where-text", list.mine.length ? `你常去的${list.mine.slice(0, 3).map((n) => (list.sections.length > 1 ? `${n}（${pct(t.shops.get(n))}）` : n)).join("、")}在裡面` : t.where);
+    block = shopsBlock(list, list.sections.length > 1);
+    const more = button("cs-more", `看全部 ${list.total} 家`, () => {
+      block.hidden = !block.hidden;
+      more.setAttribute("aria-expanded", String(!block.hidden));
+      more.textContent = block.hidden ? `看全部 ${list.total} 家` : "收起";
+    });
+    more.setAttribute("aria-expanded", "false");
+    where.append(lead, more);
+    text.append(where);
+  } else if (t.where && t.where !== t.label) text.append(make("p", "cs-where", t.where));
   const how = howLine(t);
   if (how) text.append(make("p", "cs-how", how));
   row.append(make("b", "cs-rate num", rateRange(t.min, t.max)), text);
+  if (block) row.append(block);
   return row;
 }
 
@@ -297,14 +391,14 @@ function howPane(tiers, view) {
     out.push(ul);
   }
   for (const t of p.rows) {
-    out.push(rowEl(t));
+    out.push(rowEl(t, view));
     if (t.birthday && p.notBirthday) {
       const nb = p.notBirthday;
       const how = howLine(nb);
       out.push(make("p", "cs-alt", `不是生日月：最高 ${rateRange(nb.max, nb.max)}（${nb.label}${how ? `，${how}` : ""}）`));
     }
   }
-  if (p.general) out.push(rowEl(p.general));
+  if (p.general) out.push(rowEl(p.general, view));
   if (p.limits.length) {
     out.push(make("h3", "cs-sub", "限制"));
     const ul = make("ul", "cs-limits");
@@ -328,7 +422,7 @@ function planPane(tiers, view) {
     out.push(make("h3", "cs-sub", "各方案回饋"));
     for (const t of tiers) {
       const box = make("div", "cs-tier");
-      box.append(rowEl(t));
+      box.append(rowEl(t, view));
       const lines = [...t.todo, ...t.cap.map((c) => `上限：${c}`)];
       if (t.exclude.length) lines.push(`不含：${t.exclude.slice(0, 3).join("、")}${t.exclude.length > 3 ? " 等" : ""}`);
       if (t.validTo) lines.push(`回饋到 ${t.validTo.replaceAll("-", "/")}`);

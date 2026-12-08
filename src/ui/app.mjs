@@ -463,6 +463,8 @@ function openSheetFor(rec, color, from) {
     bankLine: bankNameById(card.bankId),
     worth: held ? "" : worthText(yearWorth(state.data, stores, id, mine, today)),
     stores: storeRows(state.data, stores, id, today),
+    merchants: state.data.merchants,
+    homeNames: stores.map((s) => s.name),
     owned: null,
     onClose: () => from.isConnected && from.focus(),
   });

@@ -39,6 +39,8 @@ function bindCardSheet(data, images, today) {
       bankLine: issuer(card.bankId),
       worth: held ? "" : worthText(yearWorth(data, stores, card.id, mine, today)),
       stores: storeRows(data, stores, card.id, today),
+      merchants: data.merchants,
+      homeNames: stores.map((s) => s.name),
       owned: null,
       onClose: () => from.isConnected && from.focus(),
     });

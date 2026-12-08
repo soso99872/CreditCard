@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { rewardTiers, firstPage, howLine, rateRange } from "../src/ui/card-sheet.mjs";
+import { rewardTiers, firstPage, howLine, rateRange, shopList } from "../src/ui/card-sheet.mjs";
 
 const TODAY = "2026-12-08";
 const dir = new URL("../data/banks/", import.meta.url);
@@ -51,7 +51,7 @@ test("過期規則不算；全過期的方案整組不出現", () => {
   };
   const tiers = rewardTiers(card, TODAY);
   assert.deepEqual(tiers.map((t) => t.label), ["新方案", "一般消費"]);
-  assert.equal(tiers[0].where, "B店、C店 等 3 處");
+  assert.equal(tiers[0].where, "B店、C店 等 3 家");
   const p = firstPage(tiers, null, TODAY);
   assert.deepEqual(p.highlights, []);
   assert.deepEqual(p.limits, ["活動回饋到 2027/01/31"]);
@@ -77,4 +77,18 @@ test("常去的店：每間店列這張卡最高回饋；值多少只算不用�
   assert.equal(n % 10, 0);
   assert.equal(worthText(0), "");
   assert.match(worthText(1230), /一年約多拿 NT\$1,230$/);
+});
+
+test("長店家清單：CUBE 慶生月列出全部店、依回饋率分段、常去的店先講、分不出的放其他", () => {
+  const merchants = JSON.parse(readFileSync(new URL("../data/merchants.json", import.meta.url), "utf8"));
+  const catNames = Object.fromEntries(JSON.parse(readFileSync(new URL("../data/categories.json", import.meta.url), "utf8")).map((c) => [c.id, c.name]));
+  const bday = rewardTiers(cards.find((c) => c.id === "cathay-cube"), TODAY, catNames).find((t) => t.birthday);
+  const list = shopList(bday.shops, merchants, catNames, ["屋馬燒肉", "全聯"]);
+  assert.equal(list.total, bday.shops.size);
+  assert.equal(list.sections[0].rate, 10);
+  assert.equal(list.sections.reduce((n, s) => n + s.n, 0), list.total); // 每家只出現在一段
+  assert.deepEqual(list.mine, ["屋馬燒肉"]); // 全聯不在慶生月
+  assert.equal(list.summary.reduce((n, g) => n + g.n, 0), list.total);
+  const odd = shopList(new Map([["沒登記的店", 5], ["屋馬燒肉", 5]]), merchants, catNames, []);
+  assert.deepEqual(odd.summary.at(-1), { cat: "其他", n: 1 });
 });

@@ -198,6 +198,8 @@ function sheetView(id) {
     faceEl: cardFaceEl(faceOf(card, colorOrder()), { size: "sm" }),
     bankLine: bankName(card.bankId) + (net ? `・${NETWORK_NAMES[net] ?? net}` : ""),
     stores: storeRows(state.data, state.stores, id, state.today),
+    merchants: state.data.merchants,
+    homeNames: state.stores.map((s) => s.name),
     extra: entries.map((e) => ruleCardEl(e, ++state.calcN)),
     owned: {
       index: ids.indexOf(id),

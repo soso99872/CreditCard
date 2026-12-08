@@ -237,6 +237,84 @@
   color: var(--text-2);
 }
 
+/* 長店家清單：店名一行（太長省略）＋「看全部 N 家」鈕，展開後佔整列寬 */
+.cs-where--shops {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cs-where-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-more {
+  flex: none;
+  padding: 8px 0; /* 點擊範圍加高，用負邊距抵掉，不撐高這一行 */
+  margin: -8px 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cs-shops {
+  grid-column: 1 / -1;
+  margin: 4px 0 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: var(--fs-small);
+}
+
+.cs-shops p,
+.cs-shops h4 {
+  margin: 0;
+}
+
+.cs-shops-sum {
+  color: var(--text-2);
+}
+
+.cs-shops-find input {
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px; /* 手機不放大頁面 */
+}
+
+.cs-shops .cs-shops-rate {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  color: var(--brand);
+}
+
+.cs-shops .cs-shops-group {
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.cs-shops-group b {
+  margin-right: 6px;
+}
+
+.cs-shops .cs-shops-none {
+  margin-top: 8px;
+  color: var(--text-2);
+}
+
 .cs-how,
 .cs-limits li {
   display: -webkit-box;
