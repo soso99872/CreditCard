@@ -21,7 +21,11 @@
       "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards",
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
-      "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/shopee.png"
+      "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/shopee.png",
+      "faces": [
+        { "id": "orange", "name": "經典蝦小編卡", "file": "cathay-shopee.webp" },
+        { "id": "black", "name": "簡約蝦皮黑卡", "file": "cathay-shopee--black.webp", "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/", "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/shopee/BlackN.png", "fetchedAt": "2026-12-08" }
+      ]
     },
     {
       "cardId": "chb-mygo",
@@ -222,7 +226,14 @@
       "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
-      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/AOV-Signature-684x630.gif"
+      "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/AOV-Signature-684x630.gif",
+      "faces": [
+        { "id": "t1", "name": "獸煌金", "file": "dbs-aov.webp" },
+        { "id": "t2", "name": "獨家女團", "file": "dbs-aov--t2.webp", "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html", "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_2.png", "fetchedAt": "2026-12-08" },
+        { "id": "t3", "name": "納克羅斯", "file": "dbs-aov--t3.webp", "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html", "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_3.png", "fetchedAt": "2026-12-08" },
+        { "id": "t4", "name": "特爾安娜絲", "file": "dbs-aov--t4.webp", "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html", "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_4.png", "fetchedAt": "2026-12-08" },
+        { "id": "t5", "name": "凡恩", "file": "dbs-aov--t5.webp", "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html", "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_5.png", "fetchedAt": "2026-12-08" }
+      ]
     },
     {
       "cardId": "dbs-pchomeprime",
@@ -390,7 +401,12 @@
       "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/list.do",
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
-      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845aa25f9000000296eb249e70344f8.png"
+      "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845aa25f9000000296eb249e70344f8.png",
+      "faces": [
+        { "id": "pink", "name": "粉紅禮物盒", "file": "yuanta-hellokitty-share.webp" },
+        { "id": "white", "name": "白底紅蝴蝶結", "file": "yuanta-hellokitty-share--white.webp", "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b8b0fd00000123c4", "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845aa260800000071db5e6aea904e12.png", "fetchedAt": "2026-12-08" },
+        { "id": "blue", "name": "藍底抱小熊", "file": "yuanta-hellokitty-share--blue.webp", "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b8b0fd00000123c4", "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845aa2608000000bc932232e8946019.png", "fetchedAt": "2026-12-08" }
+      ]
     },
     {
       "cardId": "yuanta-diamond-icash-basic",
@@ -888,7 +904,12 @@
       "sourceUrl": "https://roo.cash/creditcard/info/yuanta-diamond-kitty",
       "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
-      "imageUrl": "https://static.roo.cash/cards/yuanta-diamond-kitty.png"
+      "imageUrl": "https://static.roo.cash/cards/yuanta-diamond-kitty.png",
+      "faces": [
+        { "id": "white", "name": "白底紅蝴蝶結", "file": "yuanta-hellokitty-diamond.webp" },
+        { "id": "pink", "name": "粉紅禮物盒", "file": "yuanta-hellokitty-diamond--pink.webp", "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b4611f000004dd12", "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845a89ffc00000093624c2d91d8ecec.png", "fetchedAt": "2026-12-08" },
+        { "id": "blue", "name": "藍底抱小熊", "file": "yuanta-hellokitty-diamond--blue.webp", "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b4611f000004dd12", "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845a8a00b000000e83877e11329426f.png", "fetchedAt": "2026-12-08" }
+      ]
     },
     {
       "cardId": "landbank-icash",
