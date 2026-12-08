@@ -118,6 +118,7 @@ data/
 - `cards[].pointValue`：若回饋為點數，填點數換算新台幣的規則；現金回饋可省略此欄位。
 - `cards[].rewardUnit`（選填，字串）：這張卡回饋的單位。現金回饋類填「現金回饋」、刷卡金填「刷卡金」、點數填點數名稱（有 `pointValue` 時必須與 `pointValue.unit` 一致；原文錯字照正確寫法，例：台新Point）。原文只寫「回饋」、使用者自選單位等判斷不了的不填。由 `node scripts/reward-unit.mjs --write` 產生。
   - 規則層可另填 `rules[].rewardUnit`，只在該條規則單位跟卡不同時用（例：樂虎卡指定通路回 tigerpoints）。
+- `cards[].networks`（sprint 018，選填）：這張卡有哪些卡組織，`visa`、`mastercard`、`jcb`、`amex`、`unionpay` 的陣列，照官網原文填，查不到不填。有 2 個以上，加卡時才問使用者是哪一個。
 - `cards[].rules`：每張卡至少一條 `scope.type === "general"` 的規則。
   - `id`：全站唯一，建議 `<卡片 id>-<說明>`。
   - `plan`：方案或等級名稱，單一方案的卡可填空字串 `""`。
@@ -127,6 +128,7 @@ data/
     - `merchant`：`scope.merchants` 為官方公告上的商家名稱陣列（照官方寫法，比對時經由 `merchants.json` 別名表解析）；`scope.basis` 為 `mcc` 或 `merchant-list`。
   - `scope.excludeMerchants`（選填，字串陣列）：只用於 `category` 與 `general` 規則。填官方明列不適用的商家名稱（照官方寫法，經 `merchants.json` 名稱／別名解析）；查詢的商家屬於名單時，該規則不適用，引擎改用同卡其他適用規則（例如 general）。`validate` 要求每個名稱都對得到 `merchants.json`（verified 卡）。例：`"scope": { "type": "category", "categories": ["supermarket"], "basis": "mcc", "excludeMerchants": ["全聯"] }`
   - `scope.excludeRegions`／`scope.onlyRegions`（選填，地區分類 id 陣列：japan、korea、thailand、singapore、americas、europe）：只用於 `categories` 含 `overseas` 的規則。查地區分類（例如搜「歐洲」）時，引擎會把只標 `overseas` 的規則也納入比對；官方明列不含某地區填 `excludeRegions`（例：`["europe"]`），官方限定某些地區才適用填 `onlyRegions`。`excludeRegions` 可整區排除；`onlyRegions` 只列「分類名稱與關鍵字」都完整涵蓋的地區（例如 americas 含「美洲」「america」關鍵字，官方只含美加就不能列）。地區只被部分涵蓋（例如只含歐洲四國、美加）時，不要列進 `onlyRegions`（寧可不顯示，也不能對不在名單內的國家給錯的回饋率）。查「海外」本身不受這兩欄影響。
+  - `network`（sprint 018，選填）：這條規則只限某個卡組織（值同 `networks`）。使用者選了卡組織（`cardpick:card-choice`），不同卡組織的規則就跳過；沒選照全部算。
   - `rate`：換算成新台幣後的回饋百分比數字（`3` 代表 3%）。點數回饋需先用 `pointValue.twdPerPoint` 換算成等值 % 再填入；`rawReward` 保留官方原文寫法（例如「3% 小樹點」），供人工核對。
   - `cap`：`null` 代表無上限；否則為 `{ amount, unit, period }`：
     - `unit`：`TWD` 或 `point`。
@@ -297,4 +299,18 @@ data/
 - `sourceUrl`：找到這張圖的頁面（https，必填，供人工比對）；`sourceType`：`bank`（銀行官網）或 `competitor`（競品）；`fetchedAt`：抓取日 YYYY-MM-DD。
 - `imageUrl`、`note`：可選，不驗；`imageUrl` 是原圖網址，`note` 記取了哪個配色或裁切。
 - 圖檔規格：寬 320、高 202（約 1.586:1）、WebP、每張約 20KB 內。直式卡面加 `--rotate` 轉 90 度成橫式；轉檔用 `node scripts/make-card-image.mjs <來源檔> <cardId> [--crop 左,上,寬,高] [--rotate]`。
+- `faces`（sprint 018，選填）：同一張卡有多款卡面時才寫，至少 2 款；`[{ id, name, file, network?, sourceUrl?, imageUrl?, fetchedAt? }]`。第一款就是預設卡面，`file` 要跟外層 `file` 一樣；其他款檔名 `<cardId>--<款 id>.webp`。`network`：這款卡面印了哪個卡組織（例如 CUBE 三款），選卡面就等於選卡組織。加卡時多款卡面才多一步讓使用者挑。
 - 檢查在 `scripts/validate.mjs` 的 `validateCardImages`。畫面還沒使用這些圖（之後由攻略文章與近期優惠用）；沒有圖的卡，畫面要用 `--sunken` 方塊加銀行簡稱代替。
+
+## 熱門卡基本資料 `card-basics.json`（sprint 018）
+
+```json
+{ "schemaVersion": 1, "checkedAt": "2026-12-08", "cards": [{ "cardId": "cathay-cube", "sourceUrl": "https://www.cathaybk.com.tw/…/cube", "rewardsUntil": "2026-12-31", "annualFee": ["官網原文…"], "applyUrl": "https://…" }] }
+```
+
+- 看卡彈窗用的介紹（年費、回饋總覽、方案、權益、申辦條件、辦卡）。目前收熱門 20 張，選法記在總部 `sprints/018-cardpick-new-layout/card-basics-raw.md`。
+- 文字欄位 `annualFee`（年費）、`feeWaiver`（免年費條件）、`highlights`（回饋總覽）、`plans`（方案）、`perks`（權益）、`eligibility`（申辦條件）：都是非空字串陣列，**每句都是官網原文，一字不改**；官網沒寫或讀不到就不放這個欄位，畫面也不顯示。
+- `sourceUrl`：這些原文出自哪一頁；`applyUrl`（選填）：官網辦卡網址。兩個都要是 https，網域在該卡銀行的 `officialDomains` 內（含子網域）。找不到官方辦卡網址就不放，畫面不放辦卡鈕。
+- `rewardsUntil`（選填）：回饋總覽、方案引用的活動最早到期日 `YYYY-MM-DD`；過了這天畫面不顯示 `highlights`、`plans`。
+- 畫面要拿辦卡網址一律叫 `src/ui/apply-link.mjs` 的 `applyLink(basics, cardId, 來源頁)`，不要直接讀 `applyUrl`（之後換分潤連結只改那裡）。
+- 檢查在 `scripts/validate.mjs` 的 `validateCardBasics`；逐字核對官網用總部 `sprints/018-cardpick-new-layout/scripts/check-basics.mjs`。

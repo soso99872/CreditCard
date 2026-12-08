@@ -614,6 +614,11 @@ export async function validate(dataDir) {
   if (offers !== null) errors.push(...validateOffers(offers, cardIds, merchantIds));
   const cardImages = await loadJsonIfExists(path.join(dataDir, "card-images.json"));
   if (cardImages !== null) errors.push(...validateCardImages(cardImages, cardIds, (f) => existsSync(path.join(dataDir, "card-images", f))));
+  const cardBasics = await loadJsonIfExists(path.join(dataDir, "card-basics.json"));
+  if (cardBasics !== null) {
+    const cardDomains = new Map(bankFiles.flatMap(({ bankId, data }) => (data?.cards || []).map((c) => [c.id, issuerById.get(bankId)?.officialDomains || []])));
+    errors.push(...validateCardBasics(cardBasics, cardDomains));
+  }
 
   return errors;
 }
@@ -705,6 +710,40 @@ export function validateCardImages(doc, cardIds, fileExists) {
           if (fc?.network !== undefined && !["visa", "mastercard", "jcb", "amex", "unionpay"].includes(fc.network)) errors.push(`${fl} network 不對`);
         }
       }
+    }
+  }
+  return errors;
+}
+
+const BASICS_TEXT_FIELDS = ["annualFee", "feeWaiver", "highlights", "plans", "perks", "eligibility"];
+
+/**
+ * 檢查 card-basics.json（熱門卡基本資料，sprint 018 第 19 段）：每句都是官網原文，欄位是字串陣列；
+ * 來源與辦卡網址都要是 https 且在該卡銀行的 officialDomains 內。
+ * @param {object} doc
+ * @param {Map<string, string[]>} cardDomains cardId -> 該卡銀行的官方網域
+ */
+export function validateCardBasics(doc, cardDomains) {
+  const errors = [];
+  if (doc?.schemaVersion !== 1) errors.push("[data/card-basics.json] schemaVersion 要是 1");
+  if (!isValidDateString(doc?.checkedAt)) errors.push("[data/card-basics.json] checkedAt 要是 YYYY-MM-DD");
+  if (!Array.isArray(doc?.cards)) return [...errors, "[data/card-basics.json] cards 要是陣列"];
+  const seen = new Set();
+  for (const [i, c] of doc.cards.entries()) {
+    const loc = `[data/card-basics.json] 第 ${i + 1} 筆（${c?.cardId ?? "沒有 cardId"}）`;
+    const domains = cardDomains.get(c?.cardId);
+    if (!domains) errors.push(`${loc} cardId 在 data/banks/ 找不到`);
+    if (seen.has(c?.cardId)) errors.push(`${loc} cardId 重複`);
+    seen.add(c?.cardId);
+    for (const key of ["sourceUrl", "applyUrl"]) {
+      if (key === "applyUrl" && c?.applyUrl === undefined) continue;
+      if (!isHttps(c?.[key])) errors.push(`${loc} ${key} 要是 https 網址`);
+      else if (domains && !domainInWhitelist(c[key], domains)) errors.push(`${loc} ${key} 不在銀行官方網域內`);
+    }
+    if (c?.rewardsUntil !== undefined && !isValidDateString(c.rewardsUntil)) errors.push(`${loc} rewardsUntil 要是 YYYY-MM-DD`);
+    for (const key of BASICS_TEXT_FIELDS) {
+      const v = c?.[key];
+      if (v !== undefined && (!Array.isArray(v) || v.length === 0 || v.some((t) => typeof t !== "string" || !t.trim()))) errors.push(`${loc} ${key} 要是非空的字串陣列（沒有就不要寫）`);
     }
   }
   return errors;
