@@ -1,7 +1,6 @@
 // 卡面：有官方卡面圖就用圖，沒圖用銀行色底＋銀行簡稱；另有「回饋重點一行」（sprint 016 T01）。
 // 尺寸全靠 CSS class（card-face card-face--<size>），這裡不寫樣式。
-import { isRuleActive } from "../engine/rules.mjs";
-import { formatRate } from "../engine/format.mjs";
+import { isRuleActive, formatRate } from "../engine/index.mjs";
 import { shortBankName } from "./bank-name.mjs";
 
 // 卡面圖統一寬 320（card-images.test.mjs 把關），照信用卡比例 1.586:1 取整數高

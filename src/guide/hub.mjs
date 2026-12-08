@@ -1,6 +1,6 @@
 // 攻略中心首頁 /guide/（sprint 015 T09）：純函式（不碰 DOM、fs），建置時（index.astro）與瀏覽器（hub-page.mjs）共用同一份。
 // 日期一律 YYYY-MM-DD 字串比較；「今天」由呼叫端傳入（建置＝台灣日期、瀏覽器＝台灣今天）。所有資料欄位輸出前都經 esc()。
-import { normalize } from "../engine/normalize.mjs";
+import { normalize } from "../engine/index.mjs";
 import { GUIDE_TYPE, esc, mdText } from "./render.mjs";
 
 const WEEK = "日一二三四五六";
