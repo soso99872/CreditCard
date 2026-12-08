@@ -1,0 +1,63 @@
+// 看卡彈窗第一頁（sprint 018 第 23 段）：回饋分組、怎麼拿、限制、慶生月照實列
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { rewardTiers, firstPage, howLine, rateRange } from "../src/ui/card-sheet.mjs";
+
+const TODAY = "2026-12-08";
+const dir = new URL("../data/banks/", import.meta.url);
+const cards = readdirSync(dir).flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")).cards);
+const basics = JSON.parse(readFileSync(new URL("../data/card-basics.json", import.meta.url), "utf8")).cards;
+const page = (id) => firstPage(rewardTiers(cards.find((c) => c.id === id), TODAY), basics.find((b) => b.cardId === id), TODAY);
+
+test("Unicard：第一組是 UP選 4.5%，怎麼拿寫出切方案、自動扣繳、電子帳單、消費門檻，限制有上限", () => {
+  const p = page("esun-unicard");
+  assert.equal(p.rows[0].label, "UP選");
+  assert.equal(rateRange(p.rows[0].min, p.rows[0].max), "4.5%");
+  assert.equal(howLine(p.rows[0]), "要：切換「UP選」方案、自動扣繳、電子帳單、消費門檻");
+  assert.ok(p.limits.some((l) => l.startsWith("UP選：") && l.includes("5,000 點")));
+  assert.equal(rateRange(p.general.min, p.general.max), "0.3%～1%");
+  assert.ok(p.highlights.length > 0);
+});
+
+test("Richart：Chill刷 最高 10%，Level 1～2 合成一組顯示範圍", () => {
+  const p = page("taishin-richart");
+  assert.equal(p.rows[0].label, "Chill刷");
+  assert.equal(rateRange(p.rows[0].min, p.rows[0].max), "1.3%～10%");
+  assert.match(howLine(p.rows[0]), /^要：切換「Chill刷」方案、自動扣繳/);
+  assert.equal(p.notBirthday, null, "沒有慶生月方案就不出「不是生日月」");
+  assert.equal(howLine(p.general), "", "一般消費沒有方案名，不寫「切換方案」");
+});
+
+test("CUBE 慶生月：照實列、有標，不佔前 3 名額，另給不是生日月最高的那組", () => {
+  const p = page("cathay-cube");
+  const bday = p.rows.filter((t) => t.birthday);
+  assert.deepEqual(bday.map((t) => t.label), ["慶生月"]);
+  assert.equal(bday[0].max, 10);
+  assert.equal(p.rows.filter((t) => !t.birthday).length, 3);
+  assert.equal(p.notBirthday.birthday, false);
+  const others = p.rows.filter((t) => !t.birthday).map((t) => t.max);
+  assert.equal(p.notBirthday.max, Math.max(...others));
+  assert.ok(p.limits.some((l) => l.startsWith("一般消費不含：全聯")));
+});
+
+test("過期規則不算；全過期的方案整組不出現", () => {
+  const card = {
+    rules: [
+      { plan: "", rate: 0.5, scope: { type: "general" }, conditionTags: [], validTo: null },
+      { plan: "舊方案 Level 1", rate: 9, scope: { type: "merchant", merchants: ["A店"] }, conditionTags: ["plan"], validTo: "2026-11-30" },
+      { plan: "新方案", rate: 2, scope: { type: "merchant", merchants: ["B店", "C店", "D店"] }, conditionTags: [], validTo: "2027-01-31" },
+    ],
+  };
+  const tiers = rewardTiers(card, TODAY);
+  assert.deepEqual(tiers.map((t) => t.label), ["新方案", "一般消費"]);
+  assert.equal(tiers[0].where, "B店、C店 等 3 處");
+  const p = firstPage(tiers, null, TODAY);
+  assert.deepEqual(p.highlights, []);
+  assert.deepEqual(p.limits, ["活動回饋到 2027/01/31"]);
+});
+
+test("基本資料的主要權益過了 rewardsUntil 不顯示", () => {
+  const p = firstPage([], { highlights: ["最高 5%"], rewardsUntil: "2026-11-30" }, TODAY);
+  assert.deepEqual(p.highlights, []);
+});
