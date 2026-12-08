@@ -47,7 +47,7 @@ import { shortBankName } from "./bank-name.mjs";
 import { createNearbyPanel } from "./nearby-panel.mjs";
 import { distanceText } from "./nearby-view.mjs";
 import { buildResultList, needText, planItem } from "./result-list.mjs";
-import { plainConditions } from "./condition-plain.mjs";
+import { plainConditions, whyText, mixText } from "./condition-plain.mjs";
 import { storeContext, splitNotes, needLine } from "./result-notes.mjs";
 
 const fmtAmount = new Intl.NumberFormat("zh-TW");
@@ -328,7 +328,7 @@ function conditionsOf(rec) {
 /** 「重點」四段：dl.kv，沒有內容的段落不顯示；整塊都沒有回傳 null。 */
 function buildKv(plain, { how = true, todo = true } = {}) {
   const rows = [];
-  if (how && plain.how) rows.push(["回饋怎麼來", [plain.how]]);
+  if (how && mixText(plain)) rows.push(["回饋怎麼來", [plain.how]]);
   if (todo && plain.todo.length) rows.push(["要做的事", plain.todo]);
   if (plain.cap.length) rows.push(["上限", plain.cap]);
   if (plain.exclude.length) rows.push(["不算回饋", plain.exclude, "no"]);
@@ -416,7 +416,7 @@ function renderNotes(rec, ctx) {
   const notes = [buildNote(gated ? "要先符合" : "不用門檻，設好這些就有", needLines), buildNote("這家店要注意", store, "is-warn")].filter(Boolean);
   els.answerNotice.replaceChildren(...notes);
   els.answerNotice.hidden = notes.length === 0;
-  const why = buildNote(`為什麼是 ${rec.rateText}`, [[plain.how, ...plain.cap].filter(Boolean).join("；")].filter(Boolean));
+  const why = buildNote(`為什麼是 ${rec.rateText}`, [whyText(plain)].filter(Boolean));
   els.answerWhy.replaceChildren(...(why ? [why] : []));
   els.answerWhy.hidden = !why;
 }

@@ -78,6 +78,17 @@ function capLines(rule, twdPerPoint) {
     .filter(Boolean);
 }
 
+/**
+ * 「為什麼是 X%」那一行：有基本＋加碼組成或有上限才有內容；只剩「回饋 X%」等於重講大字，回空字串（老闆 2026-12-08）。
+ * @param {{how:string, cap:string[]}} plain plainConditions 的結果
+ */
+export function whyText(plain) {
+  return [mixText(plain), ...(plain?.cap || [])].filter(Boolean).join("；");
+}
+
+/** 回饋組成（「基本 1% ＋ 加碼 2%」）；沒有組成、只剩「回饋 X%」回空字串。 */
+export const mixText = (plain) => (/^回饋 /.test(plain?.how || "") ? "" : plain?.how || "");
+
 const clean = (s) => visibleCondition(s).replace(/（[^）]*(官方|來源)[^）]*）/g, "").trim();
 
 /**

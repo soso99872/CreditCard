@@ -44,3 +44,10 @@ test("全部已核對卡的每條規則：四段都不露內部用語、不出�
     }
   }
 });
+
+test("為什麼是 X%：只剩「回饋 X%」不出現；有組成或上限才有內容", async () => {
+  const { whyText } = await import("../src/ui/condition-plain.mjs");
+  assert.equal(whyText({ how: "回饋 10%", cap: [] }), "");
+  assert.equal(whyText({ how: "回饋 10%", cap: ["每月最多 500 點"] }), "每月最多 500 點");
+  assert.equal(whyText({ how: "基本 0.3% ＋ 自動扣繳加碼 2%", cap: [] }), "基本 0.3% ＋ 自動扣繳加碼 2%");
+});
