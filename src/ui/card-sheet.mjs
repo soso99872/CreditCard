@@ -2,9 +2,9 @@
 // 全站點卡都開這一個：我的卡、找卡結果、攻略。純函式在上（測試用），DOM 在下。
 // 資料只取規則結構欄位與 plainConditions 濾過的句子；算不出、拿不準的段落整段不出現，不猜。
 
-import { isRuleActive } from "../engine/index.mjs";
+import { isRuleActive, recommend } from "../engine/index.mjs";
 import { plainConditions } from "./condition-plain.mjs";
-import { TAG_TEXT } from "./result-list.mjs";
+import { TAG_TEXT, needText } from "./result-list.mjs";
 
 const pct = (n) => `${Math.round(n * 1000) / 1000}%`;
 const BIRTHDAY = /慶生|生日當月/;
@@ -107,4 +107,294 @@ export function howLine(tier) {
   const plan = tier.need.includes(TAG_TEXT.plan) && !tier.general ? [`切換「${tier.label}」方案`] : [];
   const need = [...plan, ...tier.need.filter((t) => t !== TAG_TEXT.plan)];
   return need.length ? `要：${need.join("、")}` : "";
+}
+
+// ---------- 常去的店、值多少（跑推薦引擎，每間店以每月 NT$2,000 算） ----------
+const MONTHLY = 2000;
+
+/** 某間店在指定卡裡回饋最高的那一列；onlyDirect＝只算不用門檻的；沒有回 null。 */
+export function bestAt(data, storeName, cardIds, today, onlyDirect) {
+  const { recommendations } = recommend({
+    query: storeName,
+    cards: data.cards,
+    merchants: data.merchants,
+    categoryKeywords: data.categoryKeywords,
+    categories: data.categories,
+    categoryDefaults: data.categoryDefaults,
+    cardIds,
+    today,
+    amount: MONTHLY,
+  });
+  return recommendations.filter((r) => !onlyDirect || r.group !== "gated").reduce((a, b) => (!a || b.effectiveRate > a.effectiveRate ? b : a), null);
+}
+
+/** 第三頁：每間常去的店這張卡最高拿多少；算不出的店不列。 */
+export function storeRows(data, stores, cardId, today) {
+  return stores.flatMap((s) => {
+    const rec = bestAt(data, s.name, [cardId], today, false);
+    return rec ? [{ label: s.label, rateText: rec.rateText, need: needText(rec) }] : [];
+  });
+}
+
+/** 沒持有的卡：常去的店每月各刷 NT$2,000，只算不用門檻、比手上的卡好的部分，一年多拿多少（四捨五入到十位）。 */
+export function yearWorth(data, stores, cardId, myIds, today) {
+  if (!myIds?.length || myIds.includes(cardId)) return 0;
+  let sum = 0;
+  for (const s of stores) {
+    const it = bestAt(data, s.name, [cardId], today, true);
+    const mine = bestAt(data, s.name, myIds, today, true);
+    if (it) sum += Math.max(0, it.effectiveRate - (mine?.effectiveRate ?? 0)) / 100 * MONTHLY * 12;
+  }
+  return Math.round(sum / 10) * 10;
+}
+
+export function worthText(n) {
+  return n > 0 ? `估算：常去的店每月各刷 NT$2,000，一年約多拿 NT$${n.toLocaleString("en-US")}` : "";
+}
+
+// ---------- 彈窗（只在瀏覽器跑；樣式在 card-sheet.css） ----------
+const TABS = [
+  ["how", "回饋怎麼拿"],
+  ["plan", "方案與年費"],
+  ["stores", "常去的店"],
+];
+let sheet = null;
+
+function make(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+}
+
+function button(cls, text, onClick) {
+  const b = make("button", cls, text);
+  b.type = "button";
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+function buildSheet() {
+  const dlg = make("dialog", "card-sheet");
+  dlg.setAttribute("aria-labelledby", "cs-name");
+  dlg.tabIndex = -1; // 打開時焦點放在對話框本身，不在關閉鈕上畫框（Tab 一下就到關閉鈕）
+  const head = make("header", "cs-head");
+  const face = make("div", "cs-face");
+  const title = make("div", "cs-title");
+  const name = make("h2", "cs-name");
+  name.id = "cs-name";
+  const bank = make("p", "cs-bank");
+  const worth = make("p", "cs-worth num");
+  title.append(name, bank, worth);
+  const close = button("cs-x", "×", () => dlg.close());
+  close.setAttribute("aria-label", "關閉");
+  head.append(face, title, close);
+
+  const tablist = make("div", "cs-tabs");
+  tablist.setAttribute("role", "tablist");
+  tablist.setAttribute("aria-label", "這張卡的資料");
+  const panels = make("div", "cs-panels");
+  const tabs = {};
+  const panes = {};
+  for (const [key, label] of TABS) {
+    const t = button("cs-tab", label, () => showTab(key));
+    t.id = `cs-tab-${key}`;
+    t.setAttribute("role", "tab");
+    t.setAttribute("aria-controls", `cs-pane-${key}`);
+    const p = make("section", "cs-pane");
+    p.id = `cs-pane-${key}`;
+    p.setAttribute("role", "tabpanel");
+    p.setAttribute("aria-labelledby", t.id);
+    p.tabIndex = 0;
+    tablist.append(t);
+    panels.append(p);
+    tabs[key] = t;
+    panes[key] = p;
+  }
+  // 頁籤左右鍵切換；不往外傳，免得我的卡把左右鍵當成換卡
+  tablist.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.stopPropagation();
+    const at = TABS.findIndex(([k]) => k === sheet.tab);
+    const next = TABS[(at + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length][0];
+    showTab(next);
+    tabs[next].focus();
+  });
+  const bar = make("footer", "cs-bar");
+  dlg.append(head, tablist, panels, bar);
+  // 點背景關（內容鋪滿，只有背景會點到 dialog 本身）
+  dlg.addEventListener("click", (e) => e.target === dlg && dlg.close());
+  // 已持有：左右鍵換上一張／下一張（輸入框裡不算）
+  dlg.addEventListener("keydown", (e) => {
+    const owned = sheet.view?.owned;
+    if (!owned || e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input, select, textarea")) return;
+    if (e.key === "ArrowLeft") owned.onStep(-1);
+    if (e.key === "ArrowRight") owned.onStep(1);
+  });
+  dlg.addEventListener("close", () => sheet.view?.onClose?.());
+  document.body.append(dlg);
+  return { dlg, face, name, bank, worth, tabs, panes, panels, bar, tab: "how", view: null };
+}
+
+function showTab(key) {
+  sheet.tab = key;
+  for (const [k] of TABS) {
+    const on = k === key;
+    sheet.tabs[k].setAttribute("aria-selected", String(on));
+    sheet.tabs[k].tabIndex = on ? 0 : -1;
+    sheet.panes[k].hidden = !on;
+  }
+  sheet.panels.scrollTop = 0;
+}
+
+function rowEl(t) {
+  const row = make("div", "cs-row");
+  const text = make("div", "cs-row-text");
+  const name = make("p", "cs-row-name", t.label);
+  if (t.birthday) name.append(make("span", "cs-tag", "只限生日當月"));
+  text.append(name);
+  if (t.where && t.where !== t.label) text.append(make("p", "cs-where", t.where));
+  const how = howLine(t);
+  if (how) text.append(make("p", "cs-how", how));
+  row.append(make("b", "cs-rate num", rateRange(t.min, t.max)), text);
+  return row;
+}
+
+function howPane(tiers, view) {
+  const p = firstPage(tiers, view.basics, view.today);
+  const out = [];
+  if (p.highlights.length) {
+    const ul = make("ul", "cs-hl");
+    for (const h of p.highlights.slice(0, 2)) ul.append(make("li", null, h));
+    out.push(ul);
+  }
+  for (const t of p.rows) {
+    out.push(rowEl(t));
+    if (t.birthday && p.notBirthday) {
+      const nb = p.notBirthday;
+      const how = howLine(nb);
+      out.push(make("p", "cs-alt", `不是生日月：最高 ${rateRange(nb.max, nb.max)}（${nb.label}${how ? `，${how}` : ""}）`));
+    }
+  }
+  if (p.general) out.push(rowEl(p.general));
+  if (p.limits.length) {
+    out.push(make("h3", "cs-sub", "限制"));
+    const ul = make("ul", "cs-limits");
+    for (const l of p.limits) ul.append(make("li", null, l));
+    out.push(ul);
+  }
+  if (!out.length) out.push(make("p", "cs-empty", "這張卡的回饋還沒整理好，請以銀行公告為準。"));
+  return out;
+}
+
+function listSection(title, lines) {
+  if (!lines?.length) return [];
+  const ul = make("ul", "cs-list");
+  for (const l of lines) ul.append(make("li", null, l));
+  return [make("h3", "cs-sub", title), ul];
+}
+
+function planPane(tiers, view) {
+  const out = [];
+  if (tiers.length) {
+    out.push(make("h3", "cs-sub", "各方案回饋"));
+    for (const t of tiers) {
+      const box = make("div", "cs-tier");
+      box.append(rowEl(t));
+      const lines = [...t.todo, ...t.cap.map((c) => `上限：${c}`)];
+      if (t.exclude.length) lines.push(`不含：${t.exclude.slice(0, 3).join("、")}${t.exclude.length > 3 ? " 等" : ""}`);
+      if (t.validTo) lines.push(`回饋到 ${t.validTo.replaceAll("-", "/")}`);
+      if (lines.length) {
+        const ul = make("ul", "cs-list");
+        for (const l of lines) ul.append(make("li", null, l));
+        box.append(ul);
+      }
+      out.push(box);
+    }
+  }
+  const b = view.basics || {};
+  out.push(...listSection("年費", b.annualFee), ...listSection("免年費條件", b.feeWaiver), ...listSection("方案說明", b.plans), ...listSection("其他權益", b.perks), ...listSection("申辦資格", b.eligibility));
+  if (view.extra?.length) out.push(make("h3", "cs-sub", "點數怎麼用"), ...view.extra);
+  if (!out.length) out.push(make("p", "cs-empty", "這張卡的方案還沒整理好，請以銀行公告為準。"));
+  return out;
+}
+
+function storesPane(view) {
+  if (!view.stores?.length) return [make("p", "cs-empty", "還沒有常去的店。在首頁「熟門熟路」加幾間，這裡就看得到這張卡在每間店拿多少。")];
+  const ul = make("ul", "cs-stores");
+  for (const s of view.stores) {
+    const li = make("li", "cs-store");
+    const text = make("div", "cs-row-text");
+    text.append(make("p", "cs-row-name", s.label));
+    if (s.need) text.append(make("p", "cs-how", s.need));
+    li.append(make("b", "cs-rate num", s.rateText), text);
+    ul.append(li);
+  }
+  return [ul];
+}
+
+function fillBar(view) {
+  const bar = sheet.bar;
+  bar.replaceChildren();
+  bar.classList.toggle("cs-bar--owned", Boolean(view.owned));
+  const o = view.owned;
+  if (!o) {
+    bar.hidden = !view.applyUrl;
+    if (!view.applyUrl) return;
+    const a = make("a", "cs-apply", "辦這張卡");
+    a.href = view.applyUrl;
+    a.target = "_blank";
+    a.rel = "noopener";
+    bar.append(a, make("p", "cs-apply-note", "到銀行官網申請"));
+    return;
+  }
+  bar.hidden = false;
+  const step = (d, text) => {
+    const b = button("cs-step", text, () => o.onStep(d));
+    b.hidden = o.total < 2;
+    b.disabled = d < 0 ? o.index <= 0 : o.index >= o.total - 1;
+    return b;
+  };
+  const mid = make("p", "cs-links");
+  if (o.faces) mid.append(button("cs-link", "換卡面", o.onFace));
+  if (o.networks) mid.append(button("cs-link", "換卡組織", o.onNetwork));
+  mid.append(button("cs-link", "移除", o.onRemove));
+  bar.append(step(-1, "‹ 上一張"), mid, step(1, "下一張 ›"));
+}
+
+/**
+ * 開（或就地換成另一張）看卡彈窗。
+ * @param {{card:object, today:string, categoryNames?:object, basics?:object, applyUrl?:string|null, faceEl:Element,
+ *   bankLine:string, worth?:string, stores?:Array, extra?:Element[],
+ *   owned?:{index:number,total:number,onStep:Function,faces:boolean,networks:boolean,onFace:Function,onNetwork:Function,onRemove:Function}|null,
+ *   onClose?:Function}} view
+ * @param {boolean} [keepTab] true＝留在原頁籤（換卡、換卡面後重開用）
+ */
+export function openCardSheet(view, keepTab) {
+  sheet ??= buildSheet();
+  sheet.view = view;
+  const tiers = rewardTiers(view.card, view.today, view.categoryNames);
+  sheet.face.replaceChildren(view.faceEl);
+  sheet.name.textContent = view.card.name;
+  sheet.bank.textContent = view.bankLine;
+  sheet.worth.textContent = view.worth || "";
+  sheet.worth.hidden = !view.worth;
+  sheet.panes.how.replaceChildren(...howPane(tiers, view));
+  sheet.panes.plan.replaceChildren(...planPane(tiers, view));
+  sheet.panes.stores.replaceChildren(...storesPane(view));
+  fillBar(view);
+  showTab(keepTab ? sheet.tab : "how");
+  if (!sheet.dlg.open) {
+    sheet.dlg.showModal();
+    sheet.dlg.focus();
+  }
+  return sheet.dlg;
+}
+
+export function closeCardSheet() {
+  sheet?.dlg.close();
+}
+
+export function cardSheetOpen() {
+  return Boolean(sheet?.dlg.open);
 }

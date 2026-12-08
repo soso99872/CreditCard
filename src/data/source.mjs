@@ -43,6 +43,8 @@ export const getSearchIndex = () => readData("../search-index.json");
 /** 卡面圖清單（card-images.json 原樣 { schemaVersion, items }）；讀不到回 { items: [] }，頁面照常顯示銀行色卡面。 */
 export const getCardImages = () => readData("card-images.json").catch(() => ({ items: [] }));
 export const getPointRules = () => readData("point-rules.json");
+/** 熱門卡基本資料（card-basics.json 原樣 { cards }：年費、方案、權益、申辦網址）；讀不到回 { cards: [] }，看卡彈窗照常顯示回饋。 */
+export const getCardBasics = () => readData("card-basics.json").catch(() => ({ cards: [] }));
 /** 台灣商家位置檔（merchants-geo.json 原樣）。 */
 export const getGeo = () => readData("merchants-geo.json");
 /** OSM 店家類型對應本站類別（osm-categories.json 原樣）。 */

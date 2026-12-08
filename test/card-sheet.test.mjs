@@ -61,3 +61,20 @@ test("基本資料的主要權益過了 rewardsUntil 不顯示", () => {
   const p = firstPage([], { highlights: ["最高 5%"], rewardsUntil: "2026-11-30" }, TODAY);
   assert.deepEqual(p.highlights, []);
 });
+
+test("常去的店：每間店列這張卡最高回饋；值多少只算不用門檻、比手上的卡好的部分", async () => {
+  const { loadAllData } = await import("../src/engine/index.mjs");
+  const { storeRows, yearWorth, worthText } = await import("../src/ui/card-sheet.mjs");
+  const root = new URL("../", import.meta.url);
+  const data = await loadAllData({ baseUrl: "data/", fetchJson: async (p) => JSON.parse(readFileSync(new URL(p, root), "utf8")) });
+  const stores = [{ name: "全聯", label: "全聯" }, { name: "麥當勞", label: "麥當勞" }];
+  const rows = storeRows(data, stores, "cathay-cube", TODAY);
+  assert.deepEqual(rows.map((r) => r.label), ["全聯", "麥當勞"]);
+  assert.ok(rows.every((r) => /%$/.test(r.rateText)));
+  assert.equal(yearWorth(data, stores, "cathay-cube", [], TODAY), 0, "沒有卡不算");
+  assert.equal(yearWorth(data, stores, "cathay-cube", ["cathay-cube"], TODAY), 0, "已持有不算");
+  const n = yearWorth(data, stores, "cathay-cube", ["esun-unicard"], TODAY);
+  assert.equal(n % 10, 0);
+  assert.equal(worthText(0), "");
+  assert.match(worthText(1230), /一年約多拿 NT\$1,230$/);
+});

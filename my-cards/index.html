@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/nav.css" />
     <link rel="stylesheet" href="/mycards.css" />
+    <link rel="stylesheet" href="/card-sheet.css" />
     <script type="module" src="/src/mycards/page.mjs"></script>
   </head>
   <body>
@@ -38,23 +39,6 @@
       </div>
 
       <p class="app-footer">回饋與點數規則以各銀行公告為準。卡面圖取自各銀行官網。</p>
-
-      <dialog id="card-panel" class="card-panel" aria-labelledby="panel-name">
-        <div class="panel-body">
-          <div class="panel-top"><span class="sheet-grab" aria-hidden="true"></span><button id="panel-close" type="button" class="sheet-x">關閉</button></div>
-          <div id="panel-face" class="panel-face"></div>
-          <h2 id="panel-name" class="panel-name"></h2>
-          <p id="panel-bank" class="panel-bank"></p>
-          <p id="panel-choice" class="panel-choice" hidden><button id="panel-face-btn" type="button" class="link-button">換卡面</button><button id="panel-net-btn" type="button" class="link-button">換卡組織</button></p>
-          <div class="panel-best"><p class="panel-label">這張卡在哪裡最好用</p><p id="panel-highlight" class="panel-highlight num"></p></div>
-          <div id="panel-rules" class="pr-grid"></div>
-          <div class="panel-bar">
-            <button id="panel-prev" type="button" class="panel-step">‹ 上一張</button>
-            <button id="panel-remove" type="button" class="panel-remove">移除</button>
-            <button id="panel-next" type="button" class="panel-step">下一張 ›</button>
-          </div>
-        </div>
-      </dialog>
 
       <dialog id="add-card-dialog" class="my-cards-dialog" aria-labelledby="add-card-title">
         <div class="dialog-header">

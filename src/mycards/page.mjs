@@ -2,7 +2,7 @@
 // 上半是純函式（把 T02 的規則卡轉成畫面用的列，可單元測試），下半是 DOM 接線（只在瀏覽器跑）。
 // 卡片讀寫一律走 src/data/user-store.mjs（cardpick:my-cards），不新增 localStorage 鍵；機票小算式只在畫面算、不存。
 import { normalize } from "../engine/index.mjs";
-import { configure, getCatalog, getPointRules, getCardImages } from "../data/source.mjs";
+import { configure, getCatalog, getPointRules, getCardImages, getCardBasics } from "../data/source.mjs";
 import { userStore } from "../data/user-store.mjs";
 import { localToday } from "../ui/date.mjs";
 import { shortBankName } from "../ui/bank-name.mjs";
@@ -11,7 +11,8 @@ import { bankColor, bankColorOrder } from "../ui/card-color.mjs";
 import { isDraftMode } from "../ui/query-params.mjs";
 import { pointRuleCards, costPerMile, mileWorth } from "./point-rules.mjs";
 import { playIntro, playDraw, playSwap } from "./motion.mjs";
-import { cardFlipEls } from "./card-flip.mjs";
+import { openCardSheet, closeCardSheet, cardSheetOpen, storeRows } from "../ui/card-sheet.mjs";
+import { resolveHomeStores } from "../ui/quick-picks.mjs";
 import { choiceOptions, facePatch, NETWORK_NAMES } from "../ui/card-choice.mjs";
 import { loadCardChoices, saveCardChoice } from "../data/storage.mjs";
 
@@ -84,7 +85,7 @@ export function parseAmount(text) {
 
 // ---------- 以下是 DOM 接線 ----------
 
-const state = { data: null, rules: null, images: null, openId: null, expandedId: null, focusId: null, calcN: 0, ids: [], storageBlocked: false, search: "", today: localToday(), choices: {}, pick: null };
+const state = { data: null, rules: null, images: null, openId: null, expandedId: null, focusId: null, calcN: 0, ids: [], storageBlocked: false, search: "", today: localToday(), choices: {}, pick: null, basics: { cards: [] }, stores: [] };
 const $ = (id) => document.getElementById(id);
 
 function make(tag, cls, text) {
@@ -178,47 +179,55 @@ function bindWall() {
   list.addEventListener("pointerover", (e) => e.pointerType === "mouse" && btnOf(e) && expandCard(btnOf(e).dataset.cardId));
   list.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !list.querySelector(":focus-visible") && expandCard(null));
   list.addEventListener("focusin", (e) => btnOf(e)?.matches(":focus-visible") && expandCard(btnOf(e).dataset.cardId));
-  list.addEventListener("focusout", (e) => !list.contains(e.relatedTarget) && !$("card-panel").open && expandCard(null));
+  list.addEventListener("focusout", (e) => !list.contains(e.relatedTarget) && !cardSheetOpen() && expandCard(null));
 }
 
-// ---------- 卡片面板（<dialog>：手機底部抽屜、電腦置中彈窗，樣式在 mycards.css） ----------
-function fillPanel(id) {
+// ---------- 看卡彈窗（全站共用，src/ui/card-sheet.mjs；電腦置中、手機底部抽屜，樣式在 card-sheet.css） ----------
+function sheetView(id) {
   const ids = visibleIds();
-  const at = ids.indexOf(id);
   const card = cardOf(id);
-  const face = faceOf(card, colorOrder());
-  state.openId = id;
-  $("panel-face").replaceChildren(...cardFlipEls(cardFaceEl(face, { size: "lg" }), bankName(card.bankId)));
-  $("panel-name").textContent = card.name;
   const net = state.choices[id]?.network;
-  $("panel-bank").textContent = bankName(card.bankId) + (net ? `・${NETWORK_NAMES[net] ?? net}` : "");
   const opts = choiceOptions(card, state.images);
-  $("panel-choice").hidden = !opts.faces && !opts.networks;
-  $("panel-face-btn").hidden = !opts.faces;
-  $("panel-net-btn").hidden = !opts.networks;
-  $("panel-highlight").textContent = highlightOf(card);
   // 點數用法還沒整理的不畫（內部狀態不給使用者看；資料與 ruleCardView 照舊）
   const entries = pointRuleCards(state.data.cards, [id], state.rules).filter((e) => e.status === "known");
-  $("panel-rules").replaceChildren(...entries.map((e) => ruleCardEl(e, ++state.calcN)));
-  for (const b of [$("panel-prev"), $("panel-next")]) b.hidden = ids.length < 2; // 只有 1 張不出現切換
-  $("panel-prev").disabled = at <= 0;
-  $("panel-next").disabled = at >= ids.length - 1;
-  $("card-panel").scrollTop = 0;
+  return {
+    card,
+    today: state.today,
+    categoryNames: Object.fromEntries(state.data.categories.map((c) => [c.id, c.name])),
+    basics: state.basics.cards?.find((b) => b.cardId === id),
+    faceEl: cardFaceEl(faceOf(card, colorOrder()), { size: "sm" }),
+    bankLine: bankName(card.bankId) + (net ? `・${NETWORK_NAMES[net] ?? net}` : ""),
+    stores: storeRows(state.data, state.stores, id, state.today),
+    extra: entries.map((e) => ruleCardEl(e, ++state.calcN)),
+    owned: {
+      index: ids.indexOf(id),
+      total: ids.length,
+      onStep: stepPanel,
+      faces: Boolean(opts.faces),
+      networks: Boolean(opts.networks),
+      onFace: () => openChoice(id, "face"),
+      onNetwork: () => openChoice(id, "network"),
+      onRemove: removeFromPanel,
+    },
+    onClose: onPanelClose,
+  };
 }
 
-function openPanel(id) {
-  fillPanel(id);
-  $("card-panel").showModal();
+function openPanel(id, keepTab) {
+  state.openId = id;
+  return openCardSheet(sheetView(id), keepTab);
 }
 
+// 換上一張／下一張：留在原頁籤；焦點留在同方向的鈕，走到頭停用了就換另一顆
 function stepPanel(d) {
   const ids = visibleIds();
   const to = ids[ids.indexOf(state.openId) + d];
   if (!to) return;
-  fillPanel(to);
-  playSwap(["panel-face", "panel-name", "panel-bank", "panel-highlight", "panel-rules"].map($), d);
-  const b = $(d < 0 ? "panel-prev" : "panel-next");
-  if (b.disabled) $(d < 0 ? "panel-next" : "panel-prev").focus(); // 走到頭，鈕停用了，焦點換到另一顆
+  const dlg = openPanel(to, true);
+  playSwap([".cs-face", ".cs-title", ".cs-panels"].map((q) => dlg.querySelector(q)), d);
+  const [prev, next] = dlg.querySelectorAll(".cs-step");
+  const b = d < 0 ? prev : next;
+  (b.disabled ? (d < 0 ? next : prev) : b).focus();
 }
 
 // 移除目前這張：關面板，焦點落在原位置的下一張（最後一張就前一張），沒卡了回「加卡」
@@ -227,7 +236,15 @@ function removeFromPanel() {
   const at = ids.indexOf(state.openId);
   state.focusId = ids[at + 1] ?? ids[at - 1] ?? null;
   removeCard(state.openId);
-  $("card-panel").close();
+  closeCardSheet();
+}
+
+// 關面板（按鈕、Esc、背景、移除都算）：焦點回那張卡；移除後那張不在了，改落在相鄰卡，沒卡回「加卡」
+function onPanelClose() {
+  const id = state.focusId ?? state.openId;
+  state.focusId = state.openId = null;
+  const btn = id && $("my-cards-list").querySelector(`[data-card-id="${CSS.escape(id)}"]`);
+  (btn || (visibleIds().length ? $("add-card-btn") : $("add-card-btn-empty"))).focus();
 }
 
 function rowEl(row) {
@@ -375,7 +392,7 @@ function endChoice(apply) {
   if (Object.keys(patch).length) state.choices = saveCardChoice(globalThis.localStorage, state.choices, id, patch);
   if (mode === "add") return finishAdd(id);
   render();
-  fillPanel(id);
+  openPanel(id, true);
 }
 
 function renderSearch() {
@@ -410,7 +427,7 @@ function render() {
 async function main() {
   try {
     configure({ baseUrl: "/data/", includeUnverified: isDraftMode(window.location.search) });
-    [state.data, state.rules, state.images] = await Promise.all([getCatalog(), getPointRules(), getCardImages()]);
+    [state.data, state.rules, state.images, state.basics] = await Promise.all([getCatalog(), getPointRules(), getCardImages(), getCardBasics()]);
   } catch (err) {
     console.error("資料載入失敗", err); // 細節留給開發者看，畫面不放內部路徑
     $("loading-hint").hidden = true;
@@ -420,6 +437,7 @@ async function main() {
   }
   state.storageBlocked = !(await userStore.available());
   state.ids = await userStore.myCards.list();
+  state.stores = resolveHomeStores(state.data, await userStore.prefs.get("homeStores").catch(() => null)); // 看卡彈窗第三頁「常去的店」
   try { state.choices = loadCardChoices(globalThis.localStorage); } catch { state.choices = {}; } // 存取被擋時當沒選
   $("loading-hint").hidden = true;
   $("page-body").hidden = false;
@@ -435,29 +453,9 @@ async function main() {
   // 關對話框（按鈕、Esc 都算）：焦點回「加卡」鈕；沒卡時畫面上看得到的是空狀態那顆
   dlg.addEventListener("close", () => (visibleIds().length ? $("add-card-btn") : $("add-card-btn-empty")).focus({ preventScroll: true }));
 
-  const panel = $("card-panel");
-  $("panel-prev").addEventListener("click", () => stepPanel(-1));
-  $("panel-next").addEventListener("click", () => stepPanel(1));
-  $("panel-close").addEventListener("click", () => panel.close());
-  $("panel-remove").addEventListener("click", removeFromPanel);
-  $("panel-face-btn").addEventListener("click", () => openChoice(state.openId, "face"));
-  $("panel-net-btn").addEventListener("click", () => openChoice(state.openId, "network"));
   $("choice-skip").addEventListener("click", skipChoice);
   $("close-choice-btn").addEventListener("click", () => endChoice(false));
   $("choice-dialog").addEventListener("cancel", (e) => (e.preventDefault(), endChoice(false)));
-  panel.addEventListener("click", (e) => e.target === panel && panel.close()); // 點背景（內容區鋪滿，只有背景會點到 dialog 本身）
-  panel.addEventListener("keydown", (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input, select, textarea")) return;
-    if (e.key === "ArrowLeft") stepPanel(-1);
-    if (e.key === "ArrowRight") stepPanel(1);
-  });
-  // 關面板（按鈕、Esc、背景、移除都算）：焦點回那張卡；移除後那張不在了，改落在相鄰卡，沒卡回「加卡」
-  panel.addEventListener("close", () => {
-    const id = state.focusId ?? state.openId;
-    state.focusId = state.openId = null;
-    const btn = id && $("my-cards-list").querySelector(`[data-card-id="${CSS.escape(id)}"]`);
-    (btn || (visibleIds().length ? $("add-card-btn") : $("add-card-btn-empty"))).focus();
-  });
   $("card-search-input").addEventListener("input", (e) => {
     state.search = e.target.value;
     renderSearch();
