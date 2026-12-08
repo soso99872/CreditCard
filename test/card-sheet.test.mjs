@@ -119,3 +119,10 @@ test("從找卡結果打開：這次搜的店在名單裡就標出來（大腕�
   assert.equal(shopList(bday.shops, merchants, {}, [], "全聯").hit, null);
   assert.equal(shopList(bday.shops, merchants, {}, []).hit, null);
 });
+
+test("結果頁主卡是慶生月：不是生日月這張最高多少；不是慶生月方案不出現", async () => {
+  const { notBirthdayLine } = await import("../src/ui/card-sheet.mjs");
+  const cube = cards.find((c) => c.id === "cathay-cube");
+  assert.match(notBirthdayLine(cube, "慶生月", TODAY), /^不是生日月：這張最高 \d+(\.\d+)?%（.+）$/);
+  assert.equal(notBirthdayLine(cube, "玩數位", TODAY), "");
+});

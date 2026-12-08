@@ -272,6 +272,13 @@ body:has(.app.find) {
   color: var(--brand);
 }
 
+/* 主卡是慶生月方案：不是生日月這張最高多少（跟看卡彈窗同一句） */
+.answer-alt {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
 .hero .answer-name {
   display: block;
   margin: 10px 0 0;

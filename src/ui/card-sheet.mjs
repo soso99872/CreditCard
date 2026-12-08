@@ -149,6 +149,19 @@ export function firstPage(tiers, basics, today) {
 }
 
 /**
+ * 找卡結果主卡是慶生月這類一年只能用一個月的方案時，大字下面那一行（跟看卡彈窗「不是生日月」同一條規則）。
+ * @param {object} card 卡片
+ * @param {string} plan 推薦紀錄的方案名
+ * @returns {string} 不是慶生月方案、或沒有別的回饋時回空字串
+ */
+export function notBirthdayLine(card, plan, today) {
+  if (!BIRTHDAY.test(plan || "")) return "";
+  const tiers = rewardTiers(card, today);
+  const nb = tiers.find((t) => !t.general && !t.birthday) ?? tiers.find((t) => t.general);
+  return nb ? `不是生日月：這張最高 ${rateRange(nb.max, nb.max)}（${nb.label}）` : "";
+}
+
+/**
  * 怎麼拿（一行）：用規則的條件標籤，要切方案的寫出方案名（「要：切換「UP選」方案、自動扣繳、電子帳單、消費門檻」）。
  * 標籤比原文句子完整（原文常只剩一句「申請帳單e化」）；沒有標籤回空字串（原文句子留給第二頁，第一頁不猜）。
  */

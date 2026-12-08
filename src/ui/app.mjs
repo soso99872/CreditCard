@@ -7,7 +7,7 @@
 
 import { normalize, recommend, CATEGORY_PICK_QUERY, decodeGeo, nearbyFromGeo } from "../engine/index.mjs";
 import { configure, getCardBasics, getCardImages, getCatalog, getGeo, getSearchIndex } from "../data/source.mjs";
-import { openCardSheet, storeRows, yearWorth, worthText } from "./card-sheet.mjs";
+import { openCardSheet, storeRows, yearWorth, worthText, notBirthdayLine } from "./card-sheet.mjs";
 import { applyLink } from "./apply-link.mjs";
 import { knownPosition, locate, permissionState } from "./geo.mjs";
 import { searchHub } from "../guide/hub.mjs";
@@ -384,7 +384,10 @@ function buildAnswer(rec, color, list, rank = 0) {
   const big = make("p", "answer-big num", rec.rateText);
   const unit = rateUnitText(unitOf(rec));
   if (unit) big.append(make("small", null, unit));
-  text.append(q, big, name, subLine(rec));
+  text.append(q, big);
+  const alt = cardById(rec.cardId) ? notBirthdayLine(cardById(rec.cardId), rec.plan, localToday()) : "";
+  if (alt) text.append(make("p", "answer-alt", alt));
+  text.append(name, subLine(rec));
   const mine = buildMine(list, rec);
   if (mine) text.append(mine);
   box.append(faceWrap, text);
