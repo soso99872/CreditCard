@@ -17,6 +17,30 @@ export function buildResultList(recs, onlyDirect) {
   return list.filter((r) => best.get(r.cardId) === r).sort((a, b) => b.effectiveRate - a.effectiveRate);
 }
 
+/**
+ * 篩完是空的就自動放寬，直到有卡（老闆 2026-12-08）：先關「只看無腦刷」，還是空的再關「只看我的卡」。
+ * 只決定這次怎麼列，不改使用者存的偏好；首頁格子與結果頁共用，第 1 名才對得上。
+ * 關掉只看我的卡時，全部卡裡有無腦刷的就照偏好留著，沒有才一起放寬（放寬最少）。
+ * @param {Array} recs 照目前範圍算出的 recommendations
+ * @param {boolean} onlyDirect 使用者的「只看無腦刷」偏好
+ * @param {null | (() => Array)} allRecs 目前是只看我的卡時，取全部卡的 recommendations；不是就傳 null
+ * @returns {{list: Array, onlyDirect: boolean, mine: boolean, relaxed: Array<"direct" | "mine">}}
+ */
+export function relaxedList(recs, onlyDirect, allRecs) {
+  const mine = typeof allRecs === "function";
+  let list = buildResultList(recs, onlyDirect);
+  if (list.length) return { list, onlyDirect, mine, relaxed: [] };
+  if (onlyDirect) {
+    list = buildResultList(recs, false);
+    if (list.length || !mine) return { list, onlyDirect: false, mine, relaxed: ["direct"] };
+  }
+  if (!mine) return { list, onlyDirect, mine, relaxed: [] };
+  const all = allRecs();
+  list = buildResultList(all, onlyDirect);
+  if (list.length) return { list, onlyDirect, mine: false, relaxed: ["mine"] };
+  return { list: buildResultList(all, false), onlyDirect: false, mine: false, relaxed: onlyDirect ? ["direct", "mine"] : ["mine"] };
+}
+
 export const TAG_TEXT = {
   register: "登錄／綁定",
   ebill: "電子帳單",

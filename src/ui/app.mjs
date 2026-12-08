@@ -46,7 +46,7 @@ import { loadCardChoices } from "../data/storage.mjs";
 import { shortBankName } from "./bank-name.mjs";
 import { createNearbyPanel } from "./nearby-panel.mjs";
 import { distanceText } from "./nearby-view.mjs";
-import { buildResultList, needText, planItem } from "./result-list.mjs";
+import { buildResultList, relaxedList, needText, planItem } from "./result-list.mjs";
 import { plainConditions, whyText, mixText } from "./condition-plain.mjs";
 import { storeContext, splitNotes, needLine } from "./result-notes.mjs";
 
@@ -515,13 +515,15 @@ function renderMatchAndResults() {
     return;
   }
 
-  // 一條清單：開關決定只留不用做事的，或每張卡取實拿最高那列；前 10 名，「顯示全部」展開
-  const list = buildResultList(state.recommendations, state.onlyDirect);
+  // 一條清單：開關決定只留不用做事的，或每張卡取實拿最高那列；篩完是空的自動放寬（不改偏好）；「顯示全部」展開
+  const view = relaxedList(state.recommendations, state.onlyDirect, isMyScope() ? () => state.allRecommendations : null);
+  const list = view.list;
   // 方向 A：右欄預設列 5 張（手機 CSS 只露 3 張），「看全部」展開
   const chosenIdx = state.chosen?.key === queryKey() ? list.findIndex((r) => r.cardId === state.chosen.cardId) : -1;
   const topIdx = chosenIdx > 0 ? chosenIdx : 0;
 
-  if (state.recommendations.length === 0) {
+  // 放寬到全部卡還是空的才算沒結果
+  if (list.length === 0) {
     hideTopAndRest();
     showEmptyHint(state.checkingMode ? "目前還沒有可以推薦的卡，晚點再來看看。" : "找不到符合的回饋，換個店名，或在金額設定裡改看全部卡試試。");
     return;
@@ -533,9 +535,9 @@ function renderMatchAndResults() {
   const top = list[topIdx] ?? null;
   state.top = top;
   // 配色依據是「這次推薦結果」裡銀行第一次出現的順序，用完整清單，按「顯示全部」時已在畫面上的卡顏色不變
-  const bankOrder = bankColorOrder(state.recommendations);
+  const bankOrder = bankColorOrder(view.mine ? state.recommendations : state.allRecommendations);
 
-  renderFilters(list, top);
+  renderFilters(list, top, view);
 
   els.results.hidden = false;
   els.top.hidden = false;
@@ -639,16 +641,18 @@ function renderAmountChips() {
  * 有卡被篩掉時下面一條黃色提示，寫出排除幾張、為什麼，按「一起看」兩個篩選一起關掉。
  * @param {Array} list 目前畫面上的清單（已套篩選）
  */
-function renderFilters(list, top) {
+function renderFilters(list, top, view) {
   const n = currentVisibleMyCardIds().length;
-  const mine = n > 0 && state.scope === SCOPE.MY;
+  // 膠囊照這次實際的篩選顯示：被自動放寬的那顆是未勾
+  const mine = n > 0 && view.mine;
+  const onlyDirect = view.onlyDirect;
   const chip = (label, on, onClick) => {
     const b = makeButton("chip filter-chip", `${on ? "✓" : "＋"} ${label}`);
     b.setAttribute("aria-pressed", String(on));
     b.addEventListener("click", onClick);
     return b;
   };
-  const direct = chip("只看無腦刷", state.onlyDirect, () => setFilters({ onlyDirect: !state.onlyDirect }));
+  const direct = chip("只看無腦刷", onlyDirect, () => setFilters({ onlyDirect: !onlyDirect }));
   const my = chip(n ? `只看我的卡 ${n} 張` : "只看我的卡", mine, () => setFilters({ scope: mine ? SCOPE.ALL : SCOPE.MY }));
   my.disabled = n === 0;
   if (!n) my.title = "還沒加卡";
@@ -659,10 +663,24 @@ function renderFilters(list, top) {
   const shown = new Set(list.map((r) => r.cardId));
   const hidden = all.filter((r) => !shown.has(r.cardId)).length;
   const better = top ? all.filter((r) => r.effectiveRate > top.effectiveRate).length : 0;
-  const why = [state.onlyDirect && "要做事才有回饋", mine && "不在我的卡"].filter(Boolean).join("、");
-  const parts = [hidden && `已先排除 ${hidden} 張卡（${why}）`, better && `一起看有 ${better} 張比第 1 名高`].filter(Boolean);
+  const why = [onlyDirect && "要做事才有回饋", mine && "不在我的卡"].filter(Boolean).join("、");
+  const parts = [relaxText(view.relaxed, n), hidden && `已先排除 ${hidden} 張卡（${why}）`, better && `一起看有 ${better} 張比第 1 名高`].filter(Boolean);
   els.gatedHint.hidden = parts.length === 0;
   els.gatedHintText.textContent = parts.join("，");
+}
+
+/** 自動放寬了什麼，一句話講給使用者聽；沒放寬回傳空字串。 */
+function relaxText(relaxed, n) {
+  const m = state.match;
+  const place = m?.type === "merchant" ? m.merchantName : m?.categoryName ? `${m.categoryName}類` : "這裡";
+  const noDirect = relaxed.includes("direct");
+  if (relaxed.includes("mine")) return `你的 ${n} 張卡在${place}沒有回饋，${noDirect ? "也沒有無腦刷的卡，先列全部要做事才拿得到的" : "先列全部的卡"}`;
+  return noDirect ? `${place}沒有無腦刷的卡，先列要做事才拿得到的` : "";
+}
+
+/** 目前是不是「只看我的卡」（有卡才算）。 */
+function isMyScope() {
+  return effectiveScope(state.scope, currentVisibleMyCardIds()) === SCOPE.MY;
 }
 
 function setFilters({ onlyDirect = state.onlyDirect, scope = state.scope }) {
@@ -703,10 +721,12 @@ function buildKeypad() {
   );
 }
 
-/** 一間店的最佳卡（首頁格子用）：跟結果頁同一條算法、同一個開關，數字才對得上。 */
+/** 一間店的最佳卡（首頁格子用）：跟結果頁同一條算法、同一個開關、同一條放寬規則，第 1 名才對得上。 */
 function bestFor(name) {
-  const { result } = runRecommend({ query: name, selectedCategoryId: resolveSelectedCategoryId(null), amount: state.amount });
-  return buildResultList(result.recommendations, state.onlyDirect)[0] ?? buildResultList(result.recommendations, false)[0] ?? null;
+  const args = { query: name, selectedCategoryId: resolveSelectedCategoryId(null), amount: state.amount };
+  const { result, amountUsed } = runRecommend(args);
+  const all = () => runRecommend({ ...args, amount: amountUsed, scope: SCOPE.ALL }).result.recommendations;
+  return relaxedList(result.recommendations, state.onlyDirect, isMyScope() ? all : null).list[0] ?? null;
 }
 
 /** 首頁「常去的店」格子：店名 ›、第 1 名卡面、回饋率、卡名；點了直接看那間店的結果。 */
@@ -1045,12 +1065,13 @@ function recompute() {
     amount: state.amount,
   };
   const { result, amountUsed } = runRecommend(args);
-  state.amountUsed = amountUsed;
+  // 黃色提示條要數「全部卡」裡被篩掉幾張、我的卡都沒回饋時要放寬到全部卡；只看我的卡時多算一次全部卡（同一個金額）
+  const all = isMyScope() ? runRecommend({ ...args, amount: amountUsed, scope: SCOPE.ALL }) : { result, amountUsed };
+  // 我的卡在這裡都沒回饋時算不出排序金額，改用全部卡那次的
+  state.amountUsed = amountUsed > 0 ? amountUsed : all.amountUsed;
   state.match = result.match;
   state.recommendations = result.recommendations;
-  // 黃色提示條要數「全部卡」裡被篩掉幾張；只看我的卡時多算一次全部卡（同一個金額）
-  const mine = effectiveScope(state.scope, currentVisibleMyCardIds()) === SCOPE.MY;
-  state.allRecommendations = mine ? runRecommend({ ...args, amount: amountUsed, scope: SCOPE.ALL }).result.recommendations : result.recommendations;
+  state.allRecommendations = all.result.recommendations;
   render();
 }
 
