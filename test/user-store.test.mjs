@@ -84,3 +84,14 @@ test("讀得到、寫不進：連續 add／remove 仍以記憶體為準", async 
   await s.recent.push({ kind: "merchant", name: "A" });
   assert.equal((await s.recent.push({ kind: "merchant", name: "B" })).length, 2);
 });
+
+test("常用的店每次重讀：別頁改過名單，這頁再讀拿到新的；存不進去時以記憶體為準", async () => {
+  const st = fakeStorage({ "cardpick:homeStores": '["全聯","Uber Eats"]' });
+  const s = createUserStore(() => st);
+  assert.deepEqual(await s.prefs.get("homeStores"), ["全聯", "Uber Eats"]);
+  st.setItem("cardpick:homeStores", '["全聯"]'); // 別頁移除 Uber Eats
+  assert.deepEqual(await s.prefs.get("homeStores"), ["全聯"]);
+  const b = createUserStore(brokenStorage);
+  await b.prefs.set("homeStores", ["好市多"]);
+  assert.deepEqual(await b.prefs.get("homeStores"), ["好市多"]);
+});

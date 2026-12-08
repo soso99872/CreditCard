@@ -448,9 +448,10 @@ function buildStackItem(rec, rank, color, ctx) {
  * 點找卡結果的卡（大卡、第 2～6 名）開看卡彈窗（card-sheet.mjs）。找卡頁一律當沒持有開：
  * 換卡面等留在我的卡頁；已在我的卡裡的不放辦卡鈕、不算值多少。關掉焦點回到點的那顆。
  */
-function openSheetFor(rec, color, from) {
+async function openSheetFor(rec, color, from) {
   const card = cardById(rec.cardId);
   if (!card) return;
+  state.homeStores = await userStore.prefs.get("homeStores"); // 每次開都重讀，名單才是最新的
   const id = card.id;
   const mine = currentVisibleMyCardIds();
   const held = mine.includes(id);
@@ -735,10 +736,10 @@ function renderHomeStores() {
   if (!stores.length) {
     // 全刪光：一句話＋加店入口，不留空白一塊
     const li = make("li", "store-grid-empty");
-    const add = makeButton("btn btn-ghost", "＋ 加常去的店");
+    const add = makeButton("btn btn-ghost", "＋ 加常用的店");
     add.setAttribute("aria-haspopup", "dialog");
     add.addEventListener("click", openStoresSheet);
-    li.append(make("p", null, "還沒有常去的店。加幾間你常去的，最划算的卡會先排在這裡。"), add);
+    li.append(make("p", null, "還沒有常用的店。加幾間你常用的，最划算的卡會先排在這裡。"), add);
     els.homeStoreGrid.replaceChildren(li);
     return;
   }
@@ -1146,7 +1147,7 @@ function renderQuickAndRecent() {
   els.homeStores.hidden = !home;
   els.homeHead.hidden = !noQueryYet;
   els.homeTitle.textContent = home ? "熟門熟路" : "找卡";
-  els.homeSub.textContent = home ? "你常去的店，最划算的卡先排好了" : "輸入店名，或點下面常用的店";
+  els.homeSub.textContent = home ? "你常用的店，最划算的卡先排好了" : "輸入店名，或點下面常用的店";
   els.app.classList.toggle("is-home", noQueryYet);
   els.app.classList.toggle("is-searching", !noQueryYet);
   setNavCurrent(home ? "home" : "find");
@@ -1368,6 +1369,12 @@ async function loadData() {
     userStore.prefs.get("onlyDirect").then((v) => v ?? DEFAULT_ONLY_DIRECT),
     userStore.prefs.get("homeStores"),
   ]);
+  // 按上一頁從快取還原時，常用的店可能在別頁或別的分頁改過：重讀再畫首頁格子
+  window.addEventListener("pageshow", async (e) => {
+    if (!e.persisted) return;
+    state.homeStores = await userStore.prefs.get("homeStores");
+    render();
+  });
   // ?q=<商家名>：帶進查詢框並走一般打字查詢的路徑；?amount=、?scope= 從攻略頁帶過來，數字才對得上
   const q = parseInitialQuery(window.location.search);
   const amount = q && parseInitialAmount(window.location.search);

@@ -167,10 +167,16 @@ function expandCard(id) {
   state.expandedId = id;
   for (const li of $("my-cards-list").children) li.classList.toggle("is-open", li.firstChild.dataset.cardId === id);
 }
-function onWallClick(id) {
-  if (lastPointer !== "mouse" && lastPointer !== "" && state.expandedId !== id) expandCard(id);
-  else openPanel(id);
+async function onWallClick(id) {
+  const pointer = lastPointer;
   lastPointer = "";
+  if (pointer !== "mouse" && pointer !== "" && state.expandedId !== id) return expandCard(id);
+  await loadStores(); // 每次開都重讀常用的店，名單才是最新的
+  openPanel(id);
+}
+
+async function loadStores() {
+  state.stores = resolveHomeStores(state.data, await userStore.prefs.get("homeStores").catch(() => null)); // 看卡彈窗第三頁「常用的店」
 }
 function bindWall() {
   const list = $("my-cards-list");
@@ -439,7 +445,7 @@ async function main() {
   }
   state.storageBlocked = !(await userStore.available());
   state.ids = await userStore.myCards.list();
-  state.stores = resolveHomeStores(state.data, await userStore.prefs.get("homeStores").catch(() => null)); // 看卡彈窗第三頁「常去的店」
+  await loadStores();
   try { state.choices = loadCardChoices(globalThis.localStorage); } catch { state.choices = {}; } // 存取被擋時當沒選
   $("loading-hint").hidden = true;
   $("page-body").hidden = false;

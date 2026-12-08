@@ -45,22 +45,27 @@ export function createUserStore(getStorage = getSafeLocalStorage) {
     push: async (entry) => (mem.recent = addRecent(getStorage(), getRecent(), entry)),
     clear: async () => (mem.recent = clearRecent(getStorage())),
   };
-  const getHomeStores = lazy("homeStores", () => {
+  // 常用的店每次都重讀 storage（別頁改過、或按上一頁從快取還原頁面時才不會拿到舊名單）；存不進去時以記憶體為準
+  const getHomeStores = () => {
+    if ("homeStores" in mem && mem.homeStoresUnsaved) return mem.homeStores;
     try {
       const v = JSON.parse(getStorage()?.getItem(HOME_STORES_KEY) || "null");
-      return Array.isArray(v) ? v.filter((x) => typeof x === "string") : null;
+      return Array.isArray(v) ? v.filter((x) => typeof x === "string") : (mem.homeStores ?? null);
     } catch {
-      return null;
+      return mem.homeStores ?? null;
     }
-  });
+  };
   const prefs = {
-    /** "onlyDirect"（只看無腦刷）、"homeStores"（常去的店名陣列）；沒存過回 null。 */
+    /** "onlyDirect"（只看無腦刷）、"homeStores"（常用的店名陣列，每次重讀）；沒存過回 null。 */
     get: async (key) => (key === "onlyDirect" ? getOnlyDirect() : key === "homeStores" ? getHomeStores() : null),
     set: async (key, v) => {
       if (key === "homeStores") {
         mem.homeStores = [...v];
+        mem.homeStoresUnsaved = true;
         try {
-          getStorage()?.setItem(HOME_STORES_KEY, JSON.stringify(v));
+          const s = getStorage();
+          s?.setItem(HOME_STORES_KEY, JSON.stringify(v));
+          mem.homeStoresUnsaved = !s;
         } catch {}
         return;
       }

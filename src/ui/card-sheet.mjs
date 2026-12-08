@@ -230,14 +230,14 @@ export function yearWorth(data, stores, cardId, myIds, today) {
 }
 
 export function worthText(n) {
-  return n > 0 ? `估算：常去的店每月各刷 NT$2,000，一年約多拿 NT$${n.toLocaleString("en-US")}` : "";
+  return n > 0 ? `估算：常用的店每月各刷 NT$2,000，一年約多拿 NT$${n.toLocaleString("en-US")}` : "";
 }
 
 // ---------- 彈窗（只在瀏覽器跑；樣式在 card-sheet.css） ----------
 const TABS = [
   ["how", "回饋怎麼拿"],
   ["plan", "方案與年費"],
-  ["stores", "常去的店"],
+  ["stores", "常用的店"],
 ];
 let sheet = null;
 
@@ -402,7 +402,7 @@ function rowEl(t, view) {
     const where = make("p", "cs-where cs-where--shops");
     const named = (n) => (list.sections.length > 1 ? `${n}（${pct(t.shops.get(n))}）` : n);
     const mine = list.mine.filter((n) => n !== list.hit);
-    const lead = make("span", "cs-where-text", list.hit ? `你搜的${named(list.hit)}在裡面` : mine.length ? `你常去的${mine.slice(0, 3).map(named).join("、")}在裡面` : t.where);
+    const lead = make("span", "cs-where-text", list.hit ? `你搜的${named(list.hit)}在裡面` : mine.length ? `你常用的${mine.slice(0, 3).map(named).join("、")}在裡面` : t.where);
     block = shopsBlock(list, list.sections.length > 1);
     const more = button("cs-more", `看全部 ${list.total} 家`, () => {
       block.hidden = !block.hidden;
@@ -486,7 +486,7 @@ function planPane(tiers, view) {
 }
 
 function storesPane(view) {
-  if (!view.stores?.length) return [make("p", "cs-empty", "還沒有常去的店。在首頁「熟門熟路」加幾間，這裡就看得到這張卡在每間店拿多少。")];
+  if (!view.stores?.length) return [make("p", "cs-empty", "還沒有常用的店。在首頁「熟門熟路」加幾間，這裡就看得到這張卡在每間店拿多少。")];
   const ul = make("ul", "cs-stores");
   for (const s of view.stores) {
     const li = make("li", "cs-store");
