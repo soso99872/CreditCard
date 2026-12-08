@@ -6,7 +6,9 @@
 // suggest.mjs、card-color.mjs、bank-name.mjs、result-list.mjs、quick-picks.mjs，本檔只處理 DOM，不另外寫測試。
 
 import { normalize, recommend, CATEGORY_PICK_QUERY, decodeGeo, nearbyFromGeo } from "../engine/index.mjs";
-import { configure, getCardImages, getCatalog, getGeo, getSearchIndex } from "../data/source.mjs";
+import { configure, getCardBasics, getCardImages, getCatalog, getGeo, getSearchIndex } from "../data/source.mjs";
+import { openCardSheet, storeRows, yearWorth, worthText } from "./card-sheet.mjs";
+import { applyLink } from "./apply-link.mjs";
 import { knownPosition, locate, permissionState } from "./geo.mjs";
 import { searchHub } from "../guide/hub.mjs";
 import { GUIDE_TYPE } from "../guide/render.mjs";
@@ -86,6 +88,7 @@ const state = {
   recommendations: [],
   allRecommendations: [], // 全部卡的推薦（不分我的卡），算黃色提示條排除幾張用
   top: null, // 畫面上的第 1 名（CTA、條件彈窗用）
+  basics: { cards: [] }, // 熱門卡基本資料（getCardBasics，看卡彈窗用）；讀不到就沒有年費、權益段
   images: { items: [] }, // 卡面圖清單（getCardImages）；讀不到就全是銀行色卡
   draftMode: false, // ?draft=1 時為 true：loadAllData／recommend 都帶 includeUnverified（tasks.md T17）
   checkingMode: false, // 資料載入成功，但目前沒有任何張 verified 卡
@@ -365,8 +368,14 @@ function buildMine(list, top) {
 /** 第 1 名：大卡面＋「在全聯刷 NT$1,000，最划算的是」＋大字回饋率＋卡名＋銀行・這筆回饋＋你的卡裡最好。 */
 function buildAnswer(rec, color, list, rank = 0) {
   const box = make("div", "hero");
-  const faceWrap = make("div", "hero-face");
+  const faceWrap = makeButton("hero-face");
+  faceWrap.setAttribute("aria-label", `看 ${rec.cardName} 的回饋與方案`);
   faceWrap.append(buildFace(rec, color, "lg"));
+  faceWrap.addEventListener("click", () => openSheetFor(rec, color, faceWrap));
+  const name = make("h2", "answer-name");
+  const nameBtn = makeButton("answer-name-btn", rec.cardName);
+  nameBtn.addEventListener("click", () => openSheetFor(rec, color, nameBtn));
+  name.append(nameBtn);
 
   const text = make("div", "hero-text");
   const q = make("p", "answer-q", `${whereText(state.match)}刷 ${money(state.amountUsed)}，${rank ? `你選的第 ${rank + 1} 名` : "最划算的是"}`);
@@ -375,7 +384,7 @@ function buildAnswer(rec, color, list, rank = 0) {
   const big = make("p", "answer-big num", rec.rateText);
   const unit = rateUnitText(unitOf(rec));
   if (unit) big.append(make("small", null, unit));
-  text.append(q, big, make("h2", "answer-name", rec.cardName), subLine(rec));
+  text.append(q, big, name, subLine(rec));
   const mine = buildMine(list, rec);
   if (mine) text.append(mine);
   box.append(faceWrap, text);
@@ -426,14 +435,37 @@ function buildStackItem(rec, rank, color, ctx) {
   rate.append(make("strong", "num", rec.rateText));
   if (typeof rec.estimatedAmount === "number") rate.append(make("small", "num", `約 ${money(rec.estimatedAmount)}`));
   button.append(make("span", "alt-rank num", String(rank + 1)), buildFace(rec, color, "sm"), mid, rate);
-  button.setAttribute("aria-label", `第 ${rank + 1} 名 ${rec.cardName} ${rec.rateText}，改看這張`);
-  button.addEventListener("click", () => {
-    state.chosen = { key: queryKey(), cardId: rec.cardId };
-    renderMatchAndResults();
-    document.getElementById("result-title")?.focus();
-  });
+  button.setAttribute("aria-label", `第 ${rank + 1} 名 ${rec.cardName} ${rec.rateText}，看這張的回饋與方案`);
+  button.addEventListener("click", () => openSheetFor(rec, color, button));
   li.append(button);
   return li;
+}
+
+/**
+ * 點找卡結果的卡（大卡、第 2～6 名）開看卡彈窗（card-sheet.mjs）。找卡頁一律當沒持有開：
+ * 換卡面等留在我的卡頁；已在我的卡裡的不放辦卡鈕、不算值多少。關掉焦點回到點的那顆。
+ */
+function openSheetFor(rec, color, from) {
+  const card = cardById(rec.cardId);
+  if (!card) return;
+  const id = card.id;
+  const mine = currentVisibleMyCardIds();
+  const held = mine.includes(id);
+  const stores = resolveHomeStores(state.data, state.homeStores);
+  const today = localToday();
+  openCardSheet({
+    card,
+    today,
+    categoryNames: Object.fromEntries(state.data.categories.map((c) => [c.id, c.name])),
+    basics: state.basics.cards?.find((b) => b.cardId === id),
+    applyUrl: held ? null : applyLink(state.basics, id, "find"),
+    faceEl: buildFace(rec, color, "sm"),
+    bankLine: bankNameById(card.bankId),
+    worth: held ? "" : worthText(yearWorth(state.data, stores, id, mine, today)),
+    stores: storeRows(state.data, stores, id, today),
+    owned: null,
+    onClose: () => from.isConnected && from.focus(),
+  });
 }
 
 /** 這次查詢是哪家店（換店時右欄選的主卡作廢）。 */
@@ -1292,9 +1324,10 @@ async function loadData() {
   const baseUrl = resolveDataBaseUrl(window.location.search);
   try {
     configure({ baseUrl, includeUnverified: state.draftMode });
-    const [data, images] = await Promise.all([getCatalog(), getCardImages()]);
+    const [data, images, basics] = await Promise.all([getCatalog(), getCardImages(), getCardBasics().catch(() => ({ cards: [] }))]);
     state.data = data;
     state.images = images;
+    state.basics = basics;
     state.loadError = null;
   } catch (err) {
     console.error("資料載入失敗", baseUrl, err); // 細節留給開發者看，畫面不放內部路徑（product-pitfalls 第 7 條）

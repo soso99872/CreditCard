@@ -212,6 +212,44 @@ body:has(.app.find) {
   justify-content: center;
 }
 
+/* 卡面、卡名點了開看卡彈窗（card-sheet.css） */
+.hero-face,
+.answer-name-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.hero-face {
+  width: 100%;
+}
+
+.hero-face .card-face--lg {
+  transition: transform 160ms ease-out;
+}
+
+@media (hover: hover) {
+  .hero-face:hover .card-face--lg {
+    transform: translateY(-2px);
+  }
+
+  .answer-name-btn:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.hero-face:focus-visible,
+.answer-name-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
 .hero-face .card-face--lg {
   width: 88%;
   max-width: 420px;
