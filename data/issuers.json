@@ -164,7 +164,8 @@
     "id": "kgi",
     "name": "凱基商業銀行",
     "officialDomains": [
-      "kgibank.com.tw"
+      "kgibank.com.tw",
+      "kgibank.com"
     ],
     "cardListUrl": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list",
     "batch": 2
@@ -192,7 +193,8 @@
     "id": "fubon",
     "name": "台北富邦銀行",
     "officialDomains": [
-      "fubon.com"
+      "fubon.com",
+      "taipeifubon.com.tw"
     ],
     "cardListUrl": "https://www.fubon.com/banking/personal/credit_card/",
     "batch": 3

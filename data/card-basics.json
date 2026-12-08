@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-08",
+  "note": "熱門 20 張卡的基本資料，每句都是銀行官網原文（引號內一字不改）；頁面沒寫或讀不到的欄位不放。格式見 data/SCHEMA.md。",
+  "cards": [
+    {
+      "cardId": "hsbc-liveplus",
+      "sourceUrl": "https://www.hsbc.com.tw/credit-cards/products/liveplus/",
+      "rewardsUntil": "2026-12-31",
+      "highlights": [
+        "一般消費0.88%無上限，日本等精選國家餐飲消費享最高5.88%"
+      ],
+      "plans": [
+        "有條件限制與回饋上限，需設定本行帳戶自動扣繳"
+      ],
+      "perks": [
+        "享2,000萬旅行平安險+旅遊不便保險",
+        "國際機場接／送單程優惠價TWD675起！",
+        "精選飯店用餐，享超優餐飲優惠。"
+      ],
+      "eligibility": [
+        "正卡申請人年齡需介於成年至65歲",
+        "申請人需提供薪資所得年收入達70萬元以上之財力證明文件，或本行往來餘額達70萬元以上"
+      ],
+      "applyUrl": "https://card.apply.hsbc.com.tw/hsbcoa/credit_card/select_your_card?cardid=15&BannerID=PWS_VK_Page-2026-10-01"
+    },
+    {
+      "cardId": "kgi-eslite",
+      "sourceUrl": "https://www.kgibank.com.tw/webpages/eslite-credit-card/index.html",
+      "rewardsUntil": "2026-12-31",
+      "annualFee": [
+        "誠品悠遊御璽卡核卡後第一年免年費，之後只要年度消費6次或持續使用電子帳單，即可享次年度免年費。未達上述消費門檻，年費正卡3,000元/卡、附卡1,500元/卡。"
+      ],
+      "highlights": [
+        "基本回饋 國內外一般消費 0.3%",
+        "凱基銀行帳戶 自動扣繳信用卡費 最高 2%",
+        "誠品店內消費 最高 4.7%"
+      ],
+      "plans": [
+        "卡片權益回饋為現金點，加碼2%須符合一般消費定義，且不含保費。"
+      ],
+      "perks": [
+        "旅遊平安險 最高2,000萬",
+        "悠遊卡自動加值 10%回饋",
+        "機場接送優惠價最優 NT$675"
+      ],
+      "eligibility": [
+        "正卡申請人需年滿18歲(含)以上、75歲(含)以下。"
+      ],
+      "applyUrl": "https://www.kgibank.com/obd/cc/CC_landing?PProductType=cc&shortUrl=&productId=cc:523001-524001&ccPrjCode=EK0002&entry=OS9000831"
+    },
+    {
+      "cardId": "scsb-minions",
+      "sourceUrl": "https://www.scsb.com.tw/content/card/card_1110222.html",
+      "rewardsUntil": "2026-12-31",
+      "annualFee": [
+        "線上申辦免年費三年 + 免收製卡費"
+      ],
+      "feeWaiver": [
+        "年刷12次或NT$3萬免年費",
+        "使用上海商銀帳戶辦理自動扣繳信用卡款，免年費"
+      ],
+      "highlights": [
+        "國內消費回饋 1.234%",
+        "國外消費回饋 2.234%",
+        "全球環球影城樂園最高10%"
+      ],
+      "perks": [
+        "3000萬高額旅遊保障",
+        "機場停車全年18天",
+        "機場接送單趟優惠價NT$668起",
+        "消費滿額免費市區停車1小時，每卡每日1次，每月最高3次"
+      ],
+      "applyUrl": "https://apply.scsb.com.tw/creditcard/client/#/cc/init?cardSerial=64&salesUnit=5555&salesCode=SCSBWEB&openExternalBrowser=1"
+    },
+    {
+      "cardId": "ubot-linebank",
+      "sourceUrl": "https://card.ubot.com.tw/CardDetail/cardDetail601",
+      "rewardsUntil": "2027-07-31",
+      "highlights": [
+        "國外消費2.5%無上限",
+        "國內消費1%無上限",
+        "指定網購/影音/遊戲/購票加碼3%"
+      ],
+      "plans": [
+        "MOMO購物網、PChome線上購物、淘寶、蝦皮、酷澎、Netflix、Disney+、CatchPlay、Spotify、LINE TV、KKTV、KKBOX、愛爾達ELTA TV電視、 Steam、PlayStation、Nintendo、Blizzard、Garena、MyCard、tixCraft拓元、KKTIX (歸戶每月上限300元)"
+      ],
+      "eligibility": [
+        "記得先去LINE Bank開戶並完成相關流程，才能申辦信用卡喔！"
+      ],
+      "applyUrl": "https://activity.ubot.com.tw/LINEBank_Co-brandedCard/index.html?openExternalBrowser=1"
+    },
+    {
+      "cardId": "esun-unicard",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+      "rewardsUntil": "2026-12-31",
+      "annualFee": [
+        "正卡： 御璽卡3,000元/卡，附卡免年費。首年免年費，(1)每年有消費，年年免年費。(2)使用玉山帳戶自動扣繳信用卡款或帳單e化期間享免年費優惠。"
+      ],
+      "highlights": [
+        "百大指定消費，百搭生活，最高享4.5% 玉山e point回饋！",
+        "一般消費最高1%無上限"
+      ],
+      "plans": [
+        "核卡後預設【簡單選】方案，可於玉山Wallet進行方案切換。",
+        "一般消費1%玉山e point回饋，需同時申辦帳單e化及申辦玉山銀行臺幣帳戶自動扣繳，且成功扣繳卡費，如僅申請帳單e化一般消費享0.3% 玉山e point回饋。"
+      ],
+      "perks": [
+        "白 (具悠遊卡功能)",
+        "黃 (具愛金卡功能)",
+        "藍 (無附加儲值卡功能)"
+      ],
+      "eligibility": [
+        "正卡：年滿18歲皆可申請，並提供相關財力證明。",
+        "同一持卡人以申請一張正卡為限，重複申請將不予核發。"
+      ],
+      "applyUrl": "https://event.esunbank.com.tw/credit/card_unicard/index.html"
+    },
+    {
+      "cardId": "chb-mygo",
+      "sourceUrl": "https://www.bankchb.com/frontend/mashup.jsp?funcId=62aed72f16",
+      "rewardsUntil": "2026-12-31",
+      "annualFee": [
+        "鈦金商旅卡(My購卡)正卡2000元；附卡每卡1000元。"
+      ],
+      "feeWaiver": [
+        "第一年免年費;每卡平均年消費6萬元以上或年刷卡達12次以上者或申辦電子帳單，免次年年費。"
+      ],
+      "highlights": [
+        "一般消費：每筆消費享1%現金回饋(無上限)。",
+        "網購消費： 指定海外電商/遊戲/影音/旅遊平台最高6%現金回饋 ；指定國內電商最高4%現金回饋；網購消費最高2%現金回饋，加碼回饋每歸戶每月上限新臺幣300元。"
+      ],
+      "plans": [
+        "活動期間每週六、日使用My購卡於「六、日指定國內電商」加碼2%",
+        "momo購物網、蝦皮購物、PChome線上購物、Yahoo購物。"
+      ],
+      "perks": [
+        "2,000萬元的高額旅行平安保險、1,000萬元的海外全程保障保險、購物保障保險、旅行不便保險"
+      ],
+      "eligibility": [
+        "正卡申請人應年滿18歲。"
+      ],
+      "applyUrl": "https://ecounter.bankchb.com/chb_ecounter/PO03007A_1.jsp"
+    },
+    {
+      "cardId": "hsbc-cashback-signature",
+      "sourceUrl": "https://www.hsbc.com.tw/credit-cards/products/cashback-signature/",
+      "annualFee": [
+        "不分新舊戶均享首年免年費，第二年起符合以下條件享年費優惠辦法"
+      ],
+      "feeWaiver": [
+        "使用非紙本帳單(電子帳單或行動帳單)終身免年費",
+        "前一年消費滿8 萬或 12 次享次年免年費"
+      ],
+      "highlights": [
+        "海外 2.22%, 國內 1.22%現金回饋無上限",
+        "海外不含歐盟及英國實體通路"
+      ],
+      "perks": [
+        "2,000萬旅行平安險+旅遊不便保險",
+        "國際機場接／送單程優惠價NT$675起!",
+        "飯店美食最優75折"
+      ],
+      "eligibility": [
+        "正卡申請人年齡需介於成年至65歲",
+        "申請人需提供薪資所得年收入達70萬元以上之財力證明文件，或本行往來餘額達70萬元以上"
+      ],
+      "applyUrl": "https://card.apply.hsbc.com.tw/hsbcoa/credit_card/select_your_card?cardid=1&BannerID=PWS_VM_Page-2026-10-01"
+    },
+    {
+      "cardId": "ctbc-allme",
+      "sourceUrl": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/ALLME/index.html",
+      "rewardsUntil": "2026-12-31",
+      "highlights": [
+        "超商/電信/電商最高3%回饋，再享海外2.2%無上限"
+      ],
+      "plans": [
+        "通路加碼1：限於列表合作指定商店並以 Pi 拍錢包或Hami Pay掃碼交易。",
+        "通路加碼2：限以ALL ME卡刷卡、或將ALL ME卡綁定於 Pi 拍錢包、Hami Pay、Apple Pay、Google Pay及Samsung Pay支付方符合加碼回饋2%資格。"
+      ],
+      "applyUrl": "https://www.ctbcbank.com/twrbo/zh_tw/onlinecounter_index/cc_service/cc_service_card_index/cc_service_card_apply.html?Dsn=0&Card1[Crd]=C_AllMe&Card1[Fac]=&Card1[Brnd]=&Card1[Grnd]=&Card1[CrdF]=&Card1[Etic]=&Card1[Chnl]=&Emp=&Unit=&SPC=&Seed=8788W0034&ck=1"
+    },
+    {
+      "cardId": "sinopac-green",
+      "sourceUrl": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/cashcard.html",
+      "rewardsUntil": "2026-12-31",
+      "highlights": [
+        "現金回饋Green卡樂享國外2%、國內1%現金回饋無上限，且精選綠色通路最高5%回饋，辦卡刷永豐就種一棵樹，永續我最行！",
+        "※加碼4%回饋，每期帳單上限300元。"
+      ],
+      "applyUrl": "https://mma.sinopac.com/SinoCard/Application/ApplyCard?CardFace=278178&Branch=official&Flag=01&mode=1"
+    },
+    {
+      "cardId": "rakuten-panda-j",
+      "sourceUrl": "https://www.card.rakuten.com.tw/corp/ads/04.xhtml",
+      "rewardsUntil": "2026-12-31",
+      "annualFee": [
+        "年費標準：正卡年費NT2,000元；附卡免年費。",
+        "首年免年費優惠：申辦並成功設定電子帳單，即享首年免年費。"
+      ],
+      "feeWaiver": [
+        "次年起免年費條件：符合下列兩項條件，享次年免年費優惠。",
+        "維持設定電子帳單",
+        "當年度刷一般消費達12次(含)以上(正附卡合併計算)"
+      ],
+      "highlights": [
+        "國內一般消費均享0.5%無上限",
+        "指定通路再加碼2.5%(最高NT250元/每期帳單)",
+        "海外一般消費均享1.5%無上限",
+        "日韓泰(含日幣/韓元/泰銖)實體交易再加碼2.5%(最高NT300元/每期帳單)"
+      ],
+      "plans": [
+        "2大行動支付：街口支付、LINE Pay",
+        "3大國內航空公司：中華航空、長榮航空、星宇航空(限透過航空公司購買之機票消費)",
+        "7家指定加油站：台灣中油、全國加油站、台亞加油站、統一精工、福懋加油站、台灣糖業、山隆通運",
+        "12家指定旅行社：雄獅旅遊、可樂旅遊、東南旅遊、五福旅遊、易遊網、易飛網、山富旅遊、鳳凰旅遊、百威旅遊、大興旅遊、長汎旅遊、康迅旅遊"
+      ],
+      "eligibility": [
+        "正卡18歲以上，年薪達35萬以上或同等之財力條件"
+      ],
+      "applyUrl": "https://www.card.rakuten.com.tw/application/input.xhtml"
+    },
+    {
+      "cardId": "taishin-jkopay",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg038/card001/",
+      "rewardsUntil": "2026-12-31",
+      "annualFee": [
+        "街口商務鈦金卡 : 每一正卡NT$4,500/年，每一附卡NT$4,500/年",
+        "街口晶緻卡 : 每一正卡NT$3,000/年，每一附卡NT$1,500/年"
+      ],
+      "feeWaiver": [
+        "使用台新電子/行動帳單且生效(需開卡)，即享免年費優惠(若同時使用實體帳單者，恕無法參加免年費活動)。"
+      ],
+      "highlights": [
+        "精選通路 最高3.5%",
+        "街口APP繳費 最高2.15%"
+      ],
+      "plans": [
+        "旅遊交通",
+        "生活購物",
+        "外送美食",
+        "影城K歌",
+        "精選消費加碼合計每月上限$10,000街口幣"
+      ],
+      "perks": [
+        "高額旅遊平安險 消費達檻享最高NT$3,000萬"
+      ],
+      "eligibility": [
+        "正卡申請人須為成年",
+        "每人限同時持有１張街口聯名卡正卡"
+      ],
+      "applyUrl": "https://www.taishinbank.com.tw/eService/CreditCardAP/apply/index.jsp?pc=179"
+    },
+    {
+      "cardId": "hsbc-cashback-titanium",
+      "sourceUrl": "https://www.hsbc.com.tw/credit-cards/products/cashback-titanium/",
+      "rewardsUntil": "2027-06-30",
+      "feeWaiver": [
+        "使用電子/行動帳單終身免年費"
+      ],
+      "highlights": [
+        "行動支付/網購外送/線上訂房/影音遊戲等超過20家指定通路最高6%回饋(有條件限制)",
+        "指定通路3%回饋每期上限$2,000，超過以1%回饋計，1%回饋無上限!"
+      ],
+      "plans": [
+        "行動支付最迅速：街口支付、PAYPAL，日常回饋超有感",
+        "訂房旅遊最自由：Agoda、Booking.com，訂房網站任你挑"
+      ],
+      "applyUrl": "https://card.apply.hsbc.com.tw/hsbcoa/credit_card/select_your_card?cardid=13&BannerID=PWS_MK_Page-2026-10-01"
+    },
+    {
+      "cardId": "ctbc-uniopen",
+      "sourceUrl": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html",
+      "rewardsUntil": "2026-12-31",
+      "highlights": [
+        "聯名卡 免領券、最高雙享 11% 回饋",
+        "國內一般消費最高5%",
+        "國外消費最高11%"
+      ],
+      "plans": [
+        "統一企業集團最高11%"
+      ],
+      "perks": [
+        "免費國際機場接送 每年最高2次",
+        "免費道路救援服務 每年3次",
+        "免費國際貴賓室 每年最高4次",
+        "國外旅遊平安險 最高保障5,000萬"
+      ],
+      "applyUrl": "https://www.ctbcbank.com/twrbo/zh_tw/onlinecounter_index/cc_service/cc_service_card_index/cc_service_card_apply.html?Dsn=0&Card1[Crd]=C_uniopen&Card1[Fac]=&Card1[Brnd]=&Card1[Grnd]=&Card1[CrdF]=&Card1[Etic]=&Card1[Chnl]=&Emp=&Unit=13157&SPC=&Seed=&ck=1"
+    },
+    {
+      "cardId": "yuanta-hellokitty-diamond",
+      "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b4611f000004dd12",
+      "rewardsUntil": "2026-12-31",
+      "annualFee": [
+        "年費：正卡NT$1,800、附卡NT$900。"
+      ],
+      "feeWaiver": [
+        "凡成功申辦「信用卡電子帳單」或「元大帳戶自動轉帳扣繳元大信用卡款」者，於電子帳單期間或本行帳戶自動轉帳扣繳信用卡款期間，正、附卡持卡人均享免年費優惠。"
+      ],
+      "highlights": [
+        "【刷卡回饋】最高2.2%現金回饋",
+        "無消費門檻，回饋無上限",
+        "海外消費2.2%現金回饋",
+        "國內消費1.2%現金回饋"
+      ],
+      "perks": [
+        "旅行平安險：最高NT$2,000萬",
+        "旅遊不便險：最高NT$3萬",
+        "即可享有指定停車場每次免費5天停車優惠。"
+      ],
+      "eligibility": [
+        "應為成年人，且具完全行為能力及還款能力者。"
+      ]
+    },
+    {
+      "cardId": "fubon-momo",
+      "sourceUrl": "https://www.fubon.com/banking/personal/credit_card/all_card/momo/momo.htm",
+      "rewardsUntil": "2026-12-31",
+      "highlights": [
+        "momo通路消費享最高3% mo幣回饋",
+        "一般消費享1%現金回饋無上限",
+        "海外消費享1%現金回饋無上限"
+      ],
+      "applyUrl": "https://ebank.taipeifubon.com.tw/EXT/common/CAC/PLCCIndex.faces"
+    },
+    {
+      "cardId": "megabank-young",
+      "sourceUrl": "https://www.megabank.com.tw/personal/credit-card/card/overview/young",
+      "rewardsUntil": "2026-12-31",
+      "annualFee": [
+        "首三年免年費",
+        "※e秒刷卡正卡年費NT$2,400，附卡均免年費"
+      ],
+      "feeWaiver": [
+        "申請電子帳單期間均享免年費(不含紙本及電子帳單併行)",
+        "前年度不限金額刷卡2次",
+        "前年度累積消費滿NT$3,000"
+      ],
+      "highlights": [
+        "網購不限通路 享最高3%",
+        "非網路之一般消費享最高0.5%"
+      ],
+      "perks": [
+        "信用卡綜合保險",
+        "機場外圍停車",
+        "汽車道路救援",
+        "自動加值免手續費"
+      ],
+      "eligibility": [
+        "正卡申請人須成年"
+      ],
+      "applyUrl": "https://ebank.megabank.com.tw/MegaMCreditCardWeb/index.html?s=241"
+    },
+    {
+      "cardId": "cathay-cube",
+      "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube/",
+      "annualFee": [
+        "首年：免年費 次年起：NT$1,800",
+        "附卡免年費"
+      ],
+      "feeWaiver": [
+        "申辦電子帳單",
+        "正卡年消費12次(含)以上",
+        "正、附卡年消費達18萬(含)以上"
+      ],
+      "plans": [
+        "玩數位 | 樂饗購 | 趣旅行 | 集精選 | 慶生月 等精選權益方案，每日切換自由選！",
+        "方案每正卡人每日限變更一次 (固定回饋另依該權益方案注意事項說明)，附卡適用方案依正卡持卡人設定為準。"
+      ],
+      "perks": [
+        "CUBE卡提供卡友旅遊不便險、旅行平安險保障",
+        "國泰世華CUBE卡搭配悠遊卡或icash卡兩種儲值卡"
+      ],
+      "eligibility": [
+        "年薪20萬元",
+        "成年人可申請正卡。",
+        "持卡人歸戶限申辦一張CUBE卡。"
+      ],
+      "applyUrl": "https://www.cathaybk.com.tw/cathaybk/onlineservice/CreditCard/CreditCardApply/cardgrade-s2.aspx?CardMain=24"
+    },
+    {
+      "cardId": "taishin-richart",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/",
+      "rewardsUntil": "2027-12-31",
+      "feeWaiver": [
+        "首年免年費，次年起使用台新電子/行動簡訊帳單且生效，享免年費優惠。"
+      ],
+      "highlights": [
+        "台新Richart卡提供7+1大回饋方案，指定消費最高享10%台新Point(信用卡)回饋。"
+      ],
+      "plans": [
+        "新核卡預設「天天刷」，正卡人可於每日23:59前在Richart Life App切換方案，每日限一次，當日正附卡消費依所選方案計算回饋。",
+        "Chill刷 最高10%",
+        "Pay著刷 3.8%",
+        "天天刷 3.3%",
+        "大筆刷 3.3%",
+        "好饗刷 3.3%"
+      ],
+      "perks": [
+        "旅遊平安險最高NT$3,000萬　海外旅遊全程險最高NT$500萬"
+      ],
+      "eligibility": [
+        "須為成年"
+      ],
+      "applyUrl": "https://www.taishinbank.com.tw/eServiceA/CreditCardAP/apply/index.jsp?pc=634"
+    },
+    {
+      "cardId": "ctbc-linepay-visa",
+      "sourceUrl": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html",
+      "rewardsUntil": "2026-12-31",
+      "highlights": [
+        "中國信託LINE Pay卡，最高享LINE POINTS 16%",
+        "國外實體商店信用卡2.8%｜國內外一般消費1%",
+        "一卡通儲值金支付全台大眾交通工具(高鐵除外) 1%"
+      ],
+      "plans": [
+        "脆饗食",
+        "脆萌寵",
+        "脆好購",
+        "脆慢活",
+        "脆時尚",
+        "脆自遊"
+      ],
+      "applyUrl": "https://www.ctbcbank.com/twrbo/zh_tw/onlinecounter_index/cc_service/cc_service_card_index/cc_service_card_apply.html?Dsn=0&Card1[Crd]=C_LINEPay&Card1[Fac]=&Card1[Brnd]=&Card1[Grnd]=&Card1[CrdF]=&Card1[Etic]=&Card1[Chnl]=&Emp=&Unit=&SPC=&Seed=&ck=1"
+    },
+    {
+      "cardId": "fubon-jcard",
+      "sourceUrl": "https://www.fubon.com/banking/personal/credit_card/all_card/omiyage/omiyage.htm",
+      "highlights": [
+        "日本三大交通卡 最高10%回饋",
+        "日韓泰旅遊 最高6%回饋",
+        "國內一般消費 最高1%回饋無上限"
+      ],
+      "applyUrl": "https://ebank.taipeifubon.com.tw/EXT/common/CAC/CACLineIndex.faces?fromUrl=TFBofficialweb&fromNo=001"
+    }
+  ]
+}
