@@ -1,0 +1,152 @@
+{
+ "today": "2026-12-08",
+ "monthly": 2000,
+ "held": [
+  "fubon-jcard",
+  "esun-unicard"
+ ],
+ "stores": [
+  {
+   "store": "全聯",
+   "cube": {
+    "rate": 2,
+    "plan": "集精選",
+    "group": "gated",
+    "est": 40,
+    "conditions": [
+     "需切換至集精選方案",
+     "限實體門市"
+    ]
+   },
+   "held": {
+    "cardName": "富邦J卡",
+    "rate": 1,
+    "est": 20
+   }
+  },
+  {
+   "store": "蝦皮",
+   "cube": {
+    "rate": 2,
+    "plan": "玩數位 Level 1",
+    "group": "gated",
+    "est": 40,
+    "conditions": [
+     "需切換至玩數位方案",
+     "限實體卡或 Apple Pay／Samsung Pay／Google Pay／Garmin Pay，不含 LINE Pay 等第三方支付"
+    ]
+   },
+   "held": {
+    "cardName": "玉山Unicard",
+    "rate": 3,
+    "est": 60
+   }
+  },
+  {
+   "store": "7-11",
+   "cube": {
+    "rate": 2,
+    "plan": "集精選",
+    "group": "gated",
+    "est": 40,
+    "conditions": [
+     "需切換至集精選方案",
+     "限實體門市"
+    ]
+   },
+   "held": {
+    "cardName": "富邦J卡",
+    "rate": 1,
+    "est": 20
+   }
+  },
+  {
+   "store": "星巴克",
+   "cube": {
+    "rate": 2,
+    "plan": "樂饗購 Level 1",
+    "group": "gated",
+    "est": 40,
+    "conditions": [
+     "需切換至樂饗購方案",
+     "限臺灣餐飲（依 MCC 判定）"
+    ]
+   },
+   "held": {
+    "cardName": "富邦J卡",
+    "rate": 1,
+    "est": 20
+   }
+  },
+  {
+   "store": "Uber Eats",
+   "cube": {
+    "rate": 0.3,
+    "plan": "",
+    "group": "direct",
+    "est": 6,
+    "conditions": [
+     "分期付款消費仍只計一般消費回饋"
+    ]
+   },
+   "held": {
+    "cardName": "玉山Unicard",
+    "rate": 3,
+    "est": 60
+   }
+  },
+  {
+   "store": "momo",
+   "cube": {
+    "rate": 2,
+    "plan": "玩數位 Level 1",
+    "group": "gated",
+    "est": 40,
+    "conditions": [
+     "需切換至玩數位方案",
+     "限實體卡或 Apple Pay／Samsung Pay／Google Pay／Garmin Pay，不含 LINE Pay 等第三方支付"
+    ]
+   },
+   "held": {
+    "cardName": "玉山Unicard",
+    "rate": 3,
+    "est": 60
+   }
+  },
+  {
+   "store": "家樂福",
+   "cube": {
+    "rate": 0.3,
+    "plan": "",
+    "group": "direct",
+    "est": 6,
+    "conditions": [
+     "分期付款消費仍只計一般消費回饋"
+    ]
+   },
+   "held": {
+    "cardName": "富邦J卡",
+    "rate": 1,
+    "est": 20
+   }
+  },
+  {
+   "store": "中油",
+   "cube": {
+    "rate": 2,
+    "plan": "集精選",
+    "group": "gated",
+    "est": 40,
+    "conditions": [
+     "需切換至集精選方案",
+     "限實體門市"
+    ]
+   },
+   "held": {
+    "cardName": "玉山Unicard",
+    "rate": 3,
+    "est": 60
+   }
+  }
+ ]
+}
