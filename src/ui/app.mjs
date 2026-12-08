@@ -24,9 +24,18 @@ import {
   hasHiddenMyCards,
 } from "./view-state.mjs";
 import { rewardUnitOf, rateUnitText, gainText } from "./reward-text.mjs";
-import { findSuggestions, withNearby } from "./suggest.mjs";
+import { findSuggestions, findMerchantSuggestions, withNearby } from "./suggest.mjs";
 import { userStore } from "../data/user-store.mjs";
-import { resolveQuickPicks, resolveScenarios, resolveHomeStores, STORE_CHOICES, HOME_STORES_MAX } from "./quick-picks.mjs";
+import {
+  resolveQuickPicks,
+  resolveScenarios,
+  resolveHomeStores,
+  addHomeStore,
+  removeHomeStore,
+  moveHomeStore,
+  STORE_CHOICES,
+  HOME_STORES_MAX,
+} from "./quick-picks.mjs";
 import { showsCategoryFallback, typedQueryEntry } from "./entry.mjs";
 import { bankColor, bankColorOrder } from "./card-color.mjs";
 import { cardFace, cardFaceEl } from "./card-face.mjs";
@@ -171,7 +180,10 @@ function cacheEls() {
   els.storesSheet = $("stores-sheet");
   els.storesNote = $("stores-note");
   els.storesChips = $("stores-chips");
-  els.storesSearch = $("stores-search");
+  els.storesList = $("stores-list");
+  els.storesFind = $("stores-find");
+  els.storesHits = $("stores-hits");
+  els.storesMiss = $("stores-miss");
   els.storesDone = $("stores-done");
 
   els.myCardsDialog = $("my-cards-dialog");
@@ -662,6 +674,16 @@ function bestFor(name) {
 /** 首頁「常去的店」格子：店名 ›、第 1 名卡面、回饋率、卡名；點了直接看那間店的結果。 */
 function renderHomeStores() {
   const stores = resolveHomeStores(state.data, state.homeStores);
+  if (!stores.length) {
+    // 全刪光：一句話＋加店入口，不留空白一塊
+    const li = make("li", "store-grid-empty");
+    const add = makeButton("btn btn-ghost", "＋ 加常去的店");
+    add.setAttribute("aria-haspopup", "dialog");
+    add.addEventListener("click", openStoresSheet);
+    li.append(make("p", null, "還沒有常去的店。加幾間你常去的，最划算的卡會先排在這裡。"), add);
+    els.homeStoreGrid.replaceChildren(li);
+    return;
+  }
   const recs = stores.map((s) => bestFor(s.name));
   const bankOrder = bankColorOrder(recs.filter(Boolean));
   els.homeStoreGrid.replaceChildren(
@@ -687,23 +709,85 @@ function renderHomeStores() {
   );
 }
 
-/** 1a 編輯常去的店：點一下加入或拿掉，最多 8 間。 */
+/** 編輯中的名單（存在面板上，按「完成」才寫進瀏覽器）。 */
+function storesDraft() {
+  return JSON.parse(els.storesSheet.dataset.selected || "[]");
+}
+
+/** 改名單後重畫，焦點放回原本那顆按鈕（focusSel 是重畫後要找的選擇器），鍵盤使用者不會掉到頂端。 */
+function setStoresDraft(next, focusSel) {
+  els.storesSheet.dataset.selected = JSON.stringify(next);
+  renderStoresSheet(next);
+  if (focusSel) (els.storesSheet.querySelector(focusSel) || els.storesFind).focus();
+}
+
+const storeLabel = (name) => STORE_CHOICES.find((s) => s.name === name)?.label ?? name;
+
+/** 4c 編輯常去的店：上面是自己的名單（上移、下移、刪除），下面搜尋加店與熱門快選，最多 8 間。 */
 function renderStoresSheet(selected) {
-  const choices = resolveHomeStoresAll();
-  els.storesNote.textContent = `點一下加入或拿掉，最多 ${HOME_STORES_MAX} 間。已選 ${selected.length} 間。`;
+  const full = selected.length >= HOME_STORES_MAX;
+  els.storesNote.textContent = full
+    ? `已滿 ${HOME_STORES_MAX} 間，先刪掉一間才能再加。`
+    : `已選 ${selected.length} 間，最多 ${HOME_STORES_MAX} 間。用上下鍵調順序，首頁照這個順序排。`;
+  els.storesList.replaceChildren(
+    ...selected.map((name, i) => {
+      const label = storeLabel(name);
+      const li = make("li", "stores-row");
+      li.dataset.name = name;
+      const up = makeButton("stores-move", "↑");
+      up.dataset.act = "up";
+      up.setAttribute("aria-label", `${label}往前移`);
+      up.disabled = i === 0;
+      up.addEventListener("click", () => setStoresDraft(moveHomeStore(selected, i, -1), `[data-name="${CSS.escape(name)}"] [data-act="up"]:not(:disabled), [data-name="${CSS.escape(name)}"] [data-act="down"]`));
+      const down = makeButton("stores-move", "↓");
+      down.dataset.act = "down";
+      down.setAttribute("aria-label", `${label}往後移`);
+      down.disabled = i === selected.length - 1;
+      down.addEventListener("click", () => setStoresDraft(moveHomeStore(selected, i, 1), `[data-name="${CSS.escape(name)}"] [data-act="down"]:not(:disabled), [data-name="${CSS.escape(name)}"] [data-act="up"]`));
+      const del = makeButton("stores-del", "刪除");
+      del.setAttribute("aria-label", `刪除${label}`);
+      const nextName = selected[i + 1] ?? selected[i - 1];
+      del.addEventListener("click", () => setStoresDraft(removeHomeStore(selected, name), nextName ? `[data-name="${CSS.escape(nextName)}"] .stores-del` : null));
+      li.append(make("span", "stores-num num", String(i + 1)), make("span", "stores-name", label), up, down, del);
+      return li;
+    })
+  );
+  if (!selected.length) els.storesList.replaceChildren(make("li", "stores-none", "名單是空的，從下面搜尋或點熱門的店加進來。"));
+  renderStoresHits(selected);
   els.storesChips.replaceChildren(
-    ...choices.map((s, i) => {
+    ...resolveHomeStoresAll().map((s) => {
       const on = selected.includes(s.name);
       const b = makeButton("chip", `${on ? "✓ " : "＋ "}${s.label}`);
+      b.dataset.name = s.name;
       b.setAttribute("aria-pressed", String(on));
-      b.disabled = !on && selected.length >= HOME_STORES_MAX;
-      b.addEventListener("click", () => {
-        const next = on ? selected.filter((n) => n !== s.name) : [...selected, s.name];
-        els.storesSheet.dataset.selected = JSON.stringify(next);
-        renderStoresSheet(next);
-        els.storesChips.querySelectorAll("button")[i]?.focus();
-      });
+      b.disabled = !on && full;
+      b.addEventListener("click", () =>
+        setStoresDraft(on ? removeHomeStore(selected, s.name) : addHomeStore(selected, s.name), `.store-chips [data-name="${CSS.escape(s.name)}"]`)
+      );
       return b;
+    })
+  );
+}
+
+/** 搜尋加店：沿用找卡的商家比對（名稱＋別名）；資料裡沒有的店算不出回饋，不能加。 */
+function renderStoresHits(selected) {
+  const q = els.storesFind.value.trim();
+  const hits = q ? findMerchantSuggestions(q, state.data?.merchants, 6) : [];
+  els.storesMiss.hidden = !q || hits.length > 0;
+  els.storesMiss.textContent = q && !hits.length ? `找不到「${q}」。這間店還沒有回饋資料，算不出刷哪張，所以暫時不能加；可以換個寫法試試（英文名、簡稱）。` : "";
+  els.storesHits.replaceChildren(
+    ...hits.map((m) => {
+      const keys = [m.name, ...(m.aliases || [])].map(normalize);
+      const have = selected.some((n) => keys.includes(normalize(n))); // 熱門清單用的名稱可能是別名（7-11），同一間店不重複加
+      const b = makeButton("stores-hit", have ? `✓ ${m.name}（已在名單）` : `＋ ${m.name}`);
+      b.disabled = have || selected.length >= HOME_STORES_MAX;
+      b.addEventListener("click", () => {
+        els.storesFind.value = "";
+        setStoresDraft(addHomeStore(selected, m.name), `[data-name="${CSS.escape(m.name)}"] .stores-del`);
+      });
+      const li = make("li");
+      li.append(b);
+      return li;
     })
   );
 }
@@ -720,6 +804,7 @@ function resolveHomeStoresAll() {
 function openStoresSheet() {
   const selected = resolveHomeStores(state.data, state.homeStores).map((s) => s.name);
   els.storesSheet.dataset.selected = JSON.stringify(selected);
+  els.storesFind.value = "";
   renderStoresSheet(selected);
   els.storesSheet.showModal();
 }
@@ -1129,12 +1214,7 @@ function wireEvents() {
     els.storesSheet.close();
     renderQuickAndRecent();
   });
-  els.storesSearch.addEventListener("click", () => {
-    els.storesSheet.close();
-    state.findMode = true;
-    clearQuery();
-    els.queryInput.focus();
-  });
+  els.storesFind.addEventListener("input", () => renderStoresHits(storesDraft()));
 
   // 首頁格子點進結果後按返回：回到首頁（沒有 ?q）或那次查詢
   window.addEventListener("popstate", () => {

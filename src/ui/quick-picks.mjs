@@ -69,8 +69,29 @@ export function resolveHomeStores(data, saved) {
   const names = new Set();
   for (const m of data?.merchants || []) for (const n of [m.name, ...(m.aliases || [])]) names.add(normalize(n));
   const byName = new Map(STORE_CHOICES.map((s) => [s.name, s]));
-  return (saved ?? DEFAULT_HOME_STORES)
-    .filter((n) => names.has(normalize(n)))
+  return [...new Set(Array.isArray(saved) ? saved : DEFAULT_HOME_STORES)]
+    .filter((n) => typeof n === "string" && names.has(normalize(n)))
     .slice(0, HOME_STORES_MAX)
     .map((n) => byName.get(n) ?? { name: n, label: n });
+}
+
+// 4c 編輯常去的店：名單是店名陣列，三個動作都回傳新陣列（不改原本的），做不到就原樣回傳。
+/** 加到最後；已在名單或滿 8 間不加。 */
+export function addHomeStore(list, name) {
+  if (!name || list.includes(name) || list.length >= HOME_STORES_MAX) return list;
+  return [...list, name];
+}
+
+/** 拿掉一間。 */
+export function removeHomeStore(list, name) {
+  return list.filter((n) => n !== name);
+}
+
+/** 第 i 間往前（delta -1）或往後（+1）移一格；超出頭尾不動。 */
+export function moveHomeStore(list, i, delta) {
+  const j = i + delta;
+  if (i < 0 || i >= list.length || j < 0 || j >= list.length) return list;
+  const next = [...list];
+  [next[i], next[j]] = [next[j], next[i]];
+  return next;
 }

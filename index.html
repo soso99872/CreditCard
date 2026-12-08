@@ -172,8 +172,13 @@
         </div>
         <div class="sheet-body">
           <p id="stores-note" class="sheet-note" aria-live="polite"></p>
-          <div id="stores-chips" class="store-chips" role="group" aria-labelledby="stores-title"></div>
-          <button id="stores-search" type="button" class="link-button">找不到？搜尋其他店</button>
+          <ol id="stores-list" class="stores-list" aria-label="你的常去的店"></ol>
+          <label class="stores-sub" for="stores-find">加一間店</label>
+          <input id="stores-find" class="stores-find" type="search" placeholder="輸入店名，例如 好市多、Costco" autocomplete="off" enterkeyhint="search" />
+          <ul id="stores-hits" class="stores-hits" aria-label="搜尋到的店"></ul>
+          <p id="stores-miss" class="sheet-note" aria-live="polite" hidden></p>
+          <h3 class="stores-sub">熱門</h3>
+          <div id="stores-chips" class="store-chips" role="group" aria-label="熱門的店"></div>
         </div>
         <div class="sheet-actions">
           <button id="stores-done" type="button" class="btn btn-block">完成</button>
