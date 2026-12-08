@@ -5,6 +5,7 @@
 import { isRuleActive, recommend } from "../engine/index.mjs";
 import { plainConditions } from "./condition-plain.mjs";
 import { TAG_TEXT, needText } from "./result-list.mjs";
+import { cardFlipEls } from "../mycards/card-flip.mjs";
 
 const pct = (n) => `${Math.round(n * 1000) / 1000}%`;
 const BIRTHDAY = /慶生|生日當月/;
@@ -179,7 +180,11 @@ function buildSheet() {
   dlg.setAttribute("aria-labelledby", "cs-name");
   dlg.tabIndex = -1; // 打開時焦點放在對話框本身，不在關閉鈕上畫框（Tab 一下就到關閉鈕）
   const head = make("header", "cs-head");
-  const face = make("div", "cs-face");
+  // 小卡面可點：開全螢幕 360 看卡（第一屏不給大卡面佔掉，要看再點）
+  const face = make("span", "cs-face-img");
+  const faceBtn = button("cs-face", null, () => openViewer());
+  faceBtn.setAttribute("aria-label", "360 度看卡");
+  faceBtn.append(face, make("span", "cs-face-hint", "點卡面 360 看卡"));
   const title = make("div", "cs-title");
   const name = make("h2", "cs-name");
   name.id = "cs-name";
@@ -188,7 +193,7 @@ function buildSheet() {
   title.append(name, bank, worth);
   const close = button("cs-x", "×", () => dlg.close());
   close.setAttribute("aria-label", "關閉");
-  head.append(face, title, close);
+  head.append(faceBtn, title, close);
 
   const tablist = make("div", "cs-tabs");
   tablist.setAttribute("role", "tablist");
@@ -234,6 +239,29 @@ function buildSheet() {
   dlg.addEventListener("close", () => sheet.view?.onClose?.());
   document.body.append(dlg);
   return { dlg, face, name, bank, worth, tabs, panes, panels, bar, tab: "how", view: null };
+}
+
+/** 全螢幕看卡層：疊在彈窗上的第二個對話框；Esc／×／點背景關掉，回到彈窗原本的頁籤。 */
+function openViewer() {
+  if (!sheet.viewer) {
+    const dlg = make("dialog", "card-viewer");
+    dlg.setAttribute("aria-label", "360 度看卡");
+    const close = button("cv-x", "×", () => dlg.close());
+    close.setAttribute("aria-label", "關閉看卡");
+    const body = make("div", "cv-body");
+    dlg.append(close, body);
+    dlg.addEventListener("click", (e) => e.target === dlg && dlg.close());
+    dlg.addEventListener("keydown", (e) => e.stopPropagation()); // 左右鍵不傳到彈窗換卡
+    dlg.addEventListener("close", () => sheet.face.parentElement.focus());
+    document.body.append(dlg);
+    sheet.viewer = { dlg, body };
+  }
+  const big = sheet.view.faceEl.cloneNode(true);
+  big.classList.replace("card-face--sm", "card-face--lg");
+  big.loading = "eager";
+  const { dlg, body } = sheet.viewer;
+  body.replaceChildren(make("p", "cv-name", sheet.view.card.name), ...cardFlipEls(big, sheet.view.bankLine.split("・")[0]));
+  dlg.showModal();
 }
 
 function showTab(key) {
