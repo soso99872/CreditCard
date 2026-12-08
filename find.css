@@ -1037,6 +1037,11 @@ dialog.sheet::backdrop {
     max-width: none;
   }
 
+  /* 舊規則的 width: 100% 權重較高，頁尾要再設回內容欄寬，不然常去的店清空時字貼最左邊 */
+  .app.find.is-home > .app-footer {
+    width: min(100% - 64px, 1056px);
+  }
+
   /* 分頁連結固定靠右、跟後兩頁同位置；「附近的店」圓鈕放在分頁左邊 */
   .find .site-nav-tabs {
     order: 2;
