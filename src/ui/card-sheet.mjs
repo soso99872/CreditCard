@@ -51,14 +51,18 @@ function shopRates(rules) {
  * @param {Array} merchants data.merchants
  * @param {Record<string,string>} [categoryNames]
  * @param {string[]} [homeNames] 常去的店名
- * @returns {{total:number, mine:string[], summary:Array<{cat:string,n:number}>, sections:Array<{rate:number, n:number, groups:Array<{cat:string,names:string[]}>}>}}
+ * @param {string|null} [searched] 這次搜的店（找卡結果打開時），名單裡有就回 hit
+ * @returns {{total:number, mine:string[], hit:string|null, hitRate:number|null, summary:Array<{cat:string,n:number}>, sections:Array<{rate:number, n:number, groups:Array<{cat:string,names:string[]}>}>}}
  */
-export function shopList(shops, merchants, categoryNames, homeNames) {
+export function shopList(shops, merchants, categoryNames, homeNames, searched) {
   const byName = new Map();
   for (const m of merchants || []) for (const n of [m.name, ...(m.aliases || [])]) if (!byName.has(normalize(n))) byName.set(normalize(n), m);
   const catOf = (n) => categoryNames?.[byName.get(normalize(n))?.category] || "其他";
   const homeIds = new Set((homeNames || []).map((n) => byName.get(normalize(n))?.id ?? normalize(n)));
   const mine = [...shops.keys()].filter((n) => homeIds.has(byName.get(normalize(n))?.id ?? normalize(n)));
+  // 這次搜的店（從找卡結果打開時）：名單裡有就先標出來
+  const hitId = searched ? byName.get(normalize(searched))?.id ?? normalize(searched) : null;
+  const hit = hitId ? [...shops.keys()].find((n) => (byName.get(normalize(n))?.id ?? normalize(n)) === hitId) ?? null : null;
   const count = (names) => {
     const g = new Map();
     for (const n of names) {
@@ -74,7 +78,7 @@ export function shopList(shops, merchants, categoryNames, homeNames) {
     const names = [...shops].filter(([, r]) => r === rate).map(([n]) => n);
     return { rate, n: names.length, groups: count(names) };
   });
-  return { total: shops.size, mine, summary: count([...shops.keys()]).map((g) => ({ cat: g.cat, n: g.names.length })), sections };
+  return { total: shops.size, mine, hit, hitRate: hit ? shops.get(hit) : null, summary: count([...shops.keys()]).map((g) => ({ cat: g.cat, n: g.names.length })), sections };
 }
 
 function groupKey(rule) {
@@ -342,6 +346,7 @@ function showTab(key) {
 function shopsBlock(list, multiRate) {
   const box = make("div", "cs-shops");
   box.hidden = true;
+  if (list.hit) box.append(make("p", "cs-shops-hit", `你搜的${list.hit}在名單裡（${pct(list.hitRate)}）`));
   box.append(make("p", "cs-shops-sum", list.summary.map((g) => `${g.cat} ${g.n}`).join("・")));
   const label = make("label", "cs-shops-find");
   const input = make("input");
@@ -380,9 +385,11 @@ function rowEl(t, view) {
   let block = null;
   if (t.shops?.size > 2) {
     // 長清單：先講常去的店在不在裡面（回饋率不只一種時寫出那家拿幾 %），再給「看全部 N 家」
-    const list = shopList(t.shops, view?.merchants, view?.categoryNames, view?.homeNames);
+    const list = shopList(t.shops, view?.merchants, view?.categoryNames, view?.homeNames, view?.searched);
     const where = make("p", "cs-where cs-where--shops");
-    const lead = make("span", "cs-where-text", list.mine.length ? `你常去的${list.mine.slice(0, 3).map((n) => (list.sections.length > 1 ? `${n}（${pct(t.shops.get(n))}）` : n)).join("、")}在裡面` : t.where);
+    const named = (n) => (list.sections.length > 1 ? `${n}（${pct(t.shops.get(n))}）` : n);
+    const mine = list.mine.filter((n) => n !== list.hit);
+    const lead = make("span", "cs-where-text", list.hit ? `你搜的${named(list.hit)}在裡面` : mine.length ? `你常去的${mine.slice(0, 3).map(named).join("、")}在裡面` : t.where);
     block = shopsBlock(list, list.sections.length > 1);
     const more = button("cs-more", `看全部 ${list.total} 家`, () => {
       block.hidden = !block.hidden;

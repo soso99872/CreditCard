@@ -282,6 +282,11 @@
   color: var(--text-2);
 }
 
+.cs-shops-hit {
+  font-weight: 700;
+  color: var(--brand);
+}
+
 .cs-shops-find input {
   width: 100%;
   min-height: 44px;

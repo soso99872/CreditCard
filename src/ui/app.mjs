@@ -465,6 +465,7 @@ function openSheetFor(rec, color, from) {
     stores: storeRows(state.data, stores, id, today),
     merchants: state.data.merchants,
     homeNames: stores.map((s) => s.name),
+    searched: state.match?.type === "merchant" ? state.match.merchantName : null,
     owned: null,
     onClose: () => from.isConnected && from.focus(),
   });

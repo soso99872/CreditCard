@@ -109,3 +109,13 @@ test("Unicard UP選：免費開的條件＋扣 149 點時比任意選、簡單�
   const cube = cards.find((c) => c.id === "cathay-cube");
   assert.equal(planWorth(rewardTiers(cube, TODAY), basics.find((b) => b.cardId === "cathay-cube")).size, 0);
 });
+
+test("從找卡結果打開：這次搜的店在名單裡就標出來（大腕燒肉 10%），不在就沒有", () => {
+  const merchants = JSON.parse(readFileSync(new URL("../data/merchants.json", import.meta.url), "utf8"));
+  const bday = rewardTiers(cards.find((c) => c.id === "cathay-cube"), TODAY).find((t) => t.birthday);
+  const list = shopList(bday.shops, merchants, {}, [], "大腕燒肉");
+  assert.equal(list.hit, "大腕燒肉");
+  assert.equal(list.hitRate, 10);
+  assert.equal(shopList(bday.shops, merchants, {}, [], "全聯").hit, null);
+  assert.equal(shopList(bday.shops, merchants, {}, []).hit, null);
+});
