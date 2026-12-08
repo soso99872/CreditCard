@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蝦皮刷哪張？方向 B：前三名並排</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* 方向 B：前三名三張白卡並排，條件全攤開不用點；第 4 名以後收成一張精簡清單 */
+  .intro { display: grid; gap: 8px; padding-top: 8px; }
+  .intro-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+  .podium { display: grid; gap: 16px; }
+  .pick { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-surface); padding: 20px; display: grid; gap: 10px; align-content: start; }
+  .pick.is-first { box-shadow: inset 0 0 0 2px var(--brand), var(--shadow-surface); }
+  .pick-rank { display: flex; align-items: center; gap: 8px; font-size: var(--fs-small); color: var(--text-2); font-weight: 600; }
+  .pick-name { font-size: var(--fs-h3); font-weight: 700; line-height: 1.35; }
+  .pick-bank { font-size: var(--fs-caption); color: var(--text-2); }
+  .pick-rate { font-size: var(--fs-h2); font-weight: 700; line-height: 1.2; }
+  .pick.is-first .pick-rate { font-size: var(--fs-display); color: var(--brand); }
+  .pick-rate span { font-size: var(--fs-small); color: var(--text); margin-left: 6px; }
+  .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: var(--fs-small); padding: 12px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+  .facts dt { color: var(--text-2); }
+  .facts dd { margin: 0; text-align: right; }
+  .pick h3 { font-size: var(--fs-caption); color: var(--text-2); font-weight: 600; }
+  @media (min-width: 900px) {
+    .podium { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pick { padding: 24px; }
+  }
+
+  .more { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-surface); padding: 8px 20px; }
+  .more h2 { font-size: var(--fs-body); padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+  .more li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--hairline); align-items: baseline; }
+  .more li:last-child { border-bottom: 0; }
+  .m-rank { color: var(--text-3); font-size: var(--fs-small); }
+  .m-name { font-weight: 600; }
+  .m-rate { font-weight: 700; text-align: right; white-space: nowrap; }
+  .m-rate small { font-size: var(--fs-caption); font-weight: 400; color: var(--text-2); margin-left: 4px; }
+  .m-sub { grid-column: 2 / 4; font-size: var(--fs-caption); color: var(--text-2); }
+  .m-notes { grid-column: 2 / 4; }
+  .m-notes summary { font-size: var(--fs-caption); color: var(--text-2); cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; text-decoration: underline; }
+  .m-notes .notice-list { padding: 6px 0 4px; }
+  @media (min-width: 900px) {
+    .more { padding: 8px 28px; }
+    .more li { grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.3fr) 150px; }
+    .m-rate { order: 4; }
+    .m-notes { order: 5; }
+    .m-sub { grid-column: auto; font-size: var(--fs-small); }
+    .m-notes { grid-column: 2 / 5; }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="page"></div>
+<script type="module">
+import { GUIDE, el, untilText, dot, siteHead, leadText, noticeList, onlyDirectSwitch, ctaButton, siteFoot } from "./shared.js";
+
+const page = document.getElementById("page");
+const intro = el("section", "intro");
+const foot = el("div", "intro-foot");
+foot.append(onlyDirectSwitch(render), ctaButton());
+intro.append(el("h1", "guide-title", "蝦皮刷哪張？"), leadText(), foot);
+const podium = el("section", "podium");
+podium.setAttribute("aria-label", "前三名");
+const more = el("section", "more");
+
+function pick(r, i) {
+  const card = el("article", `pick${i === 0 ? " is-first" : ""}`);
+  const rank = el("p", "pick-rank");
+  if (i === 0) rank.append(el("span", "best-tag", "最划算"));
+  else rank.append(`第 ${i + 1} 名`);
+  const name = el("h2", "pick-name");
+  name.append(dot(r), r.cardName);
+  const rate = el("p", "pick-rate num", r.rateText);
+  if (r.unit) rate.append(el("span", null, r.unit));
+  const facts = el("dl", "facts");
+  facts.append(el("dt", null, "上限"), el("dd", null, r.capText));
+  if (r.validTo) facts.append(el("dt", null, "活動到"), el("dd", "num", untilText(r.validTo).replace("活動到 ", "")));
+  card.append(rank, name, el("p", "pick-bank", r.bank), rate, facts);
+  if (r.need) card.append(el("p", "need", r.need));
+  if (r.notes.length) card.append(el("h3", null, "要注意"), noticeList(r.notes));
+  return card;
+}
+
+function row(r, i) {
+  const li = el("li");
+  const name = el("span", "m-name");
+  name.append(dot(r), r.cardName);
+  const rate = el("span", "m-rate num", r.rateText);
+  if (r.unit) rate.append(el("small", null, r.unit));
+  const sub = [r.bank, r.need, r.capText, untilText(r.validTo)].filter(Boolean).join("・");
+  li.append(el("span", "m-rank num", String(i + 4)), name, rate, el("span", "m-sub", sub));
+  if (r.notes.length) {
+    const d = el("details", "m-notes");
+    d.append(el("summary", null, `要注意 ${r.notes.length} 項`), noticeList(r.notes));
+    li.append(d);
+  }
+  return li;
+}
+
+function render(onlyDirect) {
+  const list = onlyDirect ? GUIDE.direct : GUIDE.all;
+  podium.replaceChildren(...list.slice(0, 3).map(pick));
+  const ul = el("ul");
+  list.slice(3).forEach((r, i) => ul.append(row(r, i)));
+  more.replaceChildren(el("h2", null, `第 4～${list.length} 名`), ul);
+}
+
+page.append(siteHead(), intro, podium, more, siteFoot());
+render(true);
+</script>
+</body>
+</html>

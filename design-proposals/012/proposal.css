@@ -1,0 +1,923 @@
+/* sprint 012 T04 版面方向提案：只用 styles.css 的 :root 變數；卡面、開關、要注意小標沿用正式頁元件。
+   電腦版內容寬 1120px（1440 視窗左右各留 160px，參考 lifehunter.net 的 1088px 內容欄）。 */
+
+.p-root {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ---------- 共用小元件 ---------- */
+.p-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.p-brand {
+  font-size: var(--fs-brand);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.p-mycards {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.p-mycards:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.p-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+  color: var(--text-2);
+}
+
+.p-search svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.p-search input,
+.p-amount input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  outline: none;
+}
+
+.p-search:focus-within,
+.p-amount:focus-within {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.p-amount {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+
+.p-amount input {
+  width: 100%;
+  text-align: right;
+}
+
+.p-scope {
+  flex: none;
+}
+
+.p-title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.p-title b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.p-count {
+  margin-left: 10px;
+  font-size: var(--fs-small);
+  color: var(--text-3);
+}
+
+.p-h {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.p-notice {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.p-notice li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+
+.p-notice .kind-tag {
+  margin-top: 1px;
+}
+
+.p-more {
+  color: var(--text-3);
+}
+
+.p-source {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+  text-underline-offset: 3px;
+}
+
+.p-empty {
+  margin: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--sunken);
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+.p-root .row-flag {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--text-3);
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ===================== A：左右兩欄 ===================== */
+.pa-query {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.pa-query .p-search {
+  grid-column: 1 / -1;
+}
+
+.pa-query .p-scope {
+  min-width: 0;
+}
+
+.pa-query .p-amount {
+  width: 140px;
+}
+
+.pa-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 20px 0 12px;
+}
+
+.pa-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.pa-top .card {
+  position: relative;
+  z-index: 1;
+  margin: 0 8px;
+}
+
+.pa-receipt {
+  display: grid;
+  gap: 12px;
+  margin-top: -24px;
+  padding: 40px 20px 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.pa-label {
+  margin: 0;
+  font-size: var(--fs-caption);
+}
+
+.pa-rate {
+  margin: -6px 0 0;
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brand);
+}
+
+.pa-gain {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--gain);
+}
+
+.pa-gain span,
+.pb-gain span,
+.pc-gain span,
+.pc-tile-gain span,
+.pa-row-gain span {
+  white-space: nowrap;
+}
+
+.pa-facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hairline);
+  font-size: var(--fs-small);
+}
+
+.pa-facts div {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+}
+
+.pa-facts dt {
+  color: var(--text-3);
+}
+
+.pa-facts dd {
+  margin: 0;
+}
+
+.pa-rest-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+}
+
+.pa-rest-h span {
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.pa-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.pa-list li {
+  display: grid;
+  grid-template-columns: 6px 1fr auto;
+  grid-template-areas: "sw name rate" "sw name gain";
+  column-gap: 14px;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.pa-list li + li {
+  border-top: 1px solid var(--hairline);
+}
+
+.pa-swatch {
+  grid-area: sw;
+  align-self: stretch;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+.pa-name {
+  grid-area: name;
+  min-width: 0;
+}
+
+.pa-name b {
+  display: block;
+  font-size: var(--fs-small);
+}
+
+.pa-name span {
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+.pa-row-rate {
+  grid-area: rate;
+  justify-self: end;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+.pa-row-gain {
+  grid-area: gain;
+  justify-self: end;
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--gain);
+}
+
+.pa-row-gain span:first-child {
+  color: var(--text-3);
+}
+
+@media (min-width: 960px) {
+  .pa-query {
+    grid-template-columns: 1fr 280px 160px;
+  }
+
+  .pa-query .p-amount {
+    width: auto;
+  }
+
+  .pa-query .p-search {
+    grid-column: auto;
+  }
+
+  .pa-bar {
+    margin: 28px 0 16px;
+  }
+
+  .pa-grid {
+    grid-template-columns: 420px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .pa-list li {
+    grid-template-columns: 6px 1fr 80px 260px;
+    grid-template-areas: "sw name rate gain";
+  }
+}
+
+/* ===================== B：一句話答案＋比較表 ===================== */
+.pb-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 0 0;
+}
+
+.pb-tools {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pb-tools .p-search {
+  grid-column: 1 / -1;
+}
+
+.pb-tools .switch {
+  grid-column: 1 / -1;
+}
+
+.pb-answer {
+  display: grid;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.pb-kicker {
+  margin: 0 0 6px;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.pb-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.pb-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--c);
+}
+
+.pb-name .pb-dot {
+  width: 12px;
+  height: 36px;
+}
+
+.pb-gain {
+  margin: 10px 0 0;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--gain);
+}
+
+.pb-meta,
+.pb-why {
+  margin: 8px 0 0;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.pb-meta .num {
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.pb-notice {
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.pb-table {
+  margin-top: 36px;
+}
+
+.pb-table-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--text);
+}
+
+.pb-table-h span {
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.pb-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pb-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  grid-template-areas: "rank card rate" "rank card amt";
+  column-gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pb-cols {
+  display: none;
+}
+
+.pb-rank {
+  grid-area: rank;
+  align-self: start;
+  font-size: var(--fs-small);
+  color: var(--text-3);
+}
+
+.pb-card {
+  grid-area: card;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+.pb-card b {
+  font-size: var(--fs-small);
+}
+
+.pb-card small {
+  grid-column: 2;
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+.pb-rate {
+  grid-area: rate;
+  justify-self: end;
+  font-weight: 700;
+}
+
+.pb-amt {
+  grid-area: amt;
+  justify-self: end;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--gain);
+}
+
+.pb-cap {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .pb-head {
+    grid-template-columns: auto 1fr auto;
+    min-height: 72px;
+    padding: 0;
+  }
+
+  .pb-tools {
+    grid-column: auto;
+    grid-row: auto;
+    grid-template-columns: minmax(200px, 320px) 150px 220px auto;
+    justify-content: center;
+  }
+
+  .pb-tools .p-search,
+  .pb-tools .switch {
+    grid-column: auto;
+  }
+
+  .pb-answer {
+    grid-template-columns: 1fr 440px;
+    gap: 56px;
+    align-items: start;
+    margin-top: 56px;
+  }
+
+  .pb-name {
+    font-size: var(--fs-display);
+  }
+
+  .pb-name .pb-dot {
+    height: 48px;
+  }
+
+  .pb-gain {
+    margin-top: 14px;
+    font-size: var(--fs-h2);
+  }
+
+  .pb-table {
+    margin-top: 48px;
+  }
+
+  .pb-row {
+    grid-template-columns: 40px 1fr 96px 220px 200px;
+    grid-template-areas: "rank card rate amt cap";
+    padding: 12px 0;
+  }
+
+  .pb-rank {
+    align-self: center;
+  }
+
+  .pb-cols {
+    display: grid;
+    padding: 10px 0 6px;
+    font-size: var(--fs-caption);
+    color: var(--text-3);
+  }
+
+  .pb-cols span:nth-child(n + 3) {
+    justify-self: end;
+  }
+
+  .pb-cap {
+    display: block;
+    grid-area: cap;
+    justify-self: end;
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+
+  .pb-card small {
+    grid-column: auto;
+  }
+
+  .pb-card {
+    grid-template-columns: auto auto 1fr;
+  }
+}
+
+/* ===================== C：左側查詢面板＋卡片格 ===================== */
+.pc {
+  display: grid;
+  gap: 20px;
+}
+
+.pc-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pc-side-head,
+.pc-side .pc-field:nth-child(2),
+.pc-switch {
+  grid-column: 1 / -1;
+}
+
+.pc-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+}
+
+.pc-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.pc-field-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.pc-switch p {
+  display: none;
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+.pc-main {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.pc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-first {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 14px 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.pc-first .card {
+  align-self: start;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.pc-first .card-bank {
+  font-size: var(--fs-caption);
+}
+
+.pc-first .chip {
+  width: 22px;
+  height: 17px;
+  border-radius: 4px;
+}
+
+.pc-first .chip::before {
+  inset: 4px 0;
+}
+
+.pc-first .chip::after {
+  inset: 0 7px;
+}
+
+/* 手機縮圖卡面放不下卡名，卡名改寫在右邊（.pc-first-name） */
+.pc-first .card-name {
+  display: none;
+}
+
+.pc-first-name {
+  margin: 6px 0 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pc-first-info {
+  min-width: 0;
+}
+
+.pc-rate {
+  margin: 4px 0 0;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--brand);
+}
+
+.pc-gain {
+  margin: 4px 0 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--gain);
+}
+
+.pc-why span {
+  display: block;
+}
+
+.pc-why {
+  display: none;
+  margin: 8px 0 0;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.pc-notice {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hairline);
+}
+
+.pc-tile {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+  overflow: hidden;
+}
+
+.pc-band {
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--c);
+  color: #fff; /* 固定在 bankColor() 深色底上的白字，同正式頁卡堆 */
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.pc-tile-body {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 10px 12px 12px;
+}
+
+.pc-tile-body b {
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+
+.pc-tile-rate {
+  margin: 4px 0 0;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}
+
+.pc-tile-gain span {
+  display: block;
+}
+
+.pc-tile-gain {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--gain);
+}
+
+.pc-need {
+  margin: 4px 0 0;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+
+@media (min-width: 960px) {
+  .pc {
+    grid-template-columns: 260px 1fr;
+    gap: 40px;
+    padding-top: 8px;
+  }
+
+  .pc-side {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pc-side .pc-field {
+    grid-column: auto;
+  }
+
+  .pc-field-label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    color: var(--text-2);
+  }
+
+  .pc-switch {
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .pc-switch p {
+    display: block;
+  }
+
+  .pc-main {
+    padding-top: 14px;
+    gap: 18px;
+  }
+
+  .pc-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .pc-first {
+    grid-template-columns: 240px 1fr 1.4fr;
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .pc-first .card {
+    padding: 16px 18px;
+    border-radius: 14px;
+  }
+
+  .pc-first .card-bank {
+    font-size: var(--fs-small);
+  }
+
+  .pc-first .chip {
+    width: 36px;
+    height: 27px;
+    border-radius: 6px;
+  }
+
+  .pc-first .card-name {
+    display: block;
+    font-size: var(--fs-body);
+    letter-spacing: 0.02em;
+  }
+
+  .pc-first-name {
+    display: none;
+  }
+
+  .pc-rate {
+    font-size: var(--fs-display);
+  }
+
+  .pc-gain {
+    font-size: var(--fs-body);
+  }
+
+  .pc-why {
+    display: block;
+  }
+
+  .pc-notice {
+    grid-column: auto;
+    padding: 0 0 0 24px;
+    border-top: 0;
+    border-left: 1px dashed var(--hairline);
+  }
+}
