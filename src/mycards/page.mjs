@@ -15,6 +15,7 @@ import { openCardSheet, closeCardSheet, cardSheetOpen, storeRows } from "../ui/c
 import { resolveHomeStores } from "../ui/quick-picks.mjs";
 import { choiceOptions, facePatch, NETWORK_NAMES } from "../ui/card-choice.mjs";
 import { loadCardChoices, saveCardChoice } from "../data/storage.mjs";
+import { showToast } from "../ui/toast.mjs";
 
 // 推測與否（inferred）只留在資料，畫面不標（老闆 2026-12-04：內部資訊，使用者不需要知道）
 export const NO_SOURCE_TEXT = "以各銀行公告為準";
@@ -109,7 +110,19 @@ async function setIds(next) {
   }
 }
 const addCard = (id) => setIds(state.ids.includes(id) ? state.ids : [...state.ids, id]);
-const removeCard = (id) => setIds(state.ids.filter((x) => x !== id));
+// 移除不跳確認：底部「已移除 X　復原」，幾秒內點復原就插回原位置（卡面、卡組織選擇沒刪，跟著回來）
+function removeCard(id) {
+  const at = state.ids.indexOf(id);
+  if (at < 0) return;
+  setIds(state.ids.filter((x) => x !== id));
+  showToast(`已移除 ${cardOf(id)?.name ?? "這張卡"}`, {
+    action: "復原",
+    onAction: () => {
+      if (!state.ids.includes(id)) setIds([...state.ids.slice(0, at), id, ...state.ids.slice(at)]);
+      $("my-cards-list").querySelector(`[data-card-id="${CSS.escape(id)}"]`)?.focus();
+    },
+  });
+}
 
 // 對話框按「加入」：關對話框，新卡從畫面中央翻面飛進牆（動畫在 motion.mjs；減少動態效果時直接出現）
 function addFromDialog(id) {
@@ -121,6 +134,7 @@ function finishAdd(id) {
   const list = $("my-cards-list");
   addCard(id); // 同步畫好牆（存檔在背景做）
   $("add-card-dialog").close();
+  showToast(`已加入 ${cardOf(id)?.name ?? "這張卡"}`);
   const li = list.querySelector(`[data-card-id="${CSS.escape(id)}"]`)?.parentElement;
   if (!li) return; // 草稿卡之類畫面看不到的 id
   playDraw({ li, faceEl: cardFaceEl(faceOf(cardOf(id), colorOrder()), { size: "lg" }) });
@@ -243,8 +257,9 @@ function removeFromPanel() {
   const ids = visibleIds();
   const at = ids.indexOf(state.openId);
   state.focusId = ids[at + 1] ?? ids[at - 1] ?? null;
-  removeCard(state.openId);
-  closeCardSheet();
+  const id = state.openId;
+  closeCardSheet(); // 先關面板，「已移除」提示才不會掛在關掉的面板裡
+  removeCard(id);
 }
 
 // 關面板（按鈕、Esc、背景、移除都算）：焦點回那張卡；移除後那張不在了，改落在相鄰卡，沒卡回「加卡」

@@ -49,6 +49,7 @@ import { distanceText } from "./nearby-view.mjs";
 import { buildResultList, relaxedList, needText, planItem } from "./result-list.mjs";
 import { plainConditions, whyText, mixText } from "./condition-plain.mjs";
 import { storeContext, splitNotes, needLine } from "./result-notes.mjs";
+import { showToast } from "./toast.mjs";
 
 const fmtAmount = new Intl.NumberFormat("zh-TW");
 
@@ -461,8 +462,9 @@ function buildStackItem(rec, rank, color, ctx, list, current) {
   const line = needLine(need, rec.group === "gated", needText(rec));
   const mid = make("span", "alt-mid");
   const bank = shortBankName(bankNameById(rec.bankId));
-  // 卡名已含銀行名（中國信託 uniopen、滙豐Live+）就不重複
-  mid.append(make("b", "alt-name", rec.cardName.startsWith(bank) ? rec.cardName : `${bank} ${rec.cardName}`), make("small", `alt-need${line.kind === "easy" ? " is-easy" : ""}`, line.text));
+  // 卡名已含銀行名（中國信託 uniopen、滙豐Live+）就不重複；簡稱尾字跟卡名頭字同字（第一 一卡通）讀起來像打錯，補回「銀行」
+  const label = rec.cardName.startsWith(bank) ? rec.cardName : `${bank}${rec.cardName[0] === bank.at(-1) ? "銀行" : ""} ${rec.cardName}`;
+  mid.append(make("b", "alt-name", label), make("small", `alt-need${line.kind === "easy" ? " is-easy" : ""}`, line.text));
   const rate = make("span", "alt-rate");
   rate.append(make("strong", "num", rec.rateText));
   if (typeof rec.estimatedAmount === "number") rate.append(make("small", "num", `約 ${money(rec.estimatedAmount)}`));
@@ -964,12 +966,30 @@ function renderCardSearchResults() {
     li.appendChild(make("span", null, `${bankNameById(card.bankId)}　${card.name}`));
     const button = makeButton("btn-small", inMyCards ? "移除" : "加入");
     button.addEventListener("click", async () => {
-      state.myCardIds = await (inMyCards ? userStore.myCards.remove(card.id) : userStore.myCards.add(card.id));
+      if (inMyCards) return removeMyCard(card);
+      state.myCardIds = await userStore.myCards.add(card.id);
       recompute();
+      showToast(`已加入 ${card.name}`);
     });
     li.appendChild(button);
     els.cardSearchResults.appendChild(li);
   }
+}
+
+/** 移除不跳確認：底部「已移除 X　復原」，幾秒內點復原就插回原位置。 */
+async function removeMyCard(card) {
+  const before = state.myCardIds;
+  state.myCardIds = await userStore.myCards.remove(card.id);
+  recompute();
+  showToast(`已移除 ${card.name}`, {
+    action: "復原",
+    onAction: async () => {
+      if (state.myCardIds.includes(card.id)) return;
+      await userStore.myCards.set(before);
+      state.myCardIds = before;
+      recompute();
+    },
+  });
 }
 
 function renderMyCards() {
@@ -985,10 +1005,7 @@ function renderMyCards() {
     const li = make("li", "chip-item");
     li.appendChild(make("span", null, `${bankNameById(card.bankId)}　${card.name}`));
     const removeBtn = makeButton("btn-small", "移除");
-    removeBtn.addEventListener("click", async () => {
-      state.myCardIds = await userStore.myCards.remove(cardId);
-      recompute();
-    });
+    removeBtn.addEventListener("click", () => removeMyCard(card));
     li.appendChild(removeBtn);
     els.myCardsList.appendChild(li);
   }
@@ -1320,6 +1337,7 @@ function wireEvents() {
     await userStore.prefs.set("homeStores", selected);
     els.storesSheet.close();
     renderQuickAndRecent();
+    showToast("已存常用的店");
   });
   els.storesFind.addEventListener("input", () => renderStoresHits(storesDraft()));
 

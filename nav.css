@@ -161,3 +161,58 @@
     position: static;
   }
 }
+
+/* 成功提示（toast，src/ui/toast.mjs）：底部置中一句短話，手機避開底部導覽；不擋操作，只有動作鈕能點 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 10px 12px 10px 16px;
+  border-radius: 12px;
+  background: var(--text);
+  color: #fff;
+  font-size: var(--fs-small);
+  box-shadow: var(--shadow-card);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.toast.is-in {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.toast-act {
+  pointer-events: auto;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #9fe0c4;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.toast-act:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.toast-act:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (min-width: 900px) {
+  .toast {
+    bottom: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transform: translate(-50%, 0);
+  }
+}
