@@ -361,7 +361,15 @@ function buildMine(list, top) {
   const box = make("p", "mine");
   if (!best) box.append(make("span", null, "你的卡在這裡沒有回饋資料"));
   else if (best === top) box.append(make("span", null, "這張就在你的卡裡"), make("b", "num", best.rateText));
-  else box.append(make("span", null, `你的卡裡最好：${best.cardName}`), make("b", "num", best.rateText));
+  else if (list.includes(best)) {
+    // 在清單裡就能點，跟點右欄那列一樣換成這張
+    const btn = makeButton("mine-btn");
+    btn.append(make("span", null, `你的卡裡最好：${best.cardName}`), make("b", "num", best.rateText));
+    btn.setAttribute("aria-label", `你的卡裡最好：${best.cardName} ${best.rateText}，換成看這張`);
+    btn.addEventListener("click", () => chooseCard(best, list));
+    box.classList.add("is-btn");
+    box.append(btn);
+  } else box.append(make("span", null, `你的卡裡最好：${best.cardName}`), make("b", "num", best.rateText));
   return box;
 }
 
@@ -379,6 +387,7 @@ function buildAnswer(rec, color, list, rank = 0) {
 
   const text = make("div", "hero-text");
   const q = make("p", "answer-q", `${whereText(state.match)}刷 ${money(state.amountUsed)}，${rank ? `你選的第 ${rank + 1} 名` : "最划算的是"}`);
+  if (rank) q.append(make("span", "answer-q-top", `（第 1 名是 ${list[0].cardName} ${list[0].rateText}，${gapText(list[0], rec)}）`));
   q.id = "result-title";
   q.tabIndex = -1;
   const big = make("p", "answer-big num", rec.rateText);
@@ -424,8 +433,28 @@ function renderNotes(rec, ctx) {
   els.answerWhy.hidden = !why;
 }
 
-/** 右欄一列：名次、卡面、卡名＋一行門檻、回饋率＋這筆約拿多少；點了換成主卡。 */
-function buildStackItem(rec, rank, color, ctx) {
+/**
+ * 右欄點一張（或「你的卡裡最好」）：左邊整塊換成這張（老闆 2026-12-09）。換搜尋、金額就回第 1 名（queryKey）。
+ * 手機清單在詳細下面，點了捲回詳細開頭，焦點放在「你選的第 N 名」那句。
+ */
+function chooseCard(rec, list) {
+  state.chosen = { key: queryKey(), cardId: rec.cardId };
+  renderMatchAndResults();
+  const title = document.getElementById("result-title");
+  if (!title) return;
+  if (title.getBoundingClientRect().top < 0) els.top.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  title.focus({ preventScroll: true });
+}
+
+/** 選的不是第 1 名時，跟第 1 名差多少：比這筆約拿多少（點數、哩程已換成台幣），算不出就只比回饋率。 */
+function gapText(first, rec) {
+  const gap = first.estimatedAmount - rec.estimatedAmount;
+  if (Number.isFinite(gap) && gap >= 1) return `這張約少拿 ${money(gap)}`;
+  return first.effectiveRate > rec.effectiveRate ? "這張回饋比較低" : "這張回饋一樣";
+}
+
+/** 右欄一列：名次、卡面、卡名＋一行門檻、回饋率＋這筆約拿多少；點了左邊換成這張，選中的那列加底色。 */
+function buildStackItem(rec, rank, color, ctx, list, current) {
   const li = document.createElement("li");
   const button = makeButton("alt");
   const { need } = splitNotes(conditionsOf(rec), ctx);
@@ -438,8 +467,12 @@ function buildStackItem(rec, rank, color, ctx) {
   rate.append(make("strong", "num", rec.rateText));
   if (typeof rec.estimatedAmount === "number") rate.append(make("small", "num", `約 ${money(rec.estimatedAmount)}`));
   button.append(make("span", "alt-rank num", String(rank + 1)), buildFace(rec, color, "sm"), mid, rate);
-  button.setAttribute("aria-label", `第 ${rank + 1} 名 ${rec.cardName} ${rec.rateText}，看這張的回饋與方案`);
-  button.addEventListener("click", () => openSheetFor(rec, color, button));
+  button.setAttribute("aria-label", `第 ${rank + 1} 名 ${rec.cardName} ${rec.rateText}，換成看這張`);
+  if (current) {
+    button.classList.add("is-current");
+    button.setAttribute("aria-current", "true");
+  }
+  button.addEventListener("click", () => chooseCard(rec, list));
   li.append(button);
   return li;
 }
@@ -475,10 +508,10 @@ async function openSheetFor(rec, color, from) {
   });
 }
 
-/** 這次查詢是哪家店（換店時右欄選的主卡作廢）。 */
+/** 這次查詢是哪家店、多少錢（換店或換金額時右欄選的主卡作廢，回到第 1 名）。 */
 function queryKey() {
   const m = state.match;
-  return m ? [m.type, m.merchantName || m.categoryId].join("|") : "";
+  return m ? [m.type, m.merchantName || m.categoryId, state.amountUsed].join("|") : "";
 }
 
 function hideTopAndRest() {
@@ -519,7 +552,7 @@ function renderMatchAndResults() {
   // 一條清單：開關決定只留不用做事的，或每張卡取實拿最高那列；篩完是空的自動放寬（不改偏好）；「顯示全部」展開
   const view = relaxedList(state.recommendations, state.onlyDirect, isMyScope() ? () => state.allRecommendations : null);
   const list = view.list;
-  // 方向 A：右欄預設列 5 張（手機 CSS 只露 3 張），「看全部」展開
+  // 右欄從第 1 名列起，預設 6 張（手機 CSS 只露 4 張），「看全部」展開
   const chosenIdx = state.chosen?.key === queryKey() ? list.findIndex((r) => r.cardId === state.chosen.cardId) : -1;
   const topIdx = chosenIdx > 0 ? chosenIdx : 0;
 
@@ -564,15 +597,17 @@ function renderMatchAndResults() {
   }
   els.resultCta.hidden = !top;
 
-  const others = list.map((rec, rank) => ({ rec, rank })).filter(({ rank }) => rank !== topIdx);
-  const rest = state.showAll ? others : others.slice(0, 5);
-  els.rest.hidden = rest.length === 0;
-  els.rest.classList.toggle("is-all", state.showAll);
-  els.restSub.textContent = `由高到低，金額是這筆 ${money(state.amountUsed)} 約拿多少`;
-  els.stack.replaceChildren(...rest.map(({ rec, rank }) => buildStackItem(rec, rank, bankColor(rec.bankId, bankOrder), ctx)));
+  const rows = list.map((rec, rank) => ({ rec, rank }));
+  // 選中的在收合範圍外（手機露 4 張、電腦 6 張）就維持展開，選中那列才看得到
+  const open = state.showAll || topIdx >= 4;
+  const rest = open ? rows : rows.slice(0, 6);
+  els.rest.hidden = list.length < 2;
+  els.rest.classList.toggle("is-all", open);
+  els.restSub.textContent = `由高到低，點一張看它的條件；金額是這筆 ${money(state.amountUsed)} 約拿多少`;
+  els.stack.replaceChildren(...rest.map(({ rec, rank }) => buildStackItem(rec, rank, bankColor(rec.bankId, bankOrder), ctx, list, rank === topIdx)));
   els.restCount.textContent = `${list.length} 張`;
-  els.showAllBtn.hidden = state.showAll || others.length <= 3;
-  els.showAllBtn.classList.toggle("is-desk-hidden", others.length <= 5);
+  els.showAllBtn.hidden = open || list.length <= 4;
+  els.showAllBtn.classList.toggle("is-desk-hidden", list.length <= 6);
 }
 
 /** 「加到我的卡」：第 1 名已經在我的卡就改成不能按的「已在我的卡」。 */

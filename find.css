@@ -327,6 +327,42 @@ body:has(.app.find) {
   color: var(--brand);
 }
 
+.mine.is-btn {
+  padding: 0;
+}
+
+.mine-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  background: none;
+  border: 0;
+  border-radius: 14px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mine-btn::after {
+  content: "›";
+  color: var(--text-2);
+}
+
+.mine-btn b {
+  margin-left: auto;
+}
+
+.answer-q-top {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+}
+
 .answer-body.is-fresh,
 #answer-body.is-fresh {
   animation: find-in 260ms var(--ease-out, ease-out);
@@ -1221,6 +1257,18 @@ dialog.sheet::backdrop {
   font-size: 9px;
 }
 
+/* 左邊正在看的那張：淡綠底＋左邊一條綠線，名次變綠 */
+.alts .alt.is-current {
+  background: var(--brand-soft);
+  box-shadow: inset 3px 0 0 var(--brand);
+  padding-left: 10px;
+  padding-right: 8px;
+}
+
+.alts .alt.is-current .alt-rank {
+  color: var(--brand);
+}
+
 .alt-rank {
   color: var(--text-2);
   font-size: var(--fs-small);
@@ -1283,9 +1331,9 @@ dialog.sheet::backdrop {
   display: none;
 }
 
-/* 手機右欄只露前 3 名，「看全部」才展開 */
+/* 手機右欄只露前 4 名（含第 1 名），「看全部」才展開 */
 @media (max-width: 959.98px) {
-  .rest:not(.is-all) .alts > li:nth-child(n + 4) {
+  .rest:not(.is-all) .alts > li:nth-child(n + 5) {
     display: none;
   }
 }
