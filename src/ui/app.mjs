@@ -571,7 +571,7 @@ function renderMatchAndResults() {
   // 配色依據是「這次推薦結果」裡銀行第一次出現的順序，用完整清單，按「顯示全部」時已在畫面上的卡顏色不變
   const bankOrder = bankColorOrder(view.mine ? state.recommendations : state.allRecommendations);
 
-  renderFilters(list, top, view);
+  renderFilters(list, view);
 
   els.results.hidden = false;
   els.top.hidden = false;
@@ -677,7 +677,7 @@ function renderAmountChips() {
  * 有卡被篩掉時下面一條黃色提示，寫出排除幾張、為什麼，按「一起看」兩個篩選一起關掉。
  * @param {Array} list 目前畫面上的清單（已套篩選）
  */
-function renderFilters(list, top, view) {
+function renderFilters(list, view) {
   const n = currentVisibleMyCardIds().length;
   // 膠囊照這次實際的篩選顯示：被自動放寬的那顆是未勾
   const mine = n > 0 && view.mine;
@@ -694,13 +694,12 @@ function renderFilters(list, top, view) {
   if (!n) my.title = "還沒加卡";
   els.filterChips.replaceChildren(direct, my);
 
-  // 一張卡只算一列（取最高的那種回饋）；「比第 1 名高」也算畫面上有、但做事後回饋更高的卡
+  // 一張卡只算一列（取最高的那種回饋）；「比第 1 名高」那句拿掉了：右欄能點選第 N 名後跟「第 1 名」打架（Soso 2026-12-09）
   const all = buildResultList(state.allRecommendations, false);
   const shown = new Set(list.map((r) => r.cardId));
   const hidden = all.filter((r) => !shown.has(r.cardId)).length;
-  const better = top ? all.filter((r) => r.effectiveRate > top.effectiveRate).length : 0;
   const why = [onlyDirect && "要做事才有回饋", mine && "不在我的卡"].filter(Boolean).join("、");
-  const parts = [relaxText(view.relaxed, n), hidden && `已先排除 ${hidden} 張卡（${why}）`, better && `一起看有 ${better} 張比第 1 名高`].filter(Boolean);
+  const parts = [relaxText(view.relaxed, n), hidden && `已先排除 ${hidden} 張卡（${why}）`].filter(Boolean);
   els.gatedHint.hidden = parts.length === 0;
   els.gatedHintText.textContent = parts.join("，");
 }
