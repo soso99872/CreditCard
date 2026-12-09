@@ -5,6 +5,7 @@
 import { isRuleActive, normalize, recommend } from "../engine/index.mjs";
 import { plainConditions, spendFor } from "./condition-plain.mjs";
 import { TAG_TEXT, needText } from "./result-list.mjs";
+import { animateHeight } from "./expand.mjs";
 import { cardFlipEls } from "../mycards/card-flip.mjs";
 
 const pct = (n) => `${Math.round(n * 1000) / 1000}%`;
@@ -411,7 +412,7 @@ function rowEl(t, view) {
     const lead = make("span", "cs-where-text", list.hit ? `你搜的${named(list.hit)}在裡面` : mine.length ? `你常用的${mine.slice(0, 3).map(named).join("、")}在裡面` : t.where);
     block = shopsBlock(list, list.sections.length > 1);
     const more = button("cs-more", `看全部 ${list.total} 家`, () => {
-      block.hidden = !block.hidden;
+      animateHeight(row, () => (block.hidden = !block.hidden));
       more.setAttribute("aria-expanded", String(!block.hidden));
       more.textContent = block.hidden ? `看全部 ${list.total} 家` : "收起";
     });

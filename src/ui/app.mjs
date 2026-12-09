@@ -50,6 +50,8 @@ import { buildResultList, relaxedList, needText, planItem } from "./result-list.
 import { plainConditions, whyText, mixText } from "./condition-plain.mjs";
 import { storeContext, splitNotes, needLine } from "./result-notes.mjs";
 import { showToast } from "./toast.mjs";
+import { animateHeight } from "./expand.mjs";
+import { enableDragSort, moveTo } from "./drag-sort.mjs";
 
 const fmtAmount = new Intl.NumberFormat("zh-TW");
 
@@ -626,6 +628,7 @@ async function addToMyCards(cardId) {
   if (!cardId || state.myCardIds.includes(cardId)) return;
   state.myCardIds = await userStore.myCards.add(cardId);
   recompute();
+  showToast(`已加入 ${cardById(cardId)?.name ?? "這張卡"}`);
 }
 
 /** 2a 條件彈窗：怎麼拿到 X%、卡名、銀行・回饋怎麼來、編號步驟、上限與不算回饋、相關攻略。 */
@@ -823,7 +826,7 @@ function renderStoresSheet(selected) {
   const full = selected.length >= HOME_STORES_MAX;
   els.storesNote.textContent = full
     ? `已滿 ${HOME_STORES_MAX} 間，先刪掉一間才能再加。`
-    : `已選 ${selected.length} 間，最多 ${HOME_STORES_MAX} 間。用上下鍵調順序，首頁照這個順序排。`;
+    : `已選 ${selected.length} 間，最多 ${HOME_STORES_MAX} 間。按住左邊把手拖曳或用上下鍵調順序，首頁照這個順序排。`;
   els.storesList.replaceChildren(
     ...selected.map((name, i) => {
       const label = storeLabel(name);
@@ -843,7 +846,10 @@ function renderStoresSheet(selected) {
       del.setAttribute("aria-label", `刪除${label}`);
       const nextName = selected[i + 1] ?? selected[i - 1];
       del.addEventListener("click", () => setStoresDraft(removeHomeStore(selected, name), nextName ? `[data-name="${CSS.escape(nextName)}"] .stores-del` : null));
-      li.append(make("span", "stores-num num", String(i + 1)), make("span", "stores-name", label), up, down, del);
+      const grip = make("span", "stores-grip", "⠿");
+      grip.title = "按住拖曳換順序";
+      grip.setAttribute("aria-hidden", "true"); // 鍵盤與報讀用 ↑↓ 鈕
+      li.append(grip, make("span", "stores-num num", String(i + 1)), make("span", "stores-name", label), up, down, del);
       return li;
     })
   );
@@ -1340,6 +1346,7 @@ function wireEvents() {
     showToast("已存常用的店");
   });
   els.storesFind.addEventListener("input", () => renderStoresHits(storesDraft()));
+  enableDragSort(els.storesList, { handle: ".stores-grip", onDrop: (from, to) => setStoresDraft(moveTo(storesDraft(), from, to)) });
 
   // 首頁格子點進結果後按返回：回到首頁（沒有 ?q）或那次查詢
   window.addEventListener("popstate", () => {
@@ -1385,7 +1392,7 @@ function wireEvents() {
 
   els.showAllBtn.addEventListener("click", () => {
     state.showAll = true;
-    renderMatchAndResults();
+    animateHeight(els.stack, renderMatchAndResults);
   });
 
   els.ctaHowBtn.addEventListener("click", () => state.top && openCondSheet(state.top));
