@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蝦皮刷哪張？方向 C：依你願意做多少分段</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* 方向 C：左欄固定結論（桌機 sticky），右欄依「要做多少事」分三段：什麼都不用做／多做一步更高／其他無腦刷 */
+  .layout { display: grid; gap: 20px; }
+  .side { display: grid; gap: 12px; align-content: start; padding-top: 8px; }
+  .verdict { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-surface); padding: 20px; display: grid; gap: 8px; margin-top: 8px; }
+  .verdict-name { font-size: var(--fs-h3); font-weight: 700; line-height: 1.35; }
+  .verdict-rate { font-size: var(--fs-display); font-weight: 700; color: var(--brand); line-height: 1.1; }
+  .verdict-rate span { font-size: var(--fs-small); color: var(--text); margin-left: 6px; }
+  .verdict-meta { font-size: var(--fs-small); color: var(--text-2); }
+  .verdict .btn { margin-top: 8px; }
+  .verdict .notice-list { padding: 12px 0 4px; border-top: 1px solid var(--hairline); margin-top: 4px; }
+  @media (min-width: 960px) {
+    .layout { grid-template-columns: 360px minmax(0, 1fr); gap: 40px; align-items: start; }
+    .side { position: sticky; top: 16px; }
+    .verdict { padding: 24px; }
+  }
+
+  .main { display: grid; gap: 28px; }
+  .tier { display: grid; gap: 12px; }
+  .tier-head { display: flex; align-items: baseline; gap: 10px; }
+  .tier-step { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--text); color: var(--surface); font-size: var(--fs-small); font-weight: 700; display: inline-grid; place-items: center; }
+  .tier h2 { font-size: var(--fs-h3); }
+  .tier-sub { font-size: var(--fs-small); color: var(--text-2); }
+  .tier-box { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-surface); padding: 4px 20px; }
+  .item { padding: 16px 0; border-bottom: 1px solid var(--hairline); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; }
+  .item:last-child { border-bottom: 0; }
+  .item-name { font-weight: 700; }
+  .item-rate { font-weight: 700; font-size: var(--fs-h3); text-align: right; white-space: nowrap; }
+  .item-rate small { display: block; font-size: var(--fs-caption); font-weight: 400; color: var(--text-2); }
+  .item-meta { font-size: var(--fs-caption); color: var(--text-2); }
+  .item .notice-list, .item details { grid-column: 1 / -1; }
+  .item summary { font-size: var(--fs-caption); color: var(--text-2); cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; text-decoration: underline; }
+  .item details .notice-list { padding-top: 6px; }
+  .compact .item { padding: 12px 0; }
+  .compact .item-rate { font-size: var(--fs-body); }
+  @media (min-width: 960px) { .tier-box { padding: 4px 28px; } }
+</style>
+</head>
+<body>
+<div class="page" id="page"></div>
+<script type="module">
+import { GUIDE, el, untilText, rateLine, dot, siteHead, leadText, noticeList, ctaButton, siteFoot } from "./shared.js";
+
+const top = GUIDE.direct[0];
+const page = document.getElementById("page");
+const layout = el("div", "layout");
+
+const side = el("section", "side");
+const verdict = el("div", "verdict");
+const vName = el("p", "verdict-name");
+vName.append(dot(top), top.cardName);
+const vRate = el("p", "verdict-rate num", top.rateText);
+if (top.unit) vRate.append(el("span", null, top.unit));
+verdict.append(el("span", "best-tag", "最划算"), vName, vRate,
+  el("p", "verdict-meta", [top.capText, untilText(top.validTo)].filter(Boolean).join("・")));
+if (top.notes.length) verdict.append(noticeList(top.notes));
+verdict.append(ctaButton());
+side.append(el("h1", "guide-title", "蝦皮刷哪張？"), leadText(), verdict);
+
+function item(r, { open = false } = {}) {
+  const it = el("div", "item");
+  const left = el("div");
+  const name = el("p", "item-name");
+  name.append(dot(r), r.cardName);
+  left.append(name, el("p", "item-meta", [r.bank, r.capText, untilText(r.validTo)].filter(Boolean).join("・")));
+  const rate = el("p", "item-rate num", r.rateText);
+  if (r.unit) rate.append(el("small", null, r.unit));
+  it.append(left, rate);
+  if (r.notes.length && open) it.append(noticeList(r.notes));
+  else if (r.notes.length) {
+    const d = el("details");
+    d.append(el("summary", null, `要注意 ${r.notes.length} 項`), noticeList(r.notes));
+    it.append(d);
+  }
+  return it;
+}
+
+function tier(step, title, sub, rows, compact = false) {
+  const sec = el("section", "tier");
+  const head = el("div", "tier-head");
+  head.append(el("span", "tier-step num", String(step)), el("h2", null, title));
+  const box = el("div", `tier-box${compact ? " compact" : ""}`);
+  box.append(...rows);
+  sec.append(head, el("p", "tier-sub", sub), box);
+  return sec;
+}
+
+// 多做一步更高：全部清單裡有門檻、而且實拿比無腦刷第 1 名高的卡（GUIDE.all 已依實拿排序）
+const higher = GUIDE.all.slice(0, GUIDE.all.findIndex((r) => r.group === "direct"));
+const main = el("div", "main");
+main.append(
+  tier(1, "也是什麼都不用做", "第 2、3 名，刷了就有。", GUIDE.direct.slice(1, 3).map((r) => item(r, { open: true }))),
+);
+if (higher.length) {
+  main.append(tier(2, "多做一步，回饋更高", `有 ${higher.length} 張卡比上面更高，但要先做到這些：`, higher.map((r) => {
+    const it = item(r, { open: true });
+    it.querySelector(".item-meta").before(el("p", "need", r.need));
+    return it;
+  })));
+}
+main.append(tier(higher.length ? 3 : 2, "其他無腦刷", "第 4 名以後。", GUIDE.direct.slice(3).map((r) => item(r)), true));
+
+layout.append(side, main);
+page.append(siteHead(), layout, siteFoot());
+</script>
+</body>
+</html>

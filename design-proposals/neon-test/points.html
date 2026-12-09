@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>我的點數 — 刷哪張</title>
+<style>
+  :root {
+    --bg: #f2f1ee;
+    --panel: #ffffff;
+    --inset: #e8e6e1;
+    --ink: #1b1b1a;
+    --muted: #57554f;
+    --brand: #1f55c9;
+    --money: #1d7a48;
+    --line: rgba(27, 27, 26, 0.08);
+    --line-strong: rgba(27, 27, 26, 0.16);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .twd {
+    color: var(--money);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(242, 241, 238, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .brand-sep {
+    color: var(--line-strong);
+    font-weight: 400;
+  }
+
+  .brand-page {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .desktop-nav a {
+    text-decoration: none;
+    font-size: 14px;
+    color: var(--muted);
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s;
+  }
+
+  .desktop-nav a.active {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom-color: var(--ink);
+  }
+
+  .mode-btn {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--inset);
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .mode-btn:hover {
+    color: var(--ink);
+  }
+
+  /* Main container */
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 16px 96px;
+  }
+
+  /* Hero: First Screen Summary */
+  .hero {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hero-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .hero-amount {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .hero-empty-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .hero-sub {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* THE ONLY BRAND BLUE ELEMENT ON THE PAGE */
+  .btn-brand {
+    background: var(--brand);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  .btn-brand:hover {
+    opacity: 0.92;
+  }
+
+  .btn-brand:active {
+    transform: scale(0.98);
+  }
+
+  .hero-alert {
+    margin-top: 14px;
+    background: var(--inset);
+    border-radius: var(--radius-md);
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .hero-alert-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .swatch-dot {
+    width: 10px;
+    height: 28px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .hero-alert-text {
+    min-width: 0;
+  }
+
+  .hero-alert-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .due-pill {
+    display: inline-block;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    line-height: 1.3;
+  }
+
+  .hero-alert-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .btn-cal {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+
+  .btn-cal:hover {
+    background: var(--bg);
+  }
+
+  /* Layout Grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .col-primary,
+  .col-secondary {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  /* Section Header */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .sec-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  .sec-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Panel */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+  }
+
+  /* Point Cards List */
+  .points-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .point-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    transition: border-color 0.15s;
+  }
+
+  .point-card.soonest {
+    border-color: var(--line-strong);
+  }
+
+  .point-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card-identity {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .bank-chip {
+    width: 46px;
+    height: 30px;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 6px;
+    flex-shrink: 0;
+  }
+
+  .bank-chip-bar {
+    width: 12px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .point-title-wrap {
+    min-width: 0;
+  }
+
+  .point-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .point-card-src {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .point-balance-wrap {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .point-balance-num {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .point-balance-twd {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 1px;
+  }
+
+  .btn-fill-inline {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--inset);
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: color 0.15s;
+  }
+
+  .btn-fill-inline:hover {
+    color: var(--ink);
+  }
+
+  .point-expiry-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .point-expiry-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .point-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-mini {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--inset);
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .btn-mini:hover {
+    background: #dcd9d2;
+  }
+
+  .point-guide {
+    margin-top: 10px;
+    background: var(--inset);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+
+  .guide-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .guide-key {
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .guide-val {
+    color: var(--ink);
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .guide-val.strong {
+    font-weight: 700;
+  }
+
+  /* Segmented Control */
+  .seg-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .seg {
+    display: inline-flex;
+    background: var(--inset);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 2px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .seg button {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 7px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .seg button.active {
+    background: var(--panel);
+    color: var(--ink);
+  }
+
+  /* Miles Comparison Table */
+  .miles-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .miles-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--inset);
+    padding: 8px 8px;
+  }
+
+  .miles-table th:first-child {
+    border-radius: 8px 0 0 8px;
+  }
+
+  .miles-table th:last-child {
+    border-radius: 0 8px 8px 0;
+    text-align: right;
+  }
+
+  .miles-table th.r,
+  .miles-table td.r {
+    text-align: right;
+  }
+
+  .miles-table td {
+    padding: 11px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+
+  .miles-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .miles-table tr.baseline td {
+    color: var(--muted);
+    background: rgba(232, 230, 225, 0.38);
+  }
+
+  .airline-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  .best-tag {
+    display: inline-block;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    line-height: 1.25;
+  }
+
+  .sub-ratio {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .miles-footnote {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* Route Progress */
+  .route-pills {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .route-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--inset);
+    color: var(--muted);
+  }
+
+  .route-pill.active {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .route-headline {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .route-status {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .route-pct {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .route-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: var(--inset);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--ink);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .route-meta-box {
+    margin-top: 12px;
+    background: var(--inset);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .route-eta {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .route-eta-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .spend-stepper {
+    display: inline-flex;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .spend-stepper button {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .spend-stepper button:hover {
+    background: var(--inset);
+  }
+
+  .spend-val {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 8px;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  /* Subscription Alerts */
+  .sub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sub-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--panel);
+  }
+
+  .sub-item.done {
+    background: rgba(232, 230, 225, 0.45);
+  }
+
+  .sub-left {
+    min-width: 0;
+  }
+
+  .sub-top {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .sub-name {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .sub-price {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .sub-cards {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--inset);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .card-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .arrow-muted {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .sub-right {
+    text-align: right;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
+
+  .sub-gain {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .btn-switch {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: var(--ink);
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .btn-switch.switched {
+    background: var(--inset);
+    color: var(--muted);
+  }
+
+  .sub-ok {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Mobile Bottom Tab Bar */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .bottom-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 64px;
+  }
+
+  .bottom-nav a.active {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Modal / Sheet */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(27, 27, 26, 0.42);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--panel);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .modal-close {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 4px 8px;
+  }
+
+  .edit-row {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .edit-row-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .edit-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .field input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .field input:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: -1px;
+    background: var(--panel);
+  }
+
+  .modal-foot {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .btn-ghost {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .btn-ghost:hover {
+    background: var(--inset);
+    color: var(--ink);
+  }
+
+  .btn-dark {
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 10px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 76px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 60;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Desktop 768px+ & 1440px */
+  @media (min-width: 768px) {
+    .topbar-inner {
+      padding: 14px 24px;
+    }
+
+    .desktop-nav {
+      display: flex;
+    }
+
+    .bottom-nav {
+      display: none;
+    }
+
+    .page {
+      padding: 24px 24px 64px;
+    }
+
+    .hero {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-alert {
+      margin-top: 0;
+      padding: 14px 16px;
+    }
+
+    .hero-amount {
+      font-size: 40px;
+    }
+
+    .point-guide {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .guide-row {
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .guide-val {
+      text-align: left;
+    }
+
+    .modal-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+
+    .modal {
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .toast {
+      bottom: 28px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .main-grid {
+      grid-template-columns: 1.48fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .col-secondary {
+      position: sticky;
+      top: 76px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mark">
+      <span class="brand-name">刷哪張</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-page">我的點數</span>
+    </div>
+    <nav class="desktop-nav" aria-label="主導覽">
+      <a href="#top" onclick="return false;">刷卡推薦</a>
+      <a href="#top" onclick="return false;">我的卡片</a>
+      <a href="#top" class="active" onclick="return false;">我的點數</a>
+    </nav>
+    <button type="button" class="mode-btn" id="toggleDemoBtn">體驗未填狀態</button>
+  </div>
+</header>
+
+<main class="page" id="top">
+
+  <!-- FIRST SCREEN: Hero Summary + Soonest Expiring -->
+  <section class="hero" aria-label="點數總覽">
+    <div class="hero-top">
+      <div>
+        <div class="hero-label">手上點數約值</div>
+        <div id="heroAmountWrap"></div>
+        <div class="hero-sub" id="heroSub"></div>
+      </div>
+      <!-- THE SINGLE BRAND BLUE (#1f55c9) FOCAL ACTION -->
+      <button type="button" class="btn-brand" id="openEditBtn">更新餘額</button>
+    </div>
+
+    <div class="hero-alert" id="heroAlert"></div>
+  </section>
+
+  <!-- MAIN CONTENT GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT / PRIMARY COLUMN -->
+    <div class="col-primary">
+
+      <!-- 1 & 2: Points Inventory (Works without input; sorts by expiry when filled) -->
+      <section aria-labelledby="secPoints">
+        <div class="sec-head">
+          <h2 class="sec-title" id="secPoints">我的 4 種點數</h2>
+          <span class="sec-note" id="sortNote">快到期排最上面</span>
+        </div>
+        <div class="points-list" id="pointsList"></div>
+      </section>
+
+      <!-- 3: Points to Miles Comparison -->
+      <section aria-labelledby="secMiles">
+        <div class="sec-head">
+          <h2 class="sec-title" id="secMiles">換哩程 vs 折帳單</h2>
+          <span class="sec-note">台北—東京來回扣稅試算</span>
+        </div>
+        <div class="panel">
+          <div class="seg-bar">
+            <div class="seg" id="milesPointTabs" role="tablist" aria-label="選擇點數"></div>
+            <div class="seg" id="cabinTabs" role="tablist" aria-label="選擇艙等">
+              <button type="button" class="active" data-cabin="eco">經濟艙</button>
+              <button type="button" data-cabin="biz">商務艙</button>
+            </div>
+          </div>
+          <div id="milesTableWrap"></div>
+          <div class="miles-footnote" id="milesFootnote"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT / SECONDARY COLUMN -->
+    <div class="col-secondary">
+
+      <!-- 4: Route Progress Bar -->
+      <section aria-labelledby="secRoute">
+        <div class="sec-head">
+          <h2 class="sec-title" id="secRoute">航線兌換進度</h2>
+          <span class="sec-note">小樹點 → 亞萬</span>
+        </div>
+        <div class="panel">
+          <div class="route-pills" id="routePills"></div>
+          <div class="route-headline">
+            <div class="route-status num" id="routeStatus"></div>
+            <div class="route-pct num" id="routePct"></div>
+          </div>
+          <div class="route-desc" id="routeDesc"></div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="routeFill"></div>
+          </div>
+          <div class="route-meta-box">
+            <div>
+              <div class="route-eta" id="routeEta"></div>
+              <div class="route-eta-sub" id="routeEtaSub"></div>
+            </div>
+            <div class="spend-stepper" aria-label="調整月刷金額">
+              <button type="button" id="spendMinus" aria-label="減少月刷金額">−</button>
+              <span class="spend-val num" id="spendVal"></span>
+              <button type="button" id="spendPlus" aria-label="增加月刷金額">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5: Subscription Billing Alert -->
+      <section aria-labelledby="secSubs">
+        <div class="sec-head">
+          <h2 class="sec-title" id="secSubs">訂閱扣款提醒</h2>
+          <span class="sec-note" id="subsSummary"></span>
+        </div>
+        <div class="sub-list" id="subsList"></div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav" aria-label="手機導覽">
+  <a href="#top" onclick="return false;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span>刷哪張</span>
+  </a>
+  <a href="#top" onclick="return false;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+    <span>我的卡片</span>
+  </a>
+  <a href="#top" class="active" onclick="return false;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h5"/></svg>
+    <span>我的點數</span>
+  </a>
+</nav>
+
+<!-- Balance & Expiry Modal -->
+<div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalTitle">更新點數餘額與到期日</h3>
+      <button type="button" class="modal-close" id="closeModalBtn">關閉</button>
+    </div>
+    <div id="editRows"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn-ghost" id="clearAllModalBtn">全部清空</button>
+      <button type="button" class="btn-dark" id="saveModalBtn">儲存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  // Helper: date offset from today as YYYY-MM-DD
+  function addDays(days) {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + days);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function daysUntil(dateStr) {
+    if (!dateStr) return null;
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const target = new Date(y, m - 1, d);
+    return Math.round((target - now) / 86400000);
+  }
+
+  function formatShortDate(dateStr) {
+    if (!dateStr) return '';
+    const [y, m, d] = dateStr.split('-').map(Number);
+    return `${y}/${m}/${d}`;
+  }
+
+  function formatTwd(num) {
+    return 'NT$ ' + Math.round(num).toLocaleString('zh-TW');
+  }
+
+  // Deep card color palette (one deep color per bank)
+  const BANKS = {
+    cathay: { name: '國泰 CUBE', short: 'CUBE', color: '#0e4d3a' },
+    taishin: { name: '台新 Richart', short: 'Richart', color: '#7b1c26' },
+    esun: { name: '玉山 Unicard', short: 'Unicard', color: '#0d4a58' },
+    ctbc: { name: '中信 LINE Pay', short: 'LINE', color: '#22303c' }
+  };
+
+  // Initial realistic data (3 filled + 1 unfilled so both states work cleanly out of the box)
+  const INITIAL_POINTS = [
+    {
+      id: 'tree',
+      bankKey: 'cathay',
+      name: '小樹點',
+      cashRate: 1.0,
+      bestRate: 1.82,
+      valueText: 'NT$ 1.00 – 1.82',
+      bestUse: '換亞萬哩程（360 點＝1,000 哩）',
+      badUse: '商城換商品（常低於 NT$ 0.8）',
+      balance: 4200,
+      expiry: addDays(68)
+    },
+    {
+      id: 'taishin',
+      bankKey: 'taishin',
+      name: '台新 Point',
+      cashRate: 1.0,
+      bestRate: 1.18,
+      valueText: 'NT$ 1.00 – 1.18',
+      bestUse: '換亞萬哩程或直接折帳單',
+      badUse: '換超商折價券（常縮水）',
+      balance: 1240,
+      expiry: addDays(14)
+    },
+    {
+      id: 'epoint',
+      bankKey: 'esun',
+      name: '玉山 e point',
+      cashRate: 1.0,
+      bestRate: 1.0,
+      valueText: 'NT$ 1.00',
+      bestUse: '直接折抵帳單（1:1 最穩）',
+      badUse: '換長榮經濟艙（扣稅僅 NT$ 0.4）',
+      balance: 860,
+      expiry: addDays(42)
+    },
+    {
+      id: 'line',
+      bankKey: 'ctbc',
+      name: 'LINE POINTS',
+      cashRate: 1.0,
+      bestRate: 1.0,
+      valueText: 'NT$ 1.00',
+      bestUse: 'LINE Pay 消費全額折抵',
+      badUse: '換貼圖代幣（匯率較差）',
+      balance: null,
+      expiry: ''
+    }
+  ];
+
+  // Miles conversion data (TPE-TYO round-trip reference: Eco net NT$11,800; Biz net NT$35,400)
+  // Asia Miles: Eco 18,000 mi / Biz 56,000 mi
+  // EVA Air:    Eco 35,000 mi / Biz 50,000 mi
+  // China Air:  Eco 35,000 mi (tax slightly higher, net 11,500) / Biz 50,000 mi (net 35,000)
+  const MILES_DATA = {
+    tree: {
+      label: '小樹點',
+      cash: 1.00,
+      rows: [
+        { airline: '亞洲萬里通', ptsPerMile: 0.36, ratioNote: '360 點＝1,000 哩', ecoVal: 1.82, bizVal: 1.76 },
+        { airline: '長榮航空',   ptsPerMile: 0.36, ratioNote: '360 點＝1,000 哩', ecoVal: 0.94, bizVal: 1.97 },
+        { airline: '中華航空',   ptsPerMile: 0.36, ratioNote: '360 點＝1,000 哩', ecoVal: 0.91, bizVal: 1.94 }
+      ],
+      note: '基準：台北—東京來回機票扣稅費後淨值（經濟艙 NT$ 11,800、商務艙 NT$ 35,400）。'
+    },
+    taishin: {
+      label: '台新 Point',
+      cash: 1.00,
+      rows: [
+        { airline: '亞洲萬里通', ptsPerMile: 0.56, ratioNote: '10 點＝18 哩', ecoVal: 1.18, bizVal: 1.14 },
+        { airline: '長榮航空',   ptsPerMile: 0.55, ratioNote: '11 點＝20 哩', ecoVal: 0.61, bizVal: 1.29 },
+        { airline: '中華航空',   ptsPerMile: 0.73, ratioNote: '11 點＝15 哩', ecoVal: 0.45, bizVal: 0.96 }
+      ],
+      note: '台新 Point 經濟艙僅換亞萬勝過折帳單；商務艙以長榮最划算。'
+    },
+    epoint: {
+      label: '玉山 e point',
+      cash: 1.00,
+      rows: [
+        { airline: '亞洲萬里通', ptsPerMile: 0.67, ratioNote: '100 點＝150 哩', ecoVal: 0.98, bizVal: 0.95 },
+        { airline: '中華航空',   ptsPerMile: 0.67, ratioNote: '100 點＝150 哩', ecoVal: 0.49, bizVal: 1.05 },
+        { airline: '長榮航空',   ptsPerMile: 0.83, ratioNote: '100 點＝120 哩', ecoVal: 0.40, bizVal: 0.85 }
+      ],
+      note: 'e point 兌換哩程門檻較高，經濟艙直接折帳單 NT$ 1.00 最划算。'
+    }
+  };
+
+  // Routes using 小樹點 -> Asia Miles (0.36 pts/mile)
+  const ROUTES = [
+    { id: 'tyo', label: '台北—東京來回', miles: 18000, ptsNeeded: 6480, note: '亞萬經濟艙來回 18,000 哩（需 6,480 小樹點）' },
+    { id: 'hkg', label: '台北—香港來回', miles: 15000, ptsNeeded: 5400, note: '亞萬經濟艙來回 15,000 哩（需 5,400 小樹點）' },
+    { id: 'bkk', label: '台北—曼谷來回', miles: 25000, ptsNeeded: 9000, note: '亞萬經濟艙來回 25,000 哩（需 9,000 小樹點）' }
+  ];
+
+  // Subscription billing items
+  const SUBS = [
+    {
+      id: 'netflix',
+      name: 'Netflix',
+      price: 390,
+      currentBank: 'ctbc',
+      currentRate: 1.0,
+      bestBank: 'esun',
+      bestRate: 3.5,
+      switched: false
+    },
+    {
+      id: 'spotify',
+      name: 'Spotify',
+      price: 149,
+      currentBank: 'cathay',
+      currentRate: 0.3,
+      bestBank: 'esun',
+      bestRate: 3.5,
+      switched: false
+    },
+    {
+      id: 'yt',
+      name: 'YouTube Premium',
+      price: 199,
+      currentBank: 'ctbc',
+      currentRate: 1.0,
+      bestBank: 'taishin',
+      bestRate: 3.3,
+      switched: false
+    },
+    {
+      id: 'icloud',
+      name: 'iCloud+',
+      price: 90,
+      currentBank: 'taishin',
+      currentRate: 3.3,
+      bestBank: 'taishin',
+      bestRate: 3.3,
+      switched: false
+    }
+  ];
+
+  // State
+  let points = INITIAL_POINTS.map(p => ({ ...p }));
+  let selectedMilesPoint = 'tree';
+  let selectedCabin = 'eco';
+  let selectedRoute = 'tyo';
+  let monthlySpend = 25000; // NTD/month on CUBE at ~3% -> 750 pts/mo
+  let isZeroPreview = false;
+
+  // Toast helper
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  // Generate & download .ics calendar reminder
+  function downloadICS(point) {
+    if (!point.expiry) return;
+    const [y, m, d] = point.expiry.split('-').map(Number);
+    const expDate = new Date(y, m - 1, d);
+    const remindDate = new Date(expDate);
+    remindDate.setDate(remindDate.getDate() - 7);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const startDate = remindDate < today ? today : remindDate;
+    const endDate = new Date(startDate);
+    endDate.setDate(endDate.getDate() + 1);
+
+    const fmt = (dt) =>
+      dt.getFullYear() +
+      String(dt.getMonth() + 1).padStart(2, '0') +
+      String(dt.getDate()).padStart(2, '0');
+
+    const balText = point.balance ? `${point.balance.toLocaleString('zh-TW')} 點` : '點數';
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//ShuaNaZhang//MyPoints//ZH',
+      'BEGIN:VEVENT',
+      `UID:snz-${point.id}-${fmt(expDate)}@shuanazhang.tw`,
+      `DTSTAMP:${fmt(today)}T090000Z`,
+      `DTSTART;VALUE=DATE:${fmt(startDate)}`,
+      `DTEND;VALUE=DATE:${fmt(endDate)}`,
+      `SUMMARY:[刷哪張] ${point.name} ${balText} 將在 ${formatShortDate(point.expiry)} 到期`,
+      `DESCRIPTION:最划算用法：${point.bestUse}。到期前請記得折抵或轉哩程。`,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT0M',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${point.name} 即將到期`,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${point.id}-expiry.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(`已下載 ${point.name} 行事曆提醒`);
+  }
+
+  // Sort points: soonest expiring first, then with balance, then original order
+  function getSortedPoints() {
+    return [...points].sort((a, b) => {
+      const da = daysUntil(a.expiry);
+      const db = daysUntil(b.expiry);
+      const aHasExp = da !== null;
+      const bHasExp = db !== null;
+      if (aHasExp && bHasExp) return da - db;
+      if (aHasExp) return -1;
+      if (bHasExp) return 1;
+      const aBal = a.balance ? 1 : 0;
+      const bBal = b.balance ? 1 : 0;
+      return bBal - aBal;
+    });
+  }
+
+  // Render Hero
+  function renderHero() {
+    const filled = points.filter(p => p.balance !== null && p.balance > 0);
+    const cashTotal = filled.reduce((s, p) => s + p.balance * p.cashRate, 0);
+    const bestTotal = filled.reduce((s, p) => s + p.balance * p.bestRate, 0);
+
+    const amountWrap = document.getElementById('heroAmountWrap');
+    const heroSub = document.getElementById('heroSub');
+
+    if (filled.length === 0) {
+      amountWrap.innerHTML = `<div class="hero-empty-title">免輸入即可查攻略</div>`;
+      heroSub.innerHTML = `已載入 4 張卡的點數估值與最划算用法，填寫餘額可自動加總。`;
+    } else {
+      amountWrap.innerHTML = `<div class="hero-amount twd">${formatTwd(cashTotal)}</div>`;
+      if (Math.round(bestTotal) > Math.round(cashTotal)) {
+        heroSub.innerHTML = `已填 ${filled.length}/4 種 · 換哩程最高可達 <strong class="twd">${formatTwd(bestTotal)}</strong>`;
+      } else {
+        heroSub.innerHTML = `已填 ${filled.length}/4 種 · 依折抵帳單估算`;
+      }
+    }
+
+    // Soonest expiring alert
+    const sorted = getSortedPoints();
+    const soonest = sorted.find(p => daysUntil(p.expiry) !== null);
+    const alertEl = document.getElementById('heroAlert');
+
+    if (soonest) {
+      const days = daysUntil(soonest.expiry);
+      const bank = BANKS[soonest.bankKey];
+      const dueLabel = days < 0 ? '已到期' : days === 0 ? '今天到期' : `${days} 天後到期`;
+      const balInfo = soonest.balance
+        ? `${soonest.balance.toLocaleString('zh-TW')} 點 · 約 <span class="twd">${formatTwd(soonest.balance * soonest.cashRate)}</span>`
+        : `到期日 ${formatShortDate(soonest.expiry)}`;
+
+      alertEl.innerHTML = `
+        <div class="hero-alert-left">
+          <span class="swatch-dot" style="background:${bank.color}"></span>
+          <div class="hero-alert-text">
+            <div class="hero-alert-title">
+              <span>${soonest.name}</span>
+              <span class="due-pill num">${dueLabel}</span>
+            </div>
+            <div class="hero-alert-sub num">${balInfo}（${formatShortDate(soonest.expiry)}）</div>
+          </div>
+        </div>
+        <button type="button" class="btn-cal" data-ics="${soonest.id}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          加入行事曆
+        </button>
+      `;
+    } else {
+      alertEl.innerHTML = `
+        <div class="hero-alert-left">
+          <div class="hero-alert-text">
+            <div class="hero-alert-title">尚未設定到期日</div>
+            <div class="hero-alert-sub">填寫後將自動把快到期排最上面，並可加入手機行事曆。</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Toggle demo mode button text
+    const anyFilled = points.some(p => (p.balance !== null && p.balance > 0) || p.expiry);
+    const toggleBtn = document.getElementById('toggleDemoBtn');
+    toggleBtn.textContent = anyFilled ? '體驗未填狀態' : '載入範例餘額';
+    isZeroPreview = !anyFilled;
+  }
+
+  // Render Points List
+  function renderPoints() {
+    const sorted = getSortedPoints();
+    const listEl = document.getElementById('pointsList');
+    const hasAnyExpiry = sorted.some(p => daysUntil(p.expiry) !== null);
+    document.getElementById('sortNote').textContent = hasAnyExpiry ? '快到期排最上面' : '依已加入卡片顯示';
+
+    listEl.innerHTML = sorted.map((p, idx) => {
+      const bank = BANKS[p.bankKey];
+      const days = daysUntil(p.expiry);
+      const isSoonest = idx === 0 && days !== null;
+      const dueText = days === null ? '' : days < 0 ? '已到期' : days === 0 ? '今天到期' : `${days} 天後到期`;
+
+      const rightBlock = p.balance !== null && p.balance > 0
+        ? `
+          <div class="point-balance-wrap">
+            <div class="point-balance-num num">${p.balance.toLocaleString('zh-TW')} 點</div>
+            <div class="point-balance-twd twd">約 ${formatTwd(p.balance * p.cashRate)}</div>
+          </div>
+        `
+        : `<button type="button" class="btn-fill-inline" data-edit="${p.id}">填餘額</button>`;
+
+      const expiryRow = (days !== null || (p.balance !== null && p.balance > 0))
+        ? `
+          <div class="point-expiry-row">
+            <div class="point-expiry-meta num">
+              ${days !== null
+                ? `<span class="due-pill">${dueText}</span><span>${formatShortDate(p.expiry)} 到期</span>`
+                : `<span>未設定到期日</span>`}
+            </div>
+            <div class="point-actions">
+              ${days !== null ? `<button type="button" class="btn-mini" data-ics="${p.id}">加入行事曆</button>` : ''}
+              <button type="button" class="btn-mini" data-edit="${p.id}">編輯</button>
+            </div>
+          </div>
+        `
+        : '';
+
+      return `
+        <article class="point-card ${isSoonest ? 'soonest' : ''}">
+          <div class="point-head">
+            <div class="card-identity">
+              <div class="bank-chip" style="background:${bank.color}">
+                <span class="bank-chip-bar"></span>
+                <span>${bank.short}</span>
+              </div>
+              <div class="point-title-wrap">
+                <div class="point-name">${p.name}</div>
+                <div class="point-card-src">${bank.name}</div>
+              </div>
+            </div>
+            ${rightBlock}
+          </div>
+
+          <div class="point-guide">
+            <div class="guide-row">
+              <span class="guide-key">1 點約值</span>
+              <span class="guide-val strong twd">${p.valueText}</span>
+            </div>
+            <div class="guide-row">
+              <span class="guide-key">最划算</span>
+              <span class="guide-val">${p.bestUse}</span>
+            </div>
+            <div class="guide-row">
+              <span class="guide-key">不划算</span>
+              <span class="guide-val">${p.badUse}</span>
+            </div>
+          </div>
+
+          ${expiryRow}
+        </article>
+      `;
+    }).join('');
+  }
+
+  // Render Miles Comparison
+  function renderMiles() {
+    const tabsEl = document.getElementById('milesPointTabs');
+    tabsEl.innerHTML = Object.keys(MILES_DATA).map(key => `
+      <button type="button" class="${key === selectedMilesPoint ? 'active' : ''}" data-mp="${key}">
+        ${MILES_DATA[key].label}
+      </button>
+    `).join('');
+
+    const data = MILES_DATA[selectedMilesPoint];
+    const valKey = selectedCabin === 'eco' ? 'ecoVal' : 'bizVal';
+
+    // Determine best value among airlines AND cash baseline
+    const allVals = [data.cash, ...data.rows.map(r => r[valKey])];
+    const maxVal = Math.max(...allVals);
+    const cashIsBest = data.cash >= maxVal;
+
+    const rowsHtml = data.rows.map(r => {
+      const v = r[valKey];
+      const isBest = !cashIsBest && v === maxVal;
+      const diffPct = Math.round(((v - data.cash) / data.cash) * 100);
+      const diffText = diffPct > 0 ? `+${diffPct}%` : diffPct === 0 ? '持平' : `${diffPct}%`;
+      return `
+        <tr>
+          <td>
+            <div class="airline-cell">
+              <span>${r.airline}</span>
+              ${isBest ? `<span class="best-tag">最值</span>` : ''}
+            </div>
+          </td>
+          <td class="num">
+            ${r.ptsPerMile.toFixed(2)} 點/哩
+            <span class="sub-ratio">${r.ratioNote}</span>
+          </td>
+          <td class="r"><strong class="twd">NT$ ${v.toFixed(2)}</strong></td>
+          <td class="r num">${diffText}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const cashRow = `
+      <tr class="baseline">
+        <td>
+          <div class="airline-cell">
+            <span>折抵帳單</span>
+            ${cashIsBest ? `<span class="best-tag">最值</span>` : ''}
+          </div>
+        </td>
+        <td class="num">直接折抵</td>
+        <td class="r"><strong class="twd">NT$ ${data.cash.toFixed(2)}</strong></td>
+        <td class="r num">基準</td>
+      </tr>
+    `;
+
+    document.getElementById('milesTableWrap').innerHTML = `
+      <table class="miles-table">
+        <thead>
+          <tr>
+            <th>用途 / 航空</th>
+            <th>兌換比例</th>
+            <th class="r">扣稅 1 點值</th>
+            <th class="r">比折帳單</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+          ${cashRow}
+        </tbody>
+      </table>
+    `;
+
+    document.getElementById('milesFootnote').textContent = data.note;
+  }
+
+  // Render Route Progress
+  function renderRoute() {
+    const pillsEl = document.getElementById('routePills');
+    pillsEl.innerHTML = ROUTES.map(r => `
+      <button type="button" class="route-pill ${r.id === selectedRoute ? 'active' : ''}" data-route="${r.id}">
+        ${r.label}
+      </button>
+    `).join('');
+
+    const route = ROUTES.find(r => r.id === selectedRoute);
+    const treePoint = points.find(p => p.id === 'tree');
+    const currentPts = treePoint && treePoint.balance ? treePoint.balance : 0;
+    const shortfall = Math.max(0, route.ptsNeeded - currentPts);
+    const pct = Math.min(100, Math.round((currentPts / route.ptsNeeded) * 100));
+
+    const monthlyPts = Math.round(monthlySpend * 0.03); // CUBE 3% switched
+    const monthsNeeded = shortfall > 0 ? Math.ceil(shortfall / Math.max(1, monthlyPts)) : 0;
+
+    document.getElementById('routeStatus').textContent =
+      shortfall === 0 ? '已足夠兌換' : `還差 ${shortfall.toLocaleString('zh-TW')} 點`;
+    document.getElementById('routePct').textContent = `${pct}%`;
+    document.getElementById('routeDesc').textContent =
+      `${route.note} · 目前 ${currentPts.toLocaleString('zh-TW')} 點`;
+    document.getElementById('routeFill').style.width = `${pct}%`;
+
+    document.getElementById('routeEta').textContent =
+      shortfall === 0
+        ? '現在即可轉入亞洲萬里通開票'
+        : `照目前刷法約 ${monthsNeeded} 個月湊到`;
+    document.getElementById('routeEtaSub').textContent =
+      `以 CUBE 3% 計，每月約進帳 ${monthlyPts.toLocaleString('zh-TW')} 點`;
+    document.getElementById('spendVal').textContent = `${(monthlySpend / 1000).toFixed(0)}k / 月`;
+  }
+
+  // Render Subscriptions
+  function renderSubs() {
+    let totalAnnualGain = 0;
+
+    const html = SUBS.map(s => {
+      const needsSwitch = s.currentBank !== s.bestBank;
+      const annualDiff = Math.round(s.price * 12 * ((s.bestRate - s.currentRate) / 100));
+      if (needsSwitch && !s.switched) totalAnnualGain += annualDiff;
+
+      const cur = BANKS[s.currentBank];
+      const best = BANKS[s.bestBank];
+
+      return `
+        <div class="sub-item ${s.switched ? 'done' : ''}">
+          <div class="sub-left">
+            <div class="sub-top">
+              <span class="sub-name">${s.name}</span>
+              <span class="sub-price num">NT$ ${s.price}/月</span>
+            </div>
+            <div class="sub-cards">
+              <span class="card-tag">
+                <span class="card-dot" style="background:${cur.color}"></span>
+                ${cur.short} ${s.currentRate}%
+              </span>
+              ${needsSwitch ? `
+                <span class="arrow-muted">→</span>
+                <span class="card-tag">
+                  <span class="card-dot" style="background:${best.color}"></span>
+                  ${best.short} ${s.bestRate}%
+                </span>
+              ` : ''}
+            </div>
+          </div>
+          <div class="sub-right">
+            ${needsSwitch
+              ? `
+                <span class="sub-gain twd">+${formatTwd(annualDiff)}/年</span>
+                <button type="button" class="btn-switch ${s.switched ? 'switched' : ''}" data-sub="${s.id}">
+                  ${s.switched ? '已換卡' : '標記已換'}
+                </button>
+              `
+              : `<span class="sub-ok">已最優</span>`
+            }
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('subsList').innerHTML = html;
+    document.getElementById('subsSummary').innerHTML =
+      totalAnnualGain > 0
+        ? `換卡年多賺 <strong class="twd">${formatTwd(totalAnnualGain)}</strong>`
+        : '所有訂閱皆為最優卡';
+  }
+
+  // Modal open/close
+  function openEditModal(focusId) {
+    const rowsEl = document.getElementById('editRows');
+    rowsEl.innerHTML = points.map(p => {
+      const bank = BANKS[p.bankKey];
+      return `
+        <div class="edit-row">
+          <div class="edit-row-head">
+            <span class="card-dot" style="background:${bank.color};width:10px;height:10px;"></span>
+            <span>${p.name}</span>
+            <span style="font-size:12px;font-weight:400;color:var(--muted);">${bank.name}</span>
+          </div>
+          <div class="edit-inputs">
+            <div class="field">
+              <label for="bal-${p.id}">點數餘額（可不填）</label>
+              <input id="bal-${p.id}" type="number" inputmode="numeric" min="0" step="1" placeholder="未填" value="${p.balance !== null ? p.balance : ''}">
+            </div>
+            <div class="field">
+              <label for="exp-${p.id}">到期日（可不填）</label>
+              <input id="exp-${p.id}" type="date" value="${p.expiry || ''}">
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('editModal').classList.add('open');
+    if (focusId) {
+      const target = document.getElementById(`bal-${focusId}`);
+      if (target) setTimeout(() => target.focus(), 60);
+    }
+  }
+
+  function closeEditModal() {
+    document.getElementById('editModal').classList.remove('open');
+  }
+
+  function saveEditModal() {
+    points = points.map(p => {
+      const rawBal = document.getElementById(`bal-${p.id}`).value.trim();
+      const rawExp = document.getElementById(`exp-${p.id}`).value.trim();
+      const parsedBal = rawBal === '' ? null : Math.max(0, Math.floor(Number(rawBal)));
+      return {
+        ...p,
+        balance: Number.isNaN(parsedBal) ? null : parsedBal,
+        expiry: rawExp
+      };
+    });
+    closeEditModal();
+    renderAll();
+    showToast('點數資料已更新');
+  }
+
+  function renderAll() {
+    renderHero();
+    renderPoints();
+    renderMiles();
+    renderRoute();
+    renderSubs();
+  }
+
+  // Event Delegation
+  document.addEventListener('click', (e) => {
+    const icsBtn = e.target.closest('[data-ics]');
+    if (icsBtn) {
+      const pt = points.find(p => p.id === icsBtn.dataset.ics);
+      if (pt) downloadICS(pt);
+      return;
+    }
+
+    const editBtn = e.target.closest('[data-edit]');
+    if (editBtn) {
+      openEditModal(editBtn.dataset.edit);
+      return;
+    }
+
+    const mpBtn = e.target.closest('[data-mp]');
+    if (mpBtn) {
+      selectedMilesPoint = mpBtn.dataset.mp;
+      renderMiles();
+      return;
+    }
+
+    const cabinBtn = e.target.closest('[data-cabin]');
+    if (cabinBtn) {
+      selectedCabin = cabinBtn.dataset.cabin;
+      document.querySelectorAll('#cabinTabs button').forEach(b =>
+        b.classList.toggle('active', b.dataset.cabin === selectedCabin)
+      );
+      renderMiles();
+      return;
+    }
+
+    const routeBtn = e.target.closest('[data-route]');
+    if (routeBtn) {
+      selectedRoute = routeBtn.dataset.route;
+      renderRoute();
+      return;
+    }
+
+    const subBtn = e.target.closest('[data-sub]');
+    if (subBtn) {
+      const item = SUBS.find(s => s.id === subBtn.dataset.sub);
+      if (item) {
+        item.switched = !item.switched;
+        renderSubs();
+        showToast(item.switched ? `已標記 ${item.name} 換卡完成` : `已恢復 ${item.name} 提醒`);
+      }
+      return;
+    }
+  });
+
+  document.getElementById('openEditBtn').addEventListener('click', () => openEditModal());
+  document.getElementById('closeModalBtn').addEventListener('click', closeEditModal);
+  document.getElementById('saveModalBtn').addEventListener('click', saveEditModal);
+  document.getElementById('editModal').addEventListener('click', (e) => {
+    if (e.target.id === 'editModal') closeEditModal();
+  });
+
+  document.getElementById('clearAllModalBtn').addEventListener('click', () => {
+    points.forEach(p => {
+      const b = document.getElementById(`bal-${p.id}`);
+      const d = document.getElementById(`exp-${p.id}`);
+      if (b) b.value = '';
+      if (d) d.value = '';
+    });
+  });
+
+  document.getElementById('toggleDemoBtn').addEventListener('click', () => {
+    if (!isZeroPreview) {
+      points = points.map(p => ({ ...p, balance: null, expiry: '' }));
+      showToast('已切換為零輸入模式');
+    } else {
+      points = INITIAL_POINTS.map(p => ({ ...p }));
+      showToast('已載入範例餘額與到期日');
+    }
+    renderAll();
+  });
+
+  document.getElementById('spendMinus').addEventListener('click', () => {
+    monthlySpend = Math.max(5000, monthlySpend - 5000);
+    renderRoute();
+  });
+
+  document.getElementById('spendPlus').addEventListener('click', () => {
+    monthlySpend = Math.min(150000, monthlySpend + 5000);
+    renderRoute();
+  });
+
+  // Initial paint
+  renderAll();
+})();
+</script>
+</body>
+</html>

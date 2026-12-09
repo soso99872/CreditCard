@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的點數（方向 B）</title>
+<style>
+:root{--bg:#f6f4ef;--surface:#fff;--sunken:#ece8df;--line:#e7e3da;--text:#17181b;--text-2:#5f5d57;--brand:#0e6b50;--brand-soft:#e6f1ec;--warn:#9a5b12;--warn-soft:#f6ecdf;
+--shadow:0 0 0 1px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.04);--fs-caption:12px;--fs-body:14px;--fs-lead:16px;--fs-title:20px;--fs-h:25px;--fs-hero:48px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:var(--fs-body)/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;padding:20px 16px 96px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font-size:var(--fs-h)} h2{font-size:var(--fs-lead);margin:0 0 10px}
+.panel{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.cap{font-size:var(--fs-caption);color:var(--text-2)}
+.pill{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:var(--fs-caption);font-weight:600;white-space:nowrap;background:var(--sunken);color:var(--text)}
+.pill.pri{background:var(--brand);color:#fff}.pill.soft{background:var(--brand-soft);color:var(--brand)}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:var(--fs-caption);background:var(--sunken);margin:0 4px 4px 0}
+.logo{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:var(--fs-caption);font-weight:700}
+/* 總額 */
+.hero .label{color:var(--text-2)} .hero .big{font-size:var(--fs-hero);font-weight:800;color:var(--brand);line-height:1.1;margin:4px 0}
+.split{display:flex;gap:8px;margin-top:12px}
+.split div{flex:1;background:var(--sunken);border-radius:12px;padding:8px 10px}
+.split b{display:block;font-size:var(--fs-lead)}
+/* 點數清單 */
+.row{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px}
+.row+.row{margin-top:4px}
+.row.on{background:var(--brand-soft)}
+.row .mid{flex:1;min-width:0}.row .mid b{display:block}
+.row .r{text-align:right}.row .r b{display:block;color:var(--brand)}
+.soon{color:var(--warn);font-weight:600}
+/* 時間軸 */
+.tl{position:relative;height:56px;margin:8px 0 4px}
+.tl .axis{position:absolute;left:0;right:0;top:26px;height:4px;border-radius:999px;background:var(--sunken)}
+.tl .dot{position:absolute;top:18px;transform:translateX(-50%);text-align:center;width:90px}
+.tl .dot i{display:block;width:20px;height:20px;margin:0 auto;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:var(--shadow)}
+.tl .dot.w i{background:var(--warn)}
+.tl .dot span{display:block;font-size:var(--fs-caption);white-space:nowrap}
+.tl .dot .top{position:absolute;top:-18px;left:0;right:0;font-weight:700}
+.batch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.hist{background:var(--sunken);border-radius:14px;padding:10px 12px;margin-top:8px}
+.hist div{display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+.uses li{list-style:none;display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.uses{padding:0}
+.best{color:var(--brand);font-weight:700}
+/* 哩程 */
+.mile{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:var(--sunken);margin-bottom:6px}
+.mile.best{background:var(--brand-soft)}
+.bar{height:10px;border-radius:999px;background:var(--sunken);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;width:37%;background:var(--brand);border-radius:999px}
+/* 帳單 */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);border-radius:14px;padding:10px}
+.opt b{display:block;margin-bottom:4px}
+.opt ul{padding-left:16px;font-size:var(--fs-caption);color:var(--text-2)}
+.opt .pill{margin-top:8px;width:100%;justify-content:center}
+/* 訂閱 */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:6px 0 10px}
+.cal span{font-size:var(--fs-caption);color:var(--text-2);padding:4px 0;border-radius:8px}
+.cal span.d{background:var(--brand);color:#fff;font-weight:700}.cal span.dw{background:var(--warn);color:#fff;font-weight:700}
+.sub{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.sub .mid{flex:1}.sub .mid b{display:block}
+.del{background:none;border:0;color:var(--text-2);font:inherit;font-size:var(--fs-caption);padding:8px}
+.form{background:var(--sunken);border-radius:14px;padding:12px;margin-top:8px;display:grid;gap:8px}
+.f label{display:block;font-size:var(--fs-caption);color:var(--text-2);margin-bottom:2px}
+.f .in{background:#fff;border-radius:12px;padding:8px 10px;border:1px solid var(--line)}
+.seg{display:inline-flex;background:#fff;border-radius:999px;padding:3px}
+.seg span{padding:5px 14px;border-radius:999px;font-size:var(--fs-caption);font-weight:600}.seg .on{background:var(--brand);color:#fff}
+.tog{display:flex;justify-content:space-between;align-items:center}
+.sw{width:40px;height:22px;border-radius:999px;background:var(--brand);position:relative}.sw::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.later{border:1px dashed var(--line);border-radius:12px;padding:8px 10px;color:var(--text-2);font-size:var(--fs-caption)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:10px 0 14px;font-size:var(--fs-caption);color:var(--text-2)}
+nav .on{color:var(--brand);font-weight:700}
+.cols{display:block}
+@media (min-width:1024px){
+  body{padding:32px 40px 96px}
+  .cols{display:grid;grid-template-columns:320px 1fr 380px;gap:20px;align-items:start}
+  h1{margin-bottom:16px}
+}
+</style></head><body><div class="wrap">
+<h1>我的點數</h1>
+<p class="cap" style="margin-bottom:12px">方向 B：左邊清單、中間看一種點數的細節、右邊訂閱扣款。手機上依序往下排。點數和帳單都是範例資料；logo 是佔位，之後換官方圖。</p>
+<div class="cols">
+<!-- 左：總額＋清單 -->
+<section>
+  <div class="panel hero">
+    <div class="label">你手上的點數合計約值</div>
+    <div class="big num">NT$5,960</div>
+    <div class="cap">照你填的 3 種點數餘額算（1 點約 1 元）；LINE POINTS 還沒填，不算進去</div>
+    <div class="split">
+      <div><span class="cap">30 天內到期</span><b class="soon num">300 點</b></div>
+      <div><span class="cap">已填餘額</span><b class="num">3／4 種</b></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>我的點數 <span class="cap">照最早到期排</span></h2>
+    <div class="row on"><div class="logo" style="background:hsl(212 36% 30%)">玉山</div><div class="mid"><b>玉山 e point</b><span class="cap soon">300 點 12/23 到期</span></div><div class="r"><b class="num">860</b><span class="cap num">≈NT$860</span></div></div>
+    <div class="row"><div class="logo" style="background:hsl(178 36% 30%)">台新</div><div class="mid"><b>台新 Point</b><span class="cap">最早 2028/5/31</span></div><div class="r"><b class="num">900</b><span class="cap num">≈NT$900</span></div></div>
+    <div class="row"><div class="logo" style="background:hsl(335 36% 30%)">小樹</div><div class="mid"><b>國泰小樹點</b><span class="cap">最早 2028/3/31</span></div><div class="r"><b class="num">4,200</b><span class="cap num">≈NT$4,200</span></div></div>
+    <div class="row"><div class="logo" style="background:hsl(150 36% 30%)">LINE</div><div class="mid"><b>LINE POINTS</b><span class="cap">180 天沒拿點就全部到期</span></div><div class="r"><button class="pill soft">填餘額</button></div></div>
+  </div>
+</section>
+<!-- 中：選中的點數 -->
+<section>
+  <div class="panel">
+    <div class="row" style="padding:0 0 8px"><div class="logo" style="background:hsl(212 36% 30%)">玉山</div><div class="mid"><b style="font-size:var(--fs-title)">玉山 e point</b><span class="cap">每筆回饋各自算 365 天到期</span></div><button class="pill">編輯</button></div>
+    <h2 style="margin-top:6px">分批到期</h2>
+    <div class="tl">
+      <div class="axis"></div>
+      <div class="dot w" style="left:12%"><span class="top num">300</span><i></i><span>12/23</span></div>
+      <div class="dot" style="left:55%"><span class="top num">508</span><i></i><span>2027/1～10 月</span></div>
+      <div class="dot" style="left:88%"><span class="top num">52</span><i></i><span>2027/11～12 月</span></div>
+    </div>
+    <div class="batch"><span class="soon">300 點｜2026/12/23 到期（還有 14 天）</span><button class="pill">加到行事曆</button></div>
+    <div class="batch"><span>560 點｜2027 年陸續到期（多筆）</span><span class="cap">每筆看下面</span></div>
+    <div class="hist">
+      <b>回饋歷史</b><span class="cap">（最近 3 筆，來源：帳單辨識）</span>
+      <div><span class="num">12/02 全聯 NT$1,280</span><span class="num">+13 點｜2027/12/02</span></div>
+      <div><span class="num">11/18 蝦皮 NT$2,400</span><span class="num">+24 點｜2027/11/18</span></div>
+      <div><span class="num">11/05 高鐵 NT$1,490</span><span class="num">+15 點｜2027/11/05</span></div>
+    </div>
+    <h2 style="margin-top:14px">可以花在哪</h2>
+    <ul class="uses">
+      <li><span>玉山 Wallet 付台灣Pay、TWQR</span><span class="best">最高折 100%</span></li>
+      <li><span>日本 PayPay（玉山 Wallet）</span><span class="best">最高折 100%</span></li>
+      <li><span>特約商店、未出帳消費</span><span>單筆折 30%</span></li>
+      <li><span>換華航、長榮、亞萬哩程</span><span class="cap">比例還沒整理</span></li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>換哩程 <span class="cap">國泰小樹點，2027 年起比例</span></h2>
+    <div class="mile best"><span>長榮　380 點換 1,000 哩</span><b>最省點</b></div>
+    <div class="mile"><span>亞洲萬里通　390 點換 1,000 哩</span></div>
+    <div class="mile"><span>華夏　1,000 點換 1,000 哩</span></div>
+    <div style="margin-top:10px"><b>台北—東京 經濟艙來回（示意）</b><span class="cap">　需 30,000 哩 ≈ 11,400 點</span></div>
+    <div class="bar"><i></i></div>
+    <div class="cap num">已有 4,200 點（37%），還差 7,200 點；照你每月約拿 600 點，約 12 個月</div>
+  </div>
+  <div class="panel">
+    <h2>上傳帳單，逐筆算回饋 <span class="cap">兩種做法，選一種</span></h2>
+    <div class="opts">
+      <div class="opt"><b>甲　只在你的手機裡算</b><ul><li>帳單不離開裝置</li><li>支援銀行 PDF 電子帳單</li><li>拍照帳單比較不準</li></ul><button class="pill">選這個</button></div>
+      <div class="opt"><b>乙　送出去辨識，算完就刪</b><ul><li>拍照也準</li><li>上傳前先問你同意</li><li>伺服器不留帳單</li></ul><button class="pill">選這個</button></div>
+    </div>
+  </div>
+</section>
+<!-- 右：訂閱扣款 -->
+<section>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">訂閱扣款</h2><button class="pill pri">＋新增</button></div>
+    <div class="cap" style="margin-top:8px">12 月扣款日</div>
+    <div class="cal num">
+      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+      <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+      <span class="dw">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+      <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+      <span>29</span><span>30</span><span class="d">31</span>
+    </div>
+    <div class="sub"><div class="logo" style="background:#17181b">N</div><div class="mid"><b>Netflix</b><span class="cap">每月 15 號｜國泰 CUBE</span><br><span class="cap soon">扣款前切到「玩數位」權益，回饋 2%</span></div><button class="del">刪除</button></div>
+    <div class="sub"><div class="logo" style="background:#5f5d57">S</div><div class="mid"><b>Spotify</b><span class="cap">每月 31 號（小月算月底）｜中信 LINE Pay 卡</span><br><span class="cap">這張卡不用切</span></div><button class="del">刪除</button></div>
+    <div class="sub"><div class="logo" style="background:#5f5d57">iC</div><div class="mid"><b>iCloud+</b><span class="cap">年繳 3/8｜台新 Richart</span><br><span class="cap">這張卡不用切</span></div><button class="del">刪除</button></div>
+    <div class="form">
+      <b>新增訂閱</b>
+      <div class="two"><div class="f"><label>商家</label><div class="in">例：Disney+</div></div><div class="f"><label>金額（選填）</label><div class="in num">NT$</div></div></div>
+      <div class="f"><label>用哪張卡</label><div class="in">國泰 CUBE ▾</div></div>
+      <div class="f"><label>週期</label><div class="seg"><span>每月</span><span class="on">年繳</span></div></div>
+      <div class="two"><div class="f"><label>扣款月</label><div class="in">3 月 ▾</div></div><div class="f"><label>扣款日</label><div class="in">8 號 ▾</div></div></div>
+      <div class="tog"><span>扣款日提醒我切權益</span><span class="sw"></span></div>
+      <button class="pill pri" style="justify-content:center;padding:10px">儲存</button>
+      <span class="cap">提醒加到手機行事曆（.ics，每月／每年重複）；不用切的卡不提醒</span>
+    </div>
+  </div>
+  <div class="later">之後再做：網頁推播提醒</div>
+</section>
+</div></div>
+<nav><span>熱門熟路</span><span>找卡</span><span class="on">我的卡</span><span>攻略</span></nav>
+</body></html>

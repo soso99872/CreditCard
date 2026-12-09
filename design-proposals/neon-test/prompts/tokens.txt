@@ -1,0 +1,10 @@
+設計 token（照用，不要自己加顏色）：
+--bg:#f6f4ef 頁底｜--surface:#fff 卡片面板｜--sunken:#ece8df 內凹底、次要鈕｜--line:#e7e3da 細框
+--text:#17181b｜--text-2:#5f5d57 次要字
+--brand:#0e6b50 墨綠：主要鈕底、選中分頁、重點數字｜--brand-soft:#e6f1ec 淺綠底｜--gain:#0e6b50 金額
+--warn:#9a5b12 快到期字色｜--error:#8a1f11
+卡色塊（每家銀行一色，白字）：台新 hsl(178 36% 30%)、玉山 hsl(212 36% 30%)、國泰 hsl(335 36% 30%)、中信 hsl(150 36% 30%)（依 card-color.mjs 色相表前 4 個）
+陰影：0 0 0 1px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.04)
+字：-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif；12/14/16/20/25/28/48px，最小 12px；數字 tabular-nums
+圓角：面板 16–18px、清單項 12–14px、按鈕與標籤一律 999px 膠囊、底部彈窗上緣 22px
+風格：暖白底＋白卡片＋墨綠點綴，安靜、字少；重點數字大而墨綠，說明小字一行內。

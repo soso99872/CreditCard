@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>我的點數｜刷哪張</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #fff;
+    --sunken: #ece8df;
+    --line: #e7e3da;
+    --text: #17181b;
+    --text-2: #5f5d57;
+    --brand: #0e6b50;
+    --brand-soft: #e6f1ec;
+    --gain: #0e6b50;
+    --warn: #9a5b12;
+    --error: #8a1f11;
+    --bank-taishin: hsl(178 36% 30%);
+    --bank-esun: hsl(212 36% 30%);
+    --bank-cathay: hsl(335 36% 30%);
+    --bank-ctbc: hsl(150 36% 30%);
+    --shadow: 0 0 0 1px rgba(0,0,0,.04), 0 2px 6px rgba(0,0,0,.04);
+    --radius-panel: 16px;
+    --radius-item: 14px;
+    --radius-pill: 999px;
+    --radius-sheet: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--bg);
+    min-height: 100vh;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 24px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .topbar-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .page-title {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .site-mark {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+    letter-spacing: 0.02em;
+  }
+
+  /* Hero Summary */
+  .hero {
+    background: var(--surface);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 18px 16px 16px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero-main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .hero-label {
+    font-size: 14px;
+    color: var(--text-2);
+    font-weight: 500;
+  }
+
+  .pill-status {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .hero-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    color: var(--brand);
+    line-height: 1.05;
+    margin-top: 2px;
+  }
+
+  .hero-currency {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .hero-value {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .expiry-banner {
+    background: var(--sunken);
+    border-radius: var(--radius-item);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .expiry-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--warn);
+    line-height: 1.45;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .btn:hover {
+    opacity: 0.88;
+  }
+
+  .btn-primary {
+    background: var(--brand);
+    color: var(--surface);
+    padding: 8px 13px;
+  }
+
+  .btn-secondary {
+    background: var(--sunken);
+    color: var(--text);
+    padding: 7px 12px;
+  }
+
+  /* Layout Grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .col-side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Section Header */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 0 2px;
+  }
+
+  .sec-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .sec-sub {
+    font-size: 12px;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  /* Point Cards */
+  .point-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .point-card {
+    background: var(--surface);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .point-card.is-soon {
+    box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(0,0,0,.04);
+  }
+
+  .point-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .point-id {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .bank-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 24px;
+    border-radius: 6px;
+    color: var(--surface);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+
+  .chip-taishin { background: var(--bank-taishin); }
+  .chip-esun { background: var(--bank-esun); }
+  .chip-cathay { background: var(--bank-cathay); }
+  .chip-ctbc { background: var(--bank-ctbc); }
+
+  .point-name-group {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .point-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .point-bank {
+    font-size: 12px;
+    color: var(--text-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .point-row-val {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .point-balance {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .point-count {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .point-count.is-empty {
+    font-size: 16px;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+
+  .point-approx {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gain);
+  }
+
+  .point-unit {
+    font-size: 12px;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  .point-usage {
+    font-size: 12px;
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  .usage-good {
+    color: var(--brand);
+    font-weight: 600;
+  }
+
+  .usage-bad {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .usage-sep {
+    margin: 0 5px;
+    color: var(--line);
+  }
+
+  .point-expiry {
+    font-size: 12px;
+    color: var(--text-2);
+    line-height: 1.3;
+  }
+
+  .point-expiry.is-warn {
+    color: var(--warn);
+    font-weight: 600;
+  }
+
+  /* Compare Panel (Miles vs Bill) */
+  .panel {
+    background: var(--surface);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow);
+    padding: 6px 16px;
+  }
+
+  .compare-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .compare-row:last-child {
+    border-bottom: 0;
+  }
+
+  .compare-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .compare-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .tag-best {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .compare-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  .compare-val.is-best {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gain);
+  }
+
+  .compare-val.is-base {
+    color: var(--text);
+  }
+
+  .compare-val.is-low {
+    color: var(--error);
+  }
+
+  /* Route Progress Card */
+  .route-card {
+    background: var(--surface);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .route-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .route-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .route-pct {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--brand);
+    line-height: 1;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--sunken);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 65%;
+    height: 100%;
+    background: var(--brand);
+    border-radius: var(--radius-pill);
+  }
+
+  .route-gap {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .route-gap strong {
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  .route-eta {
+    font-size: 12px;
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Subscription Cards */
+  .sub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sub-item {
+    background: var(--surface);
+    border-radius: var(--radius-item);
+    box-shadow: var(--shadow);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sub-row-1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sub-name-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .sub-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .sub-price {
+    font-size: 12px;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  .sub-gain {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gain);
+    white-space: nowrap;
+  }
+
+  .sub-best {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .sub-row-2 {
+    font-size: 12px;
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Fixed Bottom Tab Bar */
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .tabbar-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 0;
+    border-radius: var(--radius-item);
+    text-decoration: none;
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .tab-item svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tab-item.is-active {
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  .tab-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 26px;
+    border-radius: var(--radius-pill);
+  }
+
+  .tab-item.is-active .tab-icon-wrap {
+    background: var(--brand-soft);
+  }
+
+  /* Wider Mobile & Tablet */
+  @media (min-width: 420px) {
+    .point-name {
+      font-size: 16px;
+    }
+
+    .point-count {
+      font-size: 25px;
+    }
+  }
+
+  /* Desktop Layout */
+  @media (min-width: 900px) {
+    .wrap {
+      padding: 28px 32px 40px;
+    }
+
+    .topbar {
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: 28px;
+    }
+
+    .hero {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      gap: 28px;
+    }
+
+    .hero-main {
+      min-width: 280px;
+    }
+
+    .hero-meta {
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    .expiry-banner {
+      padding: 14px 18px;
+      gap: 16px;
+      max-width: 520px;
+    }
+
+    .expiry-text {
+      font-size: 14px;
+    }
+
+    .main-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .sec-title {
+      font-size: 20px;
+    }
+
+    .point-card {
+      padding: 16px 18px;
+    }
+
+    .point-count {
+      font-size: 28px;
+    }
+
+    .route-card {
+      padding: 18px;
+    }
+
+    .route-pct {
+      font-size: 25px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 class="page-title">我的點數</h1>
+        <span class="site-mark">刷哪張</span>
+      </div>
+      <span class="site-mark">我的卡</span>
+    </header>
+
+    <!-- 1. 頂部總覽 -->
+    <section class="hero" aria-label="點數總覽">
+      <div class="hero-main">
+        <div class="hero-meta">
+          <span class="hero-label">手上點數約值</span>
+          <span class="pill-status num">已填 3/4 種</span>
+        </div>
+        <div class="hero-amount num">
+          <span class="hero-currency">NT$</span>
+          <span class="hero-value">6,300</span>
+        </div>
+      </div>
+
+      <div class="expiry-banner" role="status">
+        <span class="expiry-text num">最快到期：台新 Point 1,240 點，14 天後到期（2026/12/23）</span>
+        <a class="btn btn-primary" download="taishin-point-20261223.ics" href="data:text/calendar;charset=utf-8,BEGIN:VCALENDAR%0AVERSION:2.0%0ABEGIN:VEVENT%0ADTSTART;VALUE=DATE:20261223%0ADTEND;VALUE=DATE:20261224%0ASUMMARY:%E5%8F%B0%E6%96%B0%20Point%201%2C240%20%E9%BB%9E%E5%88%B0%E6%9C%9F%E6%8F%90%E9%86%92%0AEND:VEVENT%0AEND:VCALENDAR">加入行事曆</a>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- 2. 我的 4 種點數（快到期排最上面） -->
+      <section aria-labelledby="sec-points">
+        <div class="sec-head">
+          <h2 id="sec-points" class="sec-title">我的點數</h2>
+          <span class="sec-sub">依到期日排序</span>
+        </div>
+
+        <div class="point-list">
+          <!-- 台新 Point -->
+          <article class="point-card is-soon">
+            <div class="point-row-top">
+              <div class="point-id">
+                <span class="bank-chip chip-taishin">台新</span>
+                <div class="point-name-group">
+                  <span class="point-name">台新 Point</span>
+                  <span class="point-bank">台新 Richart</span>
+                </div>
+              </div>
+              <a class="btn btn-secondary" href="#edit-taishin">編輯</a>
+            </div>
+            <div class="point-row-val num">
+              <div class="point-balance">
+                <span class="point-count">1,240 點</span>
+                <span class="point-approx">約 NT$1,240</span>
+              </div>
+              <span class="point-unit">1 點約 NT$1.00～1.18</span>
+            </div>
+            <p class="point-usage"><span class="usage-good">最划算：換超商餐飲券</span><span class="usage-sep">｜</span><span class="usage-bad">不划算：1:1 折帳單</span></p>
+            <p class="point-expiry is-warn num">2026/12/23 到期（14 天後）</p>
+          </article>
+
+          <!-- 玉山 e point -->
+          <article class="point-card">
+            <div class="point-row-top">
+              <div class="point-id">
+                <span class="bank-chip chip-esun">玉山</span>
+                <div class="point-name-group">
+                  <span class="point-name">玉山 e point</span>
+                  <span class="point-bank">玉山 Unicard</span>
+                </div>
+              </div>
+              <a class="btn btn-secondary" href="#edit-esun">編輯</a>
+            </div>
+            <div class="point-row-val num">
+              <div class="point-balance">
+                <span class="point-count">860 點</span>
+                <span class="point-approx">約 NT$860</span>
+              </div>
+              <span class="point-unit">1 點 NT$1.00</span>
+            </div>
+            <p class="point-usage"><span class="usage-good">最划算：直接折帳單</span><span class="usage-sep">｜</span><span class="usage-bad">不划算：換商城溢價品</span></p>
+            <p class="point-expiry num">2027/06/30 到期</p>
+          </article>
+
+          <!-- 小樹點 -->
+          <article class="point-card">
+            <div class="point-row-top">
+              <div class="point-id">
+                <span class="bank-chip chip-cathay">國泰</span>
+                <div class="point-name-group">
+                  <span class="point-name">小樹點</span>
+                  <span class="point-bank">國泰 CUBE</span>
+                </div>
+              </div>
+              <a class="btn btn-secondary" href="#edit-cathay">編輯</a>
+            </div>
+            <div class="point-row-val num">
+              <div class="point-balance">
+                <span class="point-count">4,200 點</span>
+                <span class="point-approx">約 NT$4,200</span>
+              </div>
+              <span class="point-unit">1 點約 NT$1.00～1.82</span>
+            </div>
+            <p class="point-usage"><span class="usage-good">最划算：換亞洲萬里通</span><span class="usage-sep">｜</span><span class="usage-bad">不划算：換華航哩程</span></p>
+            <p class="point-expiry num">2028/03/31 到期</p>
+          </article>
+
+          <!-- LINE POINTS -->
+          <article class="point-card">
+            <div class="point-row-top">
+              <div class="point-id">
+                <span class="bank-chip chip-ctbc">中信</span>
+                <div class="point-name-group">
+                  <span class="point-name">LINE POINTS</span>
+                  <span class="point-bank">中信 LINE Pay</span>
+                </div>
+              </div>
+              <a class="btn btn-primary" href="#edit-ctbc">填餘額</a>
+            </div>
+            <div class="point-row-val num">
+              <div class="point-balance">
+                <span class="point-count is-empty">尚未填寫</span>
+              </div>
+              <span class="point-unit">1 點 NT$1.00</span>
+            </div>
+            <p class="point-usage"><span class="usage-good">最划算：LINE Pay 折抵</span><span class="usage-sep">｜</span><span class="usage-bad">不划算：換貼圖代幣</span></p>
+            <p class="point-expiry num">最後入點起 180 天有效</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="col-side">
+        <!-- 3. 換哩程 vs 折帳單 -->
+        <section aria-labelledby="sec-miles">
+          <div class="sec-head">
+            <h2 id="sec-miles" class="sec-title">換哩程 vs 折帳單</h2>
+            <span class="sec-sub">小樹點 1 點約值</span>
+          </div>
+
+          <div class="panel">
+            <div class="compare-row">
+              <div class="compare-left">
+                <span class="compare-name">亞洲萬里通</span>
+                <span class="tag-best">最值</span>
+              </div>
+              <span class="compare-val is-best num">NT$1.82</span>
+            </div>
+            <div class="compare-row">
+              <div class="compare-left">
+                <span class="compare-name">折帳單</span>
+              </div>
+              <span class="compare-val is-base num">NT$1.00</span>
+            </div>
+            <div class="compare-row">
+              <div class="compare-left">
+                <span class="compare-name">長榮航空</span>
+              </div>
+              <span class="compare-val is-low num">NT$0.94</span>
+            </div>
+            <div class="compare-row">
+              <div class="compare-left">
+                <span class="compare-name">中華航空</span>
+              </div>
+              <span class="compare-val is-low num">NT$0.91</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 航線兌換進度 -->
+        <section aria-labelledby="sec-route">
+          <div class="sec-head">
+            <h2 id="sec-route" class="sec-title">航線兌換進度</h2>
+            <span class="sec-sub">小樹點換亞萬</span>
+          </div>
+
+          <article class="route-card">
+            <div class="route-top">
+              <span class="route-name">台北—東京來回</span>
+              <span class="route-pct num">65%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="台北至東京來回兌換進度 65%">
+              <div class="progress-fill"></div>
+            </div>
+            <p class="route-gap num">還差 <strong>2,280 點</strong>（已累積 4,200 / 6,480 點）</p>
+            <p class="route-eta num">照每月刷 25k，約 4 個月湊到</p>
+          </article>
+        </section>
+
+        <!-- 5. 訂閱扣款提醒 -->
+        <section aria-labelledby="sec-subs">
+          <div class="sec-head">
+            <h2 id="sec-subs" class="sec-title">訂閱扣款提醒</h2>
+            <span class="sec-sub">換卡可多賺</span>
+          </div>
+
+          <div class="sub-list">
+            <article class="sub-item">
+              <div class="sub-row-1">
+                <div class="sub-name-wrap">
+                  <span class="sub-name">Netflix</span>
+                  <span class="sub-price num">NT$390/月</span>
+                </div>
+                <span class="sub-gain num">一年多 NT$117</span>
+              </div>
+              <p class="sub-row-2 num">從 LINE 1% 換 Unicard 3.5%</p>
+            </article>
+
+            <article class="sub-item">
+              <div class="sub-row-1">
+                <div class="sub-name-wrap">
+                  <span class="sub-name">YouTube Premium</span>
+                  <span class="sub-price num">NT$199/月</span>
+                </div>
+                <span class="sub-gain num">一年多 NT$60</span>
+              </div>
+              <p class="sub-row-2 num">從 LINE 1% 換 Unicard 3.5%</p>
+            </article>
+
+            <article class="sub-item">
+              <div class="sub-row-1">
+                <div class="sub-name-wrap">
+                  <span class="sub-name">Spotify</span>
+                  <span class="sub-price num">NT$149/月</span>
+                </div>
+                <span class="sub-gain num">一年多 NT$45</span>
+              </div>
+              <p class="sub-row-2 num">從 LINE 1% 換 Unicard 3.5%</p>
+            </article>
+
+            <article class="sub-item">
+              <div class="sub-row-1">
+                <div class="sub-name-wrap">
+                  <span class="sub-name">iCloud+</span>
+                  <span class="sub-price num">NT$90/月</span>
+                </div>
+                <span class="sub-best">已最優</span>
+              </div>
+              <p class="sub-row-2 num">目前以 Unicard 3.5% 扣款</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部固定分頁列 -->
+  <nav class="tabbar" aria-label="主導覽">
+    <div class="tabbar-inner">
+      <a class="tab-item" href="#hot">
+        <span class="tab-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.5-1.5-4.5-3-6.5-.2 1.8-1.2 2.8-2 3.2.4-2.1-.2-3.8-1-5.2Z"/><path d="M7.5 11.5C6.5 13 6 14.3 6 15.8A6 6 0 0 0 18 16"/></svg>
+        </span>
+        <span>熱門熟路</span>
+      </a>
+      <a class="tab-item" href="#find">
+        <span class="tab-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <span>找卡</span>
+      </a>
+      <a class="tab-item is-active" href="#my-cards" aria-current="page">
+        <span class="tab-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+        </span>
+        <span>我的卡</span>
+      </a>
+      <a class="tab-item" href="#guides">
+        <span class="tab-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H7a2 2 0 0 1-2-2V4Z"/><path d="M5 18a2 2 0 0 1 2-2h12"/><path d="M9 9h6"/></svg>
+        </span>
+        <span>攻略</span>
+      </a>
+    </div>
+  </nav>
+</body>
+</html>
