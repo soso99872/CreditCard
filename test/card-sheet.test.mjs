@@ -120,9 +120,22 @@ test("從找卡結果打開：這次搜的店在名單裡就標出來（大腕�
   assert.equal(shopList(bday.shops, merchants, {}, []).hit, null);
 });
 
-test("結果頁主卡是慶生月：不是生日月這張最高多少；不是慶生月方案不出現", async () => {
-  const { notBirthdayLine } = await import("../src/ui/card-sheet.mjs");
+test("結果頁主卡是慶生月：寫出其他月份在這家改用哪個權益、拿多少；不是慶生月方案不出現", async () => {
+  const { notBirthdayLine, withoutBirthday } = await import("../src/ui/card-sheet.mjs");
+  const { recommend } = await import("../src/engine/index.mjs");
+  const json = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
+  const data = { merchants: json("merchants.json"), categories: json("categories.json"), categoryKeywords: json("category-keywords.json"), categoryDefaults: json("category-defaults.json") };
   const cube = cards.find((c) => c.id === "cathay-cube");
-  assert.match(notBirthdayLine(cube, "慶生月", TODAY), /^不是生日月：這張最高 \d+(\.\d+)?%（.+）$/);
-  assert.equal(notBirthdayLine(cube, "玩數位", TODAY), "");
+  const best = (card, query) =>
+    recommend({ ...data, query, cards: [card], cardIds: [card.id], today: TODAY, amount: 1000 }).recommendations.reduce((a, b) => (!a || b.effectiveRate > a.effectiveRate ? b : a), null);
+  const main = best(cube, "大腕燒肉");
+  assert.equal(main.plan, "慶生月");
+  const alt = best(withoutBirthday(cube), "大腕燒肉");
+  assert.ok(alt && !/慶生/.test(alt.plan), "拿掉生日月規則後不會再算到慶生月");
+  assert.equal(notBirthdayLine(main.plan, alt), "其他月份改用「樂饗購」權益：這裡 3.3%");
+  // 方案名去掉 Level；其他月份只剩一般消費的照講
+  assert.equal(notBirthdayLine("慶生月", { plan: "玩數位 Level 2", rateText: "3%" }), "其他月份改用「玩數位」權益：這裡 3%");
+  assert.equal(notBirthdayLine("慶生月", { plan: "", rateText: "0.3%" }), "其他月份：這裡只有一般回饋 0.3%");
+  assert.equal(notBirthdayLine("玩數位", alt), "");
+  assert.equal(notBirthdayLine(main.plan, null), "");
 });

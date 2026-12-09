@@ -120,7 +120,7 @@ export function rewardTiers(card, today, categoryNames) {
       cap: plain.cap,
       exclude: general && top.scope?.excludeMerchants?.length ? top.scope.excludeMerchants : plain.exclude,
       validTo: ends[0] ?? null,
-      birthday: rules.some((r) => BIRTHDAY.test(r.plan || "") || (r.conditions || []).some((c) => BIRTHDAY.test(c))),
+      birthday: rules.some(isBirthdayRule),
       general,
     });
   }
@@ -148,17 +148,23 @@ export function firstPage(tiers, basics, today) {
   return { highlights, rows, notBirthday, general, limits };
 }
 
+/** 只限生日當月的規則（方案名或條件寫慶生、生日當月）。 */
+export const isBirthdayRule = (r) => BIRTHDAY.test(r.plan || "") || (r.conditions || []).some((c) => BIRTHDAY.test(c));
+
+/** 同一張卡拿掉生日月規則（結果頁算「其他月份在這裡用哪個方案」用）。 */
+export const withoutBirthday = (card) => ({ ...card, rules: (card.rules || []).filter((r) => !isBirthdayRule(r)) });
+
 /**
- * 找卡結果主卡是慶生月這類一年只能用一個月的方案時，大字下面那一行（跟看卡彈窗「不是生日月」同一條規則）。
- * @param {object} card 卡片
- * @param {string} plan 推薦紀錄的方案名
- * @returns {string} 不是慶生月方案、或沒有別的回饋時回空字串
+ * 找卡結果主卡是慶生月方案時，大字下面那一行：其他月份在這裡該用哪個權益、拿多少（老闆 2026-12-09：
+ * 「應該要附上不是生日月的話用甚麼權益」）。alt 是同卡拿掉生日月規則後、在這次搜的店算出的推薦。
+ * @param {string} plan 主卡推薦紀錄的方案名
+ * @param {object|null} alt 同卡非生日月的推薦紀錄（plan、rateText）
+ * @returns {string} 不是慶生月方案、或其他月份這裡沒回饋時回空字串
  */
-export function notBirthdayLine(card, plan, today) {
-  if (!BIRTHDAY.test(plan || "")) return "";
-  const tiers = rewardTiers(card, today);
-  const nb = tiers.find((t) => !t.general && !t.birthday) ?? tiers.find((t) => t.general);
-  return nb ? `不是生日月：這張最高 ${rateRange(nb.max, nb.max)}（${nb.label}）` : "";
+export function notBirthdayLine(plan, alt) {
+  if (!BIRTHDAY.test(plan || "") || !alt) return "";
+  const name = planBase(alt.plan);
+  return name ? `其他月份改用「${name}」權益：這裡 ${alt.rateText}` : `其他月份：這裡只有一般回饋 ${alt.rateText}`;
 }
 
 /**
@@ -432,8 +438,10 @@ function howPane(tiers, view) {
     out.push(rowEl(t, view));
     if (t.birthday && p.notBirthday) {
       const nb = p.notBirthday;
-      const how = howLine(nb);
-      out.push(make("p", "cs-alt", `不是生日月：最高 ${rateRange(nb.max, nb.max)}（${nb.label}${how ? `，${how}` : ""}）`));
+      // 方案名已寫在前面，「切換方案」不重複
+      const how = howLine(nb).replace(/切換「[^」]*」方案、?/, "").replace(/^要：$/, "");
+      const alt = nb.general ? `其他月份：一般消費 ${rateRange(nb.max, nb.max)}` : `其他月份改用「${nb.label}」權益：最高 ${rateRange(nb.max, nb.max)}`;
+      out.push(make("p", "cs-alt", `${alt}${how ? `（${how}）` : ""}`));
     }
   }
   if (p.general) out.push(rowEl(p.general, view));

@@ -7,7 +7,7 @@
 
 import { normalize, recommend, CATEGORY_PICK_QUERY, decodeGeo, nearbyFromGeo } from "../engine/index.mjs";
 import { configure, getCardBasics, getCardImages, getCatalog, getGeo, getSearchIndex } from "../data/source.mjs";
-import { openCardSheet, storeRows, yearWorth, worthText, notBirthdayLine } from "./card-sheet.mjs";
+import { openCardSheet, storeRows, yearWorth, worthText, notBirthdayLine, isBirthdayRule, withoutBirthday } from "./card-sheet.mjs";
 import { applyLink } from "./apply-link.mjs";
 import { knownPosition, locate, permissionState } from "./geo.mjs";
 import { searchHub } from "../guide/hub.mjs";
@@ -385,7 +385,7 @@ function buildAnswer(rec, color, list, rank = 0) {
   const unit = rateUnitText(unitOf(rec));
   if (unit) big.append(make("small", null, unit));
   text.append(q, big);
-  const alt = cardById(rec.cardId) ? notBirthdayLine(cardById(rec.cardId), rec.plan, localToday()) : "";
+  const alt = notBirthdayLine(rec.plan, nonBirthdayRec(rec));
   if (alt) text.append(make("p", "answer-alt", alt));
   text.append(name, subLine(rec));
   const mine = buildMine(list, rec);
@@ -1030,19 +1030,32 @@ function render() {
   renderRelated();
 }
 
+/** 主卡是慶生月方案時，同一張卡拿掉生日月規則、在這次搜的店再算一次：其他月份用哪個權益、拿多少。 */
+function nonBirthdayRec(rec) {
+  const card = cardById(rec.cardId);
+  if (!card || !card.rules?.some(isBirthdayRule)) return null;
+  const { result } = runRecommend({
+    query: state.pickedCategory ? CATEGORY_PICK_QUERY : state.query,
+    selectedCategoryId: resolveSelectedCategoryId(state.pickedCategory?.id ?? state.selectedCategoryId),
+    amount: state.amountUsed,
+    onlyCard: withoutBirthday(card),
+  });
+  return result.recommendations.reduce((a, b) => (!a || b.effectiveRate > a.effectiveRate ? b : a), null);
+}
+
 /** 呼叫推薦引擎：沒填金額時用類別預設金額再算一次，讓每張卡都有這筆回饋（排序不變，引擎排序本來就用這個金額）。 */
-function runRecommend({ query, selectedCategoryId, amount, scope = state.scope }) {
+function runRecommend({ query, selectedCategoryId, amount, scope = state.scope, onlyCard = null }) {
   const visibleIds = currentVisibleMyCardIds();
   const useScope = effectiveScope(scope, visibleIds);
   const args = {
     query,
     selectedCategoryId,
-    cards: state.data.cards,
+    cards: onlyCard ? [onlyCard] : state.data.cards,
     merchants: state.data.merchants,
     categoryKeywords: state.data.categoryKeywords,
     categories: state.data.categories,
     categoryDefaults: state.data.categoryDefaults,
-    cardIds: useScope === SCOPE.MY ? visibleIds : null,
+    cardIds: onlyCard ? [onlyCard.id] : useScope === SCOPE.MY ? visibleIds : null,
     today: localToday(),
     amount,
     includeUnverified: state.draftMode, // ?draft=1 時納入草稿卡（tasks.md T17）
