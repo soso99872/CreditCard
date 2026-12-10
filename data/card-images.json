@@ -10,9 +10,28 @@
       "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/cube/V_signature.png",
       "note": "官網申辦區三款卡面，卡面上印 VISA、mastercard、JCB 標誌，選卡面就是選卡組織",
       "faces": [
-        { "id": "visa", "name": "Visa 御璽", "file": "cathay-cube.webp", "network": "visa" },
-        { "id": "mastercard", "name": "Mastercard 鈦金", "file": "cathay-cube--mastercard.webp", "network": "mastercard", "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/cube/M_Titanium.png", "fetchedAt": "2026-12-07" },
-        { "id": "jcb", "name": "JCB 晶緻", "file": "cathay-cube--jcb.webp", "network": "jcb", "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/cube/JCB_precious.png", "fetchedAt": "2026-12-07" }
+        {
+          "id": "visa",
+          "name": "Visa 御璽",
+          "file": "cathay-cube.webp",
+          "network": "visa"
+        },
+        {
+          "id": "mastercard",
+          "name": "Mastercard 鈦金",
+          "file": "cathay-cube--mastercard.webp",
+          "network": "mastercard",
+          "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/cube/M_Titanium.png",
+          "fetchedAt": "2026-12-07"
+        },
+        {
+          "id": "jcb",
+          "name": "JCB 晶緻",
+          "file": "cathay-cube--jcb.webp",
+          "network": "jcb",
+          "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/cube/JCB_precious.png",
+          "fetchedAt": "2026-12-07"
+        }
       ]
     },
     {
@@ -23,8 +42,19 @@
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/shopee.png",
       "faces": [
-        { "id": "orange", "name": "經典蝦小編卡", "file": "cathay-shopee.webp" },
-        { "id": "black", "name": "簡約蝦皮黑卡", "file": "cathay-shopee--black.webp", "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/", "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/shopee/BlackN.png", "fetchedAt": "2026-12-08" }
+        {
+          "id": "orange",
+          "name": "經典蝦小編卡",
+          "file": "cathay-shopee.webp"
+        },
+        {
+          "id": "black",
+          "name": "簡約蝦皮黑卡",
+          "file": "cathay-shopee--black.webp",
+          "sourceUrl": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/shopee/",
+          "imageUrl": "https://www.cathay-cube.com.tw/content/dam/cub-aem-cs/Image/Personal/product/credit-card/digicard/shopee/BlackN.png",
+          "fetchedAt": "2026-12-08"
+        }
       ]
     },
     {
@@ -60,9 +90,27 @@
       "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/Unicard/460x288_vw__ll.jpg",
       "note": "官網有白、黃、藍三色，預設白色款",
       "faces": [
-        { "id": "white", "name": "白色（悠遊卡）", "file": "esun-unicard.webp" },
-        { "id": "yellow", "name": "黃色（愛金卡）", "file": "esun-unicard--yellow.webp", "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard", "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/Unicard/1144x720_vy_A026CH.png", "fetchedAt": "2026-12-07" },
-        { "id": "blue", "name": "藍色（沒有儲值功能）", "file": "esun-unicard--blue.webp", "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard", "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/Unicard/1144x720_vb_A027CH.png", "fetchedAt": "2026-12-07" }
+        {
+          "id": "white",
+          "name": "白色（悠遊卡）",
+          "file": "esun-unicard.webp"
+        },
+        {
+          "id": "yellow",
+          "name": "黃色（愛金卡）",
+          "file": "esun-unicard--yellow.webp",
+          "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+          "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/Unicard/1144x720_vy_A026CH.png",
+          "fetchedAt": "2026-12-07"
+        },
+        {
+          "id": "blue",
+          "name": "藍色（沒有儲值功能）",
+          "file": "esun-unicard--blue.webp",
+          "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+          "imageUrl": "https://www.esunbank.com/zh-tw/-/media/New-ESUNBANK/Credit-Card/Card-Intro/bank-card/Unicard/1144x720_vb_A027CH.png",
+          "fetchedAt": "2026-12-07"
+        }
       ]
     },
     {
@@ -228,11 +276,43 @@
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.dbs.com.tw/iwov-resources/images/cards/cardface/AOV-Signature-684x630.gif",
       "faces": [
-        { "id": "t1", "name": "獸煌金", "file": "dbs-aov.webp" },
-        { "id": "t2", "name": "獨家女團", "file": "dbs-aov--t2.webp", "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html", "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_2.png", "fetchedAt": "2026-12-08" },
-        { "id": "t3", "name": "納克羅斯", "file": "dbs-aov--t3.webp", "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html", "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_3.png", "fetchedAt": "2026-12-08" },
-        { "id": "t4", "name": "特爾安娜絲", "file": "dbs-aov--t4.webp", "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html", "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_4.png", "fetchedAt": "2026-12-08" },
-        { "id": "t5", "name": "凡恩", "file": "dbs-aov--t5.webp", "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html", "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_5.png", "fetchedAt": "2026-12-08" }
+        {
+          "id": "t1",
+          "name": "獸煌金",
+          "file": "dbs-aov.webp"
+        },
+        {
+          "id": "t2",
+          "name": "獨家女團",
+          "file": "dbs-aov--t2.webp",
+          "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
+          "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_2.png",
+          "fetchedAt": "2026-12-08"
+        },
+        {
+          "id": "t3",
+          "name": "納克羅斯",
+          "file": "dbs-aov--t3.webp",
+          "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
+          "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_3.png",
+          "fetchedAt": "2026-12-08"
+        },
+        {
+          "id": "t4",
+          "name": "特爾安娜絲",
+          "file": "dbs-aov--t4.webp",
+          "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
+          "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_4.png",
+          "fetchedAt": "2026-12-08"
+        },
+        {
+          "id": "t5",
+          "name": "凡恩",
+          "file": "dbs-aov--t5.webp",
+          "sourceUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
+          "imageUrl": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/images/cards/type_5.png",
+          "fetchedAt": "2026-12-08"
+        }
       ]
     },
     {
@@ -403,9 +483,27 @@
       "fetchedAt": "2026-12-04",
       "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845aa25f9000000296eb249e70344f8.png",
       "faces": [
-        { "id": "pink", "name": "粉紅禮物盒", "file": "yuanta-hellokitty-share.webp" },
-        { "id": "white", "name": "白底紅蝴蝶結", "file": "yuanta-hellokitty-share--white.webp", "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b8b0fd00000123c4", "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845aa260800000071db5e6aea904e12.png", "fetchedAt": "2026-12-08" },
-        { "id": "blue", "name": "藍底抱小熊", "file": "yuanta-hellokitty-share--blue.webp", "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b8b0fd00000123c4", "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845aa2608000000bc932232e8946019.png", "fetchedAt": "2026-12-08" }
+        {
+          "id": "pink",
+          "name": "粉紅禮物盒",
+          "file": "yuanta-hellokitty-share.webp"
+        },
+        {
+          "id": "white",
+          "name": "白底紅蝴蝶結",
+          "file": "yuanta-hellokitty-share--white.webp",
+          "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b8b0fd00000123c4",
+          "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845aa260800000071db5e6aea904e12.png",
+          "fetchedAt": "2026-12-08"
+        },
+        {
+          "id": "blue",
+          "name": "藍底抱小熊",
+          "file": "yuanta-hellokitty-share--blue.webp",
+          "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b8b0fd00000123c4",
+          "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845aa2608000000bc932232e8946019.png",
+          "fetchedAt": "2026-12-08"
+        }
       ]
     },
     {
@@ -477,27 +575,29 @@
     {
       "cardId": "sinopac-green",
       "file": "sinopac-green.webp",
-      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/small_278178_600_X300_647114aa0a.webp",
-      "note": "直式卡面，轉 90 度成橫式"
+      "sourceUrl": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/cashcard.html",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-10",
+      "imageUrl": "https://bank.sinopac.com/upload/sinopac/picture/1a138f6c2e1000004f25.jpg",
+      "note": "銀行官網卡面圖（2026-12-10 由第三方圖換成官方圖）"
     },
     {
       "cardId": "sinopac-mitsui",
       "file": "sinopac-mitsui.webp",
-      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/xsmall_MITSUI_OUTLET_PARK_bb1904ad8f.webp"
+      "sourceUrl": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-10",
+      "imageUrl": "https://bank.sinopac.com/upload/sinopac/picture/1a031c0eafc000002954.png",
+      "note": "銀行官網卡面圖（2026-12-10 由第三方圖換成官方圖）"
     },
     {
       "cardId": "sinopac-taxicard",
       "file": "sinopac-taxicard.webp",
-      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/small_17ce889324200000b04b_80f1a04cd5.webp"
+      "sourceUrl": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/taxicard.html",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-10",
+      "imageUrl": "https://bank.sinopac.com/upload/sinopac/picture/17ce889324200000b04b.png",
+      "note": "銀行官網卡面圖（2026-12-10 由第三方圖換成官方圖）"
     },
     {
       "cardId": "taishin-pxmart",
@@ -566,10 +666,11 @@
     {
       "cardId": "sinopac-dual-currency",
       "file": "sinopac-dual-currency.webp",
-      "sourceUrl": "https://www.money101.com.tw/%E4%BF%A1%E7%94%A8%E5%8D%A1/%E9%8A%80%E8%A1%8C/%E6%B0%B8%E8%B1%90%E9%8A%80%E8%A1%8C",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/small_197b103f02e000003a66_1_5c4cd232d2.webp"
+      "sourceUrl": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/dual-currency-card.html",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-10",
+      "imageUrl": "https://bank.sinopac.com/upload/sinopac/picture/1a031bf87bf00000132f.png",
+      "note": "銀行官網卡面圖（2026-12-10 由第三方圖換成官方圖）"
     },
     {
       "cardId": "hsbc-cashback-titanium",
@@ -828,10 +929,11 @@
     {
       "cardId": "ctbc-uniopen",
       "file": "ctbc-uniopen.webp",
-      "sourceUrl": "https://roo.cash/creditcard/info/ctbc-uniopen",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-07",
-      "imageUrl": "https://static.roo.cash/cards/ctbc-uniopen.png"
+      "sourceUrl": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-10",
+      "imageUrl": "https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/content/images/section/kv/titanium.png",
+      "note": "銀行官網卡面圖（2026-12-10 由第三方圖換成官方圖）"
     },
     {
       "cardId": "scsb-minions",
@@ -852,26 +954,26 @@
     {
       "cardId": "sunnybank-visa-yaojing",
       "file": "sunnybank-visa-yaojing.webp",
-      "sourceUrl": "https://roo.cash/creditcard/info/sunny-yaoching",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-07",
-      "imageUrl": "https://static.roo.cash/cards/sunny-yaoching.png"
+      "sourceUrl": "https://www.sunnybank.com.tw/net/Page/Tmenu/503",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-10",
+      "imageUrl": "https://www.sunnybank.com.tw/public/share/20211213144457528.png"
     },
     {
       "cardId": "sunnybank-sunnylife",
       "file": "sunnybank-sunnylife.webp",
-      "sourceUrl": "https://roo.cash/creditcard/info/sunny-life",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-07",
-      "imageUrl": "https://static.roo.cash/cards/sunny-life.png"
+      "sourceUrl": "https://www.sunnybank.com.tw/net/Page/Tmenu/543",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-10",
+      "imageUrl": "https://www.sunnybank.com.tw/public/share/20221031090913359.png"
     },
     {
       "cardId": "sunnybank-pondafamily",
       "file": "sunnybank-pondafamily.webp",
-      "sourceUrl": "https://roo.cash/creditcard/info/sunny-pdfamily",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-07",
-      "imageUrl": "https://static.roo.cash/cards/sunny-pdfamily.png"
+      "sourceUrl": "https://www.sunnybank.com.tw/net/Page/Tmenu/498",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-10",
+      "imageUrl": "https://www.sunnybank.com.tw/public/share/20211209173132237.png"
     },
     {
       "cardId": "sunnybank-jcb-premium",
@@ -906,9 +1008,27 @@
       "fetchedAt": "2026-12-07",
       "imageUrl": "https://static.roo.cash/cards/yuanta-diamond-kitty.png",
       "faces": [
-        { "id": "white", "name": "白底紅蝴蝶結", "file": "yuanta-hellokitty-diamond.webp" },
-        { "id": "pink", "name": "粉紅禮物盒", "file": "yuanta-hellokitty-diamond--pink.webp", "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b4611f000004dd12", "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845a89ffc00000093624c2d91d8ecec.png", "fetchedAt": "2026-12-08" },
-        { "id": "blue", "name": "藍底抱小熊", "file": "yuanta-hellokitty-diamond--blue.webp", "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b4611f000004dd12", "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845a8a00b000000e83877e11329426f.png", "fetchedAt": "2026-12-08" }
+        {
+          "id": "white",
+          "name": "白底紅蝴蝶結",
+          "file": "yuanta-hellokitty-diamond.webp"
+        },
+        {
+          "id": "pink",
+          "name": "粉紅禮物盒",
+          "file": "yuanta-hellokitty-diamond--pink.webp",
+          "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b4611f000004dd12",
+          "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845a89ffc00000093624c2d91d8ecec.png",
+          "fetchedAt": "2026-12-08"
+        },
+        {
+          "id": "blue",
+          "name": "藍底抱小熊",
+          "file": "yuanta-hellokitty-diamond--blue.webp",
+          "sourceUrl": "https://www.yuantabank.com.tw/bank/creditCard/creditCard/in.do?id=31c2b4611f000004dd12",
+          "imageUrl": "https://www.yuantabank.com.tw/bankwebIMG/img/IMG_6845a8a00b000000e83877e11329426f.png",
+          "fetchedAt": "2026-12-08"
+        }
       ]
     },
     {
@@ -931,10 +1051,11 @@
     {
       "cardId": "firstbank-wonderful",
       "file": "firstbank-wonderful.webp",
-      "sourceUrl": "https://roo.cash/creditcard/info/first-wonderful",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-07",
-      "imageUrl": "https://static.roo.cash/cards/first-wonderful.png"
+      "sourceUrl": "https://card.firstbank.com.tw/sites/card/zh_TW/1565690686302",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-10",
+      "imageUrl": "https://card.firstbank.com.tw/sites/card/image/1565690679393",
+      "note": "銀行官網卡面圖（2026-12-10 由第三方圖換成官方圖）"
     },
     {
       "cardId": "fubon-costco",
