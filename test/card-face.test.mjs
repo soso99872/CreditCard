@@ -13,7 +13,7 @@ describe("cardFace", () => {
   const images = { items: [{ cardId: "a", file: "a.webp", sourceUrl: "https://x.test/p" }] };
   test("有圖", () => {
     assert.deepEqual(cardFace(card, { bankName: "國泰世華銀行", images }), {
-      kind: "img", src: "/data/card-images/a.webp", width: 320, height: 202, alt: "國泰世華 測試卡 卡面", sourceUrl: "https://x.test/p",
+      kind: "img", src: "/data/card-images/a.webp", width: 640, height: 404, alt: "國泰世華 測試卡 卡面", sourceUrl: "https://x.test/p",
     });
   });
   test("沒圖用銀行色與簡稱", () => {

@@ -3,9 +3,9 @@
 import { isRuleActive, formatRate } from "../engine/index.mjs";
 import { shortBankName } from "./bank-name.mjs";
 
-// 卡面圖統一寬 320（card-images.test.mjs 把關），照信用卡比例 1.586:1 取整數高
-const IMG_W = 320;
-const IMG_H = 202;
+// 卡面圖統一寬 640（2 倍螢幕下大卡位也清楚）（card-images.test.mjs 把關），照信用卡比例 1.586:1 取整數高
+const IMG_W = 640;
+const IMG_H = 404;
 
 /**
  * @param {{id: string, name: string}} card

@@ -1,4 +1,4 @@
-// 卡面圖轉檔（sprint 015 T15）：原圖 → 去邊 → 放進 320×202 透明畫布（直式卡加 --rotate 轉 90 度成橫式，sprint 017）→ WebP，大小壓到 20KB 內。
+// 卡面圖轉檔（sprint 015 T15）：原圖 → 去邊 → 放進 640×404 透明畫布（sprint 018：原 320 在大卡位 420px＋手機 2 倍螢幕會糊）（直式卡加 --rotate 轉 90 度成橫式，sprint 017）→ WebP，大小壓到 60KB 內。
 // 用法：node scripts/make-card-image.mjs <來源檔> <cardId> [--crop 左,上,寬,高] [--rotate]
 // sharp 由 astro 帶入（本專案沒有另外列依賴）；只有做圖時要用，validate 與測試不需要。
 import sharp from "sharp";
@@ -6,7 +6,7 @@ import { writeFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const W = 320, H = 202, MAX_BYTES = 20 * 1024;
+const W = 640, H = 404, MAX_BYTES = 60 * 1024;
 const [src, cardId, ...rest] = process.argv.slice(2);
 if (!src || !cardId) { console.error("用法：node scripts/make-card-image.mjs <來源檔> <cardId> [--crop l,t,w,h] [--rotate]"); process.exit(1); }
 const ci = rest.indexOf("--crop");
