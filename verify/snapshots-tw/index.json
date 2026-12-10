@@ -1,35 +1,35 @@
 {
- "fetchedAt": "2026-12-07T02:35:03.868052Z",
+ "fetchedAt": "2026-12-10T07:27:45.215978Z",
  "pages": {
   "https://card.firstbank.com.tw/sites/card/CardIndex": {
    "file": "9c8a0e9aa111.txt",
-   "status": 403,
-   "title": "Access Denied",
+   "status": 200,
+   "title": "信用卡 | 第一銀行",
    "final": "https://card.firstbank.com.tw/sites/card/CardIndex",
-   "chars": 223,
-   "sha": "b994891ae895a073",
-   "fp": "e3b0c44298fc1c14",
-   "fp2": "e3b0c44298fc1c14"
+   "chars": 11037,
+   "sha": "add4440dd148bb8f",
+   "fp": "0610a42f4ec26a9c",
+   "fp2": "86090a55579eb051"
   },
   "https://card.firstbank.com.tw/sites/card/zh_TW/1565690685937": {
    "file": "2cea44fb4847.txt",
-   "status": 403,
-   "title": "Access Denied",
-   "final": "https://card.firstbank.com.tw/sites/card/zh_TW/1565690685937",
-   "chars": 233,
-   "sha": "0e855f01066f8dee",
-   "fp": "e3b0c44298fc1c14",
-   "fp2": "e3b0c44298fc1c14"
+   "status": 200,
+   "title": "iLEO信用卡 - 信用卡 | 第一銀行",
+   "final": "https://card.firstbank.com.tw/sites/Satellite?c=CreditCard&cid=1565690685937&d=Touch&pagename=FirstBankCard%2FCreditCard%2Fzh%2FCreditCardDetailView",
+   "chars": 23184,
+   "sha": "1e7d254dbca40e68",
+   "fp": "1376be268419638b",
+   "fp2": "19cc6d23c47fea37"
   },
   "https://card.firstbank.com.tw/sites/card/zh_TW/1565690688542": {
    "file": "a2e2d55b5bca.txt",
-   "status": 403,
-   "title": "Access Denied",
-   "final": "https://card.firstbank.com.tw/sites/card/zh_TW/1565690688542",
-   "chars": 233,
-   "sha": "b47d6fcc8d199f71",
-   "fp": "e3b0c44298fc1c14",
-   "fp2": "e3b0c44298fc1c14"
+   "status": 200,
+   "title": "一卡通聯名卡 - 信用卡 | 第一銀行",
+   "final": "https://card.firstbank.com.tw/sites/Satellite?c=CreditCard&cid=1565690688542&d=Touch&pagename=FirstBankCard%2FCreditCard%2Fzh%2FCreditCardDetailView",
+   "chars": 18363,
+   "sha": "763fae6d25d757e8",
+   "fp": "4ed16c6f46abf1b2",
+   "fp2": "e0fca13cd24d7495"
   },
   "https://creditcards.com.tw/creditcard/bankchb-mylove-credit-card-cashback/": {
    "file": "c3caed70ffbd.txt",
@@ -339,7 +339,7 @@
    "chars": 9369,
    "sha": "dabbb9f7245c6ce0",
    "fp": "ef75ad2ea3f10abc",
-   "fp2": "44e12f543b20b45c"
+   "fp2": "0f3084d2caa45381"
   },
   "https://rich01.com/fubon-j-card-review/": {
    "file": "70d58d746e66.txt",
@@ -414,22 +414,22 @@
   "https://www.bot.com.tw/tw/personal-banking/credit-card": {
    "file": "6df1eed8792e.txt",
    "status": 200,
-   "title": "Challenge Validation",
+   "title": "臺灣銀行 Bank Of Taiwan",
    "final": "https://www.bot.com.tw/tw/personal-banking/credit-card",
-   "chars": 0,
-   "sha": "e3b0c44298fc1c14",
+   "chars": 3559,
+   "sha": "6adead44e7ff915f",
    "fp": "e3b0c44298fc1c14",
-   "fp2": "e3b0c44298fc1c14"
+   "fp2": "618dde4634151480"
   },
   "https://www.bot.com.tw/tw/personal-banking/credit-card/card-friends-benefits/cash-bonus": {
    "file": "6a7b13b01c47.txt",
    "status": 200,
-   "title": "Challenge Validation",
+   "title": "現金紅利回饋 | 臺灣銀行 Bank of Taiwan",
    "final": "https://www.bot.com.tw/tw/personal-banking/credit-card/card-friends-benefits/cash-bonus",
-   "chars": 0,
-   "sha": "e3b0c44298fc1c14",
+   "chars": 7701,
+   "sha": "4c98114b4bda28ca",
    "fp": "e3b0c44298fc1c14",
-   "fp2": "e3b0c44298fc1c14"
+   "fp2": "98b5a97e36f0fc9f"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/ALLME/promotions.html": {
    "file": "f1acda750c97.txt",
@@ -444,22 +444,22 @@
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html": {
    "file": "d31814d0bac5.txt",
    "status": 200,
-   "title": "中國信託商業銀行 - 網路銀行",
+   "title": "中國信託銀行LINE Pay卡",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html",
-   "chars": 63,
-   "sha": "3e729052f3f3ef6e",
-   "fp": "e3b0c44298fc1c14",
-   "fp2": "e3b0c44298fc1c14"
+   "chars": 3290,
+   "sha": "19815c9cf89116c1",
+   "fp": "16a73aaa5bc15160",
+   "fp2": "5153886037a13ea8"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html": {
    "file": "0a968d2561a2.txt",
    "status": 200,
-   "title": "中國信託商業銀行 - 網路銀行",
+   "title": "回饋計劃 / 中國信託銀行LINE Pay卡",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html",
-   "chars": 63,
-   "sha": "3e729052f3f3ef6e",
-   "fp": "e3b0c44298fc1c14",
-   "fp2": "e3b0c44298fc1c14"
+   "chars": 5051,
+   "sha": "e90402401c8a7ed0",
+   "fp": "4b5aad8cb13b8e5e",
+   "fp2": "9ae2fa0e2f86bf60"
   },
   "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_fashion.html": {
    "file": "1f68eb0387c3.txt",
@@ -467,7 +467,7 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_fashion.html",
    "chars": 63,
-   "sha": "3e729052f3f3ef6e",
+   "sha": "a62c63824a68a6c4",
    "fp": "e3b0c44298fc1c14",
    "fp2": "e3b0c44298fc1c14"
   },
@@ -477,7 +477,7 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_life.html",
    "chars": 63,
-   "sha": "3e729052f3f3ef6e",
+   "sha": "a62c63824a68a6c4",
    "fp": "e3b0c44298fc1c14",
    "fp2": "e3b0c44298fc1c14"
   },
@@ -487,7 +487,7 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_pet.html",
    "chars": 63,
-   "sha": "3e729052f3f3ef6e",
+   "sha": "a62c63824a68a6c4",
    "fp": "e3b0c44298fc1c14",
    "fp2": "e3b0c44298fc1c14"
   },
@@ -497,7 +497,7 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_shopping.html",
    "chars": 63,
-   "sha": "3e729052f3f3ef6e",
+   "sha": "a62c63824a68a6c4",
    "fp": "e3b0c44298fc1c14",
    "fp2": "e3b0c44298fc1c14"
   },
@@ -507,17 +507,17 @@
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_travel.html",
    "chars": 63,
-   "sha": "3e729052f3f3ef6e",
+   "sha": "a62c63824a68a6c4",
    "fp": "e3b0c44298fc1c14",
    "fp2": "e3b0c44298fc1c14"
   },
   "https://www.ctbcbank.com/twrbo/zh_tw/personal/creditcard.html": {
    "file": "bbb2f848462e.txt",
-   "status": 200,
+   "status": 202,
    "title": "中國信託商業銀行 - 網路銀行",
    "final": "https://www.ctbcbank.com/twrbo/zh_tw/personal/creditcard.html",
    "chars": 63,
-   "sha": "3e729052f3f3ef6e",
+   "sha": "a62c63824a68a6c4",
    "fp": "e3b0c44298fc1c14",
    "fp2": "e3b0c44298fc1c14"
   },
@@ -527,7 +527,7 @@
    "title": "- O-Bank 王道銀行",
    "final": "https://www.o-bank.com/zh-tw/retail/credit-card",
    "chars": 84,
-   "sha": "d4f6665030cd0502",
+   "sha": "0f6058618e4b661b",
    "fp": "81cbe6255c69c8b4",
    "fp2": "ab1f29869c3a2ec9"
   }

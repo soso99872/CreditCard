@@ -59,7 +59,7 @@ JS_MD = """() => { const c = document.body.cloneNode(true);
   return c.textContent.replace(/[ \\t\\u00a0]+/g,' ').replace(/\\s*\\n\\s*/g,'\\n'); }"""
 if MD: JS = JS_MD
 with sync_playwright() as p:
-    br = p.chromium.launch()
+    br = p.chromium.launch(channel="chrome", headless=False) if os.environ.get("HEADED") else p.chromium.launch()   # HEADED=1：用本機有視窗的 Chrome（台灣網路，較不易被防火牆當成機器人）
     ctx = br.new_context(locale="zh-TW", user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36")
     for u in sorted(U):
         h = hashlib.sha1(u.encode()).hexdigest()[:12]; rec = {"file": h + ".txt"}
@@ -78,7 +78,7 @@ with sync_playwright() as p:
             rec["chars"] = len(txt); rec["sha"] = hashlib.sha256(txt.encode()).hexdigest()[:16]; rec["fp"] = fingerprint(txt)
         except Exception as e:
             rec["error"] = str(e)[:200]
-        idx[u] = rec; print(rec.get("status"), rec.get("chars"), u, flush=True); time.sleep(12 if RETRY else 1)
+        idx[u] = rec; print(rec.get("status"), rec.get("chars"), u, flush=True); time.sleep(30 if os.environ.get("SLOW") else (12 if RETRY else 1))
     br.close()
 _t = {u: open(f"{OUT}/{r['file']}", encoding="utf-8").read() for u, r in idx.items() if r.get("file") and os.path.exists(f"{OUT}/{r['file']}") and r.get("fp")}
 _sh = shared_lines(_t.values())
