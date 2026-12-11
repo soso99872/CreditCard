@@ -1971,3 +1971,21 @@ dialog.sheet {
     width: 420px;
   }
 }
+
+/* 18 編輯常用的店：上下箭頭墨綠、加店框放大鏡、黏在底部的「完成」區跟彈窗同底色 */
+.stores-move {
+  color: var(--brand);
+}
+
+.stores-move:disabled {
+  color: var(--line);
+}
+
+#stores-sheet .stores-find {
+  padding-left: 40px;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366706b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m20 20-4.5-4.5'/%3E%3C/svg%3E") no-repeat 13px 50% / 18px;
+}
+
+#stores-sheet .sheet-actions {
+  background: var(--bg);
+}
