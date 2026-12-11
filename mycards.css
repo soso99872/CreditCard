@@ -1012,3 +1012,12 @@ html:has(dialog[open]) {
   filter: grayscale(1);
   cursor: pointer;
 }
+
+/* ---------- 換皮 34-8（2026-12-11）：我的卡頁彈窗（加一張卡、選卡面）關閉鈕照 gemini-12-10/06 改純 ×，點擊範圍照舊 44px ---------- */
+.my-cards-dialog .icon-button {
+  background: none;
+}
+
+.my-cards-dialog .icon-button:hover {
+  background: var(--sunken);
+}
