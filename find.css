@@ -14,7 +14,7 @@ body:has(.app.find) {
 
 .find .stage {
   background: none; /* 換皮：改由 body::before 的薄荷光暈墊底 */
-  padding: 14px 0 8px;
+  padding: 0 0 8px; /* 頁首白列貼齊視窗頂（換皮 2026-12-11） */
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -742,6 +742,38 @@ body:has(.app.find) {
   pointer-events: none;
 }
 
+/* 首頁頂部照 Soso 設計圖 lwc1fl 補齊（換皮 2026-12-11）：標題上小字只在電腦版、搜尋框淡綠邊、免責小字置中；手機標題區排緊 */
+.home-eyebrow {
+  display: none;
+  margin: 0 0 6px;
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.04em;
+}
+
+.find.is-front .query input[type="search"] {
+  border: 1.5px solid #b5d8c6; /* 比 --mint-border 深一階，米白底上才看得出淡綠框 */
+}
+
+.find.is-front .app-footer {
+  text-align: center;
+}
+
+@media (max-width: 959.98px) {
+  .find.is-front .stage {
+    gap: 10px;
+  }
+
+  .is-front .home-head {
+    margin-top: 2px;
+  }
+
+  .find.is-front .query input[type="search"] {
+    height: 48px;
+    font-size: 1rem;
+  }
+}
+
 /* ---------- 彈窗：手機底部拉上、電腦置中 ---------- */
 dialog.sheet {
   position: fixed;
@@ -1227,7 +1259,7 @@ dialog.sheet::backdrop {
 @media (min-width: 960px) {
   .find .stage {
     background: none;
-    padding-top: 28px;
+    padding-top: 0; /* 頁首白列貼齊視窗頂（換皮 2026-12-11） */
   }
 
   .find .stage > *,
@@ -1247,15 +1279,6 @@ dialog.sheet::backdrop {
   /* 舊規則的 width: 100% 權重較高，頁尾要再設回內容欄寬，不然常去的店清空時字貼最左邊 */
   .app.find.is-home > .app-footer {
     width: min(100% - 64px, 1056px);
-  }
-
-  /* 分頁連結固定靠右、跟後兩頁同位置；「附近的店」圓鈕放在分頁左邊 */
-  .find .site-nav-tabs {
-    order: 2;
-  }
-
-  .find .nav-round {
-    order: 1;
   }
 
   .home-head {
@@ -1293,11 +1316,18 @@ dialog.sheet::backdrop {
     font-size: 1rem;
   }
 
+  .is-front .home-eyebrow {
+    display: block;
+  }
+
+  /* 貓在標題和搜尋框右側，下緣壓到搜尋框右上角，像從框後探出來 */
   .is-front .home-cat {
+    z-index: 2;
     right: auto;
-    left: calc(50% + 120px);
-    top: -4px;
-    width: 128px;
+    top: auto;
+    left: calc(50% + 170px);
+    bottom: -54px;
+    width: 150px;
   }
 
   .find.is-front .stage > .query {

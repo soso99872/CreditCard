@@ -1,5 +1,5 @@
 // 四個入口（熟門熟路／找卡／我的卡／攻略）共用的導覽（sprint 018，設計圖 design-proposals/018-v3/）。
-// 手機：品牌列在上、四個分頁固定在底部；電腦（≥900）：品牌、四個文字連結、右側按鈕同一列（nav.css）。
+// 手機：品牌列在上（右側 ☰＋附近的店）、四個分頁固定在底部；電腦（≥900）：白色頁首列，品牌靠左、四個文字連結置中、右側按鈕（nav.css）。
 // index.html 是靜態檔，頁首直接寫死；test/ui-site-nav.test.mjs 確認兩邊結構一致。
 
 export const NAV_URLS = { home: "/", find: "/?find=1", myCards: "/my-cards/", guide: "/guide/" };
@@ -28,11 +28,15 @@ export function renderSiteNav({ current, urls = NAV_URLS, live = false, nearby =
   const round = nearby
     ?'<button id="nearby-btn" type="button" class="nav-round" aria-haspopup="dialog" aria-label="附近的店"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/></svg></button>'
     : "";
+  // 手機版右上 ☰：展開同樣四個入口（底部分頁列的捷徑），電腦版隱藏
+  const menu =
+    '<details class="nav-menu"><summary class="nav-round" aria-label="選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></summary>' +
+    `<div class="nav-menu-list">${["home", "find", "myCards", "guide"].map((k) => `<a href="${urls[k]}">${LABELS[k]}</a>`).join("")}</div></details>`;
   return (
     '<header class="app-header site-nav">' +
-    `<a class="brand-name" href="${urls.home}"><i class="brand-mark" aria-hidden="true"></i>卡划算</a>` +
+    `<a class="brand-name" href="${urls.home}"><img class="brand-mark" src="/illustrations/cat-head.webp" width="96" height="96" alt="" />卡划算<span class="brand-tag">信用卡消費推薦</span></a>` +
     `<nav class="site-nav-tabs" aria-label="主選單">${link("home")}${link("find")}${link("myCards")}${link("guide")}</nav>` +
-    round +
+    `<div class="nav-end">${menu}${round}</div>` +
     "</header>"
   );
 }
