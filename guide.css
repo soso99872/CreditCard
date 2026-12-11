@@ -1172,3 +1172,152 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- 攻略首頁照 gemini-12-10/13（換皮 34-6，2026-12-11）----------
+   標題上金色小膠囊、右邊拿計算機的貓；文章改白卡（電腦兩欄），種類小膠囊＋「閱讀攻略 →」；近期優惠照舊放文章下面。文字不改。 */
+.hub-top {
+  position: relative;
+  max-width: none;
+  padding-right: 96px;
+}
+
+.hub-cat {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 88px;
+  height: auto;
+  pointer-events: none;
+}
+
+.hub-eyebrow {
+  justify-self: start;
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--gold-soft);
+  color: var(--gold-text);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+.hub-title {
+  font-family: var(--font-serif);
+  color: var(--brand);
+}
+
+.hub-search,
+.hub-chips,
+.hub-days {
+  margin-right: -96px;
+}
+
+/* 文章：外框拿掉，每篇一張白卡 */
+.hub-panel:has(.hub-article) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.hub-list:has(.hub-article) {
+  gap: 12px;
+}
+
+.hub-list > .hub-article {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-tile);
+  transition: border-color var(--dur-press) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.hub-list > .hub-article + .hub-article {
+  border-top: 1px solid var(--line);
+}
+
+.hub-article:active {
+  transform: scale(0.99);
+}
+
+.hub-article .hub-article-link {
+  display: block;
+  height: 100%;
+  padding: 16px 18px;
+}
+
+.hub-article .hub-thumb {
+  display: none;
+}
+
+.hub-article-text {
+  height: 100%;
+  gap: 6px;
+}
+
+.hub-article .hub-kind {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  background: var(--gold-soft);
+  color: var(--gold-text);
+}
+
+.hub-article .hub-article-title {
+  font-size: 1.0625rem;
+}
+
+.hub-article .hub-meta {
+  display: flex;
+  align-items: baseline;
+  margin-top: 4px;
+}
+
+.hub-article .hub-meta::after {
+  content: "閱讀攻略 →" / "";
+  margin-left: auto;
+  color: var(--brand);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .hub-list > .hub-article:hover {
+    border-color: var(--mint-border);
+  }
+}
+
+@media (min-width: 768px) {
+  .hub-top {
+    padding-right: 180px;
+  }
+
+  .hub-cat {
+    top: -8px;
+    width: 150px;
+  }
+
+  .hub-search,
+  .hub-chips,
+  .hub-days {
+    margin-right: -180px;
+  }
+
+  .hub-list:has(.hub-article) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 960px) {
+  .hub-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 640px) {
+  .hub-top .hub-days {
+    justify-content: flex-start;
+  }
+}
