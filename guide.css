@@ -1125,3 +1125,50 @@
 .hub-day[data-today] {
   outline-color: var(--brand);
 }
+
+/* ---------- 通路頁照 tone-5「通路頁面」（換皮 32，2026-12-11）----------
+   商家抬頭收進白色圓角卡；步驟編號改墨綠；第 3 步推薦卡墨綠框＋金色小重點（對應圖中第 1 名 Best）。
+   文章結構不動：這頁是四步省錢文章，不是圖裡的排名列表（排名在結果頁）。 */
+.guide-intro {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-tile);
+}
+
+.guide-intro .crumb {
+  margin: 0;
+}
+
+.guide-intro .guide-title {
+  font-family: var(--font-serif);
+  color: var(--brand);
+}
+
+.step-n {
+  background: var(--brand);
+}
+
+.pick.pick-answer {
+  position: relative;
+  border: 1.5px solid var(--brand);
+  box-shadow: var(--shadow-tile), inset 4px 0 0 var(--gold);
+}
+
+@media (min-width: 960px) {
+  .guide-intro {
+    padding: 28px 32px;
+  }
+
+  .guide-intro .guide-title {
+    font-size: 2.25rem;
+  }
+}
+
+/* 右欄「下一個省錢日」沒有時，抬頭卡撐滿整列 */
+@media (min-width: 768px) {
+  .guide-top:not(:has(.guide-next)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
