@@ -1880,3 +1880,94 @@ dialog.sheet::backdrop {
     padding-left: 56px;
   }
 }
+
+/* ---------- 換皮 34（2026-12-11）：彈窗照 gemini-12-10/14、17、18——米白底、關閉改 ×、金額試算白框與白鍵 ---------- */
+dialog.sheet {
+  background: var(--bg);
+}
+
+/* 關閉鈕改成 ×（跟卡片詳細一樣）；讀屏照舊唸「關閉」 */
+.sheet-x {
+  position: relative;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 0;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.sheet-x::before {
+  content: "×";
+  font-size: 24px;
+  line-height: 36px;
+}
+
+.sheet-x:hover {
+  background: var(--sunken);
+}
+
+/* 14 金額試算：標題置中、說明放標題下、金額白框、數字鍵白底細框 */
+#amount-sheet .sheet-head {
+  justify-content: center;
+}
+
+#amount-sheet .sheet-head .sheet-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+#amount-sheet h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+#amount-sheet .sheet-body .sheet-note {
+  order: -1;
+  margin-top: -10px;
+  text-align: center;
+}
+
+#amount-sheet .amount-big {
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-tile);
+}
+
+#amount-sheet .amount-big:focus-within {
+  border-color: var(--brand);
+}
+
+#amount-sheet .amount-big input {
+  width: 6ch;
+  border: 0;
+  font-size: 36px;
+  text-align: left;
+}
+
+#amount-sheet .key {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(28, 38, 34, 0.06);
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press);
+}
+
+#amount-sheet .key:active {
+  background: var(--brand-soft);
+  transform: scale(0.97);
+}
+
+@media (min-width: 900px) {
+  #amount-sheet {
+    width: 420px;
+  }
+}
