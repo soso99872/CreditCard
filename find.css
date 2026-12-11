@@ -13,7 +13,7 @@ body:has(.app.find) {
 }
 
 .find .stage {
-  background: linear-gradient(180deg, var(--brand-soft) 0%, var(--bg) 100%);
+  background: none; /* 換皮：改由 body::before 的薄荷光暈墊底 */
   padding: 14px 0 8px;
   display: flex;
   flex-direction: column;

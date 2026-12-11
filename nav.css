@@ -14,7 +14,8 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  color: var(--text);
+  color: var(--brand);
+  font-family: var(--font-serif);
   font-size: var(--fs-brand);
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -113,8 +114,8 @@
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--brand);
-  color: #fff;
+  background: var(--gold);
+  color: var(--text);
   font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1;
@@ -155,6 +156,11 @@
 
   .site-nav .ico {
     display: none;
+  }
+
+  /* 電腦版選中：墨綠粗體＋底部 3px 金色圓頂線（Style C） */
+  .site-nav-tabs a[aria-current="page"] {
+    box-shadow: inset 0 -3px 0 var(--gold);
   }
 
   .site-nav .badge {

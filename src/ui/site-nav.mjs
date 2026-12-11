@@ -30,7 +30,7 @@ export function renderSiteNav({ current, urls = NAV_URLS, live = false, nearby =
     : "";
   return (
     '<header class="app-header site-nav">' +
-    `<a class="brand-name" href="${urls.home}"><i class="brand-mark" aria-hidden="true"></i>刷哪張</a>` +
+    `<a class="brand-name" href="${urls.home}"><i class="brand-mark" aria-hidden="true"></i>卡划算</a>` +
     `<nav class="site-nav-tabs" aria-label="主選單">${link("home")}${link("find")}${link("myCards")}${link("guide")}</nav>` +
     round +
     "</header>"

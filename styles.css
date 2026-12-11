@@ -8,18 +8,25 @@
   --bg: #f6f4ef;
   --surface: #ffffff;
   --sunken: #ece8df;
-  --text: #17181b;
-  --text-2: #5f5d57;
-  --text-3: #6e6b62;
+  /* 卡划算 Style C（2026-12-11 換皮第一段，數值取 design-proposals/gemini-12-10/style-c-tokens.md） */
+  --text: #1c2622;
+  --text-2: #5a6661;
+  --text-3: #66706b; /* Style C ink-muted #87928d 在米白上只有 3.0，調深到 4.5 以上 */
   --dot-muted: #a9a69e; /* 附近商家地圖「查無對應」淡灰小點（非文字，不受對比門檻；nearby-view.mjs DOT_STYLE 同值） */
   --hairline: rgba(27, 27, 26, 0.08);
   --focus: #1b1b1a;
   --gain: #0e6b50;
-  --line: #e7e3da;
+  --line: #dfe5e1;
+  --mint-border: #cce0d6;
+  /* 金色只放小重點：勾、Best、選中底線、張數徽章（金底上用深色字，白字對比不夠） */
+  --gold: #d9a441;
+  --gold-soft: #f7eed7;
+  --gold-text: #7a5612;
   /* 品牌主色（老闆 2026-11-25 參考 bubugrow 改：不再只用中性墨色）。只用在主要按鈕、第 1 名標示、搜尋框聚焦框；
      白字在 --brand 上 6.56、--brand 字在 --bg 5.81、在 --brand-soft 5.44。色相（藍 ~220）跟 --warn（橘）、--error（紅）、--gain（綠）都分得開。 */
   --brand: #0e6b50;
   --brand-soft: #e6f1ec;
+  --brand-hover: #0a523d;
 
   /* 卡片顏色依銀行配色（bankColor()，色相表集中在 src/ui/card-color.mjs 的 CARD_HUES，
      依這次推薦結果裡銀行第一次出現的順序分配，同一家銀行同色；之後要換色或調色盤，
@@ -33,11 +40,19 @@
   --error-line: rgba(138, 31, 17, 0.28);
   /* 頁首新鮮度燈（健檢 2026-11 R4，老闆 11-25 核准）：資料超過 14 天沒核對變橘，45 天以上用 --error */
   --warn: #9a5b12;
-  --scrim: rgba(27, 27, 26, 0.32); /* 對話框後面的遮罩 */
+  --scrim: rgba(28, 38, 34, 0.45); /* 對話框後面的遮罩 */
 
   --shadow-surface: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.06),
     0 2px 6px rgba(0, 0, 0, 0.04);
   --shadow-card: 0 1px 1px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+  --shadow-tile: 0 2px 8px rgba(14, 107, 80, 0.04); /* 白卡片（Style C card） */
+  --shadow-modal: 0 12px 32px rgba(28, 38, 34, 0.14);
+
+  /* 圓角（Style C） */
+  --r-tag: 6px;
+  --r-card: 16px;
+  --r-modal: 20px;
+  --r-pill: 999px;
 
   /* 字級：1.25 比例，16px 基準（照抄 d-wallet.html） */
   --fs-caption: 0.75rem;
@@ -51,7 +66,13 @@
 
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC",
     "Microsoft JhengHei", sans-serif;
+  /* 標題襯線字：不連網路字型，用系統字（Windows 11 有 Noto Serif TC、Mac／iOS 有宋體） */
+  --font-serif: "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "STSong", Georgia, serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* 動態：只動 transform／opacity；減少動態效果時全關（見檔尾） */
+  --dur-press: 120ms;
+  --dur-enter: 420ms;
+  --stagger: 50ms;
   /* 讓 details 展開可以從 0 過渡到 auto 高度（不支援的瀏覽器直接開合） */
   interpolate-size: allow-keywords;
 }
@@ -2295,4 +2316,52 @@ input:focus-visible {
   color: var(--text-2);
   font-size: var(--fs-caption);
   font-weight: 600;
+}
+
+/* ---------- 卡划算 Style C 共用（2026-12-11 換皮第一段，見 DESIGN.md 第 2～4 節） ---------- */
+/* 背景薄荷光暈：米白底上兩團深淺不同的薄荷綠，極慢地飄；放在最底層、不吃點擊 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20vmax;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at 22% 18%, rgba(14, 107, 80, 0.13), transparent 70%),
+    radial-gradient(34vmax 28vmax at 82% 12%, rgba(204, 224, 214, 0.75), transparent 72%),
+    radial-gradient(40vmax 32vmax at 70% 88%, rgba(230, 241, 236, 0.9), transparent 70%);
+  animation: glow-drift 40s ease-in-out infinite alternate;
+}
+
+@keyframes glow-drift {
+  to {
+    transform: translate3d(3vmax, 2vmax, 0) scale(1.06);
+  }
+}
+
+/* 墨綠襯線大標（內文仍是無襯線） */
+h1 {
+  font-family: var(--font-serif);
+  color: var(--brand);
+  letter-spacing: 0.02em;
+}
+
+/* 進場：卡片由下往上淡入、依序錯開（JS 在元素上設 --i 當序號） */
+.rise {
+  animation: rise var(--dur-enter) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .rise {
+    animation: none;
+  }
 }
