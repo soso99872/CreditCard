@@ -189,9 +189,9 @@
       "file": "taishin-jkopay.webp",
       "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg038/card001/",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
+      "fetchedAt": "2026-12-11",
       "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2019/creditcard_intro/c-250x190-001JKO.gif",
-      "note": "原圖寬 250px，放大到 320，略軟"
+      "note": "官網卡頁 250×190 動圖第 1 格（titanium Mastercard），原尺寸存 250 寬不放大"
     },
     {
       "cardId": "taishin-richart",
@@ -450,7 +450,7 @@
       "sourceType": "bank",
       "fetchedAt": "2026-12-11",
       "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2019/creditcard_intro/c-250x190-009.gif",
-      "note": "官網卡頁 250×190（卡面 250×157），VISA Infinite；舊檔誤用新光三越御璽卡圖（b-166x127-010）"
+      "note": "官網卡頁 250×190 動圖第 1 格（VISA Infinite），原尺寸存 250 寬不放大；舊檔誤用新光三越御璽卡圖（b-166x127-010）"
     },
     {
       "cardId": "taishin-gogoro",
@@ -459,7 +459,7 @@
       "sourceType": "bank",
       "fetchedAt": "2026-12-11",
       "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2018/createCard/Gogoro_c-250x190.png",
-      "note": "官網卡頁 250×190（卡面 246×156，舊檔 166 寬）；卡頁另有特仕版金屬卡大圖，是不同卡面，沒用"
+      "note": "官網卡頁 250×190（卡面 244×154，VISA Signature Business），原尺寸存不放大；卡頁另有特仕版金屬卡大圖，是不同卡面，沒用"
     },
     {
       "cardId": "yuanta-share-blackbear",
@@ -604,50 +604,56 @@
     {
       "cardId": "taishin-pxmart",
       "file": "taishin-pxmart.webp",
-      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/medium_20250625_JS_WAVE_FS_1_M_a22fcbd2a3.webp"
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg010/card001/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-11",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/creditcard/mgpx3.gif",
+      "note": "官網卡頁 250×190 動圖第 1 格（JCB；第 2 格是 VISA），原尺寸存 249 寬不放大；原用 Money101 1280 寬第三方圖"
     },
     {
       "cardId": "taishin-dutyfree",
       "file": "taishin-dutyfree.webp",
-      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/xsmall__070e6aeec9.webp"
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg009/card001/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-11",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2019/creditcard_intro/c-250x190-cg009.png",
+      "note": "官網卡頁 250×190（VISA Signature），原尺寸存 248 寬不放大；原用 Money101 360 寬第三方圖"
     },
     {
       "cardId": "taishin-skm",
       "file": "taishin-skm.webp",
-      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/small__7b1e8b5e45.webp"
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg008/card001/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-11",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2019/creditcard_intro/c-250x190-010.gif",
+      "note": "官網卡頁 250×190 動圖第 1 格（VISA Signature），原尺寸存 250 寬不放大；原用 Money101 768 寬第三方圖"
     },
     {
       "cardId": "taishin-friday",
       "file": "taishin-friday.webp",
-      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/xsmall_fri_Day_065709dff0.webp"
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg019/card001/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-11",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/files/creditcard/banner_250x190_friDay.jpg",
+      "note": "官網卡頁 250×190 新版卡面（遠傳 FET、titanium、Mastercard），原尺寸存 251 寬不放大；原用 Money101 360 寬舊版卡面"
     },
     {
       "cardId": "taishin-tsf",
       "file": "taishin-tsf.webp",
-      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/xsmall_TAIS_0015_1_c0d66205a7.webp"
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg023/card002/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-11",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/creditcard/TK3Cc_250x190.gif",
+      "note": "官網卡頁 250×190 動圖第 1 格（新版黃色愛心卡面，Mastercard；第 2 格是黑色鈦金卡），原尺寸存 249 寬不放大；原用 Money101 360 寬舊版黑色卡面"
     },
     {
       "cardId": "taishin-sun",
       "file": "taishin-sun.webp",
-      "sourceUrl": "https://www.money101.com.tw/信用卡/全部",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://mhgprod.blob.core.windows.net/money101/strapi-uploads/xsmall_taishin_Apollo_1_afa891c1a0.webp"
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg012/card0001/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-11",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2019/creditcard_intro/freegifmaker.me_2hyiN.gif",
+      "note": "官網卡頁 240×151 動圖第 1 格（APOLLO VISA Signature），原尺寸存 240 寬不放大；原用 Money101 360 寬第三方圖"
     },
     {
       "cardId": "tbb-visa-infinite",
@@ -901,8 +907,9 @@
       "file": "taishin-rose.webp",
       "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg013/card0001/",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2018/createCard/NEW20221102_a-216x130-043.gif"
+      "fetchedAt": "2026-12-11",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2018/createCard/NEW20221102_a-216x130-043.gif",
+      "note": "官網卡頁 216×130 動圖第 1 格（紅玫瑰 VISA Signature），原尺寸存 207 寬不放大"
     },
     {
       "cardId": "chb-myle",
@@ -1104,10 +1111,11 @@
     {
       "cardId": "taishin-dual-currency",
       "file": "taishin-dual-currency.webp",
-      "sourceUrl": "https://roo.cash/creditcard/info/taishin-dualcurrency",
-      "sourceType": "competitor",
-      "fetchedAt": "2026-12-07",
-      "imageUrl": "https://static.roo.cash/cards/taishin-dualcurrency.png"
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg039/card001/",
+      "sourceType": "bank",
+      "fetchedAt": "2026-12-11",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2019/creditcard_intro/c-250x190-052.gif",
+      "note": "官網卡頁 250×190 動圖第 1 格（USD，VISA Signature Business），原尺寸存 250 寬不放大；原用 roo.cash 600×600 第三方圖"
     },
     {
       "cardId": "cathay-dual-currency",

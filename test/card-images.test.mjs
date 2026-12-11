@@ -26,10 +26,14 @@ describe("card-images.json（T15）", () => {
     assert.deepEqual((await validate(path.join(ROOT, "data"))).filter((e) => /card-images/.test(e)), []);
   });
 
-  test("每張圖寬 640、約 60KB 內，且 data/card-images/ 沒有清單以外的檔", async () => {
+  // 官網圖保留原尺寸不放大（老闆 2026-12-11），所以官網來源可以小於 640，但比例要是 640:404，畫面上才不變形
+  test("每張圖寬 640（官網來源可較小但比例 640:404）、約 60KB 內，且 data/card-images/ 沒有清單以外的檔", async () => {
+    const bankFiles = new Set(doc.items.filter((i) => i.sourceType === "bank").map((i) => i.file));
     for (const file of new Set(doc.items.flatMap((i) => [i.file, ...(i.faces || []).map((fc) => fc.file)]))) {
       const buf = await readFile(path.join(ROOT, "data/card-images", file));
-      assert.equal(webpSize(buf).w, 640, file);
+      const { w, h } = webpSize(buf);
+      if (bankFiles.has(file) && w < 640) assert.ok(Math.abs(h - (w * 404) / 640) <= 1, `${file} ${w}×${h} 比例不是 640:404`);
+      else assert.equal(w, 640, file);
       assert.ok(buf.length <= 60 * 1024, `${file} ${buf.length} bytes`);
     }
     const files = (await readdir(path.join(ROOT, "data/card-images"))).sort();

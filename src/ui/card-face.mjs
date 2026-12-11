@@ -3,7 +3,7 @@
 import { isRuleActive, formatRate } from "../engine/index.mjs";
 import { shortBankName } from "./bank-name.mjs";
 
-// 卡面圖統一寬 640（2 倍螢幕下大卡位也清楚）（card-images.test.mjs 把關），照信用卡比例 1.586:1 取整數高
+// 卡面圖寬 640（2 倍螢幕下大卡位也清楚；官網小圖保留原尺寸，比例同為 640:404，card-images.test.mjs 把關），這裡的寬高只給瀏覽器算比例
 const IMG_W = 640;
 const IMG_H = 404;
 
