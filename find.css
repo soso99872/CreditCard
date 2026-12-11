@@ -1989,3 +1989,67 @@ dialog.sheet {
 #stores-sheet .sheet-actions {
   background: var(--bg);
 }
+
+/* 01 附近的店（只照版面，文字與功能不動）：標題墨綠襯線、關閉改 ×、地圖圓角收進邊距、清單白卡細框 */
+.nearby-head h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--brand);
+}
+
+.nearby-close {
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-2);
+  font-size: 0;
+}
+
+.nearby-close::before {
+  content: "×";
+  font-size: 26px;
+  line-height: 44px;
+}
+
+@media (hover: hover) {
+  .nearby-close:hover {
+    background: var(--sunken);
+  }
+}
+
+.nearby-map-wrap {
+  margin: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.nearby-item {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-tile);
+}
+
+.nearby-item-name {
+  font-weight: 700;
+}
+
+.nearby-item-sub--merchant {
+  color: var(--brand);
+}
+
+@media (min-width: 768px) {
+  .nearby-map-wrap {
+    margin: 0 0 0 20px;
+  }
+
+  .nearby-bar {
+    padding-left: 20px;
+    box-shadow: none;
+  }
+
+  .nearby-list {
+    padding-right: 20px;
+  }
+}
