@@ -51,7 +51,13 @@ export function createServer() {
       }
 
       let targetPath = safePath;
-      const info = await stat(targetPath).catch(() => null);
+      let info = await stat(targetPath).catch(() => null);
+      // 正式建置時 Astro 把 public/ 搬到網站根目錄（/illustrations/…），本機找不到就照樣去 public/ 找
+      if (!info) {
+        const inPublic = path.join(ROOT, "public", path.relative(ROOT, safePath));
+        info = await stat(inPublic).catch(() => null);
+        if (info) targetPath = inPublic;
+      }
       if (info && info.isDirectory()) {
         targetPath = path.join(targetPath, "index.html");
       }

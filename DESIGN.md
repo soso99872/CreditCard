@@ -223,6 +223,14 @@ T12-2b（2026-10-15）：老闆改選**風格提案 D「錢包」**（`design-pr
 - 標來源：有卡面圖的頁頁尾一行「卡面圖取自各銀行官網」。找卡頁 `.footer-credit` 常駐；攻略文章併進 `.guide-foot` 那句；我的卡頁併進 `.app-footer`；我的卡面板有圖的卡另有「卡面來源」連結到該卡 `sourceUrl`（新分頁）
 - 圖片來源先用發卡銀行官網的卡面圖，官網沒有才用競品網站的（老闆 2026-12-02）；一律下載存在本機（`data/card-images/`，WebP 寬 320、≤ 20KB），建置時 `build-public.mjs` 一起複製到 `dist/data/card-images/`，不連外站圖；每張在 `data/card-images.json` 記來源網址與抓取日。卡面不自己畫、不用 AI 畫。找不到官網圖的卡就用銀行色卡，不硬湊
 
+### 熟門熟路首頁（換皮 2026-12-11，照 `design-proposals/gemini-12-10/11.jpeg`）
+
+- `.is-front`（只有熟門熟路，找卡頁沒有）：標題右邊放拿計算機的貓 `public/illustrations/cat-calculator.webp`（裝飾，`alt=""`），手機 84px 貼右上、標題區右邊留 96px；≥ 960 大標 2.75rem、副標與搜尋框（最寬 640px）置中，貓 128px 放在置中標題右邊
+- 常用的店 `.tile`：白底、`--mint-border` 邊、`--r-card` 圓角、`--shadow-tile`；卡面小圖在左（手機 56px、≥ 960 92px），右邊店名 ›、回饋率（`--brand`，手機 20px、電腦 26px）、卡名（最多兩行，不截成「…」）。≤ 380px 店名改整行在上，免得「7-ELEVEN」被拆行
+- 附近的店 `.nearby-card`：同一種白卡，左邊金色定位釘（`--gold-soft` 圓底、`--gold-text` 線）；≥ 960 寬 560px 置中、標題與說明同一行
+- 動態：第一次畫格子時每格 `.rise` 由下往上淡入（`--i` 錯開 `--stagger`），回饋率從 0 滾到實際值（700ms，結束一定是原字串）；之後改名單、換金額重畫不再播。hover 上浮 2px＋墨綠邊，按下縮 0.98。`prefers-reduced-motion` 全部不播
+- 本機 `npm start` 找不到的路徑會去 `public/` 找，跟正式建置（Astro 把 `public/` 搬到根目錄）同一個網址
+
 ### 攻略封面（sprint 015 T02）
 
 - 站內縮圖（SVG 1200×300 橫條，建置時產生，只給 /guide/ 文章卡，文章頁頂不放）：左側 `--brand` 細條、該種類的 Lucide 圖示（`--brand` 線條，內嵌 path）、分類大字（`--text`，SVG 內字級 112）、可選大數字（`guide.coverStat.value`，`--brand`，字級 150，靠右；沒有就不畫）。**不放文章標題**（文章卡文字區已有標題，重複會囉嗦）。`coverStat` 只放不會過期的數字（例如固定的回饋率上限），會變的數字不放。背景 `--bg`，只用系統字，≤ 4KB，不放核對日或日期。文章卡上縮圖是 4:1 橫條，手機全寬約 90px 高，≥ 768px 寬 200px；SVG 內最小字級 ≥ 96，文章卡 200px 寬時實際約 ≥ 16px

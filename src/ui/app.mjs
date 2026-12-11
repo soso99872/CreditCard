@@ -769,6 +769,28 @@ function bestFor(name) {
   return relaxedList(result.recommendations, state.onlyDirect, isMyScope() ? all : null).list[0] ?? null;
 }
 
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** 回饋率進場時從 0 滾到目標值（只處理「2.3%」這種純數字＋%，其他寫法直接顯示）；結束一定停在原字串。 */
+function rollRate(el, text, delay) {
+  const m = /^(\d+(?:\.(\d+))?)%$/.exec(text);
+  if (!m || reducedMotion()) return;
+  const to = Number(m[1]);
+  const digits = m[2]?.length ?? 0;
+  const dur = 700;
+  let start = null;
+  el.textContent = (0).toFixed(digits) + "%";
+  const step = (now) => {
+    start ??= now + delay;
+    const t = Math.min(1, Math.max(0, (now - start) / dur));
+    el.textContent = t < 1 ? (to * (1 - (1 - t) ** 3)).toFixed(digits) + "%" : text;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+let homeEntered = false; // 進場動態只在第一次畫首頁時跑，之後改名單、換金額重畫不再跳
+
 /** 首頁「常去的店」格子：店名 ›、第 1 名卡面、回饋率、卡名；點了直接看那間店的結果。 */
 function renderHomeStores() {
   const stores = resolveHomeStores(state.data, state.homeStores);
@@ -784,6 +806,8 @@ function renderHomeStores() {
   }
   const recs = stores.map((s) => bestFor(s.name));
   const bankOrder = bankColorOrder(recs.filter(Boolean));
+  const enter = !homeEntered;
+  homeEntered = true;
   els.homeStoreGrid.replaceChildren(
     ...stores.map((s, i) => {
       const rec = recs[i];
@@ -792,9 +816,15 @@ function renderHomeStores() {
       const label = make("span", "tile-store");
       label.append(s.label, make("span", "tile-go", "›"));
       button.append(label);
+      if (enter) {
+        li.className = "rise";
+        li.style.setProperty("--i", i);
+      }
       if (rec) {
         const rate = make("span", "tile-rate");
-        rate.append(make("b", "num", rec.rateText), make("small", null, rec.cardName));
+        const num = make("b", "num", rec.rateText);
+        if (enter) rollRate(num, rec.rateText, i * 50);
+        rate.append(num, make("small", null, rec.cardName));
         button.append(buildFace(rec, bankColor(rec.bankId, bankOrder), "md"), rate);
         button.setAttribute("aria-label", `${s.label}，最划算 ${rec.cardName} ${rec.rateText}`);
       } else {
@@ -1219,6 +1249,7 @@ function renderQuickAndRecent() {
   els.homeTitle.textContent = home ? "熟門熟路" : "找卡";
   els.homeSub.textContent = home ? "你常用的店，最划算的卡先排好了" : "輸入店名，或點下面常用的店";
   els.app.classList.toggle("is-home", noQueryYet);
+  els.app.classList.toggle("is-front", home); // 只有熟門熟路（不含找卡）：標題置中、旁邊放貓
   els.app.classList.toggle("is-searching", !noQueryYet);
   setNavCurrent(home ? "home" : "find");
   if (home) renderHomeStores();
