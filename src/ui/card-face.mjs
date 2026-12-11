@@ -10,14 +10,17 @@ const IMG_H = 404;
 /**
  * @param {{id: string, name: string}} card
  * @param {{bankName: string, images?: {items?: Array<{cardId: string, file: string, sourceUrl: string}>}, color?: string}} opts bankName 為銀行全名或簡稱皆可；faceId＝使用者選的卡面（有多款卡面的卡，見 card-choice.mjs），沒選或找不到用預設款
- * @returns {{kind: "img", src: string, width: number, height: number, alt: string, sourceUrl: string} | {kind: "color", color?: string, label: string, alt: string}}
+ * @returns {{kind: "img", src: string, width: number, height: number, alt: string, sourceUrl: string, portrait: boolean} | {kind: "color", color?: string, label: string, alt: string}}
+ * portrait＝直式卡面（圖檔是直卡放在透明橫畫布中間，card-images.json 標 portrait），畫面上不墊橫的底（Soso 2026-12-11）
  */
 export function cardFace(card, { bankName, images, color, faceId }) {
   const label = shortBankName(bankName);
   const alt = `${label} ${card.name} 卡面`;
   const item = (images?.items || []).find((i) => i.cardId === card.id);
-  const file = (faceId && item?.faces?.find((f) => f.id === faceId)?.file) || item?.file;
-  if (item) return { kind: "img", src: `/data/card-images/${file}`, width: IMG_W, height: IMG_H, alt, sourceUrl: item.sourceUrl };
+  const picked = faceId ? item?.faces?.find((f) => f.id === faceId) : null;
+  const file = picked?.file || item?.file;
+  const portrait = Boolean(picked && picked.file !== item?.file ? picked.portrait : item?.portrait);
+  if (item) return { kind: "img", src: `/data/card-images/${file}`, width: IMG_W, height: IMG_H, alt, sourceUrl: item.sourceUrl, portrait };
   return { kind: "color", color, label, alt };
 }
 
@@ -46,7 +49,7 @@ export function cardFaceEl(face, { size = "md" } = {}) {
   const cls = `card-face card-face--${size}`;
   if (face.kind === "img") {
     const img = document.createElement("img");
-    img.className = cls;
+    img.className = face.portrait ? `${cls} card-face--portrait` : cls;
     img.src = face.src;
     img.width = face.width;
     img.height = face.height;
@@ -69,7 +72,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 /** 字串版（靜態頁）：同 cardFaceEl，所有值跳脫。 */
 export function cardFaceHtml(face, { size = "md" } = {}) {
   const cls = `card-face card-face--${size}`;
-  if (face.kind === "img") return `<img class="${cls}" src="${esc(face.src)}" width="${face.width}" height="${face.height}" loading="lazy" decoding="async" alt="${esc(face.alt)}">`;
+  if (face.kind === "img") return `<img class="${cls}${face.portrait ? " card-face--portrait" : ""}" src="${esc(face.src)}" width="${face.width}" height="${face.height}" loading="lazy" decoding="async" alt="${esc(face.alt)}">`;
   const bg = face.color ? ` style="background:${esc(face.color)}"` : "";
   return `<span class="${cls} card-face--color"${bg} role="img" aria-label="${esc(face.alt)}">${esc(face.label)}</span>`;
 }

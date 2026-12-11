@@ -871,6 +871,11 @@ input:focus-visible {
   white-space: nowrap;
 }
 
+/* 卡面圖自帶透明底（make-card-image.mjs），不墊灰底；直式卡（card-face--portrait）才不會看到一塊橫的背板（Soso 2026-12-11） */
+img.card-face {
+  background: none;
+}
+
 .card-face--sm {
   width: 48px;
   border-radius: 4px;

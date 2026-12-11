@@ -13,8 +13,13 @@ describe("cardFace", () => {
   const images = { items: [{ cardId: "a", file: "a.webp", sourceUrl: "https://x.test/p" }] };
   test("有圖", () => {
     assert.deepEqual(cardFace(card, { bankName: "國泰世華銀行", images }), {
-      kind: "img", src: "/data/card-images/a.webp", width: 640, height: 404, alt: "國泰世華 測試卡 卡面", sourceUrl: "https://x.test/p",
+      kind: "img", src: "/data/card-images/a.webp", width: 640, height: 404, alt: "國泰世華 測試卡 卡面", sourceUrl: "https://x.test/p", portrait: false,
     });
+  });
+  test("直式卡面帶 portrait，HTML 加 card-face--portrait", () => {
+    const face = cardFace(card, { bankName: "國泰世華銀行", images: { items: [{ ...images.items[0], portrait: true }] } });
+    assert.equal(face.portrait, true);
+    assert.match(cardFaceHtml(face, { size: "sm" }), /class="card-face card-face--sm card-face--portrait"/);
   });
   test("沒圖用銀行色與簡稱", () => {
     assert.deepEqual(cardFace({ id: "b", name: "乙卡" }, { bankName: "國泰世華銀行", images, color: "#123" }), {

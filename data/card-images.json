@@ -116,6 +116,7 @@
     {
       "cardId": "fubon-jcard",
       "file": "fubon-jcard.webp",
+      "portrait": true,
       "sourceUrl": "https://www.fubon.com/banking/personal/credit_card/all_card/omiyage/omiyage.htm",
       "sourceType": "bank",
       "fetchedAt": "2026-12-06",
@@ -143,6 +144,7 @@
     {
       "cardId": "hsbc-liveplus",
       "file": "hsbc-liveplus.webp",
+      "portrait": true,
       "sourceUrl": "https://www.hsbc.com.tw/credit-cards/",
       "sourceType": "bank",
       "fetchedAt": "2026-12-06",
@@ -161,6 +163,7 @@
     {
       "cardId": "megabank-happy",
       "file": "megabank-happy.webp",
+      "portrait": true,
       "sourceUrl": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy",
       "sourceType": "bank",
       "fetchedAt": "2026-12-06",
@@ -254,6 +257,7 @@
     {
       "cardId": "esun-eztravel",
       "file": "esun-eztravel.webp",
+      "portrait": true,
       "sourceUrl": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
@@ -821,6 +825,7 @@
     {
       "cardId": "megabank-next-bank",
       "file": "megabank-next-bank.webp",
+      "portrait": true,
       "sourceUrl": "https://www.megabank.com.tw/personal/credit-card",
       "sourceType": "bank",
       "fetchedAt": "2026-12-04",
@@ -995,6 +1000,7 @@
     {
       "cardId": "sunnybank-ipass-titanium",
       "file": "sunnybank-ipass-titanium.webp",
+      "portrait": true,
       "sourceUrl": "https://roo.cash/creditcard/info/sunny-ipass",
       "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
@@ -1051,6 +1057,7 @@
     {
       "cardId": "coop-ipass",
       "file": "coop-ipass.webp",
+      "portrait": true,
       "sourceUrl": "https://roo.cash/creditcard/info/tcb-high",
       "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
@@ -1077,6 +1084,7 @@
     {
       "cardId": "fubon-op",
       "file": "fubon-op.webp",
+      "portrait": true,
       "sourceUrl": "https://roo.cash/creditcard/info/fubon-op",
       "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
@@ -1102,6 +1110,7 @@
     {
       "cardId": "kgi-crypto",
       "file": "kgi-crypto.webp",
+      "portrait": true,
       "sourceUrl": "https://roo.cash/creditcard/info/kgi-cryptocurrency",
       "sourceType": "competitor",
       "fetchedAt": "2026-12-07",
@@ -1250,6 +1259,7 @@
     {
       "cardId": "tbb-temple",
       "file": "tbb-temple.webp",
+      "portrait": true,
       "sourceUrl": "https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/temple-creditcard",
       "sourceType": "bank",
       "fetchedAt": "2026-12-07",

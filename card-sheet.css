@@ -608,6 +608,13 @@
   transition: none;
 }
 
+/* 直式卡：整張轉成直的（約 160 寬），卡背也跟著變直，不留橫的背板；圖檔是透明橫畫布，cover 剛好裁到卡身 */
+.flip-card:has(.card-face--portrait) {
+  width: 50%;
+  margin-inline: auto;
+  aspect-ratio: 0.631 / 1;
+}
+
 .flip-side {
   position: absolute;
   inset: 0;
