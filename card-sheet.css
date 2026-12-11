@@ -712,3 +712,32 @@
   font-weight: 600;
 }
 
+
+/* ---------- 換皮 33-2（2026-12-11）：照 gemini-12-10/04、03——電腦寬度收窄、手機抽屜頂端拉把、查店框放大鏡 ---------- */
+@media (min-width: 768px) {
+  .card-sheet {
+    width: min(640px, calc(100vw - 32px));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .card-sheet::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    width: 40px;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .card-sheet .cs-head {
+    padding-top: 8px;
+  }
+}
+
+.cs-shops-find input {
+  padding-left: 38px;
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366706b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m20 20-4.5-4.5'/%3E%3C/svg%3E") no-repeat 12px 50% / 18px;
+}
