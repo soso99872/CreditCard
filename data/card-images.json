@@ -446,18 +446,20 @@
     {
       "cardId": "taishin-skm-infinite",
       "file": "taishin-skm-infinite.webp",
-      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg014/card0001/",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2019/creditcard_intro/b-166x127-010.gif"
+      "fetchedAt": "2026-12-11",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2019/creditcard_intro/c-250x190-009.gif",
+      "note": "官網卡頁 250×190（卡面 250×157），VISA Infinite；舊檔誤用新光三越御璽卡圖（b-166x127-010）"
     },
     {
       "cardId": "taishin-gogoro",
       "file": "taishin-gogoro.webp",
-      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/",
+      "sourceUrl": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg042/card001/",
       "sourceType": "bank",
-      "fetchedAt": "2026-12-04",
-      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2018/createCard/Gogoro_b-166x127.png"
+      "fetchedAt": "2026-12-11",
+      "imageUrl": "https://www.taishinbank.com.tw/TSB/export/sites/TSB/images/2018/createCard/Gogoro_c-250x190.png",
+      "note": "官網卡頁 250×190（卡面 246×156，舊檔 166 寬）；卡頁另有特仕版金屬卡大圖，是不同卡面，沒用"
     },
     {
       "cardId": "yuanta-share-blackbear",
