@@ -1606,3 +1606,142 @@ dialog.sheet::backdrop {
     margin: 6px 0 0;
   }
 }
+
+/* ---------- 結果頁照 gemini-12-10/08.jpeg（換皮 32，2026-12-11）----------
+   答案、要先符合、按鈕收進一張白色圓角大卡；條件框淡綠底；篩選膠囊開著改金色（金色只放選中狀態）。
+   手機：答案區本身是白卡，卡面縮小放回饋率左邊（原本大卡面佔掉第一屏）。
+   電腦：左欄用 .results-more::before 畫白卡，蓋住 main＋detail 兩列；右欄比一比照舊白卡。只改樣式，DOM 不動。 */
+.chip.filter-chip[aria-pressed="true"] {
+  background: var(--gold-soft);
+  border: 1.5px solid var(--gold);
+  color: var(--gold-text);
+}
+
+.res-main .note,
+.res-detail .note:not(.is-warn) {
+  box-shadow: none;
+  background: var(--brand-soft);
+}
+
+.res-main .note .note-title {
+  color: var(--brand);
+}
+
+.rest {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-tile);
+}
+
+.rest-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--brand);
+}
+
+@media (max-width: 959.98px) {
+  .find .res-main {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    box-shadow: var(--shadow-tile);
+  }
+
+  .res-main .hero {
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 0;
+    align-items: center;
+  }
+
+  .res-main .hero-text {
+    display: contents;
+  }
+
+  .res-main .hero > *,
+  .res-main .hero-text > * {
+    grid-column: 1 / -1;
+  }
+
+  .res-main .answer-q {
+    margin-bottom: 10px;
+  }
+
+  .res-main .hero-face {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+    align-self: start;
+  }
+
+  .res-main .hero-face .card-face--lg {
+    width: 100%;
+    border-radius: 8px;
+    font-size: 11px;
+    box-shadow: 0 10px 22px -12px rgba(14, 60, 45, 0.5);
+  }
+
+  .res-main .hero-text > .answer-big,
+  .res-main .hero-text > .answer-name,
+  .res-main .hero-text > .answer-sub {
+    grid-column: 2;
+  }
+
+  .res-main .answer-big {
+    margin: 0;
+    font-size: 44px;
+  }
+
+  .res-main .answer-big small {
+    font-size: 17px;
+  }
+
+  .res-main .hero .answer-name {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+
+  .res-main .hero-text > :nth-child(n + 6) {
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 960px) {
+  .results-more {
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "main rest"
+      "detail rest"
+      ". rest";
+  }
+
+  .results-more::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: stretch;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    box-shadow: var(--shadow-tile);
+  }
+
+  .res-main {
+    padding: 28px 32px 0;
+  }
+
+  .res-detail {
+    padding: 0 32px 28px;
+  }
+
+  .res-main .hero-face .card-face--lg {
+    box-shadow: 0 18px 36px -20px rgba(14, 60, 45, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-face .card-face--lg {
+    transition: none;
+  }
+}
