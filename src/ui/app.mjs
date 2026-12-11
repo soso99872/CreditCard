@@ -1215,8 +1215,18 @@ const SCENARIO_ICONS = {
   overseas: ["M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0", "M3 12h18", "M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"],
 };
 
+/** public/icons/categories/ 有去背圖示的類別（換皮 32-3）；沒有的（超商）照舊用線條圖示 */
+const CATEGORY_ICON_IDS = new Set(["cinema", "coffee", "department-store", "dining", "entertainment", "gas", "mobile-payment", "online-shopping", "overseas", "pharmacy", "supermarket", "transport", "travel"]);
+
 function buildScenario(entry) {
   const button = makeButton("scenario-card");
+  if (CATEGORY_ICON_IDS.has(entry.id)) {
+    const img = make("img", "scenario-icon");
+    Object.assign(img, { src: `/icons/categories/${entry.id}.webp`, alt: "", width: 256, height: 256, decoding: "async" });
+    button.append(img, make("span", null, entry.label));
+    button.addEventListener("click", () => runEntry(entry));
+    return button;
+  }
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");

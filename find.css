@@ -1745,3 +1745,138 @@ dialog.sheet::backdrop {
     transition: none;
   }
 }
+
+/* 找卡入口照 gemini-12-10/09.jpeg（換皮 32-3，2026-12-11）：電腦版收成 720 置中一欄、標題右邊放拿計算機的貓、
+   類別格換去背圖示（超商還沒有圖示，照舊線條）、最近查詢與常用商家改細框白膠囊靠左 */
+.find.is-home:not(.is-front) .home-head {
+  position: relative;
+  padding-right: 96px;
+}
+
+.find.is-home:not(.is-front) .home-cat {
+  display: block;
+  position: absolute;
+  right: 0;
+  top: -6px;
+  width: 84px;
+  height: auto;
+  pointer-events: none;
+}
+
+.find.is-home:not(.is-front) .home-title {
+  color: var(--brand);
+}
+
+.scenario-card .scenario-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.scenario-card svg {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+  color: var(--brand);
+}
+
+.find.is-home:not(.is-front) .quick-chip {
+  background: var(--surface);
+  box-shadow: none;
+  border: 1px solid var(--mint-border);
+  font-weight: 500;
+}
+
+.find.is-home:not(.is-front) .quick-chip--recent {
+  background: var(--surface);
+}
+
+@media (min-width: 960px) {
+  .find.is-home:not(.is-front) .stage > :not(.app-header),
+  .find.is-home:not(.is-front) .app-footer {
+    width: min(100% - 64px, 720px);
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  .find.is-home:not(.is-front) .home-head {
+    padding: 16px 160px 0 0;
+  }
+
+  .find.is-home:not(.is-front) .home-title {
+    font-size: 2.75rem;
+    line-height: 1.2;
+  }
+
+  .find.is-home:not(.is-front) .home-cat {
+    top: auto;
+    bottom: -36px;
+    right: 8px;
+    width: 140px;
+    z-index: 2;
+  }
+
+  .find.is-home:not(.is-front) .chip-row,
+  .find.is-home:not(.is-front) .quick-head {
+    justify-content: space-between;
+  }
+
+  .find.is-home:not(.is-front) .chip-row {
+    justify-content: flex-start;
+  }
+
+  .find.is-home:not(.is-front) .quick-label {
+    text-align: left;
+  }
+
+  .find.is-home:not(.is-front) .app-footer {
+    text-align: center;
+  }
+}
+
+/* 找不到這家店照 gemini-12-10/07.jpeg（換皮 32-3）：類別快選收進虛線白卡、左邊放拿記事本的貓；
+   下面的一般消費排行是功能，照舊顯示，卡片區不放貓 */
+.find .category-quick-picker:not([hidden]) {
+  position: relative;
+  padding: 16px 16px 16px 96px;
+  min-height: 112px;
+  border: 1.5px dashed #b5d8c6;
+  border-radius: 18px;
+  background: var(--surface) url("/illustrations/cat-notepad.webp") 12px 14px / 72px auto no-repeat;
+}
+
+.find .category-quick-picker p {
+  color: var(--brand);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.find .category-quick-btn {
+  background: var(--surface);
+  border: 1px solid var(--mint-border);
+  color: var(--text);
+}
+
+.find .category-quick-btn.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+@media (max-width: 959.98px) {
+  /* 手機第一屏要留給答案：貓縮小放標題左邊，不另佔一列 */
+  .find .category-quick-picker:not([hidden]) {
+    min-height: 0;
+    padding: 10px 14px 12px;
+    background-position: 10px 8px;
+    background-size: 52px auto;
+  }
+
+  .find .category-quick-picker p {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding-left: 56px;
+  }
+}
