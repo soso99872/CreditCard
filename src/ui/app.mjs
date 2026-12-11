@@ -795,12 +795,14 @@ let homeEntered = false; // 進場動態只在第一次畫首頁時跑，之後�
 function renderHomeStores() {
   const stores = resolveHomeStores(state.data, state.homeStores);
   if (!stores.length) {
-    // 全刪光：一句話＋加店入口，不留空白一塊
+    // 全刪光：照 gemini-12-10/10，米色虛線框裡放貓＋標題＋一句說明＋實心加店鈕
     const li = make("li", "store-grid-empty");
-    const add = makeButton("btn btn-ghost", "＋ 加常用的店");
+    const cat = make("img", "store-grid-empty-cat");
+    Object.assign(cat, { src: "/illustrations/cat-calculator.webp", width: 512, height: 512, alt: "", decoding: "async" });
+    const add = makeButton("btn", "＋ 新增常用店家");
     add.setAttribute("aria-haspopup", "dialog");
     add.addEventListener("click", openStoresSheet);
-    li.append(make("p", null, "還沒有常用的店。加幾間你常用的，最划算的卡會先排在這裡。"), add);
+    li.append(cat, make("p", "store-grid-empty-title", "你還沒有常用的店喔！"), make("p", null, "新增常用店家，一秒幫你算出哪張卡回饋最高"), add);
     els.homeStoreGrid.replaceChildren(li);
     return;
   }
