@@ -121,6 +121,23 @@
   filter: drop-shadow(0 -2px 6px rgba(0, 0, 0, 0.12));
 }
 
+/* 疊著的直式卡轉橫放，跟其他卡一樣露頂端一條；展開那張轉回直的（Soso 2026-12-11）。
+   直卡在 640×404 透明畫布中間、高佔滿，轉 90° 後放大 1.586 倍剛好填滿橫卡位。
+   轉過的圖外框會蓋到鄰卡，不接滑鼠，讓按鈕本身判斷滑到哪張 */
+.wall-card img {
+  pointer-events: none;
+}
+
+.card-wall > li:not(.is-open) .card-face--portrait {
+  transform: rotate(90deg) scale(1.586);
+  /* 陰影在轉之前算：(-1.3px, 0) 轉完放大後＝往上約 2px，跟其他卡一樣 */
+  filter: drop-shadow(-1.3px 0 4px rgba(0, 0, 0, 0.12));
+}
+
+.card-wall .card-face--portrait {
+  transition: transform 240ms var(--ease-out, ease-out);
+}
+
 .wall-card:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
