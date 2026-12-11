@@ -27,8 +27,12 @@
         <section class="sec" aria-labelledby="h-cards">
           <h2 id="h-cards" class="sr-only">我的卡清單</h2>
           <div id="my-cards-empty" class="empty-box" hidden>
-            <p>還沒加卡。加了卡，點卡就看得到回饋重點與點數怎麼用。找卡頁的「只看我的卡片」也會用這份清單。</p>
-            <button id="add-card-btn-empty" type="button" class="btn" aria-haspopup="dialog">加一張卡</button>
+            <img class="empty-cat" src="/illustrations/cat-calculator.webp" width="160" height="160" alt="" />
+            <div class="empty-body">
+              <h3 class="empty-title">你還沒有新增任何卡片喔！</h3>
+              <p>還沒加卡。加了卡，點卡就看得到回饋重點與點數怎麼用。找卡頁的「只看我的卡片」也會用這份清單。</p>
+              <button id="add-card-btn-empty" type="button" class="btn btn-plus" aria-haspopup="dialog">加一張卡</button>
+            </div>
           </div>
           <div id="my-cards-has" hidden>
             <ul id="my-cards-list" class="card-wall"></ul>
@@ -47,9 +51,14 @@
         </div>
         <div class="field">
           <label for="card-search-input">搜尋銀行或卡名加入</label>
-          <input id="card-search-input" type="text" autocomplete="off" placeholder="例：國泰、CUBE" />
+          <span class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><input id="card-search-input" type="search" autocomplete="off" placeholder="例：國泰、CUBE" /></span>
+        </div>
+        <div id="card-search-start" class="search-start">
+          <h3 class="search-start-title">常見銀行</h3>
+          <div id="bank-chips" class="bank-chips"></div>
         </div>
         <ul id="card-search-results" class="search-results"></ul>
+        <p class="dialog-foot">資料只存在你的瀏覽器，不用註冊、不上傳。</p>
       </dialog>
       <dialog id="choice-dialog" class="my-cards-dialog choice-dialog" aria-labelledby="choice-title">
         <div class="dialog-header">

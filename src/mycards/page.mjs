@@ -422,10 +422,16 @@ function renderSearch() {
   const list = $("card-search-results");
   list.replaceChildren();
   const term = normalize(state.search.trim());
+  $("card-search-start").hidden = Boolean(term);
   if (!term) return;
   const matches = state.data.cards.filter((c) => normalize(c.name).includes(term) || normalize(bankName(c.bankId)).includes(term)).slice(0, 20);
   if (matches.length === 0) {
-    list.append(make("li", "empty-hint", "找不到符合的銀行或卡名。"));
+    // 查無（gemini-12-10/16）：拿計算機的貓＋換個說法；產品沒有回報新卡的功能，不放回報鈕
+    const li = make("li", "search-none");
+    const cat = make("img", "search-none-cat");
+    Object.assign(cat, { src: "/illustrations/cat-calculator.webp", width: 96, height: 96, alt: "" });
+    li.append(cat, make("strong", "search-none-title", "找不到這張卡嗎？"), make("span", "search-none-text", `搜尋「${state.search.trim()}」查無結果。試試銀行簡稱或卡名的一段，例如「國泰」「CUBE」。`));
+    list.append(li);
     return;
   }
   for (const card of matches) {
@@ -439,6 +445,25 @@ function renderSearch() {
     li.append(btn);
     list.append(li);
   }
+}
+
+// 空搜尋時的「常見銀行」：資料裡卡最多的 6 家，點了直接帶進搜尋框（gemini-12-10/16 的熱門銀行；沒有熱門資料，改用卡數排）
+function renderBankChips() {
+  const count = new Map();
+  for (const c of state.data.cards) count.set(c.bankId, (count.get(c.bankId) ?? 0) + 1);
+  const top = [...count].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  $("bank-chips").replaceChildren(...top.map(([id]) => {
+    const name = shortBankName(bankName(id));
+    const btn = make("button", "bank-chip", name);
+    btn.type = "button";
+    btn.addEventListener("click", () => {
+      const input = $("card-search-input");
+      input.value = state.search = name;
+      renderSearch();
+      input.focus();
+    });
+    return btn;
+  }));
 }
 
 function render() {
@@ -484,6 +509,7 @@ async function main() {
     renderSearch();
   });
   bindWall();
+  renderBankChips();
   render();
   playIntro([...$("my-cards-list").children]); // 同分頁第一次進頁、有卡才播
 }
