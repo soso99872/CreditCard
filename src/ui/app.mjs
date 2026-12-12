@@ -761,13 +761,20 @@ function buildKeypad() {
   );
 }
 
-/** 一間店的最佳卡（首頁格子用）：跟結果頁同一條算法、同一個開關、同一條放寬規則，第 1 名才對得上。 */
-function bestFor(name) {
-  const args = { query: name, selectedCategoryId: resolveSelectedCategoryId(null), amount: state.amount };
+/**
+ * 一次查詢的第 1 名，跟結果頁同一套（runRecommend＋relaxedList）：首頁格子、附近的店清單共用。
+ * entry 格式同 runEntry（商家用名稱查、類別直接查類別）；scope 預設跟結果頁一樣（有加卡看我的卡，沒加卡看全部）。
+ */
+function bestForEntry(entry, scope = state.scope) {
+  const cat = entry.kind === "category";
+  const args = { query: cat ? CATEGORY_PICK_QUERY : entry.name, selectedCategoryId: resolveSelectedCategoryId(cat ? entry.id : null), amount: state.amount, scope };
   const { result, amountUsed } = runRecommend(args);
+  const mine = effectiveScope(scope, currentVisibleMyCardIds()) === SCOPE.MY;
   const all = () => runRecommend({ ...args, amount: amountUsed, scope: SCOPE.ALL }).result.recommendations;
-  return relaxedList(result.recommendations, state.onlyDirect, isMyScope() ? all : null).list[0] ?? null;
+  return relaxedList(result.recommendations, state.onlyDirect, mine ? all : null).list[0] ?? null;
 }
+
+const bestFor = (name) => bestForEntry({ kind: "merchant", name });
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1510,6 +1517,10 @@ function bootstrap() {
   nearbyPanel = createNearbyPanel({
     getData: () => state.data,
     generalId: GENERAL_CATEGORY_ID,
+    // 清單每間店直接列第 1 名：mineOnly＝只看我的卡（沒加卡時一律全部卡）
+    bestFor: (entry, mineOnly) => bestForEntry(entry, mineOnly ? SCOPE.MY : SCOPE.ALL),
+    myCardCount: () => currentVisibleMyCardIds().length,
+    buildFace: (rec) => buildFace(rec, bankColor(rec.bankId, bankColorOrder([rec]))),
     onPick: async (entry) => {
       await runEntry(entry);
       document.getElementById("result-title")?.focus(); // 面板關閉後焦點落在結果那行，螢幕閱讀器直接讀到結果

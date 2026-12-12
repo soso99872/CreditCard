@@ -207,18 +207,17 @@
 
       <dialog id="nearby-dialog" class="nearby-dialog" aria-labelledby="nearby-title">
         <header class="nearby-head">
-          <h2 id="nearby-title">附近的店</h2>
+          <h2 id="nearby-title">附近的店刷哪張</h2>
           <button id="nearby-close-btn" type="button" class="nearby-close">關閉</button>
         </header>
+        <div id="nearby-filters" class="nearby-filters" hidden>
+          <button id="nearby-mine-btn" type="button" class="nearby-chip nearby-mine" aria-pressed="true" hidden></button>
+          <div id="nearby-cats" class="nearby-cats" role="group" aria-label="店家類別"></div>
+        </div>
         <div class="nearby-map-wrap">
           <div id="nearby-map" class="nearby-map" role="application" aria-label="地圖，可拖動；下方清單是同樣內容的文字版"></div>
           <span class="nearby-crosshair" aria-hidden="true"></span>
           <button id="nearby-locate-btn" type="button" class="nearby-locate-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/></svg>定位我</button>
-          <ul class="nearby-legend" aria-hidden="true">
-            <li><i class="nearby-dot nearby-dot--merchant"></i>有回饋資料</li>
-            <li><i class="nearby-dot nearby-dot--category-guess"></i>推測類別</li>
-            <li><i class="nearby-dot nearby-dot--general"></i>查無對應</li>
-          </ul>
         </div>
         <div class="nearby-bar">
           <p id="nearby-status" class="nearby-status" role="status"></p>
