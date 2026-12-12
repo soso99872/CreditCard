@@ -2135,3 +2135,210 @@ dialog.sheet {
     width: 100%;
   }
 }
+
+/* 換皮 35-2～35-4：附近的店照 gemini-12-10/01——篩選列（只看我的卡＋類別膠囊）在地圖上方，清單每間直接寫回饋％與卡名、右邊小卡面；
+   地圖點改「店名＋回饋%」標籤，重疊的縮成小點（nearby-panel.mjs layoutPins）；底圖照舊 OSM 圖磚，只用濾鏡調淡，版權標示不變 */
+.nearby-head { grid-area: head; }
+.nearby-filters { grid-area: filters; }
+.nearby-map-wrap { grid-area: map; }
+.nearby-bar { grid-area: bar; }
+.nearby-list { grid-area: list; }
+
+.nearby-filters {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nearby-filters[hidden] {
+  display: none;
+}
+
+.nearby-cats {
+  display: flex;
+  gap: 8px;
+}
+
+.nearby-chip {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+.nearby-chip[aria-pressed="true"] {
+  border: 1.5px solid var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.nearby-chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .nearby-chip:hover {
+    background: var(--sunken);
+  }
+}
+
+.nearby-map .leaflet-tile-pane {
+  filter: saturate(0.3) sepia(0.15) brightness(1.04) contrast(0.88);
+}
+
+.nearby-item {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-flow: row dense;
+  align-items: center;
+  gap: 2px 12px;
+}
+
+.nearby-item-head {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.nearby-item-dist {
+  font-weight: 400;
+}
+
+.nearby-item-rate {
+  grid-column: 1;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.nearby-item-rate b {
+  font-size: 22px;
+}
+
+.nearby-item-card {
+  grid-column: 1;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+.nearby-item > .card-face {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+.nearby-item-more {
+  grid-column: 2;
+  justify-self: end;
+  color: var(--brand);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.nearby-item .nearby-item-sub {
+  grid-column: 1;
+}
+
+/* 地圖標籤：白底膠囊＋墨綠回饋％；錨點在店的位置正上方。is-dot 縮成小點，清單滑過（is-lit）再展開 */
+.nb-pin-anchor {
+  width: 0;
+  height: 0;
+}
+
+.nb-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-tile);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 6px));
+}
+
+.nb-pin-name {
+  font-weight: 700;
+}
+
+.nb-pin-rate {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.nb-pin.is-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid #fff;
+  background: var(--brand);
+  transform: translate(-50%, -50%);
+}
+
+.nb-pin--general.is-dot {
+  background: var(--dot-muted);
+}
+
+.nb-pin.is-dot > * {
+  display: none;
+}
+
+.nb-pin.is-lit {
+  width: auto;
+  height: auto;
+  padding: 3px 4px 3px 10px;
+  border: 2px solid var(--brand);
+  background: var(--surface);
+  transform: translate(-50%, calc(-100% - 6px));
+}
+
+.nb-pin.is-lit > * {
+  display: revert;
+}
+
+/* 首頁「常用的店」標題列：範圍切換跟結果頁同一顆「只看我的卡」膠囊，放在標題與編輯之間；沒加卡時膠囊停用、旁邊「先加卡」 */
+.home-scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 0 auto;
+}
+
+.home-scope[hidden] {
+  display: none;
+}
+
+.home-scope .chip {
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.home-scope-add {
+  color: var(--brand);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .nearby-filters {
+    padding: 0 20px 12px;
+  }
+}

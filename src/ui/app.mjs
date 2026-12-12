@@ -145,6 +145,7 @@ function cacheEls() {
   els.homeStores = $("home-stores");
   els.homeStoreGrid = $("home-store-grid");
   els.homeStoresEdit = $("home-stores-edit");
+  els.homeScope = $("home-scope");
   els.nearbyHomeBtn = $("nearby-home-btn");
 
   els.emptyMyCards = $("empty-my-cards");
@@ -801,6 +802,7 @@ let homeEntered = false; // 進場動態只在第一次畫首頁時跑，之後�
 /** 首頁「常去的店」格子：店名 ›、第 1 名卡面、回饋率、卡名；點了直接看那間店的結果。 */
 function renderHomeStores() {
   const stores = resolveHomeStores(state.data, state.homeStores);
+  renderHomeScope(stores.length > 0);
   if (!stores.length) {
     // 全刪光：照 gemini-12-10/10，米色虛線框裡放貓＋標題＋一句說明＋實心加店鈕
     const li = make("li", "store-grid-empty");
@@ -844,6 +846,30 @@ function renderHomeStores() {
       return li;
     })
   );
+}
+
+/**
+ * 常用的店的範圍切換：跟結果頁同一顆「只看我的卡」膠囊、同一個 state.scope／setFilters，
+ * 關掉就看全部的卡（想辦新卡時比）；沒加卡時膠囊不能按，旁邊引導去加卡。
+ */
+function renderHomeScope(show) {
+  const n = currentVisibleMyCardIds().length;
+  const mine = n > 0 && isMyScope();
+  const chip = makeButton("chip filter-chip", `${mine ? "✓" : "＋"} ${n ? `只看我的卡 ${n} 張` : "只看我的卡"}`);
+  chip.setAttribute("aria-pressed", String(mine));
+  chip.addEventListener("click", () => {
+    setFilters({ scope: mine ? SCOPE.ALL : SCOPE.MY });
+    els.homeScope.querySelector("button")?.focus(); // 重畫後焦點留在膠囊上
+  });
+  chip.disabled = n === 0;
+  const parts = [chip];
+  if (!n) {
+    const add = make("a", "home-scope-add", "先加卡");
+    add.href = "/my-cards/";
+    parts.push(add);
+  }
+  els.homeScope.hidden = !show;
+  els.homeScope.replaceChildren(...parts);
 }
 
 /** 編輯中的名單（存在面板上，按「完成」才寫進瀏覽器）。 */
@@ -1517,9 +1543,12 @@ function bootstrap() {
   nearbyPanel = createNearbyPanel({
     getData: () => state.data,
     generalId: GENERAL_CATEGORY_ID,
-    // 清單每間店直接列第 1 名：mineOnly＝只看我的卡（沒加卡時一律全部卡）
-    bestFor: (entry, mineOnly) => bestForEntry(entry, mineOnly ? SCOPE.MY : SCOPE.ALL),
+    // 清單每間店直接列第 1 名
+    // 「只看我的卡」跟結果頁、首頁同一個 state.scope：清單上的第 1 名跟點進去的結果對得上
+    bestFor: (entry) => bestForEntry(entry),
     myCardCount: () => currentVisibleMyCardIds().length,
+    isMine: isMyScope,
+    setMine: (on) => setFilters({ scope: on ? SCOPE.MY : SCOPE.ALL }),
     buildFace: (rec) => buildFace(rec, bankColor(rec.bankId, bankColorOrder([rec]))),
     onPick: async (entry) => {
       await runEntry(entry);
