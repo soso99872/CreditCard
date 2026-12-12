@@ -2350,3 +2350,20 @@ dialog.sheet {
     display: contents;
   }
 }
+
+/* 36-6：電腦版附近的店照 01 放寬成大視窗、地圖佔大半。首頁 .app.is-home 的直接子元素被限 720 寬（styles.css 首頁一欄），
+   附近彈窗也是直接子元素，要用同樣強度蓋回來；其他彈窗不動 */
+@media (min-width: 768px) {
+  .nearby-dialog,
+  .app.is-home > .nearby-dialog {
+    width: min(1120px, calc(100vw - 48px));
+    max-width: none;
+    height: min(800px, calc(100dvh - 48px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .nearby-dialog[open] {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
