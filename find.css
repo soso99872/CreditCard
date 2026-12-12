@@ -2367,3 +2367,12 @@ dialog.sheet {
     grid-template-columns: minmax(0, 1fr) 360px;
   }
 }
+
+/* 36-6：首頁的底部彈窗（情境、編輯常用的店、我的卡片）在電腦版也被首頁一欄 720 的規則撐寬，
+   蓋回跟結果頁一樣的 520（設計圖 18）；金額試算有 #amount-sheet 自己的 420，不受影響 */
+@media (min-width: 900px) {
+  .app.is-home > dialog.sheet {
+    width: 520px;
+    max-width: none;
+  }
+}
