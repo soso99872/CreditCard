@@ -1549,7 +1549,7 @@ function bootstrap() {
     myCardCount: () => currentVisibleMyCardIds().length,
     isMine: isMyScope,
     setMine: (on) => setFilters({ scope: on ? SCOPE.MY : SCOPE.ALL }),
-    buildFace: (rec) => buildFace(rec, bankColor(rec.bankId, bankColorOrder([rec]))),
+    buildFace: (rec) => buildFace(rec, bankColor(rec.bankId, bankColorOrder([rec])), "md"),
     onPick: async (entry) => {
       await runEntry(entry);
       document.getElementById("result-title")?.focus(); // 面板關閉後焦點落在結果那行，螢幕閱讀器直接讀到結果

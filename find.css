@@ -2193,7 +2193,7 @@ dialog.sheet {
 }
 
 .nearby-map .leaflet-tile-pane {
-  filter: saturate(0.3) sepia(0.15) brightness(1.04) contrast(0.88);
+  filter: grayscale(1) sepia(0.2) hue-rotate(95deg) brightness(1.1) contrast(0.8);
 }
 
 .nearby-item {
@@ -2230,11 +2230,13 @@ dialog.sheet {
 
 .nearby-item > .card-face {
   grid-column: 2;
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 2;
+  width: 56px;
 }
 
 .nearby-item-more {
   grid-column: 2;
+  grid-row: 3;
   justify-self: end;
   color: var(--brand);
   font-size: var(--fs-caption);
@@ -2339,6 +2341,12 @@ dialog.sheet {
 
 @media (min-width: 768px) {
   .nearby-filters {
+    flex-wrap: wrap;
+    overflow: visible;
     padding: 0 20px 12px;
+  }
+
+  .nearby-cats {
+    display: contents;
   }
 }
